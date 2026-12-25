@@ -29,7 +29,7 @@ export const TEORIA_MILITARES_DIREITO_OPER: ModuloDisciplinaTeoria[] = [
           'CF/88, Art. 144, § 5º e § 6º: PMs (polícia ostensiva/ordem pública) e CBMs (defesa civil) subordinados aos Governadores',
         ],
         resumoDoutrinario:
-          'Promulgada em dezembro de 2023, a Lei nº 14.751/2023 revogou boa parte do Decreto-Lei nº 667/1969 e passou a ser o principal diploma nacional das PMs e CBMs em concursos a partir de 2024. Ela traz normas gerais sobre quadros, ingresso, garantias e competências das duas corporações. Na ADI 6.595, o STF declarou a Lei nº 13.967/2019 inconstitucional por vícios formais e materiais.',
+          'Sancionada em dezembro de 2023, a Lei nº 14.751/2023 revogou boa parte do Decreto-Lei nº 667/1969 e passou a ser o principal diploma nacional das PMs e CBMs em concursos a partir de 2024. Ela traz normas gerais sobre quadros, ingresso, garantias e competências das duas corporações. Na ADI 6.595, o STF declarou a Lei nº 13.967/2019 inconstitucional por vícios formais e materiais.',
         secoesDoutrina: [
           {
             titulo: '1. Competências Institucionais na Lei nº 14.751/2023',
@@ -398,7 +398,7 @@ export const TEORIA_MILITARES_DIREITO_OPER: ModuloDisciplinaTeoria[] = [
           {
             titulo: '4. Economia Moderna: Pecém, Turismo e Energias Limpas',
             conteudo:
-              'O Complexo Industrial e Portuário do Pecém (São Gonçalo do Amarante) integra porto de águas profundas, siderurgia, termelétricas e a primeira ZPE do país, consolidando o Ceará como hub estratégico de cabos submarinos de internet, energia eólica offshore e projetos de hidrogênio verde.',
+              'O Complexo Industrial e Portuário do Pecém (São Gonçalo do Amarante) integra porto de águas profundas, siderurgia, termelétricas e a primeira ZPE do país a entrar em operação, consolidando o Ceará como hub estratégico de cabos submarinos de internet, energia eólica offshore e projetos de hidrogênio verde.',
             pontosChave: [
               'Região Metropolitana de Fortaleza concentra grande parte do PIB de serviços e comércio estadual.',
             ],
@@ -472,7 +472,7 @@ export const TEORIA_MILITARES_DIREITO_OPER: ModuloDisciplinaTeoria[] = [
           'FEB (1944–1945): "A cobra vai fumar" — campanha da Itália (Monte Castelo) na 2ª Guerra Mundial',
         ],
         resumoDoutrinario:
-          'Tema clássico de História do Brasil no CFO-PMMA (UEMA/PAES) e em provas militares estaduais. Compreender a evolução institucional do Exército Brasileiro e das forças estaduais desde a Independência, passando pela profissionalização na Guerra do Paraguai, o papel político do Tenentismo, a participação da FEB na Segunda Guerra e a transição democrática da Constituição de 1988.',
+          'Vale entender a evolução institucional do Exército Brasileiro e das forças estaduais desde a Independência, passando pela profissionalização na Guerra do Paraguai, o papel político do Tenentismo, a participação da FEB na Segunda Guerra e a transição democrática da Constituição de 1988.',
         secoesDoutrina: [
           {
             titulo: '1. Da Independência à Guerra do Paraguai (1864–1870)',
@@ -508,7 +508,7 @@ export const TEORIA_MILITARES_DIREITO_OPER: ModuloDisciplinaTeoria[] = [
               '1824 (Império — Poder Moderador, voto censitário); 1891 (1ª Republicana — federalismo/presidencialismo); 1934 (Vargas — voto feminino e direitos trabalhistas); 1937 (Estado Novo — "Polaca", autoritária); 1946 (Redemocratização); 1967/EC 1-1969 (Regime Militar — Atos Institucionais como o AI-5/1968); 1988 ("Constituição Cidadã" — Estado Democrático de Direito, direitos fundamentais e Art. 144 sobre segurança pública).',
             pontosChave: [
               'Constituições promulgadas (democráticas): 1891, 1934, 1946 e 1988.',
-              'Constituições outorgadas (impostas): 1824, 1937 e 1967 (e EC 1/69).',
+              'Constituições outorgadas (impostas): 1824, 1937 e 1967 (e EC 1/69). A de 1967 foi votada por um Congresso pressionado pelo regime; por isso a maioria a trata como outorgada.',
               'Desde 1988, as Polícias Militares e Corpos de Bombeiros Militares são forças auxiliares e reserva do Exército (Art. 144, §6º).',
             ],
           },
@@ -528,18 +528,18 @@ export const TEORIA_MILITARES_DIREITO_OPER: ModuloDisciplinaTeoria[] = [
           {
             sigla: 'OUT = 24 · 37 · 67',
             significado: 'Outorgadas (impostas) — todas as demais (91, 34, 46, 88) foram Promulgadas',
-            aplicacao: 'Acerto imediato em qualquer questão de história constitucional.',
+            aplicacao: 'Use para pôr as Constituições em ordem.',
           },
         ],
         exemploAplicado: {
           titulo: 'Impacto Interno da FEB em 1945',
-          cenario: 'Questão UEMA pergunta qual foi a consequência política interna direta da participação brasileira ao lado dos Aliados na 2ª Guerra Mundial.',
+          cenario: 'A questão pergunta qual foi a consequência política interna direta da participação brasileira ao lado dos Aliados na 2ª Guerra Mundial.',
           analisePassoAPasso: [
             '1. O Brasil lutava contra ditaduras nazi-fascistas na Europa enquanto vivia sob a ditadura do Estado Novo (1937–1945).',
             '2. Essa contradição fortaleceu a oposição liberal e militar pela volta das eleições e da Constituição.',
             '3. Resultado: deposição de Vargas em outubro de 1945 e promulgação da Constituição democrática de 1946.',
           ],
-          conclusaoBanca: 'Foco analítico típico do PAES/UEMA.',
+          conclusaoBanca: 'A guerra contra o nazifascismo fora do país enfraqueceu a ditadura dentro dele.',
         },
         pegadinhasComparadas: [
           {
@@ -598,7 +598,7 @@ export const TEORIA_MILITARES_DIREITO_OPER: ModuloDisciplinaTeoria[] = [
           'Fenômenos extremos: Flashover (inflamação generalizada) vs. Backdraft (explosão por entrada súbita de O₂)',
         ],
         resumoDoutrinario:
-          'Núcleo absoluto de qualquer prova de Corpo de Bombeiros Militar. Saber escolher o extintor correto para cada classe (e reconhecer onde a ÁGUA é PROIBIDA — Classes B em jato pleno, C energizado, D e K!), além de diferenciar flashover de backdraft, garante pontuação direta na objetiva e na discursiva.',
+          'Aprenda a escolher o extintor correto para cada classe (e reconhecer onde a ÁGUA é PROIBIDA — Classes B em jato pleno, C energizado, D e K!), e a diferenciar flashover de backdraft.',
         secoesDoutrina: [
           {
             titulo: '1. Triângulo vs. Tetraedro e os 4 Métodos de Extinção',
@@ -649,7 +649,7 @@ export const TEORIA_MILITARES_DIREITO_OPER: ModuloDisciplinaTeoria[] = [
           {
             sigla: 'A-B-C-D-K',
             significado: 'A(Sólido/Água) · B(Líquido/Espuma) · C(Corrente/CO₂) · D(Metal/Pó D) · K(Kitchen/Óleo)',
-            aplicacao: 'Acerto instantâneo em questões de agente extintor.',
+            aplicacao: 'Use nas questões de agente extintor.',
           },
         ],
         exemploAplicado: {
@@ -661,7 +661,7 @@ export const TEORIA_MILITARES_DIREITO_OPER: ModuloDisciplinaTeoria[] = [
             '2. Risco iminente de BACKDRAFT (não de flashover comum!).',
             '3. Conduta: NÃO arrombar a porta frontalmente! Realizar ventilação vertical controlada ou resfriamento prévio da camada gasosa.',
           ],
-          conclusaoBanca: 'A questão sempre tenta induzir o candidato a marcar "arrombar rapidamente" ou "flashover".',
+          conclusaoBanca: 'A questão pode induzir o candidato a marcar "arrombar rapidamente" ou "flashover".',
         },
         pegadinhasComparadas: [
           {
@@ -742,7 +742,7 @@ export const TEORIA_MILITARES_DIREITO_OPER: ModuloDisciplinaTeoria[] = [
           {
             titulo: '4. Engasgo (OVACE: obstrução das vias aéreas por corpo estranho) e Estado de Choque',
             conteudo:
-              'Engasgo grave em adulto ou criança consciente: a diretriz da AHA de 2025 manda alternar ciclos de 5 golpes nas costas e 5 compressões abdominais (Heimlich) até o objeto sair. Até então, a regra era só a manobra de Heimlich, e é ela que aparece nas provas mais antigas. No fim da gestação, ou quando não dá para envolver o abdome: compressões TORÁCICAS no lugar das abdominais. Em lactentes (< 1 ano): 5 pancadas interescapulares + 5 compressões torácicas (nunca Heimlich abdominal!). Se a vítima ficar inconsciente, deite-a e inicie RCP imediatamente. Quanto ao choque (hipoperfusão tecidual), os principais tipos cobrados em Bombeiro são: hipovolêmico (hemorragia/queimadura), cardiogênico, obstrutivo (pneumotórax hipertensivo/tamponamento) e distributivo (anafilático, séptico e neurogênico).',
+              'Engasgo grave em adulto ou criança consciente: a diretriz da AHA de 2025 manda alternar ciclos de 5 golpes nas costas e 5 compressões abdominais (Heimlich) até o objeto sair. Até então, a regra era só a manobra de Heimlich, e é ela que aparece nas provas mais antigas. No fim da gestação, ou quando não dá para envolver o abdome: compressões TORÁCICAS no lugar das abdominais. Em lactentes (< 1 ano): 5 pancadas interescapulares + 5 compressões torácicas (nunca Heimlich abdominal!). Se a vítima ficar inconsciente, deite-a e inicie RCP imediatamente. Quanto ao choque (hipoperfusão tecidual), os principais tipos são: hipovolêmico (hemorragia/queimadura), cardiogênico, obstrutivo (pneumotórax hipertensivo/tamponamento) e distributivo (anafilático, séptico e neurogênico).',
             pontosChave: [
               'No engasgo leve (vítima tosse e fala), apenas incentive a tosse — não dê tapas nas costas!',
               'No choque neurogênico há hipotensão com bradicardia (pele quente/seca), diferente do hipovolêmico (taquicardia e pele fria/pegajosa).',
@@ -774,7 +774,7 @@ export const TEORIA_MILITARES_DIREITO_OPER: ModuloDisciplinaTeoria[] = [
             '2. Face anterior (frente) do tronco = 18%.',
             '3. Soma = 9% + 18% = 27% de superfície corporal queimada (grande queimado!).',
           ],
-          conclusaoBanca: 'Questão direta de provas de Bombeiro Militar.',
+          conclusaoBanca: 'Confira cada passo na ordem do protocolo.',
         },
         pegadinhasComparadas: [
           {

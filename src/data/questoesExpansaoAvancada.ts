@@ -287,7 +287,7 @@ export const QUESTOES_EXPANSAO_AVANCADA: Questao[] = [
       E: 'CORRETA. VTD + SE = Pronome Apassivador (I); VTI + SE = Índice de Indeterminação do Sujeito (II).',
     },
     conceitoChave: 'VTD + SE = Pronome Apassivador (concorda com o sujeito); VTI/VI/VL + SE = Índice de Indeterminação do Sujeito (sempre no singular).',
-    padraoCobranca: 'FGV / CEBRASPE / FSADU: questão obrigatória sobre funções do "SE".',
+    padraoCobranca: 'Funções do "SE".',
     padraoErroExplorado: 'Inverter PA com IIS na hora de assinalar.',
     armadilhaIdentificada: 'A letra A tem exatamente a ordem invertida para capturar leitura apressada.',
     estrategiaResolucao: 'Teste da passiva: "Os autos FORAM lavrados" faz sentido → PA! "De reforço foi necessitado" não faz → IIS!',

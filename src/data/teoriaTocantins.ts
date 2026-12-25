@@ -25,12 +25,12 @@ export const TEORIA_MODULOS_TOCANTINS: ModuloDisciplinaTeoria[] = [
           '1985–1988: mobilização na Constituinte liderada por José Wilson Siqueira Campos até o Art. 13 do ADCT da CF/88',
         ],
         resumoDoutrinario:
-          'A história política do Tocantins nasce da secular assimetria entre o Sul/Centro de Goiás (mais desenvolvido e próximo da capital) e o antigo Norte Goiano (marcado pelo isolamento fluvial e rodoviário). Desde o ciclo da mineração do século XVIII e a criação da Comarca do Norte em 1809 por Joaquim Theotônio Segurado, surgiram movimentos emancipacionistas que atravessaram o Império e a República — passando pelo manifesto de Porto Nacional (1956), pela CENOG e pela CONORTE, até a articulação constituinte de 1988.',
+          'A história política do Tocantins nasce da secular assimetria entre o Sul/Centro de Goiás (mais desenvolvido e próximo da capital) e o antigo Norte Goiano (marcado pelo isolamento fluvial e rodoviário). Desde o ciclo da mineração do século XVIII e a criação da Comarca do Norte em 1809, que teve Joaquim Theotônio Segurado como ouvidor, surgiram movimentos emancipacionistas que atravessaram o Império e a República — passando pelo manifesto de Porto Nacional (1956), pela CENOG e pela CONORTE, até a articulação constituinte de 1988.',
         secoesDoutrina: [
           {
             titulo: '1. Povos Originários, Mineração Aurífera e Isolamento do Norte Goiano',
             conteudo:
-              'Antes da penetração colonial, o território que hoje forma o Estado do Tocantins era amplamente habitado por povos indígenas do tronco Macro-Jê e Karajá (entre eles Xerente, Krahô, Apinajé, Javaé e Karajá, além dos Avá-Canoeiro). No início do século XVIII, bandeirantes provenientes de São Paulo e sertanistas baianos/maranhenses adentraram a região em busca de ouro de aluvião, dando origem a arraiais históricos como Natividade (1734), Arraias, Dianópolis e Porto Real (depois Porto Nacional). Com o declínio da mineração aurífera na segunda metade do século XVIII, a população se dispersou para a pecuária extensiva e agricultura de subsistência ao longo dos rios Tocantins e Araguaia, aprofundando o isolamento em relação ao sul da Capitania de Goiás.',
+              'Antes da penetração colonial, o território que hoje forma o Estado do Tocantins era amplamente habitado por povos indígenas do tronco Macro-Jê (entre eles Xerente, Krahô, Apinajé, Javaé e Karajá) e pelos Avá-Canoeiro, de língua tupi-guarani. No início do século XVIII, bandeirantes provenientes de São Paulo e sertanistas baianos/maranhenses adentraram a região em busca de ouro de aluvião, dando origem a arraiais históricos como Natividade (1734), Arraias, Dianópolis e Porto Real (depois Porto Nacional). Com o declínio da mineração aurífera na segunda metade do século XVIII, a população se dispersou para a pecuária extensiva e agricultura de subsistência ao longo dos rios Tocantins e Araguaia, aprofundando o isolamento em relação ao sul da Capitania de Goiás.',
             pontosChave: [
               'Natividade é berço da história tocantinense e patrimônio cultural preservado.',
               'Com a decadência do ouro, a pecuária extensiva e a navegação fluvial sustentaram a economia regional.',
@@ -39,7 +39,7 @@ export const TEORIA_MODULOS_TOCANTINS: ModuloDisciplinaTeoria[] = [
           {
             titulo: '2. A Comarca do Norte (1809) e o Primeiro Sonho Autonomista',
             conteudo:
-              'O primeiro grande marco institucional da separação ocorreu em 1809, durante o período joanino, quando a Coroa Portuguesa dividiu a Capitania de Goiás em duas comarcas e criou a Comarca do Norte (com sede provisória em São João das Duas Barras, depois transferida para Natividade e Palma), tendo como ouvidor Joaquim Theotônio Segurado. Em 1821, diante do descontentamento com a arrecadação tributária enviada ao sul sem retorno em obras, lideranças proclamaram um governo autônomo provisório em Cavalcante — posteriormente sufocado após a consolidação da Independência do Brasil (1822) e a reincorporação do Norte à Província de Goiás.',
+              'O primeiro grande marco institucional da separação ocorreu em 1809, durante o período joanino, quando a Coroa Portuguesa dividiu a Capitania de Goiás em duas comarcas e criou a Comarca do Norte (sede prevista em São João das Duas Barras; funcionou em Natividade até passar à Vila de São João da Palma, hoje Paranã), tendo como ouvidor Joaquim Theotônio Segurado. Em 1821, diante do descontentamento com a arrecadação tributária enviada ao sul sem retorno em obras, lideranças proclamaram um governo autônomo provisório em Cavalcante — posteriormente sufocado após a consolidação da Independência do Brasil (1822) e a reincorporação do Norte à Província de Goiás.',
             pontosChave: [
               'Joaquim Theotônio Segurado é considerado o precursor histórico da luta emancipacionista do Tocantins.',
               'O brasão de armas do Tocantins traz o lema "CO YVY ORE RETAMA" (Em língua tupi: "Esta terra é nossa").',
@@ -78,7 +78,7 @@ export const TEORIA_MODULOS_TOCANTINS: ModuloDisciplinaTeoria[] = [
           conclusaoBanca: 'Assertiva ERRADA! O Tocantins nasceu diretamente do texto constitucional transitório (Art. 13 do ADCT).',
         },
         jurisprudenciaVinculada: [
-          'Art. 13 do ADCT da CF/88: criou o Estado do Tocantins pelo desmembramento da área descrita na emenda de criação.',
+          'Art. 13 do ADCT da CF/88: criou o Estado do Tocantins pelo desmembramento da área descrita no próprio artigo.',
         ],
         mnemonicos: [
           {
@@ -111,14 +111,14 @@ export const TEORIA_MODULOS_TOCANTINS: ModuloDisciplinaTeoria[] = [
             explicacao: 'O Estado do Tocantins foi criado diretamente pelo Poder Constituinte Originário no Art. 13 do ADCT da CF/88 (promulgada em 05/10/1988).',
           },
           {
-            pergunta: 'Quem liderou o primeiro movimento separatista institucional na Comarca do Norte (1809)?',
+            pergunta: 'Quem foi o ouvidor da Comarca do Norte, criada em 1809, e liderou o governo autônomo de 1821?',
             opcoes: [
               'Joaquim Theotônio Segurado.',
               'Frei Manoel Procópio do Coração de Maria.',
               'Marechal Cândido Rondon.',
             ],
             corretaIndex: 0,
-            explicacao: 'Joaquim Theotônio Segurado foi o ouvidor da Comarca do Norte (1809) e precursor histórico da autonomia tocantinense.',
+            explicacao: 'Joaquim Theotônio Segurado foi o ouvidor da Comarca do Norte, chefiou o governo autônomo de 1821 e é visto como precursor histórico da autonomia tocantinense.',
           },
         ],
         questoesRelacionadasIds: ['pcto-to-01', 'pcto-to-02'],
@@ -712,7 +712,7 @@ export const TEORIA_MODULOS_TOCANTINS: ModuloDisciplinaTeoria[] = [
           },
         ],
         dicasProva: [
-          'Atualizações de 2024 (Lei 14.994) são as mais importantes em 2026/2027 — revise especialmente art. 121-A CP e art. 24-A LMP.',
+          'Atualizações de 2024 (Lei 14.994) mudam a resposta de prova antiga — revise especialmente art. 121-A CP e art. 24-A LMP.',
         ],
         pegadinhasComparadas: [
           {

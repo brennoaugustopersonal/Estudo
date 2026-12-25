@@ -53,7 +53,7 @@ export const TEORIA_NOVOS_MODULOS_CARREIRAS: ModuloDisciplinaTeoria[] = [
           'Art. 52 LEP (Pacote Anticrime): RDD tem duração máxima de até 2 ANOS (prorrogável por períodos de 1 ano se persistir risco), visitas quinzenais de 2 pessoas por 2h (sem contato físico), banho de sol 2h/dia em grupos de até 4 presos',
         ],
         resumoDoutrinario:
-          'Tema mais importante da Polícia Penal (CEBRASPE): o Diretor do estabelecimento pode aplicar sanções de advertência, repreensão, suspensão/restrição de direitos (até 30 dias) e isolamento celular (até 30 dias), além de decretar isolamento PREVENTIVO por até 10 dias no interesse da disciplina (Art. 60). Porém, a inclusão no Regime Disciplinar Diferenciado (RDD) é EXCLUSIVA do Juiz da Execução (a pedido do Diretor, do MP ou de outra autoridade administrativa). Desde a Lei nº 15.407/2026, o juiz decide liminarmente e dá a decisão final em até 15 dias, depois de abrir prazo ao MP e à defesa. O Pacote Anticrime endureceu o RDD: prazo passou de 360 dias para até 2 anos (renovável), visitas passaram a ser quinzenais sem contato físico (por parlatório/vidro), fiscalização de correspondências e entrevistas monitoradas (exceto com advogado).',
+          'Separe o que é do Diretor e o que é do Juiz: o Diretor do estabelecimento pode aplicar sanções de advertência, repreensão, suspensão/restrição de direitos (até 30 dias) e isolamento celular (até 30 dias), além de decretar isolamento PREVENTIVO por até 10 dias no interesse da disciplina (Art. 60). Porém, a inclusão no Regime Disciplinar Diferenciado (RDD) é EXCLUSIVA do Juiz da Execução (a pedido do Diretor, do MP ou de outra autoridade administrativa). Desde a Lei nº 15.407/2026, o juiz decide liminarmente e dá a decisão final em até 15 dias, depois de abrir prazo ao MP e à defesa. O Pacote Anticrime endureceu o RDD: prazo passou de 360 dias para até 2 anos (renovável), visitas passaram a ser quinzenais sem contato físico (por parlatório/vidro), fiscalização de correspondências e entrevistas monitoradas (exceto com advogado).',
         tabelaComparativa: {
           titulo: 'Regime Disciplinar Diferenciado (RDD) — Regras Vigentes (Pacote Anticrime)',
           colunas: ['Item do RDD', 'Regra Atual (Lei 13.964/19)', 'Pegadinha Antiga (Derrubada)'],
@@ -159,7 +159,7 @@ export const TEORIA_NOVOS_MODULOS_CARREIRAS: ModuloDisciplinaTeoria[] = [
           'Art. 125, § 4º CF: A Justiça Militar Estadual NUNCA julga civis (diferente da Justiça Militar da União, que pode julgar civis)',
         ],
         resumoDoutrinario:
-          'Questão obrigatória em PMMA e CFO: Crime militar PRÓPRIO só existe no CPM e só pode ser praticado por militar (ex.: deserção, recusa de obediência, dormir em serviço — Art. 5º, LXI CF permite prisão sem mandado em crime propriamente militar). Crime militar IMPRÓPRIO também existe na lei penal comum (ex.: homicídio, furto, lesão corporal, abuso de autoridade após a Lei 13.491/2017). REGRA DE OURO CONSTITUCIONAL: (1) A Justiça Militar Estadual (PMMA/CBMMA) JAMAIS julga civis — apenas militares estaduais nos crimes militares definidos em lei; (2) Homicídio doloso de PM contra civil vai para o Tribunal do Júri; (3) Homicídio doloso de PM contra outro PM em serviço é julgado pela Justiça Militar Estadual (Conselho de Justiça).',
+          'Crime militar PRÓPRIO só existe no CPM e só pode ser praticado por militar (ex.: deserção, recusa de obediência, dormir em serviço — Art. 5º, LXI CF permite prisão sem mandado em crime propriamente militar). Crime militar IMPRÓPRIO também existe na lei penal comum (ex.: homicídio, furto, lesão corporal, abuso de autoridade após a Lei 13.491/2017). REGRA DE OURO CONSTITUCIONAL: (1) A Justiça Militar Estadual (PMMA/CBMMA) JAMAIS julga civis — apenas militares estaduais nos crimes militares definidos em lei; (2) Homicídio doloso de PM contra civil vai para o Tribunal do Júri; (3) Homicídio doloso de PM contra outro PM em serviço é julgado pela Justiça Militar Estadual (Conselho de Justiça).',
         armadilhaBanca:
           'Afirmar que a Justiça Militar Estadual pode julgar civil que agride policial militar em serviço (ERRADO — Art. 125, § 4º CF veda expressamente!) ou que o crime de abuso de autoridade praticado por PM em serviço nunca pode ser crime militar (ERRADO — Lei 13.491/17 incluiu a legislação extravagante no Art. 9º, II!).',
         questoesRelacionadasIds: ['carreira-pmma-cpm-01'],
@@ -270,7 +270,7 @@ export const TEORIA_NOVOS_MODULOS_CARREIRAS: ModuloDisciplinaTeoria[] = [
           'Resolução CONTRAN nº 1.031/2026 (revogou a nº 432/2013): 0,05 mg/L no visor já é infração e 0,34 mg/L é também crime; pré-teste passivo só para triagem; pelo menos dois sinais de alteração; recusa sem dois sinais é art. 165-A, com dois sinais é art. 165',
         ],
         resumoDoutrinario:
-          'Duas das resoluções mais importantes nos editais modernos de Trânsito! A Res. 996/2023 acabou com a confusão nas ruas brasileiras: se o veículo elétrico tem acelerador e ultrapassa os parâmetros de bicicleta/autopropelido (até 4 kW e 50 km/h), é CICLOMOTOR e exige emplacamento + ACC ou CNH A + capacete! Já a bicicleta elétrica com pedal assistido até 32 km/h (até 1.000W) não exige CNH nem placa, mas exige indicador de velocidade, campainha, sinalização noturna e espelho retrovisor esquerdo. Quanto à alcoolemia (Res. 1.031/2026), mantém-se o rigor do CTB: qualquer concentração ≥ 0,05 mg/L de ar alveolar já gera infração gravíssima 10x (Art. 165) e medição >= 0,34 mg/L (após desconto do erro máximo admissível de 0,04 mg/L sobre 0,30 mg/L) configura o CRIME do Art. 306 do CTB.',
+          'A Res. 996/2023 acabou com a confusão nas ruas brasileiras: se o veículo elétrico tem acelerador e ultrapassa os parâmetros de bicicleta/autopropelido (até 4 kW e 50 km/h), é CICLOMOTOR e exige emplacamento + ACC ou CNH A + capacete! Já a bicicleta elétrica com pedal assistido até 32 km/h (até 1.000W) não exige CNH nem placa, mas exige indicador de velocidade, campainha, sinalização noturna e espelho retrovisor esquerdo. Quanto à alcoolemia (Res. 1.031/2026), mantém-se o rigor do CTB: qualquer concentração ≥ 0,05 mg/L de ar alveolar já gera infração gravíssima 10x (Art. 165) e medição >= 0,34 mg/L (após desconto do erro máximo admissível de 0,04 mg/L sobre 0,30 mg/L) configura o CRIME do Art. 306 do CTB.',
         armadilhaBanca:
           'Afirmar que ciclomotor dispensa habilitação ou emplacamento, ou dizer que 0,30 mg/L no visor do etilômetro (antes do desconto do erro máximo admissível) já configura crime do Art. 306 (ERRADO — no visor é necessário >= 0,34 mg/L para restar >= 0,30 mg/L líquidos!).',
         questoesRelacionadasIds: ['carreira-transito-996-01'],
@@ -283,19 +283,19 @@ export const TEORIA_NOVOS_MODULOS_CARREIRAS: ModuloDisciplinaTeoria[] = [
           '5 Elementos da Direção Defensiva: Conhecimento, Atenção, Previsão, Decisão e Habilidade (CAPDH)',
           'Distância de Parada = Distância de Reação + Distância de Frenagem (Regra dos 2 segundos para distância de seguimento)',
           'Aquaplanagem (hidroplanagem): NÃO frear bruscamente! Tirar o pé do acelerador e segurar firmemente o volante em linha reta',
-          'Primeiros Socorros: Sinalizar o local (regra da velocidade da via em passos longos; em chuva/noite/curva dobrar distância), acionar SAMU 192 / Bombeiros 193, NUNCA retirar capacete de motociclista nem dar líquidos à vítima',
+          'Primeiros Socorros: Sinalizar o local (regra da velocidade da via em passos longos; à noite, sob chuva ou neblina, o dobro; na curva, recomeçar a contagem depois dela), acionar SAMU 192 / Bombeiros 193, NUNCA retirar capacete de motociclista nem dar líquidos à vítima',
         ],
         resumoDoutrinario:
-          'Disciplina comum nos editais de trânsito. Os sinistros decorrem principalmente de falha humana (imprudência = agir sem cautela; negligência = deixar de fazer manutenção/cuidado; imperícia = falta de técnica/habilidade). Na sinalização de sinistros de trânsito: em pista seca de dia, conte 1 passo longo por km/h da velocidade máxima da via (ex.: via de 60 km/h = 60 passos; 80 km/h = 80 passos); à noite, sob chuva ou neblina, DOBRE a distância (ex.: 60 km/h → 120 passos). Em primeiros socorros, jamais movimente a vítima (salvo risco iminente de incêndio/explosão), jamais remova objetos encravados nem retire o capacete do motociclista.',
+          'Os sinistros decorrem principalmente de falha humana (imprudência = agir sem cautela; negligência = deixar de fazer manutenção/cuidado; imperícia = falta de técnica/habilidade). Na sinalização de sinistros de trânsito: em pista seca de dia, conte 1 passo longo por km/h da velocidade máxima da via (ex.: via de 60 km/h = 60 passos; 80 km/h = 80 passos); à noite, sob chuva ou neblina, DOBRE a distância (ex.: 60 km/h → 120 passos). Se houver curva ou lombada no caminho, vá até o fim dela e recomece a contar do zero. Em primeiros socorros, jamais movimente a vítima (salvo risco iminente de incêndio/explosão), jamais remova objetos encravados nem retire o capacete do motociclista.',
         mnemonicos: [
           {
             sigla: 'C-A-P-D-H',
             significado: 'Conhecimento, Atenção, Previsão, Decisão, Habilidade',
-            aplicacao: 'Os 5 elementos fundamentais da Direção Defensiva cobrados literalmente em provas de trânsito.',
+            aplicacao: 'Os 5 elementos da direção defensiva, na ordem dos manuais.',
           },
         ],
         armadilhaBanca:
-          'Recomendar pisar forte no freio durante aquaplanagem (ERRADO — trava rodas e causa capotamento!) ou retirar o capacete do motociclista para ajudá-lo a respirar (ERRADO — risco gravíssimo de lesão medular cervical!).',
+          'Recomendar pisar forte no freio durante aquaplanagem (ERRADO — as rodas travam e o carro perde a direção!) ou retirar o capacete do motociclista para ajudá-lo a respirar (ERRADO — risco gravíssimo de lesão medular cervical!).',
         questoesRelacionadasIds: ['carreira-transito-dd-01'],
       },
     ],
@@ -414,7 +414,7 @@ export const TEORIA_NOVOS_MODULOS_CARREIRAS: ModuloDisciplinaTeoria[] = [
           'Desvio Padrão = √Variância; Coeficiente de Variação (CV) = (Desvio Padrão / Média) × 100% (medida adimensional de dispersão relativa)',
         ],
         resumoDoutrinario:
-          'Propriedades da média e da dispersão: (1) Somar uma constante k a todos os dados soma k à Média/Mediana/Moda, mas NÃO ALTERA a Variância nem o Desvio Padrão! (2) Multiplicar todos os dados por uma constante k multiplica a Média e o Desvio Padrão por |k|, e multiplica a Variância por k²! (3) A Mediana equivale ao 2º Quartil (Q2) e ao 50º Percentil (P50). (4) O Coeficiente de Variação (CV) permite comparar a dispersão entre grandezas de unidades diferentes (ex.: altura em cm vs. peso em kg): quanto menor o CV, mais homogêneo é o conjunto.',
+          'Propriedades da média e da dispersão: (1) Somar uma constante k a todos os dados soma k à Média/Mediana/Moda, mas NÃO ALTERA a Variância nem o Desvio Padrão! (2) Multiplicar todos os dados por uma constante k multiplica a Média por k e o Desvio Padrão por |k|, e multiplica a Variância por k²! (3) A Mediana equivale ao 2º Quartil (Q2) e ao 50º Percentil (P50). (4) O Coeficiente de Variação (CV) permite comparar a dispersão entre grandezas de unidades diferentes (ex.: altura em cm vs. peso em kg): quanto menor o CV, mais homogêneo é o conjunto.',
         armadilhaBanca:
           'Dizer que somar 10 pontos a todas as notas de uma turma aumenta o desvio padrão em 10 (ERRADO — translação não altera dispersão!) ou esquecer de ordenar os dados antes de achar a mediana.',
         questoesRelacionadasIds: ['carreira-pf-estat-01'],
@@ -430,7 +430,7 @@ export const TEORIA_NOVOS_MODULOS_CARREIRAS: ModuloDisciplinaTeoria[] = [
           'Teorema de Bayes: P(A | B) = [P(B | A) · P(A)] / P(B)',
         ],
         resumoDoutrinario:
-          'Pegadinha em probabilidade: confundir "eventos mutuamente exclusivos (disjuntos)" com "eventos independentes"! Dois eventos com probabilidades positivas que são mutuamente exclusivos (P(A∩B) = 0) NUNCA são independentes, porque se um acontece o outro fica com probabilidade ZERO (logo um depende totalmente do outro!). Já o Teorema de Bayes é clássico em problemas de exames toxicológicos/periciais da PF (falso positivo vs. verdadeiro positivo): calcula a probabilidade a posteriori de o suspeito ser culpado/positivo dado que o teste deu positivo.',
+          'Pegadinha em probabilidade: confundir "eventos mutuamente exclusivos (disjuntos)" com "eventos independentes"! Dois eventos com probabilidades positivas que são mutuamente exclusivos (P(A∩B) = 0) NUNCA são independentes, porque se um acontece o outro fica com probabilidade ZERO (logo um depende totalmente do outro!). Já o Teorema de Bayes serve, por exemplo, para exames toxicológicos e periciais (falso positivo vs. verdadeiro positivo): calcula a probabilidade a posteriori de o suspeito ser culpado/positivo dado que o teste deu positivo.',
         armadilhaBanca:
           'Afirmar que dois eventos mutuamente exclusivos de probabilidade não nula são independentes (ERRADO — são necessariamente DEPENDENTES!).',
         questoesRelacionadasIds: ['carreira-pf-estat-02'],
@@ -474,7 +474,7 @@ export const TEORIA_NOVOS_MODULOS_CARREIRAS: ModuloDisciplinaTeoria[] = [
           'WHERE filtra linhas ANTES do agrupamento (não aceita SUM/COUNT); HAVING filtra grupos DEPOIS do GROUP BY',
         ],
         resumoDoutrinario:
-          'Banco de Dados é o pilar central do Bloco II da Polícia Federal! Entenda com clareza: Chave Primária (PK) identifica unicamente cada tupla e NÃO pode ser nula (Integridade de Entidade); Chave Estrangeira (FK) referencia uma PK de outra tabela (ou dela mesma) e PODE ser nula (salvo restrição NOT NULL), garantindo Integridade Referencial. Em SQL, o `INNER JOIN` retorna apenas correspondências nas duas tabelas, enquanto `LEFT JOIN` preserva todas as linhas da tabela da esquerda preenchendo com `NULL` onde não houver par. Para Data Warehouse (OLAP — análise histórica): dados são orientados a assunto, integrados, variantes no tempo e NÃO VOLÁTEIS (não sofrem DELETE/UPDATE operacionais como OLTP).',
+          'Comece pelas chaves: Chave Primária (PK) identifica unicamente cada tupla e NÃO pode ser nula (Integridade de Entidade); Chave Estrangeira (FK) referencia uma PK de outra tabela (ou dela mesma) e PODE ser nula (salvo restrição NOT NULL), garantindo Integridade Referencial. Em SQL, o `INNER JOIN` retorna apenas correspondências nas duas tabelas, enquanto `LEFT JOIN` preserva todas as linhas da tabela da esquerda preenchendo com `NULL` onde não houver par. Para Data Warehouse (OLAP — análise histórica): dados são orientados a assunto, integrados, variantes no tempo e NÃO VOLÁTEIS (não sofrem DELETE/UPDATE operacionais como OLTP).',
         mnemonicos: [
           {
             sigla: 'A-C-I-D',

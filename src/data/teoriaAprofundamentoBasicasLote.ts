@@ -346,7 +346,7 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_LOTE: Record<string, ConteudoAprofund
       {
         sigla: 'OPAR-V (Sempre A ou VTI)',
         significado: 'Obedecer, Pagar (pessoa), Assistir (ver), Responder, Visar (objetivar) exigem preposição A.',
-        aplicacao: 'Use LHE (objeto indireto) em vez de O/A para pessoa com esses verbos (ex.: Obedeceu-lhe).',
+        aplicacao: 'Para pessoa, obedecer, pagar e responder aceitam LHE (Obedeceu-lhe). Assistir (ver) e visar (objetivar) pedem "a ele / a ela" (Assistiu a ele).',
       },
     ],
     dicasProva: [
@@ -631,7 +631,7 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_LOTE: Record<string, ConteudoAprofund
       {
         titulo: '1. Conjunções Coordenativas e Subordinativas: Valores Semânticos Decisivos',
         conteudo:
-          'As bancas podem pedir a troca de conectivos preservando sentido e correção. Domine os blocos: (a) ADVERSIDADE / OPOSIÇÃO: mas, porém, contudo, todavia, entretanto, no entanto (coordenativas; sempre após a 1ª oração — "mas" nunca vai entre vírgulas após o verbo!). (b) CONCESSÃO (subordinada que admite obstáculo vencido): embora, ainda que, mesmo que, conquanto, apesar de, malgrado, posto que (atenção: no padrão culto e CEBRASPE, "posto que" = embora [concessiva], NUNCA causa!; exigem verbo no SUBJUNTIVO!). (c) CAUSA (motivo anterior): porque, pois (antes do verbo), visto que, já que, uma vez que, porquanto, como (anteposto). (d) CONSEQUÊNCIA (resultado): tão/tanto/tamanho... que, de modo que, de sorte que. (e) CONCLUSÃO: logo, portanto, por isso, assim, pois (depois do verbo, entre vírgulas!). (f) FINALIDADE: a fim de que, para que. (g) PROPORÇÃO: à medida que, à proporção que (ambas COM crase!), quanto mais... mais.',
+          'As bancas podem pedir a troca de conectivos preservando sentido e correção. Domine os blocos: (a) ADVERSIDADE / OPOSIÇÃO: mas, porém, contudo, todavia, entretanto, no entanto (coordenativas; sempre após a 1ª oração — "mas" nunca vai entre vírgulas após o verbo!). (b) CONCESSÃO (subordinada que admite obstáculo vencido): embora, ainda que, mesmo que, conquanto, posto que (atenção: no padrão culto e CEBRASPE, "posto que" = embora [concessiva], NUNCA causa!; exigem verbo no SUBJUNTIVO; já a locução "apesar de" pede infinitivo: "apesar de estar"). (c) CAUSA (motivo anterior): porque, pois (antes do verbo), visto que, já que, uma vez que, porquanto, como (anteposto). (d) CONSEQUÊNCIA (resultado): tão/tanto/tamanho... que, de modo que, de sorte que. (e) CONCLUSÃO: logo, portanto, por isso, assim, pois (depois do verbo, entre vírgulas!). (f) FINALIDADE: a fim de que, para que. (g) PROPORÇÃO: à medida que, à proporção que (ambas COM crase!), quanto mais... mais.',
         pontosChave: [
           'NUNCA misture Concessão ("embora/conquanto") com Causa ("já que/visto que"): elas têm sentidos opostos!',
           '"À medida que" = proporção (COM crase); "na medida em que" = causa (= já que, SEM crase!).',
@@ -665,7 +665,7 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_LOTE: Record<string, ConteudoAprofund
       {
         sigla: 'CON-QUANTO = CON-CESSÃO (Embora) | POR-QUANTO = POR-QUE (Causa)',
         significado: 'O prefixo entrega o sentido: CON → Concessiva; POR → Porque (Causal).',
-        aplicacao: 'Mata instantaneamente o par de conjunções arcaicas mais importante em carreiras policiais.',
+        aplicacao: 'Separa duas conjunções formais que se parecem na escrita.',
       },
     ],
     dicasProva: [
@@ -703,7 +703,7 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_LOTE: Record<string, ConteudoAprofund
       {
         titulo: '1. Ponto e Vírgula (;), Dois-Pontos (:) e Travessão (—) na Reescrita de Bancas',
         conteudo:
-          'Além da vírgula, o CEBRASPE testa frequentemente o intercâmbio entre vírgulas duplas, parênteses e travessões para isolar termos explicativos, apostos ou orações intercaladas ("A cadeia de custódia — prevista no Art. 158-A do CPP — assegura a rastreabilidade"). Cuidado: se uma expressão intercalada no meio da frase abre com travessão, deve fechar com travessão (ou ponto final se terminar o período), nunca abrindo com travessão e fechando com vírgula sozinha (exceto quando o travessão encerra um aposto antes de pausa já exigida pela oração principal!). Os DOIS-PONTOS introduzem enumeração, explicação, citação literal ou síntese conclusiva; o PONTO E VÍRGULA separa orações coordenadas extensas que já possuem vírgulas internas ou antecede conjunções adversativas/conclusivas deslocadas.',
+          'Além da vírgula, a prova pode testar a troca entre vírgulas duplas, parênteses e travessões para isolar termos explicativos, apostos ou orações intercaladas ("A cadeia de custódia — prevista no Art. 158-A do CPP — assegura a rastreabilidade"). Cuidado: se uma expressão intercalada no meio da frase abre com travessão, deve fechar com travessão (ou ponto final se terminar o período), nunca abrindo com travessão e fechando com vírgula sozinha (exceto quando o travessão encerra um aposto antes de pausa já exigida pela oração principal!). Os DOIS-PONTOS introduzem enumeração, explicação, citação literal ou síntese conclusiva; o PONTO E VÍRGULA separa orações coordenadas extensas que já possuem vírgulas internas ou antecede conjunções adversativas/conclusivas deslocadas.',
         pontosChave: [
           'Travessões duplos ou parênteses podem substituir as duas vírgulas de aposto/oração intercalada preservando correção e sentido.',
           'Nunca use dois-pontos diretamente após preposição ou verbo ligando termos sem pausa lógica salvo em listagens verticais oficiais.',
@@ -730,7 +730,7 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_LOTE: Record<string, ConteudoAprofund
       conclusaoBanca: 'Troca por travessões mantém correção e a vírgula após "CTB" é obrigatória pela elipse verbal.',
     },
     jurisprudenciaVinculada: [
-      'CEBRASPE / FGV: Uso de travessões duplos em segmentos explicativos e vírgula por elipse verbal são clássicos em textos jurídicos/jornalísticos.',
+      'CEBRASPE / FGV: Travessões duplos isolam segmentos explicativos, e a vírgula pode marcar a elipse de um verbo.',
     ],
     mnemonicos: [
       {
@@ -791,7 +791,7 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_LOTE: Record<string, ConteudoAprofund
       {
         titulo: '2. Manual de Redação da Presidência da República (3ª Edição) — Padrão Ofício PF/PRF',
         conteudo:
-          'A 3ª edição do Manual de Redação da Presidência da República (MRPR) unificou os antigos Ofício, Aviso e Memorando no PADRÃO OFÍCIO! Seus atributos obrigatórios são: clareza, precisão, objetividade, concisão, coesão/coerência, impessoalidade, formalidade e padronização. Pontos de atenção: (1) Pronomes de Tratamento: acabou "Vossa Senhoria" para autoridades em geral — hoje usa-se "Senhor(a)" seguido do cargo, reservando "Vossa Excelência" apenas a Chefes de Poder/Ministros/Governadores/Magistrados/Senadores/Deputados, e o vocativo passou a ser "Senhor(a) [Cargo]," (exceto Presidente/Rei/Papa: "Excelentíssimo Senhor Presidente da República,"); (2) NÃO se usa mais "Ilustríssimo" nem "Digníssimo", nem "Doutor" como pronome de tratamento sem título acadêmico de doutorado; (3) Fechos Oficiais: apenas DOIS existem → "Respeitosamente," (para autoridades superiores, inclusive o Presidente) e "Atenciosamente," (para mesma hierarquia ou inferior); (4) Tipografia oficial: fonte Calibri ou Carlito 12pt, numeração automática de parágrafos (exceto o 1º e o fecho!).',
+          'A 3ª edição do Manual de Redação da Presidência da República (MRPR) unificou os antigos Ofício, Aviso e Memorando no PADRÃO OFÍCIO! Seus atributos obrigatórios são: clareza, precisão, objetividade, concisão, coesão/coerência, impessoalidade, formalidade e padronização. Pontos de atenção: (1) Pronomes de Tratamento: entre agentes públicos federais, o Decreto nº 9.758/2019 adotou só "senhor" e "senhora"; no Manual, "Vossa Excelência" cabe a Chefes de Poder/Ministros/Governadores/Magistrados/Senadores/Deputados, e o vocativo passou a ser "Senhor(a) [Cargo]," (exceto Chefes de Poder: "Excelentíssimo Senhor Presidente da República,"); (2) NÃO se usa mais "Ilustríssimo" nem "Digníssimo", nem "Doutor" como pronome de tratamento sem título acadêmico de doutorado; (3) Fechos Oficiais: apenas DOIS existem → "Respeitosamente," (para autoridades superiores, inclusive o Presidente) e "Atenciosamente," (para mesma hierarquia ou inferior); (4) Tipografia oficial: fonte Calibri ou Carlito 12pt, parágrafos numerados só quando o texto tiver três ou mais, sem numerar o vocativo e o fecho.',
         pontosChave: [
           'Apenas 2 fechos oficiais existem: "Respeitosamente," (superior) e "Atenciosamente," (igual ou inferior).',
           'Pronome Vossa Excelência exige concordância na 3ª PESSOA ("Vossa Excelência autorizou", "sua assinatura" — nunca "vossa assinatura"!).',
@@ -803,7 +803,7 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_LOTE: Record<string, ConteudoAprofund
       cenario:
         'Um agente da PRF redige ofício ao Delegado da PF iniciando com "Digníssimo Senhor Delegado," tratando-o por "Vossa Excelência decidistes" e encerrando com "Cordialmente,".',
       analisePassoAPasso: [
-        '1º erro ("Digníssimo"): abolido pela 3ª edição do MRPR; usar "Senhor Delegado,".',
+        '1º erro ("Digníssimo"): abolido pelo MRPR; usar "Senhor Delegado,".',
         '2º erro ("Vossa Excelência decidistes"): pronomes de tratamento concordam na 3ª pessoa ("decidiu", não 2ª plural "decidistes") — e Delegado não recebe V. Exa. no MRPR.',
         '3º erro ("Cordialmente,"): fecho inválido; só existem "Atenciosamente," e "Respeitosamente,".',
       ],
@@ -821,7 +821,7 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_LOTE: Record<string, ConteudoAprofund
     ],
     dicasProva: [
       'Na Redação Oficial, se o texto-base usa primeira pessoa do plural informal ("nós achamos") ou juízo subjetivo emocionado, viola o princípio constitucional da IMPESSOALIDADE.',
-      'Parágrafos do Ofício devem ser numerados a partir do 2º parágrafo? Na verdade, numeram-se TODOS os parágrafos do texto (1, 2, 3...), exceto quando houver apenas um parágrafo único ou na parte do fecho.',
+      'Numeração dos parágrafos do ofício: só quando houver três ou mais, a partir do primeiro. Vocativo e fecho nunca são numerados.',
     ],
     pegadinhasComparadas: [
       {
@@ -896,7 +896,7 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_LOTE: Record<string, ConteudoAprofund
       {
         sigla: 'E (tudo V) · OU (tudo F) · SE...ENTÃO (V→F = F) · SE E SOMENTE SE (Iguais = V)',
         significado: 'Resumo absoluto dos 4 casos determinantes da tabela-verdade.',
-        aplicacao: 'Permite resolver qualquer valoração de fórmulas em 10 segundos sem desenhar a tabela inteira.',
+        aplicacao: 'Permite valorar a fórmula sem desenhar a tabela inteira.',
       },
     ],
     dicasProva: [
@@ -1086,7 +1086,7 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_LOTE: Record<string, ConteudoAprofund
       {
         titulo: '1. Lógica de Argumentação: Validade Formal vs Verdade Material',
         conteudo:
-          'Um argumento é composto por Premissas (P1, P2, ..., Pn) e uma Conclusão (C). ATENÇÃO CRÍTICA: um argumento pode ser LOGICAMENTE VÁLIDO mesmo com premissas absurdas/falsas na realidade (ex.: "Todo peixe voa; o tubarão é peixe; logo o tubarão voa" → VÁLIDO!). A validade depende EXCLUSIVAMENTE de ser IMPOSSÍVEL todas as premissas serem verdadeiras e a conclusão ser falsa ao mesmo tempo! Método infalível para provas do CEBRASPE (Método da Conclusão Falsa / Valoração): (1) Assuma TODAS as premissas como V; (2) Se conseguir forçar a conclusão como F sem contradição com as premissas, o argumento é INVÁLIDO (falácia); se a tentativa gerar contradição obrigando a conclusão a ser V, o argumento é VÁLIDO!',
+          'Um argumento é composto por Premissas (P1, P2, ..., Pn) e uma Conclusão (C). ATENÇÃO CRÍTICA: um argumento pode ser LOGICAMENTE VÁLIDO mesmo com premissas absurdas/falsas na realidade (ex.: "Todo peixe voa; o tubarão é peixe; logo o tubarão voa" → VÁLIDO!). A validade depende EXCLUSIVAMENTE de ser IMPOSSÍVEL todas as premissas serem verdadeiras e a conclusão ser falsa ao mesmo tempo! Método da Conclusão Falsa (Valoração): (1) Assuma TODAS as premissas como V; (2) Se conseguir forçar a conclusão como F sem contradição com as premissas, o argumento é INVÁLIDO (falácia); se a tentativa gerar contradição obrigando a conclusão a ser V, o argumento é VÁLIDO!',
         pontosChave: [
           'Modus Ponens (VÁLIDO): P → Q e P ⊢ Q.',
           'Modus Tollens (VÁLIDO): P → Q e ~Q ⊢ ~P.',
@@ -1120,7 +1120,7 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_LOTE: Record<string, ConteudoAprofund
       {
         sigla: 'MP & MT (VÁLIDOS) | AC & NA (FALÁCIAS)',
         significado: 'Modus Ponens (tem P→tem Q) e Modus Tollens (não tem Q→não tem P) são VÁLIDOS; afirmar Q ou negar P é FALÁCIA!',
-        aplicacao: 'Identifica imediatamente 90% dos argumentos inválidos de condicional no CEBRASPE.',
+        aplicacao: 'Identifica os argumentos inválidos de condicional mais conhecidos.',
       },
     ],
     dicasProva: [
@@ -1271,7 +1271,7 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_LOTE: Record<string, ConteudoAprofund
       {
         sigla: 'det(k·A) = kⁿ · det(A) | (1 + i_ap) = (1 + r)(1 + infl)',
         significado: 'Escalar k sai elevado à ordem n da matriz; juros reais exigem divisão de fatores, não subtração simples.',
-        aplicacao: 'Duas fórmulas rápidas que salvam os itens difíceis de Exatas na PF.',
+        aplicacao: 'Duas fórmulas rápidas para itens de Exatas.',
       },
     ],
     dicasProva: [

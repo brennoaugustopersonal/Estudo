@@ -21,7 +21,7 @@ export const CURADORIA_DIREITO_A: Record<string, CuradoriaTopicoTeoria> = {
     dicasProva: [
       'A EC nº 142/2026 mudou o rol: saiu a Polícia Ferroviária Federal (inciso III revogado) e entraram as polícias municipais (inciso VII). Se o seu edital foi publicado antes de dezembro de 2026, responda pelo rol anterior.',
       'O STF trata o rol de órgãos do art. 144 como taxativo: o Estado não pode criar nova "polícia" fora dele por lei ou constituição estadual.',
-      'Polícia Civil não apura crime militar nem infração de competência da União — a ressalva do § 4º é cobrada literalmente.',
+      'Polícia Civil não apura crime militar nem infração de competência da União — a ressalva está no § 4º do art. 144.',
       'PMs e CBMs são forças auxiliares e reserva do Exército (§ 6º), mas se subordinam aos Governadores, junto com as polícias civis, as polícias penais e os órgãos do socioeducativo; a Polícia Penal só entrou no texto com a EC 104/2019.',
       'Guarda não vira polícia por decreto: a polícia municipal depende de lei, receita própria, formação no padrão nacional e acreditação; onde ela existir, não pode haver outro órgão municipal com a mesma atribuição.',
     ],

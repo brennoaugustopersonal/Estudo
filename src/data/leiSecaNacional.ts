@@ -155,7 +155,7 @@ export const DIPLOMAS_LEI_SECA_NACIONAIS: DiplomaLegal[] = [
           {
             trecho: 'prevenção, mitigação, preparação, resposta e recuperação',
             tipo: 'PEGADINHA',
-            nota: 'Memorize as 5 fases cíclicas da PNPDEC (PMPRR) cobradas literalmente nas provas de CBM.',
+            nota: 'Memorize as 5 fases cíclicas da PNPDEC (PMPRR).',
           },
           {
             trecho: 'não constituirá óbice',

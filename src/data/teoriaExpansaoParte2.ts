@@ -13,7 +13,7 @@ export const TEORIA_EXPANSAO_PARTE_2: Record<string, TopicoTeoriaItem[]> = {
         'Lei 14.599/2023: Estados e Municípios fiscalizam todas as infrações do CTB, sem precisar de convênio entre si, menos as reservadas ao Município (art. 24, § 4º) e as reservadas ao Estado (art. 22, § 2º)',
       ],
       resumoDoutrinario:
-        'O Art. 24 do CTB é a base de toda prova de agente municipal e aparece em PRF e DETRAN para separar competências. O município integrado ao SNT tem competência originária sobre circulação, estacionamento e parada nas vias urbanas municipais, além de arrecadar os valores das multas aplicadas (Art. 320: receita vinculada exclusivamente a sinalização, engenharia de tráfego/campo, policiamento, fiscalização, renovação de frota circulante, educação de trânsito e habilitação de condutores de baixa renda, esta incluída pela Lei 15.153/2025; 5% vão para o FUNSET).',
+        'O Art. 24 do CTB separa as competências do município das demais. O município integrado ao SNT tem competência originária sobre circulação, estacionamento e parada nas vias urbanas municipais, além de arrecadar os valores das multas aplicadas (Art. 320: receita vinculada exclusivamente a sinalização, engenharia de tráfego/campo, policiamento, fiscalização, renovação de frota circulante, educação de trânsito e habilitação de condutores de baixa renda, esta incluída pela Lei 15.153/2025; 5% vão para o FUNSET).',
       tabelaComparativa: {
         titulo: 'Divisão Funcional dos Órgãos do SNT',
         colunas: ['Tipo de Órgão', 'Esfera Federal', 'Esfera Estadual', 'Esfera Municipal'],
@@ -85,7 +85,7 @@ export const TEORIA_EXPANSAO_PARTE_2: Record<string, TopicoTeoriaItem[]> = {
         'Art. 282, § 6º (Lei 14.229/21): Prazo de 180 dias (sem defesa prévia) ou 360 dias (com defesa prévia) para expedir a Notificação de Penalidade, sob pena de decadência do direito de aplicar a penalidade',
       ],
       resumoDoutrinario:
-        'As mudanças trazidas pelas Leis 14.071/2020 e 14.229/2021 revolucionaram as provas de trânsito. Memorize especialmente o teto de 40 pontos fixo para quem possui EAR na CNH (motoristas profissionais) e o prazo de 30 dias para EXPEDIÇÃO (não necessariamente recebimento!) da notificação de autuação. Também atenção às categorias: C (carga > 3.500 kg PBT), D (passageiros > 8 lugares excluído motorista — exige 21 anos), E (combinação com unidade acoplada >= 6.000 kg ou > 8 lugares).',
+        'As mudanças trazidas pelas Leis 14.071/2020 e 14.229/2021 mudaram pontos importantes do CTB. Memorize especialmente o teto de 40 pontos fixo para quem possui EAR na CNH (motoristas profissionais) e o prazo de 30 dias para EXPEDIÇÃO (não necessariamente recebimento!) da notificação de autuação. Também atenção às categorias: C (carga > 3.500 kg PBT), D (passageiros > 8 lugares excluído motorista — exige 21 anos), E (combinação com unidade acoplada >= 6.000 kg ou > 8 lugares).',
       armadilhaBanca:
         'Dizer que o condutor com PPD perde o direito à CNH definitiva se cometer uma única infração média (ERRADO — só se for REINCIDENTE em média, ou cometer 1 grave ou 1 gravíssima) ou cobrar os antigos prazos de 5/3 anos de validade da CNH.',
       questoesRelacionadasIds: ['exp-transito-ctb-05', 'exp-transito-ctb-06'],
@@ -257,7 +257,7 @@ export const TEORIA_EXPANSAO_PARTE_2: Record<string, TopicoTeoriaItem[]> = {
         'Acúmulo com Magistério: servidor policial civil (sem a exigência de cargo técnico ou científico desde a EC 138/2025, mas com a dedicação do estatuto próprio) sujeita-se às regras de acumulação do Art. 37, XVI da CF e às restrições de incompatibilidade horária e funcional da Lei 8.508/06',
       ],
       resumoDoutrinario:
-        'Candidatos que prestam tanto PCMA quanto concursos municipais de Imperatriz frequentemente perdem pontos trocando o prazo de entrada em exercício: no Estado do Maranhão (Lei 6.107/94), o exercício ocorre em 30 dias após a posse; na União (Lei 8.112/90), em 15 dias; e no Município de Imperatriz (Lei 1.593/2015), em 5 dias úteis.',
+        'Não troque o prazo de entrada em exercício: no Estado do Maranhão (Lei 6.107/94), o exercício ocorre em 30 dias após a posse; na União (Lei 8.112/90), em 15 dias; e no Município de Imperatriz (Lei 1.593/2015), em 5 dias úteis.',
       armadilhaBanca:
         'Aplicar automaticamente o prazo de 15 dias da Lei 8.112/90 em questão que pergunta expressamente pelo Estatuto Estadual do Maranhão (Lei 6.107/94 — 30 dias).',
       questoesRelacionadasIds: ['exp-pcma-est-01'],

@@ -422,7 +422,7 @@ export const TEORIA_ENFERMAGEM_SUTRAN: ModuloDisciplinaTeoria[] = [
           'Mudança de decúbito: a cada 2 horas em pacientes acamados/restritos ao leito',
         ],
         resumoDoutrinario:
-          'O controle fidedigno dos sinais vitais (Temperatura, Pulso/Frequência Cardíaca, Frequência Respiratória, Pressão Arterial, Saturação de O₂ e Dor — o 5º sinal vital) permite detectar precocemente deterioração clínica. As bancas cobram terminologia exata (taquipneia, bradicardia, normotensão, febre/hiperpirexia, afebril, dispneia, ortopneia). Nos cuidados com a pele, a prevenção de Lesão por Pressão (LPP) utiliza a Escala de Braden (pontuação 6 a 23: quanto menor o escore, maior o risco!) e mudança de decúbito a cada 2 horas. Já nos curativos, a regra de limpeza é sempre da área menos contaminada para a mais contaminada (ex.: ferida cirúrgica limpa → de dentro para fora; ferida aberta contaminada → de fora para dentro).',
+          'O controle fidedigno dos sinais vitais (Temperatura, Pulso/Frequência Cardíaca, Frequência Respiratória, Pressão Arterial, Saturação de O₂ e Dor — o 5º sinal vital) permite detectar precocemente deterioração clínica. Use a terminologia exata (taquipneia, bradicardia, normotensão, febre/hiperpirexia, afebril, dispneia, ortopneia). Nos cuidados com a pele, a prevenção de Lesão por Pressão (LPP) utiliza a Escala de Braden (pontuação 6 a 23: quanto menor o escore, maior o risco!) e mudança de decúbito a cada 2 horas. Já nos curativos, a regra de limpeza é sempre da área menos contaminada para a mais contaminada (ex.: ferida cirúrgica limpa → de dentro para fora; ferida aberta contaminada → de fora para dentro).',
         secoesDoutrina: [
           {
             titulo: '1. Valores de Referência e Terminologia dos Sinais Vitais no Adulto',
@@ -483,7 +483,7 @@ export const TEORIA_ENFERMAGEM_SUTRAN: ModuloDisciplinaTeoria[] = [
           {
             sigla: 'M-E-A (Limpeza)',
             significado: 'MENOS contaminado → MAIS contaminado (e jato de SF 0,9%)',
-            aplicacao: 'Regra de ouro em qualquer questão de técnica de curativo.',
+            aplicacao: 'Regra geral da técnica de curativo.',
           },
         ],
         exemploAplicado: {
@@ -824,7 +824,7 @@ export const TEORIA_ENFERMAGEM_SUTRAN: ModuloDisciplinaTeoria[] = [
           {
             titulo: '1. Os Certos da Administração Segura e Ângulos das Vias Parenterais',
             conteudo:
-              'A administração segura previne eventos adversos graves (protocolo ANVISA/Ministério da Saúde). Os 9 certos clássicos são: (1) Paciente certo (2 identificadores: nome completo + data de nascimento!); (2) Medicamento certo; (3) Via certa; (4) Hora certa; (5) Dose certa; (6) Registro certo; (7) Orientação certa; (8) Forma farmacêutica certa; e (9) Resposta certa. Quanto às vias parenterais: Intradérmica (ID) = 15°, pequeno volume (até 0,5 mL), face interna do antebraço ou deltoide direito (BCG). Subcutânea (SC) = 45° (agulha 13×4,5), volume até 1,5 mL, abdome/coxa/braço (insulina, heparina). Endovenosa (IV) = 25°–30° bisel para cima, absorção imediata. Intramuscular (IM) = 90° (até 4–5 mL no adulto; ventroglútea é considerada a mais segura!).',
+              'A administração segura previne eventos adversos graves (protocolo ANVISA/Ministério da Saúde). Os 9 certos clássicos são: (1) Paciente certo (2 identificadores: nome completo + data de nascimento!); (2) Medicamento certo; (3) Via certa; (4) Hora certa; (5) Dose certa; (6) Registro certo; (7) Orientação certa; (8) Forma farmacêutica certa; e (9) Resposta certa. Quanto às vias parenterais: Intradérmica (ID) = 15°, pequeno volume (até 0,5 mL), face interna do antebraço ou deltoide direito (BCG). Subcutânea (SC) = 90° com agulha curta (13×4,5) ou 45° com agulha mais longa, volume até 1,5 mL, abdome/coxa/braço (insulina, heparina). Endovenosa (IV) = 25°–30° bisel para cima, absorção imediata. Intramuscular (IM) = 90° (até 4–5 mL no adulto; ventroglútea é considerada a mais segura!).',
             pontosChave: [
               'Identificação segura = no mínimo 2 identificadores (JAMAIS usar número do leito!).',
               'Via ventroglútea (Hochstetter) = local IM mais seguro (longe do nervo ciático e grandes vasos).',
@@ -879,7 +879,7 @@ export const TEORIA_ENFERMAGEM_SUTRAN: ModuloDisciplinaTeoria[] = [
           {
             sigla: 'MICRO = 3× MACRO',
             significado: '1 macrogota = 3 microgotas (e mL/h = microgotas/min)',
-            aplicacao: 'Conferência rápida para nunca errar a unidade pedida.',
+            aplicacao: 'Conferência rápida para não trocar a unidade pedida.',
           },
         ],
         exemploAplicado: {
@@ -1211,7 +1211,7 @@ export const TEORIA_ENFERMAGEM_SUTRAN: ModuloDisciplinaTeoria[] = [
           'Lei nº 14.599/2023: tornou concorrente a fiscalização, com listas privativas do Estado (art. 22, § 2º) e do Município (art. 24, § 4º)',
         ],
         resumoDoutrinario:
-          'O Sistema Nacional de Trânsito (SNT) divide-se em órgãos normativos/consultivos (CONTRAN no nível federal; CETRAN nos estados; CONTRANDIFE no DF), órgãos executivos de trânsito (SENATRAN, DETRAN nos estados e SUTRAN/SETRAN/SMTT nos municípios integrados), órgãos executivos rodoviários (DNIT, DERs), órgãos de fiscalização (PRF, PM mediante convênio) e órgãos julgadores de recursos (JARI). Para gabaritar provas de DETRAN e SUTRAN, memorize a regra de ouro atualizada pela Lei nº 14.599/2023: questões de REGISTRO, LICENCIAMENTO, HABILITAÇÃO (CNH) e FORMAÇÃO pertencem ao DETRAN (Art. 22); questões de SINALIZAÇÃO URBANA e ENGENHARIA VIÁRIA pertencem ao Município/SUTRAN (Art. 24). Na fiscalização, ESTACIONAMENTO, PARADA e VELOCIDADE são só do Município, e a maior parte das outras infrações é concorrente!',
+          'O Sistema Nacional de Trânsito (SNT) divide-se em órgãos normativos/consultivos (CONTRAN no nível federal; CETRAN nos estados; CONTRANDIFE no DF), órgãos executivos de trânsito (SENATRAN, DETRAN nos estados e SUTRAN/SETRAN/SMTT nos municípios integrados), órgãos executivos rodoviários (DNIT, DERs), órgãos de fiscalização (PRF, PM mediante convênio) e órgãos julgadores de recursos (JARI). Memorize a regra de ouro atualizada pela Lei nº 14.599/2023: questões de REGISTRO, LICENCIAMENTO, HABILITAÇÃO (CNH) e FORMAÇÃO pertencem ao DETRAN (Art. 22); questões de SINALIZAÇÃO URBANA e ENGENHARIA VIÁRIA pertencem ao Município/SUTRAN (Art. 24). Na fiscalização, ESTACIONAMENTO, PARADA e VELOCIDADE são só do Município, e a maior parte das outras infrações é concorrente!',
         secoesDoutrina: [
           {
             titulo: '1. Arquitetura do SNT: Normativos, Executivos, Rodoviários e Julgadores',
@@ -1407,7 +1407,7 @@ export const TEORIA_ENFERMAGEM_SUTRAN: ModuloDisciplinaTeoria[] = [
         exemploAplicado: {
           titulo: 'Caso Prático — Semáforo Vermelho vs Gesto do Agente e Prazos da NA',
           cenario:
-            'Durante congestionamento em avenida arterial de Imperatriz, o agente da SUTRAN faz gesto ordenando avançar mesmo com o semáforo vermelho. Em outro fato, o motorista se recusa a assinar o AIT e recebe a notificação de autuação após 45 dias.',
+            'Durante congestionamento em avenida arterial de Imperatriz, o agente da SUTRAN faz gesto ordenando avançar mesmo com o semáforo vermelho. Em outro fato, o motorista se recusa a assinar o AIT e a notificação de autuação só é expedida 45 dias depois da infração.',
           analisePassoAPasso: [
             '1º Avançar sob ordem do agente: NÃO há infração — ordens do agente prevalecem sobre o semáforo (Art. 89).',
             '2º Recusa em assinar o AIT: não invalida o auto (o agente apenas anota a recusa).',

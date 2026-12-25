@@ -62,7 +62,7 @@ export const TEORIA_MESTRE_TOCANTINS: Record<string, ComplementoMestreTopico> = 
       {
         titulo: '5. Lei Orgânica Nacional das Polícias Civis (Lei nº 14.735/2023) & Atuação Integrada',
         conteudo:
-          'A Lei nº 14.735/2023 estabelece normas gerais aplicáveis às Polícias Civis de todos os Estados (incluindo PC-TO e PCMA!), fixando princípios de proteção de direitos humanos, modernização tecnológica, inteligência policial, atuação integrada no SUSP e prerrogativas institucionais (como o porte de arma funcional com validade em todo o território nacional e a aposentadoria especial policial nos termos da LC 51/85 e EC 103/19). Atenção às provas de 2026–2027: os artigos vetados parcialmente e os dispositivos de autonomia operacional e científica da perícia são alvos frequentes do CEBRASPE.',
+          'A Lei nº 14.735/2023 estabelece normas gerais aplicáveis às Polícias Civis de todos os Estados (incluindo PC-TO e PCMA!), fixando princípios de proteção de direitos humanos, modernização tecnológica, inteligência policial, atuação integrada no SUSP e prerrogativas institucionais (como o porte de arma funcional com validade em todo o território nacional e a aposentadoria especial policial nos termos da LC 51/85 e EC 103/19). Atenção às provas de 2026–2027: os artigos vetados parcialmente e os dispositivos de autonomia operacional e científica da perícia pedem leitura do texto da lei.',
         pontosChave: [
           'Normas gerais federais da Lei 14.735/23 alcançam todas as PCs estaduais e do DF.',
           'Garante estruturação de carreira única de Oficial Investigador (seguida pela Lei TO 4.653/2025).',
@@ -105,7 +105,7 @@ export const TEORIA_MESTRE_TOCANTINS: Record<string, ComplementoMestreTopico> = 
       {
         titulo: '5. A Influência da Mineração Aurífera e do Eixo Belém–Brasília (BR-153)',
         conteudo:
-          'Os primeiros arraiais coloniais surgiram no século XVIII com o ciclo do ouro (Natividade, Arraias, Paranã, Porto Nacional/Porto Real). Após o declínio aurífero, a região viveu relativo isolamento econômico voltado à pecuária extensiva e à navegação nos rios Tocantins e Araguaia. A grande transformação estrutural veio com a abertura da rodovia Belém–Brasília (BR-153), entre 1958 e 1960, no governo de Juscelino Kubitschek, que reorientou o eixo econômico do rio para a estrada, fazendo surgir e crescer cidades como Araguaína, Gurupi, Paraíso do Tocantins e Guaraí.',
+          'Os primeiros arraiais coloniais surgiram no século XVIII com o ciclo do ouro (Natividade, Arraias, Porto Real, hoje Porto Nacional). Após o declínio aurífero, a região viveu relativo isolamento econômico voltado à pecuária extensiva e à navegação nos rios Tocantins e Araguaia. A grande transformação estrutural veio com a abertura da rodovia Belém–Brasília (BR-153), entre 1958 e 1960, no governo de Juscelino Kubitschek, que reorientou o eixo econômico do rio para a estrada, fazendo surgir e crescer cidades como Araguaína, Gurupi, Paraíso do Tocantins e Guaraí.',
         pontosChave: [
           'Diferença decisiva de prova: o Tocantins nasceu da divisão de GOIÁS (1988, ADCT art. 13), nunca do Maranhão!',
           'Ciclo do ouro (Natividade/Arraias) → pecuária/rios → rodovia BR-153 (a partir de 1960).',
@@ -264,7 +264,7 @@ export const TEORIA_MESTRE_TOCANTINS: Record<string, ComplementoMestreTopico> = 
       {
         titulo: '4. Povos Indígenas, Quilombolas e Proteção Constitucional (Art. 231 CF/88)',
         conteudo:
-          'O Tocantins possui significativa diversidade étnica e cultural. Destacam-se povos indígenas como os Xerente (Tocantínia), Karajá/Iny e Javaé (Ilha do Bananal), Apinajé (norte/Tocantinópolis) e Krahô (Goiatins/Itacajá), além de comunidades quilombolas históricas como a comunidade Mumbuca (no Jalapão, berço do manejo sustentável do capim-dourado) e comunidades remanescentes Kalunga/Barra da Aroeira. Na prova policial, o art. 231 da CF/88 e o art. 109, XI (competência da Justiça Federal em disputas sobre direitos indígenas — Súmula 140 STJ) são conexões jurídicas frequentes!',
+          'O Tocantins possui significativa diversidade étnica e cultural. Destacam-se povos indígenas como os Xerente (Tocantínia), Karajá/Iny e Javaé (Ilha do Bananal), Apinajé (norte/Tocantinópolis) e Krahô (Goiatins/Itacajá), além de comunidades quilombolas históricas como a comunidade Mumbuca (no Jalapão, berço do manejo sustentável do capim-dourado) e comunidades remanescentes Kalunga/Barra da Aroeira. Na prova policial, o art. 231 da CF/88 e o art. 109, XI (competência da Justiça Federal em disputas sobre direitos indígenas — Súmula 140 STJ) completam o tema.',
         pontosChave: [
           'Súmula 140 STJ: compete à Justiça ESTADUAL julgar crime comum em que o indígena figure como autor ou vítima, salvo se envolver disputa de direitos indígenas (aí é Justiça Federal!).',
           'Comunidade Mumbuca (Jalapão/Mateiros) = ícone quilombola e do artesanato em capim-dourado.',

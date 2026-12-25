@@ -11,7 +11,7 @@ export const TEORIA_APROFUNDAMENTO_CONTAB: Record<string, ConteudoAprofundadoTop
         conteudo:
           'Equação Patrimonial Básica: ATIVO = PASSIVO EXIGÍVEL + PATRIMÔNIO LÍQUIDO (PL = Ativo - Passivo Exigível; situação líquida pode ser Positiva/Superavitária quando A > PE, Nula quando A = PE ou Negativa / Passivo a Descoberto quando A < PE — atenção: o Passivo Exigível NUNCA pode ser negativo, quem fica negativo é o PL!). Método das Partidas Dobradas (Frei Luca Pacioli): não há devedor sem credor correspondente — a soma dos DÉBITOS é SEMPRE igual à soma dos CRÉDITOS!',
         pontosChave: [
-          'NATUREZA DAS CONTAS (REGRA INFALÍVEL!): ATIVO e DESPESAS possuem natureza DEVEDORA (Aumentam a DÉBITO e Diminuem a CRÉDITO!); PASSIVO EXIGÍVEL, PATRIMÔNIO LÍQUIDO e RECEITAS possuem natureza CREDORA (Aumentam a CRÉDITO e Diminuem a DÉBITO!).',
+          'NATUREZA DAS CONTAS (REGRA): ATIVO e DESPESAS possuem natureza DEVEDORA (Aumentam a DÉBITO e Diminuem a CRÉDITO!); PASSIVO EXIGÍVEL, PATRIMÔNIO LÍQUIDO e RECEITAS possuem natureza CREDORA (Aumentam a CRÉDITO e Diminuem a DÉBITO!).',
           'CONTAS RETIFICADORAS (Redutoras): funcionam ao CONTRÁRIO do grupo em que estão! Ex: Depreciação Acumulada, Provisão para Créditos de Liquidação Duvidosa (PECLD) e Ajustes a Valor Presente do Ativo têm natureza CREDORA (reduzem o Ativo)! Capital a Integralizar e Ações em Tesouraria têm natureza DEVEDORA (reduzem o PL)!',
           'Regime de Competência (Regra Geral CPC 00 / Lei 6.404/76): Receitas e Despesas são contabilizadas no período em que OCORREM (fato gerador), INDEPENDENTEMENTE do recebimento ou pagamento em dinheiro (caixa)!',
         ],
@@ -288,7 +288,7 @@ export const TEORIA_APROFUNDAMENTO_CONTAB: Record<string, ConteudoAprofundadoTop
       },
     ],
     dicasProva: [
-      'Na prova da PF, antes do encerramento do exercício, a igualdade matemática do Balancete é: `Ativo + Despesas = Passivo + PL + Receitas`! Memorize essa fórmula e você resolve qualquer conta faltante de balancete em 10 segundos!',
+      'Na prova da PF, antes do encerramento do exercício, a igualdade matemática do Balancete é: `Ativo + Despesas = Passivo + PL + Receitas`! Com ela você acha a conta que falta no balancete.',
       'Pela ITG 2000, a COMPLEMENTAÇÃO corrige o valor registrado, para mais ou para menos. A transferência corrige a conta trocada, e o estorno anula o lançamento inteiro.',
     ],
     pegadinhasComparadas: [
@@ -395,7 +395,7 @@ export const TEORIA_APROFUNDAMENTO_CONTAB: Record<string, ConteudoAprofundadoTop
         conteudo:
           'IMOBILIZADO (CPC 27): bens corpóreos mantidos para uso na produção/fornecimento de bens ou serviços, aluguel a terceiros ou fins administrativos, esperados para utilização por MAIS DE UM PERÍODO (incluindo custos iniciais de entrega, instalação, montagem e desmontagem futura estimada — e descontando descontos comerciais!). INTANGÍVEL (CPC 04): ativo NÃO monetário IDENTIFICÁVEL SEM substância física (identificável = separável OU resultante de direitos contratuais/legais)! ATENÇÃO AO PESQUISA vs DESENVOLVIMENTO: (a) Fase de PESQUISA → NUNCA pode ser ativada como Intangível — reconhece-se SEMPRE como DESPESA DO PERÍODO!; (b) Fase de DESENVOLVIMENTO → PODE ser ativada no Intangível SOMENTE se comprovar os 6 critérios rigorosos de viabilidade técnica, intenção, capacidade de uso/venda e geração de benefícios futuros!',
         pontosChave: [
-          'TESTE DE IMPAIRMENT (CPC 01 — Fórmula Clássica da PF!): Compara-se o Valor Contábil Líquido (`Custo - Depreciação Acumulada - Perda Acumulada`) com o VALOR RECUPERÁVEL! `Valor Recuperável = MAIOR entre: (1) Valor Justo líquido de despesas de venda e (2) Valor em Uso (fluxo de caixa descontado)`! Se `Valor Contábil > Valor Recuperável`, registra-se PERDA POR DESVALORIZAÇÃO (Impairment) imediatamente no Resultado!',
+          'TESTE DE IMPAIRMENT (CPC 01): Compara-se o Valor Contábil Líquido (`Custo - Depreciação Acumulada - Perda Acumulada`) com o VALOR RECUPERÁVEL! `Valor Recuperável = MAIOR entre: (1) Valor Justo líquido de despesas de venda e (2) Valor em Uso (fluxo de caixa descontado)`! Se `Valor Contábil > Valor Recuperável`, registra-se PERDA POR DESVALORIZAÇÃO (Impairment) imediatamente no Resultado!',
           'Goodwill (Ágio por expectativa de rentabilidade futura gerado INTERNAMENTE pela própria empresa) NUNCA é reconhecido no Ativo Intangível! Só se reconhece goodwill ADQUIRIDO em combinação de negócios (compra de outra empresa)!',
         ],
       },

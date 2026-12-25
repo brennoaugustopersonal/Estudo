@@ -4,7 +4,7 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_TRANSITO: Record<string, ConteudoApro
   'crase-regras-ouro': {
     secoesDoutrina: [
       {
-        titulo: '1. Essência Fonética e Sintática da Crase: Os 6 Passos Infalíveis',
+        titulo: '1. Essência Fonética e Sintática da Crase: Os 6 Passos',
         conteudo:
           'Crase NÃO é um acento — é a contração (fusão) da preposição "a" (exigida por um verbo ou nome anterior) com o artigo definido feminino "a(s)" (ou com o "a" inicial dos pronomes demonstrativos aquele/aquela/aquilo ou relativo a qual/as quais). O acento indicador (`) chama-se acento grave. Para não errar, execute mentalmente os 3 testes: (1) O termo regente exige preposição "a"? (quem vai, vai A algum lugar; quem obedece, obedece A alguém; quem se refere, refere-se A algo); (2) A palavra seguinte é feminina e aceita artigo definido "a"?; (3) Substitua o substantivo feminino por um masculino equivalente: se "a" virar "AO" (ou "os" virar "AOS"), EXISTE CRASE! Ex.: "Entregou o laudo à delegada" → "Entregou o laudo AO delegado" (tem crase!). "Visitou a delegacia" → "Visitou O quartel" (não deu "AO", não tem crase!).',
         pontosChave: [
@@ -161,7 +161,7 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_TRANSITO: Record<string, ConteudoApro
         conteudo:
           'A coesão referencial evita repetições retomando ou antecipando termos: ANÁFORA retoma um referente já citado anteriormente no texto (pronomes relativos "que/onde/cujo", demonstrativos "esse/essa/isso/este — atenção ao CEBRASPE: "este" retoma o último elemento citado em uma enumeração de dois termos, enquanto "aquele" retoma o primeiro!; "mesmo", sinônimos e hiperônimos); CATÁFORA anuncia algo que ainda será dito ("Só peço isto: atenção redobrada"). Já a coesão sequencial estabelece as relações lógico-semânticas entre orações e parágrafos por meio de conectivos (conjunções e preposições): Adversidade/Oposição (mas, porém, contudo, todavia, entretanto, no entanto), Concessão (embora, ainda que, conquanto, posto que, a despeito de, não obstante — ATENÇÃO: "conquanto" = EMBORA! Nunca confunda com "portanto"!), Conclusão (logo, portanto, destarte, dessarte, por conseguinte), Explicação/Causa (pois — antes do verbo! —, visto que, uma vez que, porquanto) e Finalidade (a fim de que, para que, com o fito de).',
         pontosChave: [
-          '"Posto que" e "Conquanto" têm valor CONCESSIVO (= embora) — exigem subjuntivo e são as duas maiores pegadinhas vocabulares em conectivos!',
+          '"Posto que" e "Conquanto" têm valor CONCESSIVO (= embora) — exigem subjuntivo e se confundem com "já que" e "portanto".',
           '"Porquanto" tem valor CAUSAL/EXPLICATIVO (= porque, visto que) — nunca concessivo!',
           '"Pois" antes do verbo = explicativo (= porque); "Pois" POSPOSTO ao verbo entre vírgulas = CONCLUSIVO (= portanto)! Ex.: "Estudou muito; merece, pois, aprovação."',
         ],
@@ -359,7 +359,7 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_TRANSITO: Record<string, ConteudoApro
       {
         titulo: '1. Origens Históricas: Frei Manoel Procópio e a Expedição de 1852',
         conteudo:
-          'A história de Imperatriz está ligada à política imperial de ocupação estratégica do interior brasileiro e navegação dos grandes rios no século XIX. No dia 16 de julho de 1852 (data oficial comemorativa do aniversário da cidade), uma expedição militar e religiosa partida de Belém do Pará pelo Rio Tocantins, liderada por Frei Manoel Procópio do Coração de Maria (capelão da força expedicionária enviada inicialmente para conter conflitos e criar entreposto fluvial), fundou o núcleo inicial batizado de "Povoação de Santa Teresa do Tocantins" em homenagem à Imperatriz Teresa Cristina Maria de Bourbon, consorte de Dom Pedro II. Em 1856, tornou-se Vila Nova da Imperatriz (Lei Provincial nº 398) e, pela Lei Estadual nº 1.179 de 22 de abril de 1924, foi elevada à categoria de Cidade com o nome definitivo de Imperatriz.',
+          'A história de Imperatriz está ligada à política imperial de ocupação estratégica do interior brasileiro e navegação dos grandes rios no século XIX. No dia 16 de julho de 1852 (data oficial comemorativa do aniversário da cidade), uma expedição militar e religiosa partida de Belém do Pará pelo Rio Tocantins, liderada por Frei Manoel Procópio do Coração de Maria (capelão da força expedicionária enviada inicialmente para conter conflitos e criar entreposto fluvial), fundou o núcleo inicial batizado de "Povoação de Santa Teresa do Tocantins" em homenagem à Imperatriz Teresa Cristina Maria de Bourbon, consorte de Dom Pedro II. Em 1856, tornou-se Vila Nova da Imperatriz (Lei Provincial nº 398) e, pela Lei Estadual nº 1.179 de 22 de abril de 1924, foi elevada à categoria de cidade, já com o nome Imperatriz.',
         pontosChave: [
           'Data de fundação: 16 de julho de 1852 (e elevação a cidade em 22 de abril de 1924).',
           'Principal eixo natural fundador: Rio Tocantins (limite natural entre o Maranhão e o estado do Tocantins, antiga porção norte de Goiás).',
@@ -379,7 +379,7 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_TRANSITO: Record<string, ConteudoApro
         conteudo:
           'Localizada no oeste maranhense, Imperatriz integra a bacia hidrográfica do Rio Tocantins (cujos afluentes locais incluem os riachos Cacau, Santa Teresa, Bacuri e Capivara). Seu clima é tropical subúmido/úmido com duas estações bem definidas (período chuvoso entre novembro e abril e estiagem seca entre maio e outubro), em zona de transição ecotonal entre Cerrado e Floresta Amazônica (Mata dos Cocais). Na malha urbana viária destacam-se a Rodovia BR-010 (que corta o perímetro urbano gerando tráfego misto pesado e urbano), a Avenida Bernardo Sayão (homenagem ao engenheiro construtor da Belém-Brasília), a Avenida Dorgival Pinheiro de Sousa, a Avenida Getúlio Vargas e a Avenida Pedro Neiva de Santana (ligação à região metropolitana de João Lisboa e Senador La Rocque).',
         pontosChave: [
-          'Região Metropolitana do Sudoeste Maranhense (RMSM): tem Imperatriz como município-polo (incluindo João Lisboa, Davinópolis, Governador Edison Lobão, Senador La Rocque, Imperatriz e outros).',
+          'Região Metropolitana do Sudoeste Maranhense (RMSM): tem Imperatriz como município-polo (com João Lisboa, Davinópolis, Governador Edison Lobão, Senador La Rocque e outros).',
         ],
       },
     ],

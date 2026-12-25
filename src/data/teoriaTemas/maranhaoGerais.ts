@@ -8,7 +8,7 @@ export const AULA_MA_PROVINCIA = aula({
   disciplina: 'geohistoria-imperatriz',
   base: ['Conteúdo programático dos editais 01 e 02/2026 do Governo do Maranhão (FCC)', 'Companhia Geral de Comércio do Grão-Pará e Maranhão (1755–1778)', 'Adesão do Maranhão à Independência: 28 de julho de 1823'],
   resumo:
-    'Entre Bequimão (1684) e a Balaiada (1838) há um século e meio que a banca cobra pouco a pouco: Pombal cria uma companhia de comércio, o algodão enriquece São Luís à custa do trabalho escravizado e a província só adere à Independência em 28 de julho de 1823.',
+    'Entre Bequimão (1684) e a Balaiada (1838) passa um século e meio: Pombal cria uma companhia de comércio, o algodão enriquece São Luís à custa do trabalho escravizado e a província só adere à Independência em 28 de julho de 1823.',
   secoes: [
     [
       'Da pobreza ao algodão',

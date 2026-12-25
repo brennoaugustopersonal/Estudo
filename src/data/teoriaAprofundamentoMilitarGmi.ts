@@ -165,7 +165,7 @@ export const TEORIA_APROFUNDAMENTO_MILITAR_GMI: Record<string, ConteudoAprofunda
           'Violência contra SUPERIOR (Art. 157 CPM): praticar violência contra superior (detenção de 3 meses a 2 anos; se o superior for comandante da unidade do agente ou oficial-general, reclusão de 3 a 9 anos; se resultar lesão, soma-se a pena do crime contra a pessoa; se resultar morte, reclusão de 12 a 30 anos). Violência contra INFERIOR (art. 175): detenção de 3 meses a 2 anos, na redação da Lei nº 14.688/2023. Rigor excessivo (art. 174): exceder a faculdade de punir o subordinado, com rigor não permitido, ou ofendê-lo por palavra, ato ou escrito (detenção de 1 a 2 anos).',
         pontosChave: [
           'Oposição a ordem de sentinela (Art. 164 CPM) e Violência contra militar de serviço (Art. 158): protegem o militar que está em serviço de guarda/vigilância/policiamento mesmo contra superior hierárquico se a ordem da sentinela decorrer de consignação legal!',
-          'Desrespeito a superior (Art. 160): exige que o desrespeito aconteça DIANTE DE OUTRO MILITAR . Sem outro militar presente, o art. 160 não se aplica. O fato pode ser transgressão disciplinar, injúria ou desacato a superior (art. 298), conforme o caso.',
+          'Desrespeito a superior (Art. 160): exige que o desrespeito aconteça DIANTE DE OUTRO MILITAR. Sem outro militar presente, o art. 160 não se aplica. O fato pode ser transgressão disciplinar, injúria ou desacato a superior (art. 298), conforme o caso.',
         ],
       },
       {
@@ -242,7 +242,7 @@ export const TEORIA_APROFUNDAMENTO_MILITAR_GMI: Record<string, ConteudoAprofunda
       {
         titulo: '1. Menagem (Arts. 263 a 269 CPPM) — Instituto Cautelar Típico da Justiça Militar',
         conteudo:
-          'A MENAGEM é medida cautelar alternativa à prisão provisória privativa de liberdade, concedida pelo juiz, depois de ouvir o Ministério Público (art. 264, § 1º), em crimes cuja pena máxima privativa de liberdade NÃO exceda 4 ANOS! Consiste em permanecer o indiciado/acusado livre dentro de determinado local — podendo ser cumprida NO QUARTEL/ACAMPAMENTO (para militares) OU NA PRÓPRIA RESIDÊNCIA (para civis, militares da reserva ou casos especiais em que o juiz autorize!).',
+          'A MENAGEM é medida cautelar alternativa à prisão provisória privativa de liberdade, concedida pelo juiz, depois de ouvir o Ministério Público (art. 264, § 1º), em crimes cuja pena máxima privativa de liberdade NÃO exceda 4 ANOS! Consiste em permanecer o indiciado/acusado livre dentro de determinado local — para o militar, o lugar onde residia quando ocorreu o crime, a sede do juízo ou quartel, navio, acampamento ou estabelecimento militar; para o civil, a sede do juízo ou lugar sujeito à administração militar (CPPM, art. 264).',
         pontosChave: [
           'DETRAÇÃO PENAL NA MENAGEM (Art. 268 CPPM): A menagem cumprida em RESIDÊNCIA ou CIDADE NÃO É COMPUTADA na detração (não abate da pena final!); JÁ a menagem cumprida em RECINTO MILITAR / QUARTEL ou NAVIO É COMPUTADA PARA DETRAÇÃO na execução da pena!',
           'Cessação/Revogação da Menagem: se o beneficiado retirar-se do lugar para o qual foi concedida a menagem ou não comparecer a ato judicial sem justa causa, a menagem é cassada (art. 265) e a situação é comunicada ao juiz.',
@@ -523,7 +523,7 @@ export const TEORIA_APROFUNDAMENTO_MILITAR_GMI: Record<string, ConteudoAprofunda
     mnemonicos: [
       {
         sigla: 'ADC 38 (Porte sem limite de população) · ADPF 995 (GM é Segurança Pública) · TEMA 472 (Trânsito)',
-        significado: 'Tríade obrigatória de precedentes do STF para provas de Guarda Municipal',
+        significado: 'Três precedentes do STF sobre as Guardas Municipais',
         aplicacao: 'Qualquer alternativa citando esses 3 julgados merece atenção: são os julgados centrais do tema.',
       },
     ],
@@ -572,7 +572,7 @@ export const TEORIA_APROFUNDAMENTO_MILITAR_GMI: Record<string, ConteudoAprofunda
         conteudo:
           'SUPER ATUALIZAÇÃO CONSTITUCIONAL 2025/2026 (STF RE 608.588 — Tema 656 de Repercussão Geral): O Plenário do STF firmou tese vinculante definindo o alcance constitucional das Guardas Municipais (Art. 144, § 8º CF): "É constitucional, no âmbito dos municípios, o exercício de ações de segurança urbana pelas Guardas Municipais, INCLUSIVE POLICIAMENTO OSTENSIVO E COMUNITÁRIO, respeitadas as atribuições dos demais órgãos de segurança pública previstas no Art. 144 da CF e excluída qualquer atividade de polícia judiciária, sendo submetidas ao controle externo da atividade policial pelo Ministério Público, nos termos do Art. 129, VII, da CF!"',
         pontosChave: [
-          'Pontos explosivos do RE 608.588 (Tema 656/2025): (1) GM PODE fazer policiamento ostensivo e comunitário urbano (desde que vinculado à segurança urbana/bens/serviços/instalações municipais e em cooperação com o SUSP!); (2) GM NÃO PODE exercer polícia judiciária nem investigação criminal (privativas da PC e PF); (3) GM submete-se ao CONTROLE EXTERNO DO MINISTÉRIO PÚBLICO (Art. 129, VII CF — igual às polícias estaduais e federais)!',
+          'Pontos do RE 608.588 (Tema 656/2025): (1) GM PODE fazer policiamento ostensivo e comunitário urbano (desde que vinculado à segurança urbana/bens/serviços/instalações municipais e em cooperação com o SUSP!); (2) GM NÃO PODE exercer polícia judiciária nem investigação criminal (privativas da PC e PF); (3) GM submete-se ao CONTROLE EXTERNO DO MINISTÉRIO PÚBLICO (Art. 129, VII CF — igual às polícias estaduais e federais)!',
           'Além disso, compete à legislação estadual e municipal estabelecer formas de cooperação operacional (sem subordinação hierárquica da GM à PM ou à PC)!',
         ],
       },
@@ -604,7 +604,7 @@ export const TEORIA_APROFUNDAMENTO_MILITAR_GMI: Record<string, ConteudoAprofunda
       {
         sigla: 'RE 608.588 (2025): PODE Policiamento Ostensivo · NÃO PODE Polícia Judiciária · CONTROLE pelo MP',
         significado: 'Os 3 pilares da tese do Tema 656 do STF',
-        aplicacao: 'Principal novidade jurisprudencial de 2025 para qualquer prova de Guarda Municipal!',
+        aplicacao: 'Decisão de 2025 que muda a resposta de prova antiga sobre Guarda Municipal.',
       },
     ],
     dicasProva: [

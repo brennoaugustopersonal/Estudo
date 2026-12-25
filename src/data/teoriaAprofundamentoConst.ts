@@ -275,7 +275,7 @@ export const TEORIA_APROFUNDAMENTO_CONST: Record<string, ConteudoAprofundadoTopi
     ],
     pegadinhasComparadas: [
       {
-        certo: 'Norma constitucional de eficácia contida tem aplicabilidade imediata e integral até eventual restrição por lei.',
+        certo: 'Norma constitucional de eficácia contida tem aplicabilidade direta e imediata e produz todos os efeitos até que a lei a restrinja.',
         pegadinha: 'Dizer que norma de eficácia contida não produz efeitos enquanto não houver regulamentação legal (ERRADO — isso é limitada!).',
       },
       {

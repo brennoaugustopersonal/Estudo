@@ -34,7 +34,7 @@ export const TEORIA_EXPANSAO_PROFUNDA_3: Record<string, TopicoTeoriaItem[]> = {
         'Tributos Recuperáveis (ICMS, PIS/COFINS não cumulativos) NÃO integram o custo do estoque (vão para Ativo "Tributos a Recuperar"); Tributos NÃO recuperáveis (ex.: IPI para revendedor) INTEGRAM o custo do estoque; Frete na COMPRA soma ao estoque; Frete na VENDA é despesa comercial na DRE',
       ],
       resumoDoutrinario:
-        'A cobrança do CEBRASPE em operações com mercadorias é cirúrgica: o frete e seguro pagos pelo comprador na aquisição de mercadorias INTEGRAM o custo dos estoques, enquanto o frete sobre vendas é despesa operacional de vendas (nunca entra no CMV!). Os descontos incondicionais (comerciais) obtidos na nota fiscal reduzem o custo de aquisição, enquanto descontos financeiros (condicionais, obtidos no pagamento antecipado) são receitas financeiras.',
+        'Em operações com mercadorias, separe: o frete e seguro pagos pelo comprador na aquisição de mercadorias INTEGRAM o custo dos estoques, enquanto o frete sobre vendas é despesa operacional de vendas (nunca entra no CMV!). Os descontos incondicionais (comerciais) obtidos na nota fiscal reduzem o custo de aquisição, enquanto descontos financeiros (condicionais, obtidos no pagamento antecipado) são receitas financeiras.',
       armadilhaBanca:
         'Incluir o ICMS recuperável no custo unitário das mercadorias ou afirmar que o método UEPS é permitido pelo CPC 16.',
       questoesRelacionadasIds: [],
@@ -85,7 +85,7 @@ export const TEORIA_EXPANSAO_PROFUNDA_3: Record<string, TopicoTeoriaItem[]> = {
         'Assimetria: Simétrica (Média = Mediana = Moda) | Assimétrica Positiva / à Direita (Moda < Mediana < Média) | Assimétrica Negativa / à Esquerda (Média < Mediana < Moda)',
       ],
       resumoDoutrinario:
-        'Na Estatística da Polícia Federal, o Box-Plot (Diagrama de Caixa) é ferramenta frequente: a caixa vai de Q1 a Q3 (contendo exatamente os 50% centrais dos dados) com um traço interno marcando a MEDIANA (Q2 — nunca a média!). A Mediana e o IQR são medidas ROBUSTAS (pouco sensíveis a outliers), ao passo que Média, Variância e Desvio-Padrão são altamente sensíveis a valores extremos. Na curtose (achatamento): Leptocúrtica (mais afunilada/alta), Mesocúrtica (Normal) e Platicúrtica (mais achatada).',
+        'No Box-Plot (Diagrama de Caixa), a caixa vai de Q1 a Q3 (contendo exatamente os 50% centrais dos dados) com um traço interno marcando a MEDIANA (Q2 — nunca a média!). A Mediana e o IQR são medidas ROBUSTAS (pouco sensíveis a outliers), ao passo que Média, Variância e Desvio-Padrão são altamente sensíveis a valores extremos. Na curtose (achatamento): Leptocúrtica (mais afunilada/alta), Mesocúrtica (Normal) e Platicúrtica (mais achatada).',
       armadilhaBanca:
         'Afirmar que a linha central da caixa do Box-Plot representa sempre a média aritmética (é a MEDIANA!) ou que em uma distribuição assimétrica positiva a média é menor que a mediana (na positiva, a cauda longa à direita puxa a MÉDIA para cima: Mo < Md < Média).',
       questoesRelacionadasIds: [],
@@ -101,7 +101,7 @@ export const TEORIA_EXPANSAO_PROFUNDA_3: Record<string, TopicoTeoriaItem[]> = {
         'Teorema de Bayes: P(A_i | B) = [P(B | A_i)·P(A_i)] / Σ [P(B | A_j)·P(A_j)]',
       ],
       resumoDoutrinario:
-        'O CEBRASPE ama testar a distinção conceitual entre eventos "mutuamente exclusivos" (disjuntos: A ∩ B = ∅, logo P(A ∩ B) = 0) e eventos "independentes" (P(A ∩ B) = P(A)·P(B) > 0). Já o Teorema de Bayes resolve problemas de perícia e testes diagnósticos (ex.: probabilidade de um suspeito ser culpado dado que o teste forense deu positivo, considerando a prevalência prévia e a taxa de falsos positivos). Monte sempre uma árvore de probabilidades com as ramificações e divida o ramo favorável pela soma de todos os ramos que levam ao evento observado.',
+        'Não confunda eventos "mutuamente exclusivos" (disjuntos: A ∩ B = ∅, logo P(A ∩ B) = 0) e eventos "independentes" (P(A ∩ B) = P(A)·P(B) > 0). Já o Teorema de Bayes resolve problemas de perícia e testes diagnósticos (ex.: probabilidade de um suspeito ser culpado dado que o teste forense deu positivo, considerando a prevalência prévia e a taxa de falsos positivos). Monte sempre uma árvore de probabilidades com as ramificações e divida o ramo favorável pela soma de todos os ramos que levam ao evento observado.',
       armadilhaBanca:
         'Afirmar que eventos mutuamente exclusivos são necessariamente independentes — FALSO! Se P(A)>0 e P(B)>0 e P(A∩B)=0, então P(A)·P(B) ≠ 0 = P(A∩B), provando que são DEPENDENTES.',
       questoesRelacionadasIds: [],
@@ -117,7 +117,7 @@ export const TEORIA_EXPANSAO_PROFUNDA_3: Record<string, TopicoTeoriaItem[]> = {
         'Teorema Central do Limite (TCL): Para amostras grandes (n ≥ 30), a distribuição da média amostral X̄ converge para uma Normal N(μ, σ²/n), independentemente da forma da população original',
       ],
       resumoDoutrinario:
-        'Memorize as características-chave que o CEBRASPE cobra na PF sem precisar de tabela: (1) na Normal, a soma/combinação linear de variáveis normais independentes também é Normal (com variância igual à SOMA das variâncias ponderadas pelo quadrado dos coeficientes: Var(aX − bY) = a²Var(X) + b²Var(Y)!); (2) a distribuição t de Student é simétrica como a Normal Padrão, porém com caudas mais pesadas (usada quando σ populacional é DESCONHECIDO), convergindo para Z quando os graus de liberdade crescem; (3) na Uniforme Contínua U(a, b): Média = (a+b)/2 e Variância = (b−a)²/12.',
+        'Características que se resolvem sem tabela: (1) na Normal, a soma/combinação linear de variáveis normais independentes também é Normal (com variância igual à SOMA das variâncias ponderadas pelo quadrado dos coeficientes: Var(aX − bY) = a²Var(X) + b²Var(Y)!); (2) a distribuição t de Student é simétrica como a Normal Padrão, porém com caudas mais pesadas (usada quando σ populacional é DESCONHECIDO), convergindo para Z quando os graus de liberdade crescem; (3) na Uniforme Contínua U(a, b): Média = (a+b)/2 e Variância = (b−a)²/12.',
       armadilhaBanca:
         'Subtrair variâncias ao calcular Var(X − Y) de variáveis independentes — ERRADO! A variância da diferença SOMA as variâncias: Var(X − Y) = Var(X) + Var(Y)!',
       questoesRelacionadasIds: [],
@@ -254,7 +254,7 @@ export const TEORIA_EXPANSAO_PROFUNDA_3: Record<string, TopicoTeoriaItem[]> = {
         'Diagramas Lógicos: "Todo A é B" → conjunto A dentro de B (NÃO implica "Todo B é A"!); "Algum A é B" → interseção não vazia (pode até ser todos!)',
       ],
       resumoDoutrinario:
-        'Para testar rapidamente qualquer questão de Argumentação Lógica: assuma TODAS as premissas como VERDADEIRAS (comece sempre pela proposição simples ou conjunção "E", que forçam valores únicos) e propague os valores lógicos até a conclusão. Se a conclusão resultar obrigatoriamente VERDADEIRA em todos os casos, o argumento é VÁLIDO. Atenção máxima: a negação de "Todos os agentes foram promovidos" NUNCA é "Nenhum agente foi promovido" — basta existir PELO MENOS UM (algum) agente que NÃO foi promovido!',
+        'Para testar um argumento: assuma TODAS as premissas como VERDADEIRAS (comece sempre pela proposição simples ou conjunção "E", que forçam valores únicos) e propague os valores lógicos até a conclusão. Se a conclusão resultar obrigatoriamente VERDADEIRA em todos os casos, o argumento é VÁLIDO. Atenção máxima: a negação de "Todos os agentes foram promovidos" NUNCA é "Nenhum agente foi promovido" — basta existir PELO MENOS UM (algum) agente que NÃO foi promovido!',
       armadilhaBanca:
         'Negar "Todo A é B" com "Nenhum A é B" (erro fatal!) ou deduzir "Todo B é A" a partir de "Todo A é B".',
       questoesRelacionadasIds: [],
@@ -321,7 +321,7 @@ export const TEORIA_EXPANSAO_PROFUNDA_3: Record<string, TopicoTeoriaItem[]> = {
         'ADPF 995 (STF — 2023): Reconheceu expressamente que as Guardas Municipais integram o Sistema de Segurança Pública (Art. 144, §8º CF e Lei 13.675/2018 — SUSP)',
         'RE 608.588 / Tema 656 (STF — 2025): É CONSTITUCIONAL lei municipal que atribui às Guardas Municipais ações de policiamento ostensivo e comunitário e prisões em flagrante diante de condutas lesivas a pessoas, bens e serviços — RESPEITADOS os limites constitucionais (NÃO exercem função de polícia judiciária/investigativa!)',
         'Controle Externo: A atividade de segurança urbana das Guardas Municipais sujeita-se ao controle externo do Ministério Público',
-        'Porte de Arma (STF ADI 5538/5948): Porte de arma funcional e particular autorizado a TODAS as Guardas Municipais do país, independentemente do porte populacional do município (superada a antiga trava de 50 mil habitantes do Estatuto do Desarmamento!)',
+        'Porte de Arma (STF ADI 5538/5948): porte de arma em serviço e fora dele para TODAS as Guardas Municipais do país, cumpridos os requisitos legais, independentemente do porte populacional do município (superada a antiga trava de 50 mil habitantes do Estatuto do Desarmamento!)',
       ],
       resumoDoutrinario:
         'A jurisprudência constitucional sobre Guardas Municipais consolidou-se definitivamente entre 2023 e 2025 e é tema de estudo para GMI Imperatriz e todas as GCMs do Brasil: (1) ADPF 995 confirmou as GMs como órgãos integrantes da segurança pública; (2) ADI 5538/5948 derrubou a distinção populacional para porte de arma das GMs; (3) RE 608.588 (Tema 656 STF, 2025) validou o policiamento ostensivo preventivo/comunitário e prisões em flagrante pelas GMs em cooperação com demais forças, vedando porém invasão de competência de polícia judiciária (investigação criminal típica da PC/PF).',

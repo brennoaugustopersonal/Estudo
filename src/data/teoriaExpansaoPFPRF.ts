@@ -140,9 +140,9 @@ export const TEORIA_EXPANSAO_PF_PRF: Record<string, TopicoTeoriaItem[]> = {
       titulo: 'Ética no Serviço Público (Dec. 1.171/94, Dec. 6.029/07 e Código de Ética PRF)',
       subtitulo: 'Comissões de Ética, Elemento Ético do Ato Administrativo, Vedações e Sistema de Gestão da Ética',
       artigosOuFundamentos: [
-        'Decreto nº 1.171/1994 (Capítulo I, II): Moralidade administrativa não se limita à distinção bem/mal, mas acrescenta o fim de que o bem comum e o equilíbrio entre legalidade e finalidade determinam o elemento ético',
+        'Decreto nº 1.171/1994 (Item III): a moralidade não se limita à distinção entre o bem e o mal. O fim é sempre o bem comum, e o equilíbrio entre legalidade e finalidade é que consolida a moralidade do ato',
         'Decreto nº 1.171/1994 (Item XXII): A Comissão de Ética só pode aplicar a penalidade de CENSURA (fundamentada e assinada por todos os integrantes com ciência do faltoso)',
-        'Decreto nº 1.171/1994 (Item III / IX): Cortesia, boa vontade, cuidado e tempo dedicados ao usuário caracterizam esforço pela disciplina; ausência injustificada desmoraliza o serviço público',
+        'Decreto nº 1.171/1994 (Itens IX e XII): Cortesia, boa vontade, cuidado e tempo dedicados ao usuário caracterizam esforço pela disciplina; ausência injustificada desmoraliza o serviço público',
         'Decreto nº 6.029/2007: Sistema de Gestão da Ética do Poder Executivo Federal (CEP — Comissão de Ética Pública vinculada ao Presidente da República + Comissões de Ética setoriais)',
       ],
       resumoDoutrinario:
@@ -384,7 +384,7 @@ export const TEORIA_EXPANSAO_PF_PRF: Record<string, TopicoTeoriaItem[]> = {
         'Quantidade de Movimento (Q = m·v — conserva-se sempre em sistemas isolados, mesmo em colisões inelásticas!) vs Energia Cinética (E_c = m·v²/2 — só se conserva em colisão perfeitamente elástica)',
       ],
       resumoDoutrinario:
-        'A Física Aplicada à Perícia de Acidentes de Trânsito é marca registrada da prova da Polícia Rodoviária Federal (CEBRASPE). Em colisões e frenagens, duas propriedades dominam as assertivas: (1) Durante uma frenagem com travamento completo de pneus (força de atrito F_at = μ·N = μ·m·g), a desaceleração máxima vale a = -μ·g e NÃO DEPENDE DA MASSA DO VEÍCULO! Logo, pela Equação de Torricelli (d = v₀² / (2·μ·g)), a distância de frenagem cresce com o QUADRADO da velocidade inicial: se um motorista dobra a velocidade (ex.: de 50 km/h para 100 km/h), a distância necessária para frear até parar QUADRUPLICA (4×)! (2) Em toda colisão entre dois veículos (ex.: caminhão pesado vs automóvel leve), as forças trocadas no instante do impacto têm EXATAMENTE A MESMA INTENSIDADE pela 3ª Lei de Newton (Ação e Reação), mas o carro leve sofre aceleração muito maior por possuir massa menor (a = F/m)! E em qualquer colisão em sistema mecanicamente isolado, a Quantidade de Movimento total (Q_antes = Q_depois) sempre se conserva, enquanto a Energia Cinética diminui nas colisões reais (parcialmente elásticas ou inelásticas) devido à deformação das latarias e calor.',
+        'Na Física aplicada à perícia de acidentes de trânsito, guarde duas propriedades de colisões e frenagens: (1) Durante uma frenagem com travamento completo de pneus (força de atrito F_at = μ·N = μ·m·g), a desaceleração máxima vale a = -μ·g e NÃO DEPENDE DA MASSA DO VEÍCULO! Logo, pela Equação de Torricelli (d = v₀² / (2·μ·g)), a distância de frenagem cresce com o QUADRADO da velocidade inicial: se um motorista dobra a velocidade (ex.: de 50 km/h para 100 km/h), a distância necessária para frear até parar QUADRUPLICA (4×)! (2) Em toda colisão entre dois veículos (ex.: caminhão pesado vs automóvel leve), as forças trocadas no instante do impacto têm EXATAMENTE A MESMA INTENSIDADE pela 3ª Lei de Newton (Ação e Reação), mas o carro leve sofre aceleração muito maior por possuir massa menor (a = F/m)! E em qualquer colisão em sistema mecanicamente isolado, a Quantidade de Movimento total (Q_antes = Q_depois) sempre se conserva, enquanto a Energia Cinética diminui nas colisões reais (parcialmente elásticas ou inelásticas) devido à deformação das latarias e calor.',
       tabelaComparativa: {
         titulo: 'Fórmulas Essenciais de Perícia Rodoviária PRF',
         colunas: ['Grandeza / Fenômeno', 'Fórmula Fundamental', 'Interpretação em Prova CEBRASPE'],
@@ -457,7 +457,7 @@ export const TEORIA_EXPANSAO_PF_PRF: Record<string, TopicoTeoriaItem[]> = {
           'O veículo percorre 24 m durante a reação e 60 m na frenagem, totalizando 84 metros até parar.',
       },
       jurisprudenciaVinculada: [
-        'CEBRASPE PRF: Testa sistematicamente a igualdade de forças na 3ª Lei de Newton em colisões desiguais e a invariância do impulso ΔQ quando há airbag.',
+        'A prova pode testar a igualdade de forças na 3ª Lei de Newton em colisões desiguais e a invariância do impulso ΔQ quando há airbag.',
       ],
       miniQuizFixacao: [
         {

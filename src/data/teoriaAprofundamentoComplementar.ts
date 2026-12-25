@@ -39,7 +39,7 @@ export const TEORIA_APROFUNDAMENTO_COMPLEMENTAR: Record<string, ConteudoAprofund
     },
     jurisprudenciaVinculada: [
       'STF Súmula 145: Não há crime quando a preparação do flagrante pela polícia torna impossível a sua consumação.',
-      'STF ADI 6298/6305: Vedada a conversão ex officio da prisão em flagrante em prisão preventiva sem requerimento do MP ou representação do Delegado.',
+      'STF, HC 188.888, e Súmula 676 do STJ: vedada a conversão ex officio da prisão em flagrante em prisão preventiva sem requerimento do MP ou representação do Delegado.',
       'CPP, arts. 290 e 302, III: não há prazo fixo (nem 24 horas) para a perseguição no flagrante impróprio; o que se exige é que ela seja ininterrupta.',
     ],
     miniQuizFixacao: [
@@ -781,7 +781,7 @@ export const TEORIA_APROFUNDAMENTO_COMPLEMENTAR: Record<string, ConteudoAprofund
   'lei-maria-da-penha-desarmamento': {
     secoesDoutrina: [
       {
-        titulo: '1. Lei Maria da Penha (Lei nº 11.340/2006) e as Súmulas Inegociáveis do STJ',
+        titulo: '1. Lei Maria da Penha (Lei nº 11.340/2006) e as Súmulas do STJ',
         conteudo:
           'A Lei nº 11.340/2006 protege a mulher (inclusive mulher transgênero — STJ) contra violência doméstica, familiar ou em relação íntima de afeto (independentemente de coabitação — Súmula 600 STJ). O Art. 7º elenca 6 formas de violência: Física, Psicológica, Sexual, Patrimonial, Moral e Vicária (esta incluída pela Lei nº 15.384/2026: atingir filho, parente ou pessoa próxima para ferir a mulher). Decore o bloco protetivo das Súmulas do STJ: (a) Súmula 536: NÃO se aplicam suspensão condicional do processo nem transação penal (Lei 9.099/95); (b) Súmula 542: a ação penal na lesão corporal leve resultante de violência doméstica é PÚBLICA INCONDICIONADA; (c) Súmula 588: vedada substituição de pena privativa de liberdade por restritiva de direitos em crime com violência ou grave ameaça; (d) Súmula 589: é inaplicável o princípio da insignificância; (e) Art. 12-C: havendo risco atual ou iminente à vida ou à integridade física, sexual, psicológica, moral ou patrimonial da mulher (redação de 2026), o agressor será imediatamente afastado do lar pelo Juiz; pelo Delegado (quando município não for sede de comarca); ou pelo Policial (quando não for sede de comarca e não houver delegado disponível!), comunicando-se o juiz em até 24 horas; (f) Art. 12-D, de 2026: havendo risco à vida ou à integridade física ou psicológica, o agressor é submetido de imediato a monitoração eletrônica, por ordem do juiz ou, se o município não for sede de comarca, do delegado, com comunicação ao juiz em 24 horas. O policial não pode determinar essa medida.',
         pontosChave: [
@@ -804,7 +804,7 @@ export const TEORIA_APROFUNDAMENTO_COMPLEMENTAR: Record<string, ConteudoAprofund
       cenario:
         'Em município sem sede de comarca e sem delegado no plantão noturno, uma PM atende ocorrência de ameaça doméstica contra mulher, com risco iminente, apreendendo uma pistola calibre .380 com numeração raspada que o agressor trazia no carro estacionado na rua.',
       analisePassoAPasso: [
-        '1º Passo — Art. 12-C LMP: ausentes juiz e delegado na comarca/plantão, o próprio policial determina o afastamento imediato do agressor do lar e comunica o juiz em 24h.',
+        '1º Passo — Art. 12-C LMP: o Município não é sede de comarca e não há delegado disponível, então o próprio policial determina o afastamento imediato do agressor do lar e comunica o juiz em 24h.',
         '2º Passo — Arma no carro com numeração raspada: fora da residência configura porte (mas a raspagem de numeração atrai a figura equiparada mais grave do Art. 16, § 1º, IV da Lei 10.826/03).',
       ],
       conclusaoBanca:

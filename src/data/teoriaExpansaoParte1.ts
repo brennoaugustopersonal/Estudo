@@ -13,7 +13,7 @@ export const TEORIA_EXPANSAO_PARTE_1: Record<string, TopicoTeoriaItem[]> = {
         'Reescrita CEBRASPE/FGV: mantém correção gramatical E sentido original? Basta violar UM dos dois critérios para o item ficar errado',
       ],
       resumoDoutrinario:
-        'Compreensão textual e reescrita de períodos têm presença forte nas provas de Português. A troca de uma conjunção adversativa ("mas", "porém") por uma concessiva ("embora", "ainda que") altera o modo verbal (indicativo para subjuntivo) e desloca o foco argumentativo, mas pode preservar o sentido lógico geral quando feita na oração adequada. Já a troca de "mas" por "portanto" destrói o sentido (oposição vs conclusão).',
+        'A troca de uma conjunção adversativa ("mas", "porém") por uma concessiva ("embora", "ainda que") altera o modo verbal (indicativo para subjuntivo) e desloca o foco argumentativo, mas pode preservar o sentido lógico geral quando feita na oração adequada. Já a troca de "mas" por "portanto" destrói o sentido (oposição vs conclusão).',
       tabelaComparativa: {
         titulo: 'Principais Conectivos e Substituições Seguras em Prova',
         colunas: ['Valor Semântico', 'Conectivos Equivalentes', 'Cuidado de Prova'],
@@ -26,7 +26,7 @@ export const TEORIA_EXPANSAO_PARTE_1: Record<string, TopicoTeoriaItem[]> = {
         ],
       },
       armadilhaBanca:
-        'Extrapolação (ir além do que o texto autoriza) e redução (restringir o que o texto afirmou de modo amplo). Na CEBRASPE, "posto que" costuma ser testado como se fosse causal — na norma culta tradicional, é concessivo ("embora").',
+        'Extrapolação (ir além do que o texto autoriza) e redução (restringir o que o texto afirmou de modo amplo). Cuidado também com "posto que": na norma culta tradicional é concessivo ("embora"), e não causal.',
       questoesRelacionadasIds: ['exp-pcma-port-01', 'exp-pcma-port-02'],
     },
     {
@@ -229,7 +229,7 @@ export const TEORIA_EXPANSAO_PARTE_1: Record<string, TopicoTeoriaItem[]> = {
         'Homicídio Culposo (Art. 121, § 3º): admite perdão judicial (§ 5º) quando as consequências da infração atingirem o próprio agente de forma tão grave que a sanção se torne desnecessária',
       ],
       resumoDoutrinario:
-        'A mudança legislativa mais quente para provas policiais recentes é a Lei nº 14.994/2024. O feminicídio passou a constar do Art. 121-A do CP ("Matar mulher por razões da condição do sexo feminino" — envolvendo violência doméstica/familiar ou menosprezo/discriminação à condição de mulher), com pena de 20 a 40 anos e causas de aumento de 1/3 até 1/2 (gestação ou 3 meses pós-parto, vítima menor de 14 ou maior de 60, presença física ou virtual de descendente/ascendente, descumprimento de medida protetiva, ou emprego de veneno/fogo/emboscada/traição).',
+        'Mudança legislativa que muda a resposta de prova antiga: a Lei nº 14.994/2024. O feminicídio passou a constar do Art. 121-A do CP ("Matar mulher por razões da condição do sexo feminino" — envolvendo violência doméstica/familiar ou menosprezo/discriminação à condição de mulher), com pena de 20 a 40 anos e causas de aumento de 1/3 até 1/2 (gestação ou 3 meses pós-parto, vítima menor de 14 ou maior de 60, presença física ou virtual de descendente/ascendente, descumprimento de medida protetiva, ou emprego de veneno/fogo/emboscada/traição).',
       tabelaComparativa: {
         titulo: 'Feminicídio: Antes vs Depois da Lei nº 14.994/2024',
         colunas: ['Aspecto', 'Regra Anterior (Revogada)', 'Regra Vigente (Lei 14.994/2024)'],
@@ -256,7 +256,7 @@ export const TEORIA_EXPANSAO_PARTE_1: Record<string, TopicoTeoriaItem[]> = {
         'Penas de 2026 (Lei 15.397): furto simples 1 a 6 anos; furto de celular, de veículo levado a outro Estado, de arma ou por fraude eletrônica 4 a 10; roubo 6 a 10; latrocínio 24 a 30; receptação 2 a 6',
       ],
       resumoDoutrinario:
-        'Os crimes patrimoniais dominam casos práticos de Oficial Investigador. Atenção às qualificadoras recentes: furto mediante fraude cometida por meio de dispositivo eletrônico/informático (Art. 155, § 4º-B — reclusão de 4 a 10 anos desde a Lei 15.397/2026) vs estelionato por fraude eletrônica (Art. 171, § 2º-A — reclusão de 4 a 8 anos). No roubo, o emprego de arma de fogo de uso permitido aumenta a pena em 2/3, e de uso restrito/proibido aplica a pena em DOBRO (§ 2º-B).',
+        'Nos crimes patrimoniais, atenção às qualificadoras recentes: furto mediante fraude cometida por meio de dispositivo eletrônico/informático (Art. 155, § 4º-B — reclusão de 4 a 10 anos desde a Lei 15.397/2026) vs estelionato por fraude eletrônica (Art. 171, § 2º-A — reclusão de 4 a 8 anos). No roubo, o emprego de arma de fogo de uso permitido aumenta a pena em 2/3, e de uso restrito/proibido aplica a pena em DOBRO (§ 2º-B).',
       armadilhaBanca:
         'Afirmar que o furto em supermercado com câmeras é crime impossível (Súmula 567 STJ nega) ou que o roubo só se consuma se o ladrão fugir da perseguição policial (Súmula 582 STJ nega).',
       questoesRelacionadasIds: ['exp-pcma-penal-02', 'fgv-pcma-penal-01'],
@@ -349,7 +349,7 @@ export const TEORIA_EXPANSAO_PARTE_1: Record<string, TopicoTeoriaItem[]> = {
         'Lei 14.532/2023: transferiu a Injúria Racial para a Lei 7.716/89 (Art. 2º-A, pena 2 a 5 anos) — crime IMPRESCRITÍVEL, inafiançável e de ação penal pública INCONDICIONADA',
       ],
       resumoDoutrinario:
-        'Um comparativo clássico do CEBRASPE coloca lado a lado a perda do cargo na Lei de Tortura (automática) e na Lei de Abuso de Autoridade (NÃO automática, exige reincidência específica e motivação expressa). Já a Lei 14.532/2023 consolidou a jurisprudência do STF equiparando a injúria racial ao racismo, tornando-a inafiançável, imprescritível e de ação pública incondicionada.',
+        'Compare a perda do cargo na Lei de Tortura (automática) e na Lei de Abuso de Autoridade (NÃO automática, exige reincidência específica e motivação expressa). Já a Lei 14.532/2023 consolidou a jurisprudência do STF equiparando a injúria racial ao racismo, tornando-a inafiançável, imprescritível e de ação pública incondicionada.',
       armadilhaBanca:
         'Afirmar que a tortura é crime próprio (só policial pode praticar) ou que a injúria racial ainda depende de representação da vítima.',
       questoesRelacionadasIds: ['exp-pcma-leg-02'],

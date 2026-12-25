@@ -51,7 +51,7 @@ export const TEORIA_NOVOS_MODULOS_COMPLETOS: ModuloDisciplinaTeoria[] = [
           {
             titulo: '3. Distância de Parada, Tempo de Reação e Efeito do Álcool/Sono',
             conteudo:
-              'A distância total de parada (ΔS_parada) soma duas parcelas de naturezas físicas distintas: ΔS_reação = v₀·t_r (linear com v₀) e ΔS_frenagem = v₀²/(2·μ·g) (quadrática com v₀). Se um motorista embriagado ou distraído ao celular tem seu tempo de reação aumentado de 0,6 s para 1,5 s a 108 km/h (30 m/s), apenas na fase de reação o carro percorre 27 m a mais antes mesmo de tocar o freio — quase dois ônibus urbanos! Por isso, o CEBRASPE pode explorar a diferença entre afirmar que "a distância de parada é diretamente proporcional à velocidade" (ERRADO: apenas a parcela de reação é linear; a frenagem é quadrática).',
+              'A distância total de parada (ΔS_parada) soma duas parcelas de naturezas físicas distintas: ΔS_reação = v₀·t_r (linear com v₀) e ΔS_frenagem = v₀²/(2·μ·g) (quadrática com v₀). Se um motorista embriagado ou distraído ao celular tem seu tempo de reação aumentado de 0,6 s para 1,5 s a 108 km/h (30 m/s), apenas na fase de reação o carro percorre 27 m a mais antes mesmo de tocar o freio — mais que o comprimento de dois ônibus urbanos! Por isso, o CEBRASPE pode explorar a diferença entre afirmar que "a distância de parada é diretamente proporcional à velocidade" (ERRADO: apenas a parcela de reação é linear; a frenagem é quadrática).',
             pontosChave: [
               'Frenagem com travamento de rodas (atrito cinético μ_c) é MENOS eficiente que frenagem ABS (atrito estático μ_e > μ_c).',
               'Lombadas e radares de velocidade média operam com base na razão ΔS / Δt.',
@@ -190,7 +190,7 @@ export const TEORIA_NOVOS_MODULOS_COMPLETOS: ModuloDisciplinaTeoria[] = [
           {
             titulo: '4. Tombamento vs. Derrapagem em Veículos de Carga',
             conteudo:
-              'Caminhões altos e com centro de gravidade elevado podem tombar em curvas mesmo antes de derrapar lateralmente. Se o atrito for alto (pista seca com carga mal estivada), o torque da força de atrito em relação ao centro de massa pode superar o torque restaurador do peso, gerando capotamento/tombamento. Na pista escorregadia (atrito baixo), tende a ocorrer primeiro a derrapagem lateral. Nas provas CEBRASPE, esse raciocínio qualitativo aparece em itens de julgamento Certo/Errado.',
+              'Caminhões altos e com centro de gravidade elevado podem tombar em curvas mesmo antes de derrapar lateralmente. Se o atrito for alto (pista seca com carga mal estivada), o torque da força de atrito em relação ao centro de massa pode superar o torque restaurador do peso, gerando capotamento/tombamento. Na pista escorregadia (atrito baixo), tende a ocorrer primeiro a derrapagem lateral. A prova pode pedir só esse raciocínio qualitativo, sem conta.',
             pontosChave: [
               'Reduzir a altura do centro de gravidade aumenta a estabilidade contra tombamento.',
               'Aceleração centrípeta (a_cp = v²/R) altera a DIREÇÃO da velocidade, nunca o seu módulo.',
@@ -314,7 +314,7 @@ export const TEORIA_NOVOS_MODULOS_COMPLETOS: ModuloDisciplinaTeoria[] = [
           {
             titulo: '4. Perícia de Colisão Frontal — Velocidade Após o Engate',
             conteudo:
-              'Um clássico do CEBRASPE: um carro de 1.000 kg a +20 m/s colide frontalmente com um utilitário de 2.000 kg a −10 m/s, permanecendo grudados. Qual a velocidade do conjunto logo após a colisão? Aplicando Q_antes = Q_depois: 1000·(+20) + 2000·(−10) = 20000 − 20000 = 0! O conjunto para exatamente no ponto de impacto, e 100% da energia cinética inicial é dissipada em deformação, calor e som.',
+              'Exemplo: um carro de 1.000 kg a +20 m/s colide frontalmente com um utilitário de 2.000 kg a −10 m/s, permanecendo grudados. Qual a velocidade do conjunto logo após a colisão? Aplicando Q_antes = Q_depois: 1000·(+20) + 2000·(−10) = 20000 − 20000 = 0! O conjunto para exatamente no ponto de impacto, e 100% da energia cinética inicial é dissipada em deformação, calor e som.',
             pontosChave: [
               'NUNCA some módulos de velocidade sem sinais em colisões frontais.',
               'A energia cinética dissipada é ΔE_dissipada = E_c,antes − E_c,depois.',
@@ -403,7 +403,7 @@ export const TEORIA_NOVOS_MODULOS_COMPLETOS: ModuloDisciplinaTeoria[] = [
           'Farol automotivo: espelho côncavo / parabólico com lâmpada no foco (raios refletidos paralelos)',
         ],
         resumoDoutrinario:
-          'Embora menos frequentes que Cinemática e Dinâmica, questões interdisciplinares de Estática (equilíbrio de cargas), Pascal (freios hidráulicos), Espelhos (retrovisor convexo) e Refração (ofuscamento e visibilidade sob chuva) aparecem periodicamente na PRF.',
+          'Além de Cinemática e Dinâmica, estude Estática (equilíbrio de cargas), Pascal (freios hidráulicos), Espelhos (retrovisor convexo) e Refração (ofuscamento e visibilidade sob chuva), que têm ligação direta com o trabalho na rodovia.',
         secoesDoutrina: [
           {
             titulo: '1. Princípio de Pascal e Sistemas de Freio Hidráulico',
@@ -551,7 +551,7 @@ export const TEORIA_NOVOS_MODULOS_COMPLETOS: ModuloDisciplinaTeoria[] = [
           {
             titulo: '3. Comissão de Ética, Penalidade de Censura e Decreto nº 6.029/2007',
             conteudo:
-              'O item XXII é o mais importante de todo o decreto: a pena aplicável ao servidor público pela Comissão de Ética é EXCLUSIVAMENTE a CENSURA e sua fundamentação constará do respectivo parecer, assinado por todos os seus integrantes, com ciência do faltoso. A Comissão de Ética NÃO aplica advertência, suspensão, demissão ou cassação de aposentadoria (competências do PAD/Lei 8.112/90). Segundo o Decreto nº 6.029/2007 (Sistema de Gestão da Ética), cada comissão é integrada por 3 membros titulares e 3 suplentes, com mandatos não coincidentes de 3 anos.',
+              'Guarde o item XXII: a pena aplicável ao servidor público pela Comissão de Ética é EXCLUSIVAMENTE a CENSURA e sua fundamentação constará do respectivo parecer, assinado por todos os seus integrantes, com ciência do faltoso. A Comissão de Ética NÃO aplica advertência, suspensão, demissão ou cassação de aposentadoria (competências do PAD/Lei 8.112/90). Segundo o Decreto nº 6.029/2007 (Sistema de Gestão da Ética), cada comissão é integrada por 3 membros titulares e 3 suplentes, com mandatos não coincidentes de 3 anos.',
             pontosChave: [
               'Procedimento ético é reservado até conclusão final, depois torna-se público.',
               'O parecer da Comissão é encaminhado para ciência dos órgãos de gestão de pessoas (pode pesar em promoções/comissões), mas NÃO substitui processo disciplinar.',
@@ -820,7 +820,7 @@ export const TEORIA_NOVOS_MODULOS_COMPLETOS: ModuloDisciplinaTeoria[] = [
           {
             sigla: 'CH-E NÃO',
             significado: 'Chile e Equador são os únicos países da América do Sul sem fronteira com o Brasil',
-            aplicacao: 'Acerto imediato em qualquer questão de fronteiras sul-americanas.',
+            aplicacao: 'Use para conferir as fronteiras do Brasil na América do Sul.',
           },
         ],
         dicasProva: [
@@ -878,14 +878,14 @@ export const TEORIA_NOVOS_MODULOS_COMPLETOS: ModuloDisciplinaTeoria[] = [
           'Modal verbs: must (obrigação/dedução forte), should (conselho/dever moral), may/might (possibilidade/permissão)',
         ],
         resumoDoutrinario:
-          'A prova de Inglês da PRF (e eventuais textos técnicos na PF) avalia compreensão leitora de artigos jornalísticos e relatórios sobre segurança viária, direitos humanos e tecnologia — NÃO cobra regras obscuras de gramática isolada. Dominar falsos cognatos, conectivos e verbos modais elimina quase todas as armadilhas de julgamento Certo/Errado.',
+          'A prova de Inglês da PRF (e eventuais textos técnicos na PF) avalia compreensão leitora de artigos jornalísticos e relatórios sobre segurança viária, direitos humanos e tecnologia — NÃO cobra regras obscuras de gramática isolada. Dominar falsos cognatos, conectivos e verbos modais ajuda a evitar as armadilhas de Certo/Errado.',
         secoesDoutrina: [
           {
             titulo: '1. Técnicas de Leitura: Skimming, Scanning e Inferência Contextual',
             conteudo:
               'Em vez de traduzir palavra por palavra, leia primeiro o título, o subtítulo e a primeira frase de cada parágrafo (skimming) para captar a tese central do texto. Em seguida, localize termos-chave do item (anos, percentuais, nomes próprios, siglas) com os olhos (scanning). Um item falso pode substituir uma afirmação moderada do texto ("may reduce accidents") por uma absoluta no item ("will definitely eliminate accidents") — fique atento aos verbos modais!',
             pontosChave: [
-              'Title + topic sentence + conclusão revelam 80% do sentido global do artigo.',
+              'Title + topic sentence + conclusão mostram o sentido geral do artigo.',
               'Palavras-chave em negrito/itálico costumam ser alvo de referência pronominal ("it", "they", "which", "whose").',
             ],
           },
@@ -901,7 +901,7 @@ export const TEORIA_NOVOS_MODULOS_COMPLETOS: ModuloDisciplinaTeoria[] = [
           {
             titulo: '3. Conectivos Lógicos e Mudanças de Sentido Argumentativo',
             conteudo:
-              'Conectivos de contraste viram a direção da frase e são a armadilha predileta do CEBRASPE: HOWEVER, NEVERTHELESS, NONETHELESS, YET (contudo/entretanto); ALTHOUGH, THOUGH, EVEN THOUGH (embora + oração com verbo); DESPITE, IN SPITE OF (apesar de + substantivo/verbo-ing). Conectivos conclusivos: THEREFORE, THUS, HENCE, CONSEQUENTLY (portanto). Aditivos: MOREOVER, FURTHERMORE, IN ADDITION (além disso). Causais: BECAUSE, SINCE, AS, DUE TO, OWING TO (devido a). Condicionais: UNLESS (= if not = a menos que) — atenção máxima ao sentido negativo de UNLESS!',
+              'Conectivos de contraste viram a direção da frase e mudam a resposta do item: HOWEVER, NEVERTHELESS, NONETHELESS, YET (contudo/entretanto); ALTHOUGH, THOUGH, EVEN THOUGH (embora + oração com verbo); DESPITE, IN SPITE OF (apesar de + substantivo/verbo-ing). Conectivos conclusivos: THEREFORE, THUS, HENCE, CONSEQUENTLY (portanto). Aditivos: MOREOVER, FURTHERMORE, IN ADDITION (além disso). Causais: BECAUSE, SINCE, AS, DUE TO, OWING TO (devido a). Condicionais: UNLESS (= if not = a menos que) — atenção máxima ao sentido negativo de UNLESS!',
             pontosChave: [
               'UNLESS = "a menos que / salvo se" (equivalente a IF... NOT).',
               'WHEREAS / WHILE indicam contraste ("ao passo que").',
@@ -910,7 +910,7 @@ export const TEORIA_NOVOS_MODULOS_COMPLETOS: ModuloDisciplinaTeoria[] = [
           {
             titulo: '4. Referência Pronominal e Voz Passiva Técnica',
             conteudo:
-              'Em textos oficiais, o CEBRASPE pergunta diretamente a que termo se refere "which", "that", "it", "them", "their" ou "those". Teste sempre a substituição semântica e a concordância de número (it/its = singular; they/their/them = plural; who/whom = pessoas; which = coisas/ideias anteriores). Na voz passiva (be + particípio), lembre que o sujeito sofre a ação: "The law was amended" = a lei foi alterada.',
+              'Em textos oficiais, a prova pode perguntar a que termo se refere "which", "that", "it", "them", "their" ou "those". Teste sempre a substituição semântica e a concordância de número (it/its = singular; they/their/them = plural; who/whom = pessoas; which = coisas/ideias anteriores). Na voz passiva (be + particípio), lembre que o sujeito sofre a ação: "The law was amended" = a lei foi alterada.',
             pontosChave: [
               'Prefixos negativos: un-, in-, im-, dis-, non-, il-, ir- invertem completamente o sentido da frase.',
               'Sufixo -less significa "sem" (reckless = imprudente; driverless = sem motorista).',
@@ -1100,7 +1100,7 @@ export const TEORIA_NOVOS_MODULOS_COMPLETOS: ModuloDisciplinaTeoria[] = [
           'Marcadores de citação/hedging: reportedly, allegedly, according to, estimates suggest',
         ],
         resumoDoutrinario:
-          'Tanto na PRF quanto na PF, textos estrangeiros frequentemente citam estatísticas da ONU, OMS, Interpol ou relatórios de cibersegurança. O segredo está em diferenciar fato confirmado de estimativa ("allegedly", "estimates suggest") e identificar extrapolações indevidas.',
+          'Tanto na PRF quanto na PF, textos estrangeiros podem citar estatísticas da ONU, OMS, Interpol ou relatórios de cibersegurança. O segredo está em diferenciar fato confirmado de estimativa ("allegedly", "estimates suggest") e identificar extrapolações indevidas.',
         secoesDoutrina: [
           {
             titulo: '1. Inferência Válida vs. Extrapolação Indevida',
@@ -1233,7 +1233,7 @@ export const TEORIA_NOVOS_MODULOS_COMPLETOS: ModuloDisciplinaTeoria[] = [
           'Decreto nº 9.758/2019: "Senhor" como tratamento geral no Executivo Federal (ressalvados agentes/cargos previstos em lei)',
         ],
         resumoDoutrinario:
-          'A 3ª edição do Manual de Redação da Presidência da República (2018) promoveu mudanças históricas cobradas com insistência nas provas: aboliu a separação entre ofício, aviso e memorando (unificando tudo no Padrão Ofício), eliminou o uso de "Ilustríssimo Senhor" e "Digníssimo", manteve apenas dois fechos e consolidou o uso da vírgula após o fecho.',
+          'A 3ª edição do Manual de Redação da Presidência da República (2018) aboliu a separação entre ofício, aviso e memorando (tudo virou Padrão Ofício). Ela manteve o que já valia: apenas dois fechos, seguidos de vírgula, e nada de "Ilustríssimo" nem "Digníssimo".',
         secoesDoutrina: [
           {
             titulo: '1. Os Atributos da Redação Oficial (Sem Confundir com Redação Literária)',
@@ -1247,10 +1247,10 @@ export const TEORIA_NOVOS_MODULOS_COMPLETOS: ModuloDisciplinaTeoria[] = [
           {
             titulo: '2. O Padrão Ofício Único (Fim de Aviso e Memorando)',
             conteudo:
-              'Até a 2ª edição (2002), havia três expedientes distintos: Aviso (entre Ministros), Ofício (para fora do órgão) e Memorando (interno). A 3ª edição (2018) ABOLIU essa distinção: agora existe apenas o PADRÃO OFÍCIO. A estrutura obrigatória inclui: cabeçalho (apenas na primeira página), identificação do expediente (ex.: "Ofício nº 45/2026/DG"), local e data (ex.: "Palmas, 15 de maio de 2026." — SEM ponto final após a cidade e COM ponto final após o ano; mês minúsculo!), endereçamento, assunto (em negrito, conciso), vocativo (seguido de vírgula!), texto (introdução, desenvolvimento e conclusão com parágrafos numerados — exceção: primeiro parágrafo NÃO se numera se for único ou de introdução curta, e fecho não se numera), fecho, identificação do signatário (nome em caixa alta e negrito, sem linha de assinatura acima!).',
+              'Até a 2ª edição (2002), havia três expedientes distintos: Aviso (entre Ministros), Ofício (para fora do órgão) e Memorando (interno). A 3ª edição (2018) ABOLIU essa distinção: agora existe apenas o PADRÃO OFÍCIO. A estrutura obrigatória inclui: cabeçalho (apenas na primeira página), identificação do expediente (ex.: "Ofício nº 45/2026/DG"), local e data (ex.: "Palmas, 15 de maio de 2026." — cidade seguida de vírgula, sem a sigla do estado, e ponto final após o ano; mês minúsculo!), endereçamento, assunto (em negrito, conciso), vocativo (seguido de vírgula!), texto (introdução, desenvolvimento e conclusão; os parágrafos só são numerados quando há três ou mais, a partir do primeiro, e nunca se numeram vocativo e fecho), fecho, identificação do signatário (nome em letras maiúsculas, SEM negrito e sem linha de assinatura acima!).',
             pontosChave: [
               'Data: nome do mês em minúsculo, sem zero à esquerda em dias 1–9 (ex.: 2 de março de 2026.).',
-              'Não se usa mais linha acima do nome do signatário.',
+              'Não se coloca linha acima do nome do signatário.',
             ],
           },
           {
@@ -1277,10 +1277,10 @@ export const TEORIA_NOVOS_MODULOS_COMPLETOS: ModuloDisciplinaTeoria[] = [
           colunas: ['Elemento', 'Regra Antiga (2002)', 'Regra Atual (3ª ed. 2018)'],
           linhas: [
             ['Expedientes', 'Aviso, Ofício e Memorando separados', 'Padrão Ofício ÚNICO'],
-            ['Fechos', 'Variados', 'Apenas "Respeitosamente," e "Atenciosamente,"'],
-            ['Linha acima da assinatura', 'Utilizada', 'Abolida (não colocar traço/linha)'],
-            ['"Ilustríssimo / Digníssimo"', 'Comum em cartas', 'Expressamente abolidos'],
-            ['Número do parágrafo final (fecho)', 'Às vezes numerado', 'Fecho e identificação nunca são numerados'],
+            ['Fechos', 'Já eram só dois', 'Continuam só dois: "Respeitosamente," e "Atenciosamente,"'],
+            ['Linha acima da assinatura', 'Sem regra expressa', 'Não colocar traço/linha'],
+            ['"Ilustríssimo / Digníssimo"', 'Já dispensado / abolido', 'Continuam fora de uso'],
+            ['Numeração dos parágrafos', 'Numerados, salvo texto organizado em itens ou títulos', 'Só com três ou mais parágrafos; vocativo e fecho não se numeram'],
           ],
         },
         exemploAplicado: {
@@ -1422,7 +1422,7 @@ export const TEORIA_NOVOS_MODULOS_COMPLETOS: ModuloDisciplinaTeoria[] = [
           {
             sigla: 'T-F-C (Tópico · Fundamento · Consequência)',
             significado: 'Estrutura de cada parágrafo de desenvolvimento na discursiva policial',
-            aplicacao: 'Garante nota cheia em coesão, coerência e atendimento ao espelho.',
+            aplicacao: 'Ajuda em coesão, coerência e atendimento ao espelho.',
           },
         ],
         dicasProva: [
@@ -1467,7 +1467,7 @@ export const TEORIA_NOVOS_MODULOS_COMPLETOS: ModuloDisciplinaTeoria[] = [
           'Mencionar súmulas vinculantes pertinentes (SV 11 algemas, SV 14 autos, Tema 280 domicílio)',
         ],
         resumoDoutrinario:
-          'Cada vez mais concursos policiais (PCMA, PC-TO, Polícia Penal, PF) substituem a dissertação genérica por um ESTUDO DE CASO prático com perguntas diretas ("a", "b", "c"). Usar o roteiro FIRAC adaptado assegura respostas técnicas, objetivas e alinhadas ao espelho oficial.',
+          'Parte dos concursos policiais substitui a dissertação genérica por um ESTUDO DE CASO prático com perguntas diretas ("a", "b", "c"). Usar o roteiro FIRAC adaptado ajuda a dar respostas técnicas, objetivas e no formato que o espelho pede.',
         secoesDoutrina: [
           {
             titulo: '1. Técnica de Leitura Ativa do Caso Concreto',
@@ -1497,7 +1497,7 @@ export const TEORIA_NOVOS_MODULOS_COMPLETOS: ModuloDisciplinaTeoria[] = [
           {
             titulo: '4. Armadilha Fatal: Ficar em Cima do Muro ou Inventar Artigo',
             conteudo:
-              'Bancas penalizam severamente o candidato que escreve "pode ser lícito ou ilícito dependendo do caso" quando o enunciado já trouxe todos os dados para concluir pela ilicitude. Responda de forma assertiva, técnica e constitucional, mencionando eventual exceção apenas em frase acessória se realmente pertinente.',
+              'Perde ponto o candidato que escreve "pode ser lícito ou ilícito dependendo do caso" quando o enunciado já trouxe todos os dados para concluir pela ilicitude. Responda de forma assertiva, técnica e constitucional, mencionando eventual exceção apenas em frase acessória se realmente pertinente.',
             pontosChave: [
               'Use linguagem jurídica precisa: "prova ilícita" (viola direito material/constitucional) × "prova ilegítima" (viola norma processual).',
             ],
@@ -1530,7 +1530,7 @@ export const TEORIA_NOVOS_MODULOS_COMPLETOS: ModuloDisciplinaTeoria[] = [
           {
             sigla: 'R-B-E (Resposta · Base · Efeito)',
             significado: 'Responda diretamente, fundamente na lei/STF/STJ e indique o efeito processual',
-            aplicacao: 'Template infalível para qualquer subitem de estudo de caso.',
+            aplicacao: 'Roteiro para responder a cada subitem de estudo de caso.',
           },
         ],
         dicasProva: [
@@ -1596,7 +1596,7 @@ export const TEORIA_NOVOS_MODULOS_COMPLETOS: ModuloDisciplinaTeoria[] = [
           'Plano Nacional de Segurança Pública e Defesa Social: duração de 10 anos (art. 22, § 2º)',
         ],
         resumoDoutrinario:
-          'A Lei nº 13.675/2018 é cada vez mais importante em Guardas Municipais, Polícias Penais, PM, PC e PRF porque consagrou a integração operacional de TODO o sistema — incluindo expressamente guardas municipais e agentes de trânsito como integrantes operacionais do SUSP!',
+          'A Lei nº 13.675/2018 interessa a Guardas Municipais, Polícias Penais, PM, PC e PRF porque consagrou a integração operacional de TODO o sistema — incluindo expressamente guardas municipais e agentes de trânsito como integrantes operacionais do SUSP!',
         secoesDoutrina: [
           {
             titulo: '1. Estrutura do SUSP: Estratégicos vs. Operacionais (Art. 9º)',
@@ -1701,10 +1701,10 @@ export const TEORIA_NOVOS_MODULOS_COMPLETOS: ModuloDisciplinaTeoria[] = [
           'Criminologia é ciência EMPÍRICA (observação da realidade) e INTERDISCIPLINAR (Direito Penal é ciência normativa/dogmática)',
           '4 objetos da Criminologia moderna: delito, delinquente, vítima e controle social (formal e informal)',
           'Escola Clássica (livre-arbítrio, Beccaria/Carrara) × Escola Positiva (determinismo, Lombroso/Ferri/Garófalo)',
-          'Cifra negra (crimes não notificados/não resolvidos), cifra dourada (colarinho branco) e cifra cinza (resolvidos no juizado/mediação)',
+          'Cifra negra (crimes não notificados/não resolvidos), cifra dourada (colarinho branco) e cifra cinza (resolvidos na própria delegacia, por acordo)',
         ],
         resumoDoutrinario:
-          'Tema clássico em Polícia Civil (PCMA/PC-TO) e Polícia Penal: a Criminologia estuda o crime como fenômeno empírico real (não apenas como norma penal). Cuidado para não trocar a Escola Clássica pela Positiva nem confundir as teorias de consenso (Ecologia, Anomia, Associação Diferencial, Subcultura) com as de conflito (Labeling Approach e Criminologia Crítica).',
+          'A Criminologia estuda o crime como fenômeno empírico real (não apenas como norma penal). Cuidado para não trocar a Escola Clássica pela Positiva nem confundir as teorias de consenso (Ecologia, Anomia, Associação Diferencial, Subcultura) com as de conflito (Labeling Approach e Criminologia Crítica).',
         secoesDoutrina: [
           {
             titulo: '1. Conceito, Método e os 4 Objetos da Criminologia',
@@ -1719,7 +1719,7 @@ export const TEORIA_NOVOS_MODULOS_COMPLETOS: ModuloDisciplinaTeoria[] = [
             conteudo:
               'A Escola Clássica (século XVIII — Beccaria, Bentham, Carrara) baseava-se no LIVRE-ARBÍTRIO racional: o criminoso escolhe delinquir, o crime é um ente jurídico e a pena tem caráter retributivo e preventivo proporcional (método dedutivo). A Escola Positiva (século XIX — Cesare Lombroso, Enrico Ferri e Raffaele Garófalo) rompeu com o livre-arbítrio adotando o DETERMINISMO (biológico em Lombroso — "criminoso nato"; sociológico/plurifatorial em Ferri; psicológico/moral em Garófalo): o crime é um fenômeno natural e social, estudado por método empírico-indutivo, e a sanção volta-se à periculosidade/defesa social.',
             pontosChave: [
-              'Lombroso: "O Homem Delinquente" (antropologia criminal) | Ferri: sociologia criminal | Garófalo: cunhou o termo "Criminologia".',
+              'Lombroso: "O Homem Delinquente" (antropologia criminal) | Ferri: sociologia criminal | Garófalo: difundiu o termo "Criminologia" com o livro de 1885.',
             ],
           },
           {
@@ -1767,14 +1767,14 @@ export const TEORIA_NOVOS_MODULOS_COMPLETOS: ModuloDisciplinaTeoria[] = [
         ],
         mnemonicos: [
           {
-            sigla: '4-D (Delito, Delinquente, Vítima, Controle)',
+            sigla: 'D-D-V-C (Delito, Delinquente, Vítima, Controle)',
             significado: 'Os quatro objetos da Criminologia contemporânea',
             aplicacao: 'Lembra que vítima e controle social integram o objeto criminológico.',
           },
           {
-            sigla: 'C-N-D-A (Negra / Dourada / Amarela)',
+            sigla: 'N-D-A (Negra / Dourada / Amarela)',
             significado: 'Negra = comum subnotificada; Dourada = colarinho branco; Amarela = violência institucional',
-            aplicacao: 'Resolve qualquer questão sobre cifras ocultas.',
+            aplicacao: 'Separa as cifras pelo tipo de crime que fica fora da estatística.',
           },
         ],
         dicasProva: [
@@ -1823,7 +1823,7 @@ export const TEORIA_NOVOS_MODULOS_COMPLETOS: ModuloDisciplinaTeoria[] = [
           'Cuidado médico imediato + comunicação à família após uso de força que cause lesão ou morte',
         ],
         resumoDoutrinario:
-          'O uso seletivo/diferenciado da força é tema transversal nas carreiras policiais (PMMA, GMI, PCMA, PC-TO, Polícia Penal, PF e PRF). As bancas cobram a literalidade da Lei nº 13.060/2014 — sobretudo as duas proibições expressas de uso de arma de fogo — e o dever de socorro imediato após o emprego da força.',
+          'O uso seletivo/diferenciado da força é tema transversal nas carreiras policiais (PMMA, GMI, PCMA, PC-TO, Polícia Penal, PF e PRF). Leia o texto literal da Lei nº 13.060/2014 — sobretudo as duas proibições expressas de uso de arma de fogo — e o dever de socorro imediato após o emprego da força.',
         secoesDoutrina: [
           {
             titulo: '1. Os Princípios do Uso Diferenciado da Força',

@@ -20,7 +20,7 @@ export const TEORIA_APROFUNDAMENTO_ESTAT: Record<string, ConteudoAprofundadoTopi
         conteudo:
           'Probabilidade Condicional: `P(A|B) = P(A n B) / P(B)` (o espaço amostral reduz-se ao evento B conhecido!). Teorema da Multiplicação: `P(A n B) = P(B) * P(A|B) = P(A) * P(B|A)`. Teorema de Bayes (permite calcular a probabilidade da CAUSA dado o EFEITO observado): `P(H_i | E) = [P(H_i) * P(E | H_i)] / P(E)`, onde no denominador aplica-se a Probabilidade Total: `P(E) = sum_j P(H_j) * P(E | H_j)`! Muito usado em testes diagnósticos policiais (ex: chance real de culpado/positivo dado teste positivo de DNA ou bafômetro considerando falsos positivos)!',
         pontosChave: [
-          'Dica infalível para resolver Bayes rápido em prova sem decorar fórmula gigante: monte uma árvore de 1.000 ou 10.000 casos concretos (frequência natural)! Ex: 1% culpados (10 de 1000); 99% inocentes (990 de 1000) → muito mais rápido e sem erro aritmético!',
+          'Dica para resolver Bayes rápido em prova sem decorar fórmula gigante: monte uma árvore de 1.000 ou 10.000 casos concretos (frequência natural)! Ex: 1% culpados (10 de 1000); 99% inocentes (990 de 1000) → muito mais rápido e sem erro aritmético!',
           'Se `P(A|B) = P(A)`, então A e B são independentes!',
         ],
       },
@@ -85,9 +85,9 @@ export const TEORIA_APROFUNDAMENTO_ESTAT: Record<string, ConteudoAprofundadoTopi
       {
         titulo: '1. Distribuições Discretas: Bernoulli, Binomial e Poisson (Média = Variância!)',
         conteudo:
-          'Três distribuições discretas essenciais na PF: (1) BERNOULLI(p): 1 único ensaio (sucesso/fracasso), `E(X) = p` e `Var(X) = p(1 - p)`; (2) BINOMIAL(n, p): `n` ensaios INDEPENDENTES de Bernoulli com mesma probabilidade `p`: `P(X = k) = C(n, k) * p^k * (1-p)^(n-k)`, `E(X) = n*p` e `Var(X) = n*p*(1-p)` (ATENÇÃO: na Binomial, a média `np` é SEMPRE MAIOR que a variância `np(1-p)` para `0 < p < 1`!); (3) POISSON(lambda): conta número de ocorrências raras num intervalo contínuo de tempo/espaço/área (`P(X=k) = e^(-lambda) * lambda^k / k!`) → PROPRIEDADE ÚNICA COBRADÍSSIMA: na Poisson, a MÉDIA É IGUAL À VARIÂNCIA: `E(X) = Var(X) = lambda`!',
+          'Três distribuições discretas essenciais na PF: (1) BERNOULLI(p): 1 único ensaio (sucesso/fracasso), `E(X) = p` e `Var(X) = p(1 - p)`; (2) BINOMIAL(n, p): `n` ensaios INDEPENDENTES de Bernoulli com mesma probabilidade `p`: `P(X = k) = C(n, k) * p^k * (1-p)^(n-k)`, `E(X) = n*p` e `Var(X) = n*p*(1-p)` (ATENÇÃO: na Binomial, a média `np` é SEMPRE MAIOR que a variância `np(1-p)` para `0 < p < 1`!); (3) POISSON(lambda): conta número de ocorrências raras num intervalo contínuo de tempo/espaço/área (`P(X=k) = e^(-lambda) * lambda^k / k!`) → PROPRIEDADE MARCANTE: na Poisson, a MÉDIA É IGUAL À VARIÂNCIA: `E(X) = Var(X) = lambda`!',
         pontosChave: [
-          'Comparativo fatal do CEBRASPE: `Var(X) < E(X)` → Binomial! `Var(X) = E(X)` → Poisson! `Var(X) > E(X)` → Geométrica / Binomial Negativa!',
+          'Comparativo: `Var(X) < E(X)` → Binomial! `Var(X) = E(X)` → Poisson! `Var(X) > E(X)` → Binomial Negativa (e Geométrica, quando se contam só os fracassos)!',
           'Propriedade reprodutiva: soma de Binomiais independentes de MESMO `p` é Binomial `(n1+n2, p)`; soma de Poissons independentes é Poisson `(lambda1 + lambda2)`!',
         ],
       },
@@ -193,7 +193,7 @@ export const TEORIA_APROFUNDAMENTO_ESTAT: Record<string, ConteudoAprofundadoTopi
       conclusaoBanca: '65 ultrapassa a cerca superior (60), sendo outlier; cauda direita mais longa = assimetria positiva.',
     },
     jurisprudenciaVinculada: [
-      'Bussab & Morettin (Estatística Básica): Referência bibliográfica clássica de Estatística Descritiva e Boxplot nas provas do CEBRASPE.',
+      'Bussab & Morettin (Estatística Básica): livro de referência em Estatística Descritiva e Boxplot.',
     ],
     mnemonicos: [
       {

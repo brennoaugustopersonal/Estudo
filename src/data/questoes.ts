@@ -1064,7 +1064,7 @@ const QUESTOES_BASE_DATA: Questao[] = [
     padraoCobranca: 'Cebraspe: identificação do crime funcional pela elementar do verbo nuclear da conduta.',
     padraoErroExplorado: 'Confundir concussão com corrupção passiva quando há pedido pecuniário ilícito.',
     armadilhaIdentificada: 'O candidato lê "dinheiro indevido" e marca corrupção passiva automaticamente, sem atentar para o verbo EXIGIR.',
-    estrategiaResolucao: 'Macete infalível: EXIGIU? É Concussão. PEDIU/SOLICITOU? É Corrupção Passiva. AMIGO/SENTIMENTO PESSOAL? É Prevaricação.',
+    estrategiaResolucao: 'Macete: EXIGIU? É Concussão. PEDIU/SOLICITOU? É Corrupção Passiva. AMIGO/SENTIMENTO PESSOAL? É Prevaricação.',
     nivelDificuldade: 'Fácil',
     statusLegislacao: 'VIGENTE',
     fonteOficialUrl: 'https://www.cebraspe.org.br',
@@ -2034,7 +2034,7 @@ const QUESTOES_BASE_DATA: Questao[] = [
     ],
     gabaritoOficial: 'A',
     explicacao:
-      'A opção correta é a letra A (Conquanto).\n\nClassificação das conjunções (clássico da FGV e CEBRASPE):\n- Conquanto = CONCESSIVA (equivalente exato de "embora", "ainda que", "posto que", "malgrado", "não obstante"). Mantém o verbo no subjuntivo ("tenha sido concluído").\n- Porquanto = CAUSAL ou EXPLICATIVA (equivale a "porque", "visto que").\n- Contudo = ADVERSATIVA (equivale a "mas", "porém"; não cabe no início do período subordinado com subjuntivo).\n- Portanto = CONCLUSIVA (equivale a "logo", "assim").\n- Consoante = CONFORMATIVA (equivale a "conforme", "segundo").',
+      'A opção correta é a letra A (Conquanto).\n\nClassificação das conjunções:\n- Conquanto = CONCESSIVA (equivalente exato de "embora", "ainda que", "posto que", "malgrado", "não obstante"). Mantém o verbo no subjuntivo ("tenha sido concluído").\n- Porquanto = CAUSAL ou EXPLICATIVA (equivale a "porque", "visto que").\n- Contudo = ADVERSATIVA (equivale a "mas", "porém"; não cabe no início do período subordinado com subjuntivo).\n- Portanto = CONCLUSIVA (equivale a "logo", "assim").\n- Consoante = CONFORMATIVA (equivale a "conforme", "segundo").',
     justificativaAlternativas: {
       A: 'CORRETA. "Conquanto" é conjunção subordinativa concessiva, sinônima exata de "embora".',
       B: 'INCORRETA. "Porquanto" indica causa/explicação (= porque).',

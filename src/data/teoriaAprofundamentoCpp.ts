@@ -387,7 +387,7 @@ export const TEORIA_APROFUNDAMENTO_CPP: Record<string, ConteudoAprofundadoTopico
       {
         sigla: 'SÚMULA 523 STF: FALTA = ABSOLUTA · DEFICIÊNCIA = PREJUÍZO',
         significado: 'Regime de nulidades na atuação defensiva',
-        aplicacao: 'Cai repetidamente em provas do Cebraspe e FGV.',
+        aplicacao: 'Use para não trocar um conceito pelo outro.',
       },
     ],
     dicasProva: [

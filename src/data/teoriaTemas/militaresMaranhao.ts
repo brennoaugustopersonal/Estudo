@@ -146,7 +146,7 @@ export const AULA_MA_GEO_FISICA = aula({
   disciplina: 'geohistoria-imperatriz',
   base: ['Programa de Geografia do Maranhão dos editais PMMA e CBMMA 2026', 'Lei nº 9.985/2000 (SNUC)', 'IBGE: território e divisão regional'],
   resumo:
-    'O Maranhão é área de transição entre Amazônia, Cerrado e Nordeste semiárido. Quase toda questão explora isso: mais chuva a noroeste, mais seca a leste, planície ao norte e chapadas ao sul.',
+    'O Maranhão é área de transição entre Amazônia, Cerrado e Nordeste semiárido. Guarde o padrão: mais chuva a noroeste, mais seca a leste, planície ao norte e chapadas ao sul.',
   secoes: [
     [
       'Localização e limites',

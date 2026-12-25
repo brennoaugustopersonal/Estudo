@@ -26,12 +26,12 @@ export const TEORIA_APROFUNDAMENTO_ADM: Record<string, ConteudoAprofundadoTopico
       },
     ],
     exemploAplicado: {
-      titulo: 'Casos Clássicos — Foro da SEM Federal e Criação de Autarquia',
+      titulo: 'Dois Casos — Criação de Autarquia e Foro da SEM Federal',
       cenario:
-        'A União cria, por decreto presidencial autônomo, uma autarquia federal de pesquisa e é demandada judicialmente junto a uma Sociedade de Economia Mista federal por acidente de trabalho.',
+        'No primeiro caso, a União cria uma autarquia federal de pesquisa por decreto presidencial autônomo. No segundo, um motorista processa apenas uma Sociedade de Economia Mista federal por causa de um acidente de trânsito.',
       analisePassoAPasso: [
         '1º — Autarquia só nasce por LEI ESPECÍFICA (Art. 37, XIX CF), jamais por decreto presidencial.',
-        '2º — Sociedade de Economia Mista federal não figura no Art. 109, I da CF/88: suas causas correm na Justiça Estadual, salvo intervenção da União como assistente.',
+        '2º — Sociedade de Economia Mista federal não figura no Art. 109, I da CF/88: suas causas correm na Justiça Estadual, salvo se a União intervier no processo com interesse próprio.',
       ],
       conclusaoBanca: 'Criação da autarquia por decreto é inconstitucional; foro comum da SEM federal é a Justiça Estadual.',
     },
@@ -99,7 +99,7 @@ export const TEORIA_APROFUNDAMENTO_ADM: Record<string, ConteudoAprofundadoTopico
       {
         titulo: '2. Omissão Estatal, Excludentes e Casos Policiais (STF)',
         conteudo:
-          'Na responsabilidade por OMISSÃO genérica (falha geral de policiamento/manutenção), predomina no STF a teoria SUBJETIVA da culpa do serviço ("faute du service"), exigindo prova de que o serviço não funcionou, funcionou mal ou tardiamente, quando era exigível agir. Já na omissão ESPECÍFICA — quando o Estado tem o dever especial de custódia sobre pessoas ou coisas (preso que morre ou se suicida na cela, custodiado assassinado em delegacia, paiol militar que explode) — a responsabilidade do Estado é OBJETIVA pela teoria do risco administrativo!',
+          'Na responsabilidade por OMISSÃO genérica (falha geral de policiamento/manutenção), a doutrina majoritária e o STJ adotam a teoria SUBJETIVA da culpa do serviço ("faute du service"), exigindo prova de que o serviço não funcionou, funcionou mal ou tardiamente, quando era exigível agir. O STF aplica o art. 37, § 6º, também à omissão, mas só quando havia dever específico de agir e ele foi descumprido (RE 841.526). Na omissão ESPECÍFICA — quando o Estado tem o dever especial de custódia sobre pessoas ou coisas (preso que morre ou se suicida na cela, custodiado assassinado em delegacia, paiol militar que explode) — a responsabilidade do Estado é OBJETIVA pela teoria do risco administrativo!',
         pontosChave: [
           'Excludentes do nexo causal (afastam a responsabilidade estatal): Caso fortuito ou força maior, culpa EXCLUSIVA da vítima e fato exclusivo de terceiro.',
           'Culpa CONCORRENTE da vítima: NÃO exclui a responsabilidade do Estado; apenas atenua (reduz proporcionalmente) o valor da indenização.',
@@ -108,7 +108,7 @@ export const TEORIA_APROFUNDAMENTO_ADM: Record<string, ConteudoAprofundadoTopico
       },
     ],
     exemploAplicado: {
-      titulo: 'Casos Policiais de Responsabilidade Civil — Preso Custodiado e Bala Perdida',
+      titulo: 'Casos Policiais de Responsabilidade Civil — Preso Custodiado e Perseguição',
       cenario:
         'Detento é morto dentro de cela superlotada de cadeia pública sem falha individual identificada de um carcereiro; em outra ocorrência, motorista em fuga atropela pedestre enquanto é perseguido à distância pela PRF sem disparo policial.',
       analisePassoAPasso: [

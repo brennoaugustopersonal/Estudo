@@ -79,7 +79,7 @@ export const CURADORIA_TRANSITO: Record<string, CuradoriaTopicoTeoria> = {
       linhas: [
         ['Cruzamento sem sinalização', 'Preferência de quem vem pela direita; em rodovia, de quem já está nela; em rotatória, de quem circula por ela', 'Art. 29, III'],
         ['Ultrapassagem', 'Pela esquerda; proibida em curvas e aclives sem visibilidade, faixas de pedestres, pontes e cruzamentos', 'Arts. 29, IX, e 32'],
-        ['Veículos de emergência', 'Prioridade de trânsito com alarme sonoro e luz vermelha intermitente ligados', 'Art. 29, VII'],
+        ['Veículos de emergência', 'Prioridade de trânsito com alarme sonoro e iluminação intermitente ligados', 'Art. 29, VII'],
         ['Velocidade urbana sem sinalização', 'Trânsito rápido: 80 km/h · arterial: 60 · coletora: 40 · local: 30', 'Art. 61, § 1º, I'],
         ['Velocidade em rodovias sem sinalização', 'Pista dupla: 110 km/h (automóveis, camionetas e motos) e 90 (demais) · Pista simples: 100 e 90', 'Art. 61, § 1º, II'],
         ['Farol baixo de dia', 'Obrigatório em rodovias de pista simples fora do perímetro urbano, para veículos sem luz de rodagem diurna', 'Art. 40, § 2º (Lei 14.071/2020)'],

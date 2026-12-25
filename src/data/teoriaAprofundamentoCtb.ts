@@ -9,7 +9,7 @@ export const TEORIA_APROFUNDAMENTO_CTB: Record<string, ConteudoAprofundadoTopico
       {
         titulo: '1. Competência dos Órgãos Executivos de Trânsito dos Municípios (Art. 24 CTB)',
         conteudo:
-          'O Art. 24 do CTB é a coluna vertebral das provas para agente municipal de trânsito. Compete aos órgãos executivos de trânsito dos Municípios, no âmbito de sua circunscrição: (1) Planejar, projetar, regulamentar e operar o trânsito de veículos, pedestres e animais e promover a circulação, a segurança e as áreas de proteção de ciclistas; (2) Implantar, manter e operar o sistema de sinalização, dispositivos e equipamentos de controle viário; (3) Executar a FISCALIZAÇÃO DE TRÂNSITO em vias terrestres, edificações de uso público e EDIFICAÇÕES PRIVADAS DE USO COLETIVO (ex: estacionamentos de shoppings e supermercados — apenas quanto a vagas reservadas, Art. 24, VI e § 3º!); (4) Autuar e aplicar advertência por escrito, multa e medidas administrativas pelas infrações do CTB, exceto as reservadas ao Estado no Art. 22, § 2º!',
+          'O Art. 24 do CTB reúne as competências do Município no trânsito. Compete aos órgãos executivos de trânsito dos Municípios, no âmbito de sua circunscrição: (1) Planejar, projetar, regulamentar e operar o trânsito de veículos, pedestres e animais e promover a circulação, a segurança e as áreas de proteção de ciclistas; (2) Implantar, manter e operar o sistema de sinalização, dispositivos e equipamentos de controle viário; (3) Executar a FISCALIZAÇÃO DE TRÂNSITO em vias terrestres, edificações de uso público e EDIFICAÇÕES PRIVADAS DE USO COLETIVO (ex: estacionamentos de shoppings e supermercados — apenas quanto a vagas reservadas, Art. 24, VI e § 3º!); (4) Autuar e aplicar advertência por escrito, multa e medidas administrativas pelas infrações do CTB, exceto as reservadas ao Estado no Art. 22, § 2º!',
         pontosChave: [
           'CUIDADO COM A DIVISÃO MUNICÍPIO vs DETRAN: só o MUNICÍPIO autua obra ou evento sem permissão (art. 95), estacionamento e parada (arts. 181 a 183), velocidade (arts. 218 e 219), excesso de peso (art. 231, V e X) e os arts. 245, 246 e 279-A. Só o ESTADO autua os arts. 165-D, 233, 240 a 243 e 330, § 5º. O resto é concorrente, como dirigir sem CNH (art. 162), sem licenciamento (art. 230, V) ou sob efeito de álcool (art. 165).',
           'O QUE MUDOU (Lei 14.599/2023): antes, o Art. 24 falava em infrações de circulação, estacionamento, parada, peso, dimensões e lotação. Hoje o inciso VI abrange "as infrações previstas neste Código", com a exceção do Art. 22, § 2º. Os incisos VII e VIII foram revogados. O Município não depende de convênio com o DETRAN para autuar as infrações concorrentes.',
@@ -205,7 +205,7 @@ export const TEORIA_APROFUNDAMENTO_CTB: Record<string, ConteudoAprofundadoTopico
       {
         sigla: 'AGENTE > SEMÁFORO > PLACAS > NORMAS (Art. 89)',
         significado: 'Pirâmide de prevalência da sinalização viária',
-        aplicacao: 'Use o macete "A-S-P-N" para nunca errar a precedência.',
+        aplicacao: 'Use o macete "A-S-P-N" para lembrar a precedência.',
       },
       {
         sigla: 'SILVOS: 1 BREVE = Siga · 2 BREVES = Pare · 1 LONGO = Diminua',
@@ -563,7 +563,7 @@ export const TEORIA_APROFUNDAMENTO_CTB: Record<string, ConteudoAprofundadoTopico
         conteudo:
           'Os crimes do CTB respondem subsidiariamente ao CP e CPP (Art. 291), com foco absoluto nas últimas reformas legislativas: (1) HOMICÍDIO CULPOSO NA DIREÇÃO (Art. 302 — detenção de 2 a 4 anos + suspensão/proibição): se cometido sob influência de ÁLCOOL ou outra substância psicoativa = QUALIFICADORA com RECLUSÃO DE 5 A 8 ANOS (Art. 302, § 3º — NÃO cabe substituição por pena restritiva de direitos nos termos do Art. 312-B!); (2) LESÃO CORPORAL CULPOSA NA DIREÇÃO (Art. 303): detenção 6 meses a 2 anos; se houver lesão GRAVE ou GRAVÍSSIMA sob influência de álcool/droga (§ 2º) = RECLUSÃO DE 2 A 5 ANOS (também VEDADA substituição por restritiva de direitos pelo Art. 312-B!!).',
         pontosChave: [
-          'Art. 312-B do CTB (Lei 14.071/2020 — CAI DEMAAAAIS!): Aos crimes previstos no § 3º do art. 302 (homicídio culposo embriagado) e no § 2º do art. 303 (lesão grave/gravíssima embriagado) NÃO SE APLICA o disposto no inciso I do caput do art. 44 do Código Penal — ou seja, É PROIBIDA A SUBSTITUIÇÃO DA PENA PRIVATIVA DE LIBERDADE POR RESTRITIVA DE DIREITOS!',
+          'Art. 312-B do CTB (Lei 14.071/2020): Aos crimes previstos no § 3º do art. 302 (homicídio culposo embriagado) e no § 2º do art. 303 (lesão grave/gravíssima embriagado) NÃO SE APLICA o disposto no inciso I do caput do art. 44 do Código Penal — ou seja, É PROIBIDA A SUBSTITUIÇÃO DA PENA PRIVATIVA DE LIBERDADE POR RESTRITIVA DE DIREITOS!',
           'Proibição da Fiança pelo Delegado (Art. 322 CPP c/c Art. 302 § 3º): Como a pena máxima do homicídio culposo embriagado é de 8 anos (> 4 anos) e da lesão gravíssima embriagada é de 5 anos (> 4 anos), NÃO CABE FIANÇA NA DELEGACIA!',
           'Não se impõe prisão em flagrante nem fiança (Art. 301 CTB): Ao condutor de veículo, nos casos de acidentes de trânsito de que resulte vítima, se prestar PRONTO E INTEGRAL SOCORRO àquela! (Atenção: não evita o processo crime depois — apenas impede prisão em flagrante imediata e fiança!).',
         ],

@@ -108,7 +108,7 @@ const TEORIA_BASE_DATA: ModuloDisciplinaTeoria[] = [
           {
             sigla: '16-07-1852 (SANTA TERESA)',
             significado: 'Dia da Fundação de Imperatriz por Frei Manoel Procópio',
-            aplicacao: 'A FSADU cobra com frequência a data exata e o nome do capelão fundador.',
+            aplicacao: 'Guarde a data exata e o nome do capelão fundador.',
           },
         ],
         armadilhaBanca:
@@ -128,7 +128,7 @@ const TEORIA_BASE_DATA: ModuloDisciplinaTeoria[] = [
         resumoDoutrinario:
           'Imperatriz é o segundo município mais populoso e o segundo maior polo econômico do Maranhão. É banhada pelo Rio Tocantins, que delimita a divisa natural com o estado do Tocantins. A economia do município viveu ciclos marcantes: o ciclo inicial da borracha e castanha, o ciclo da madeira nas décadas de 1960 e 1970 impulsionado pela rodovia Belém-Brasília (BR-010), o ciclo agropecuário e, modernamente, consolida-se como polo de serviços, comércio atacadista, polo universitário e indústria de celulose (Suzano).',
         armadilhaBanca:
-          'Atenção: A FSADU frequentemente troca o rio principal da cidade, afirmando ser o Rio Itapecuru ou Rio Parnaíba. Imperatriz é banhada pelo RIO TOCANTINS!',
+          'Atenção: a banca pode trocar o rio principal da cidade, afirmando ser o Rio Itapecuru ou Rio Parnaíba. Imperatriz é banhada pelo RIO TOCANTINS!',
         questoesRelacionadasIds: ['fsadu-gmi-geografia-01'],
       },
       {
@@ -257,7 +257,7 @@ const TEORIA_BASE_DATA: ModuloDisciplinaTeoria[] = [
           },
         ],
         armadilhaBanca:
-          'O Cebraspe afirma que a Polícia Penal não é órgão constitucional de segurança pública. ERRADO: a Emenda Constitucional 104/2019 incluiu expressamente as polícias penais federal, estaduais e distrital no rol do art. 144, inciso VI.',
+          'A banca pode afirmar que a Polícia Penal não é órgão constitucional de segurança pública. ERRADO: a Emenda Constitucional 104/2019 incluiu expressamente as polícias penais federal, estaduais e distrital no rol do art. 144, inciso VI.',
         questoesRelacionadasIds: ['cebraspe-pcma-const-01'],
       },
       {
@@ -292,7 +292,7 @@ const TEORIA_BASE_DATA: ModuloDisciplinaTeoria[] = [
         titulo: 'Teoria Analítica do Crime: Fato Típico, Ilicitude e Culpabilidade',
         subtitulo: 'Conduta, Resultado, Nexo Causal, Tipicidade e Excludentes',
         artigosOuFundamentos: [
-          'Conceito Tripartite: Crime = Fato Típico + Ilicitude + Culpabilidade (adotado pelo CP brasileiro)',
+          'Conceito Tripartite: Crime = Fato Típico + Ilicitude + Culpabilidade (corrente majoritária no Brasil)',
           'Excludentes de Ilicitude (Art. 23 CP): Estado de necessidade, Legítima defesa, Estrito cumprimento de dever legal e Exercício regular de direito',
           'Elementos da Culpabilidade: Imputabilidade, Potencial consciência da ilicitude e Exigibilidade de conduta diversa',
         ],
@@ -323,7 +323,7 @@ const TEORIA_BASE_DATA: ModuloDisciplinaTeoria[] = [
           'Art. 319: Prevaricação (RETARDAR ou DEIXAR de praticar ato para satisfazer interesse pessoal)',
         ],
         resumoDoutrinario:
-          'A distinção clássica dos crimes funcionais é cobrança obrigatória: se o agente EXIGE, comete Concussão (verbo impositivo com coação); se o agente SOLICITA ou RECEBE, comete Corrupção Passiva; se o policial deixa de autuar um amigo por mero afeto pessoal ou interesse próprio, comete Prevaricação.',
+          'Separe os crimes funcionais pelo verbo: se o agente EXIGE, comete Concussão (verbo impositivo com coação); se o agente SOLICITA ou RECEBE, comete Corrupção Passiva; se o policial deixa de autuar um amigo por mero afeto pessoal ou interesse próprio, comete Prevaricação.',
         mnemonicos: [
           {
             sigla: 'EXIGE = CONCUSSÃO / PEDE = CORRUPÇÃO PASSIVA / DEIXA DE FAZER P/ SI = PREVARICAÇÃO',
@@ -332,7 +332,7 @@ const TEORIA_BASE_DATA: ModuloDisciplinaTeoria[] = [
           },
         ],
         armadilhaBanca:
-          'Dizer que o policial que EXIGE dinheiro comete corrupção passiva. EXIGIR É CONCUSSÃO (art. 316), punida mais severamente com reclusão de 2 a 12 anos.',
+          'Dizer que o policial que EXIGE dinheiro comete corrupção passiva. EXIGIR É CONCUSSÃO (art. 316), com pena de reclusão de 2 a 12 anos.',
         questoesRelacionadasIds: ['cebraspe-pcma-penal-02'],
       },
     ],
@@ -537,7 +537,7 @@ const TEORIA_BASE_DATA: ModuloDisciplinaTeoria[] = [
           {
             sigla: 'D-V-P-E-F (Princípios das Guardas)',
             significado: 'Direitos Humanos, Vida, Patrulhamento Preventivo, Evolução Social e Força Progressiva',
-            aplicacao: 'A FSADU cobra categoricamente a identificação dos 5 princípios do Art. 3º em questões de exceção.',
+            aplicacao: 'Use para achar a alternativa que não traz um dos 5 princípios do art. 3º.',
           },
         ],
         armadilhaBanca:
@@ -568,7 +568,7 @@ const TEORIA_BASE_DATA: ModuloDisciplinaTeoria[] = [
         resumoDoutrinario:
           'O art. 28 da Lei 11.343/06 despenalizou o consumo pessoal, eliminando qualquer sanção de prisão (nem detenção, nem reclusão). Não cabe prisão em flagrante nem fiança; a autoridade policial lavra TCO e encaminha ao Juizado Especial Criminal. Por outro lado, o crime de tráfico (art. 33) é formal e equiparado a hediondo, bastando guardar ou transportar para caracterizar o tipo. O tráfico privilegiado (§ 4º) afasta a hediondez (STF e Lei 13.964/19).',
         armadilhaBanca:
-          'O Cebraspe afirma que a reincidência do usuário do art. 28 autoriza conversão em pena de prisão. FALSO! A reincidência apenas eleva o prazo de prestação de serviços de 5 para 10 meses.',
+          'A banca pode afirmar que a reincidência do usuário do art. 28 autoriza conversão em pena de prisão. FALSO! A reincidência apenas eleva o prazo de prestação de serviços de 5 para 10 meses.',
         questoesRelacionadasIds: ['cebraspe-pcma-drogas-01'],
       },
       {
@@ -616,10 +616,10 @@ const TEORIA_BASE_DATA: ModuloDisciplinaTeoria[] = [
           'Spyware (Keylogger e Screenlogger): Software espião que monitora e captura digitação e cliques secretamente',
         ],
         resumoDoutrinario:
-          'A prova policial cobra informática com foco prático: ambiente de trabalho e repressão a fraudes. O candidato precisa distinguir precisamente o comportamento de cada vetor de ataque: enquanto o ransomware bloqueia o equipamento ou criptografa os dados para extorsão, o spyware permanece oculto apenas coletando informações confidenciais sem danificar os arquivos.',
+          'Para a prova, distinga precisamente o comportamento de cada vetor de ataque: enquanto o ransomware bloqueia o equipamento ou criptografa os dados para extorsão, o spyware permanece oculto apenas coletando informações confidenciais sem danificar os arquivos.',
         tabelaComparativa: {
           titulo: 'Taxonomia dos Principais Códigos Maliciosos em Provas',
-          colunas: ['Tipo de Malware', 'Comportamento Característico', 'Objetivo Principal'],
+          colunas: ['Ameaça', 'Comportamento Característico', 'Objetivo Principal'],
           linhas: [
             ['Ransomware', 'Criptografa/bloqueia arquivos do sistema', 'Extorsão financeira exigindo resgate (bitcoins)'],
             ['Phishing', 'Mensagens fraudulentas simulando órgãos oficiais', 'Roubo de credenciais e senhas por indução ao erro'],

@@ -516,7 +516,7 @@ export const ESQUEMAS_MNEMONICOS_POR_MODULO: Record<string, CentralEsquemasModul
       {
         id: 'esq-precaucoes-vacinas',
         titulo: 'Precauções Respiratórias & Rede de Frio PNI',
-        subtitulo: 'Diferença vital para nunca errar questão de sala de vacina e isolamento',
+        subtitulo: 'Diferença que decide a questão de sala de vacina e isolamento',
         tipo: 'matriz-rapida',
         etapas: [
           { badge: 'CONTATO', titulo: 'Luvas + Avental', detalhe: 'MRSA, KPC, escabiose, C. difficile (lavar com água e sabão!).' },

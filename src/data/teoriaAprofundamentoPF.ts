@@ -117,7 +117,7 @@ export const TEORIA_APROFUNDAMENTO_PF: Record<string, ConteudoAprofundadoTopico>
         'Consulta sintática e semanticamente válida: WHERE filtra tuplas antes do agrupamento e HAVING filtra grupos agregados.',
     },
     jurisprudenciaVinculada: [
-      'CEBRASPE PF: Confunde propositalmente Atomicidade com Isolamento ou afirma que Data Warehouse deve seguir estritamente a 3FN (Falso: DW adota esquema estrela/floco desnormalizado!).',
+      'A banca pode confundir Atomicidade com Isolamento ou afirmar que Data Warehouse deve seguir estritamente a 3FN (Falso: DW adota esquema estrela/floco desnormalizado!).',
     ],
     miniQuizFixacao: [
       {
@@ -153,7 +153,7 @@ export const TEORIA_APROFUNDAMENTO_PF: Record<string, ConteudoAprofundadoTopico>
       {
         titulo: '2. Endereçamento IPv4, Máscaras CIDR (/24, /26, /28) e IPv6',
         conteudo:
-          'Um endereço IPv4 possui 32 bits divididos em 4 octetos (ex.: 192.168.10.0/26). A notação CIDR "/N" indica quantos bits à esquerda representam a REDE; logo, restam (32 − N) bits para HOSTS! Fórmula infalível para quantidade de endereços IP utilizáveis (hosts válidos) numa sub-rede IPv4: 2^(32 − N) − 2 (subtraindo o 1º endereço, que identifica a REDE, e o último endereço, que é o BROADCAST!). Ex.: em uma rede /26, restam 32 − 26 = 6 bits → 2^6 = 64 endereços totais → 64 − 2 = 62 hosts utilizáveis! A máscara correspondente é obtida ligando 26 bits "1": 255.255.255.192! Já o IPv6 utiliza 128 bits (8 grupos hexadecimais separados por dois-pontos), eliminando a necessidade nativa de NAT e substituindo Broadcast por Multicast/Anycast.',
+          'Um endereço IPv4 possui 32 bits divididos em 4 octetos (ex.: 192.168.10.0/26). A notação CIDR "/N" indica quantos bits à esquerda representam a REDE; logo, restam (32 − N) bits para HOSTS! Fórmula para a quantidade de endereços IP utilizáveis (hosts válidos) numa sub-rede IPv4: 2^(32 − N) − 2 (subtraindo o 1º endereço, que identifica a REDE, e o último endereço, que é o BROADCAST!). Ex.: em uma rede /26, restam 32 − 26 = 6 bits → 2^6 = 64 endereços totais → 64 − 2 = 62 hosts utilizáveis! A máscara correspondente é obtida ligando 26 bits "1": 255.255.255.192! Já o IPv6 utiliza 128 bits (8 grupos hexadecimais separados por dois-pontos), eliminando a necessidade nativa de NAT e substituindo Broadcast por Multicast/Anycast.',
         pontosChave: [
           'Endereços IP Privados (RFC 1918 — não roteáveis na Internet pública, exigem NAT): 10.0.0.0/8 | 172.16.0.0/12 (172.16 a 172.31) | 192.168.0.0/16.',
           'Loopback: 127.0.0.0/8 (IPv4) e ::1 (IPv6).',
@@ -183,7 +183,7 @@ export const TEORIA_APROFUNDAMENTO_PF: Record<string, ConteudoAprofundadoTopico>
         'A rede 192.168.50.0/27 comporta exatamente 30 hosts válidos e utiliza máscara 255.255.255.224.',
     },
     jurisprudenciaVinculada: [
-      'CEBRASPE PF: Pergunta sempre se na assinatura digital a mensagem inteira é cifrada com a chave privada (ERRADO — calcula-se o resumo HASH da mensagem e cifra-se o hash com a chave privada!).',
+      'A banca pode dizer que na assinatura digital a mensagem inteira é cifrada com a chave privada (ERRADO — calcula-se o resumo HASH da mensagem e cifra-se o hash com a chave privada!).',
     ],
     miniQuizFixacao: [
       {
@@ -253,7 +253,7 @@ export const TEORIA_APROFUNDAMENTO_PF: Record<string, ConteudoAprofundadoTopico>
         'A média sobe para R$ 9.300, o desvio-padrão aumenta exatamente 10% (para R$ 1.760) e o bônus fixo de R$ 500 tem impacto zero sobre a variância e o desvio-padrão.',
     },
     jurisprudenciaVinculada: [
-      'CEBRASPE PF: Frequentemente afirma que adicionar uma constante k a todos os dados aumenta o desvio-padrão em k (ERRADO: constante aditiva NÃO altera o desvio-padrão!).',
+      'A banca pode afirmar que adicionar uma constante k a todos os dados aumenta o desvio-padrão em k (ERRADO: constante aditiva NÃO altera o desvio-padrão!).',
     ],
     miniQuizFixacao: [
       {

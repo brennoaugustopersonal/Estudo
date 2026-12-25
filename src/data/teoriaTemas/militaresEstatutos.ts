@@ -82,7 +82,7 @@ const ESTATUTOS: Estatuto[] = [
     titulo: 'Estatuto dos Militares de Mato Grosso do Sul (Lei Complementar nº 53/1990)',
     subtitulo: 'Nível superior no ingresso, retorno da reserva, conselhos, férias, licenças e idades-limite de 2020',
     base: ['Lei Complementar MS nº 53/1990 (Estatuto dos Militares)', 'Lei Complementar MS nº 291/2021: nível superior no ingresso', 'Lei Complementar MS nº 275/2020: idades-limite da reserva'],
-    resumo: 'A Lei Complementar nº 53/1990 rege a Polícia Militar e o Corpo de Bombeiros. As provas cobram o nível superior para todos os cargos, o alcance dos conselhos sobre inativos e o fim da licença especial.',
+    resumo: 'A Lei Complementar nº 53/1990 rege a Polícia Militar e o Corpo de Bombeiros. Atenção ao nível superior para todos os cargos, o alcance dos conselhos sobre inativos e o fim da licença especial.',
     secoes: [
       ['Ingresso', 'O art. 11, com a redação da Lei Complementar nº 291/2021, exige nível superior completo para ingressar nas carreiras militares estaduais. O ingresso é por concurso público e ocorre por inclusão, matrícula ou nomeação. Antes de 2021, o artigo não fixava essa escolaridade. São militares da ativa os de carreira, os convocados e designados, e os alunos dos órgãos de formação (art. 4º).', ['Nível superior vale para as carreiras militares, e não só para oficiais.']],
       ['Hierarquia e convivência', 'Hierarquia e disciplina são as bases institucionais, e autoridade e responsabilidade crescem com o grau. Círculos hierárquicos são âmbitos de convivência entre militares da mesma categoria, para desenvolver a camaradagem sem prejuízo do respeito mútuo (art. 14). A precedência no mesmo grau é dada pela antiguidade, salvo a funcional prevista em lei ou regulamento (art. 16).', ['Círculo é convivência, não escala de comando.']],
@@ -258,7 +258,7 @@ const ESTATUTOS: Estatuto[] = [
     titulo: 'Estatuto dos Policiais Militares do Piauí (Lei nº 3.808/1981)',
     subtitulo: 'Carreira, círculos, conselhos, férias, licença especial, agregação, extravio e exclusão',
     base: ['Lei PI nº 3.808/1981 (Estatuto dos Policiais Militares)', 'Decreto-Lei nº 667/1969, art. 24-A: normas gerais de inatividade', 'Constituição Federal, art. 142, § 3º, VI e VII'],
-    resumo: 'A lei piauiense segue de perto o Estatuto dos Militares de 1980. Quem domina os prazos, a divisão entre os conselhos e as formas de saída resolve a maior parte das questões da PMPI e do CBMPI.',
+    resumo: 'A lei piauiense segue de perto o Estatuto dos Militares de 1980. Concentre-se nos prazos, na divisão entre os conselhos e nas formas de saída.',
     secoes: [
       ['Carreira e ingresso', 'A carreira é atividade continuada, inteiramente devotada às finalidades da corporação, e privativa do pessoal da ativa. A de oficial é privativa de brasileiro nato (art. 5º). O ingresso é facultado a todos os brasileiros, sem distinção de raça ou crença, por inclusão, matrícula ou nomeação, nas condições da lei e dos regulamentos (art. 10).', ['Soldado: brasileiro. Oficial: brasileiro nato.']],
       ['Hierarquia, precedência e ética', 'Os círculos dos oficiais são: superiores, intermediários e subalternos. Os das praças: subtenentes e sargentos; cabos e soldados. Entre iguais, a precedência vem da antiguidade, contada da assinatura do ato, salvo a precedência funcional (art. 15). O primeiro preceito da ética é amar a verdade e a responsabilidade como fundamento da dignidade pessoal (art. 27).', ['Precedência funcional prevalece sobre a antiguidade.']],

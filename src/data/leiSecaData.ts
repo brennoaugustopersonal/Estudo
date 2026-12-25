@@ -175,7 +175,7 @@ const DIPLOMAS_LEI_SECA_RAW: DiplomaLegal[] = [
     esfera: 'FEDERAL',
     ultimaAtualizacao: 'Atualizado pela Lei nº 14.994/2024 (Pacote Antifeminicídio)',
     resumoEstrategico:
-      'Concentra as maiores pegadinhas de Direito Penal: dolo x culpa, excludentes de ilicitude, o novo crime autônomo de Feminicídio (art. 121-A, pena de 20 a 40 anos) e a distinção exata entre Peculato, Concussão, Corrupção Passiva e Prevaricação.',
+      'Pontos para dominar: dolo x culpa, excludentes de ilicitude, o novo crime autônomo de Feminicídio (art. 121-A, pena de 20 a 40 anos) e a distinção exata entre Peculato, Concussão, Corrupção Passiva e Prevaricação.',
     concursosAlvo: ['pcma-investigador', 'pf-agente', 'pmma-soldado', 'policia-penal', 'gmi-imperatriz'],
     artigos: [
       {
@@ -869,7 +869,7 @@ const DIPLOMAS_LEI_SECA_RAW: DiplomaLegal[] = [
           {
             trecho: 'utilização de ativo virtual',
             tipo: 'EXCECAO',
-            nota: 'Incluído pela Lei nº 14.478/2022: usar criptomoedas/ativos virtuais aumenta a pena de 1/3 a 2/3! Tema predileto da Polícia Federal.',
+            nota: 'Incluído pela Lei nº 14.478/2022: usar criptomoedas/ativos virtuais aumenta a pena de 1/3 a 2/3!',
           },
         ],
         lacunas: ['infração penal', '3 a 10 anos', '1/3 (um terço) a 2/3 (dois terços)', 'ativo virtual'],

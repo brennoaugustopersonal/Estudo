@@ -223,9 +223,9 @@ export const TEORIA_MESTRE_BASICAS: Record<string, ComplementoMestreTopico> = {
       {
         titulo: '4. "Que" e "Se": Principais Classificações Morfossintáticas',
         conteudo:
-          'Duas palavras-coringa que decidem metade da prova de morfologia: (a) "QUE": pronome relativo (substituível por "o qual/a qual" — inicia oração adjetiva!); conjunção integrante (inicia oração substantiva — toda a oração pode ser substituída por "ISSO": "Espero que passe" = "Espero isso"!); conjunção consecutiva ("tão... que"); explicativa/causal; partícula expletiva/realce (pode ser retirada sem prejuízo: "O que é que você quer?"). (b) "SE": pronome apassivador (VTD/VTDI, concorda com sujeito paciente); índice de indeterminação (VTI/VI/VL, verbo no singular); conjunção subordinativa condicional ("caso") ou integrante ("se" = "isso": "Não sei se virá" = "Não sei isso"); parte integrante do verbo (arrepender-se, queixar-se) ou pronome reflexivo/recíproco.',
+          'Duas palavras mudam de função conforme a frase: (a) "QUE": pronome relativo (substituível por "o qual/a qual" — inicia oração adjetiva!); conjunção integrante (inicia oração substantiva — toda a oração pode ser substituída por "ISSO": "Espero que passe" = "Espero isso"!); conjunção consecutiva ("tão... que"); explicativa/causal; partícula expletiva/realce (pode ser retirada sem prejuízo: "O que é que você quer?"). (b) "SE": pronome apassivador (VTD/VTDI, concorda com sujeito paciente); índice de indeterminação (VTI/VI/VL, verbo no singular); conjunção subordinativa condicional ("caso") ou integrante ("se" = "isso": "Não sei se virá" = "Não sei isso"); parte integrante do verbo (arrepender-se, queixar-se) ou pronome reflexivo/recíproco.',
         pontosChave: [
-          'Teste infalível da conjunção integrante ("que/se"): substitua a oração subordinada inteira por "ISSO"!',
+          'Teste da conjunção integrante ("que/se"): substitua a oração subordinada inteira por "ISSO"!',
           'Teste do pronome relativo ("que"): substitua por "o qual / a qual / os quais / as quais".',
           'Voz passiva analítica: "O agente lavrou o auto" → "O auto foi lavrado pelo agente" (só VTD/VTDI aceitam voz passiva!).',
         ],
@@ -258,7 +258,7 @@ export const TEORIA_MESTRE_BASICAS: Record<string, ComplementoMestreTopico> = {
       {
         titulo: '4. Orações Subordinadas Substantivas vs. Adjetivas vs. Adverbiais',
         conteudo:
-          'Organize a análise sintática em 3 segundos: (1) Substantivas — substituíveis por "ISSO" (podem ser subjetiva, objetiva direta, objetiva indireta, completiva nominal, predicativa ou apositiva; ex.: "É necessário que estudem" → "É necessário ISSO" = subjetiva!). (2) Adjetivas — iniciadas por pronome relativo (que, o qual, cujo, onde), qualificam um substantivo antecedente (restritivas = sem vírgula; explicativas = com vírgula!). (3) Adverbiais — expressam circunstâncias (mnemônico "6C-F-P-T": Causa, Comparação, Concessão, Condição, Conformidade, Consequência, Finalidade, Proporção, Tempo). Atenção especial à diferença entre Complemento Nominal e Adjunto Adnominal com substantivo abstrato + "de": se o termo PRATICA a ação = Adjunto Adnominal ("a resposta DO réu"); se SOFRE a ação = Complemento Nominal ("a prisão DO réu"!).',
+          'Organize a análise sintática: (1) Substantivas — substituíveis por "ISSO" (podem ser subjetiva, objetiva direta, objetiva indireta, completiva nominal, predicativa ou apositiva; ex.: "É necessário que estudem" → "É necessário ISSO" = subjetiva!). (2) Adjetivas — iniciadas por pronome relativo (que, o qual, cujo, onde), qualificam um substantivo antecedente (restritivas = sem vírgula; explicativas = com vírgula!). (3) Adverbiais — expressam circunstâncias (mnemônico "6C-F-P-T": Causa, Comparação, Concessão, Condição, Conformidade, Consequência, Finalidade, Proporção, Tempo). Atenção especial à diferença entre Complemento Nominal e Adjunto Adnominal com substantivo abstrato + "de": se o termo PRATICA a ação = Adjunto Adnominal ("a resposta DO réu"); se SOFRE a ação = Complemento Nominal ("a prisão DO réu"!).',
         pontosChave: [
           'Substantivo abstrato + "de": agente = Adjunto Adnominal | paciente = Complemento Nominal.',
           'Adjetivo/Advérbio + preposição: SEMPRE Complemento Nominal (nunca adjunto adnominal!).',
@@ -364,7 +364,7 @@ export const TEORIA_MESTRE_BASICAS: Record<string, ComplementoMestreTopico> = {
       {
         titulo: '3. Gatilhos Mnemônicos das Cinco Tabelas-Verdade Essenciais',
         conteudo:
-          'Memorize em 10 segundos sem montar tabela inteira: (1) Conjunção (p ∧ q — "e", "mas", "porém", "além de"): só é VERDADEIRA se AMBAS forem V (exigente!). (2) Disjunção inclusiva (p ∨ q — "ou"): só é FALSA se AMBAS forem F! (3) Disjunção exclusiva (p ⊻ q — "ou... ou", mas não ambos): VERDADEIRA apenas quando têm valores LÓGICOS DIFERENTES (V/F ou F/V). (4) Condicional (p → q — "se... então", "logo", "implica", "quando"): só é FALSA no famoso "Vera Fischer" (V → F = F!). (5) Bicondicional (p ↔ q — "se e somente se"): VERDADEIRA apenas quando têm valores IGUAIS (V/V ou F/F). Lembre que "p somente se q" equivale a p → q (não q → p!), e "p é condição necessária para q" equivale a q → p!',
+          'Memorize sem montar a tabela inteira: (1) Conjunção (p ∧ q — "e", "mas", "porém", "além de"): só é VERDADEIRA se AMBAS forem V (exigente!). (2) Disjunção inclusiva (p ∨ q — "ou"): só é FALSA se AMBAS forem F! (3) Disjunção exclusiva (p ⊻ q — "ou... ou", mas não ambos): VERDADEIRA apenas quando têm valores LÓGICOS DIFERENTES (V/F ou F/V). (4) Condicional (p → q — "se... então", "logo", "implica", "quando"): só é FALSA no famoso "Vera Fischer" (V → F = F!). (5) Bicondicional (p ↔ q — "se e somente se"): VERDADEIRA apenas quando têm valores IGUAIS (V/V ou F/F). Lembre que "p somente se q" equivale a p → q (não q → p!), e "p é condição necessária para q" equivale a q → p!',
         pontosChave: [
           'Nº de linhas da tabela-verdade = 2ⁿ (onde n = número de proposições simples distintas!).',
           'V → F = F (único caso falso da condicional!). Se antecedente p for F, p → q é AUTOMATICAMENTE V!',
@@ -444,7 +444,7 @@ export const TEORIA_MESTRE_BASICAS: Record<string, ComplementoMestreTopico> = {
       {
         titulo: '5. Negação dos Quantificadores ("Todo", "Algum", "Nenhum")',
         conteudo:
-          'Tabela infalível (mnemônico PEA + NÃO): (a) Negação de "TODO A é B" = "ALGUM A NÃO é B" (ou "Pelo menos um A não é B" / "Existe A que não é B"). CUIDADO: a negação de "Todo A é B" NÃO é "Nenhum A é B"! (b) Negação de "NENHUM A é B" = "ALGUM A é B" (ou "Pelo menos um A é B" / "Existe A que é B"). (c) Negação de "ALGUM A é B" = "NENHUM A é B" (ou "Todo A não é B"). (d) Negação de "ALGUM A NÃO é B" = "TODO A é B". Lembre também: "Todo A é B" representa A contido em B (desenho do círculo A totalmente dentro do círculo B — se A estiver dentro de B, NÃO significa automaticamente que todo B é A!).',
+          'Tabela (mnemônico PEA + NÃO): (a) Negação de "TODO A é B" = "ALGUM A NÃO é B" (ou "Pelo menos um A não é B" / "Existe A que não é B"). CUIDADO: a negação de "Todo A é B" NÃO é "Nenhum A é B"! (b) Negação de "NENHUM A é B" = "ALGUM A é B" (ou "Pelo menos um A é B" / "Existe A que é B"). (c) Negação de "ALGUM A é B" = "NENHUM A é B" (ou "Todo A não é B"). (d) Negação de "ALGUM A NÃO é B" = "TODO A é B". Lembre também: "Todo A é B" representa A contido em B (desenho do círculo A totalmente dentro do círculo B — se A estiver dentro de B, NÃO significa automaticamente que todo B é A!).',
         pontosChave: [
           'Nega "TODO" → "EXISTE/ALGUM... NÃO" (nunca "NENHUM"!).',
           'Nega "NENHUM" → "EXISTE/ALGUM..." (sem "não").',
@@ -680,7 +680,7 @@ export const TEORIA_MESTRE_BASICAS: Record<string, ComplementoMestreTopico> = {
       {
         titulo: '4. Os Três Tipos de Backup (Completo, Incremental e Diferencial)',
         conteudo:
-          'Tema clássico da PF, PC-TO e PCMA: (1) Backup Completo (Full): copia TODOS os arquivos selecionados e LIMPA o atributo "arquivo" (bit archive). Restauração = rápida (1 conjunto). (2) Backup Incremental: copia APENAS os arquivos criados/alterados desde o ÚLTIMO backup (seja completo OU incremental!) e LIMPA o bit archive. Backup mais rápido e menor espaço, porém restauração mais lenta (precisa do Full + TODOS os incrementais em sequência!). (3) Backup Diferencial: copia TODOS os arquivos criados/alterados desde o ÚLTIMO backup COMPLETO e NÃO limpa o bit archive! Restauração mais simples que incremental (basta o Full + o ÚLTIMO diferencial!).',
+          'Compare os tipos: (1) Backup Completo (Full): copia TODOS os arquivos selecionados e LIMPA o atributo "arquivo" (bit archive). Restauração = rápida (1 conjunto). (2) Backup Incremental: copia APENAS os arquivos criados/alterados desde o ÚLTIMO backup (seja completo OU incremental!) e LIMPA o bit archive. Backup mais rápido e menor espaço, porém restauração mais lenta (precisa do Full + TODOS os incrementais em sequência!). (3) Backup Diferencial: copia TODOS os arquivos criados/alterados desde o ÚLTIMO backup COMPLETO e NÃO limpa o bit archive! Restauração mais simples que incremental (basta o Full + o ÚLTIMO diferencial!).',
         pontosChave: [
           'Incremental: limpa o bit de arquivamento | restaura = Full + TODOS os incrementais.',
           'Diferencial: NÃO limpa o bit | restaura = Full + apenas o ÚLTIMO diferencial!',

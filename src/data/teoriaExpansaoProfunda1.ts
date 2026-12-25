@@ -50,7 +50,7 @@ export const TEORIA_EXPANSAO_PROFUNDA_1: Record<string, TopicoTeoriaItem[]> = {
         'Subordinadas Adjetivas: Restritivas (SEM vírgula — delimitam o grupo) x Explicativas (COM vírgula — generalizam para todo o conjunto)',
       ],
       resumoDoutrinario:
-        'Em CEBRASPE, FGV e FCC, são comuns as questões sobre troca de conectivos e sobre vírgulas em orações adjetivas. Lembre-se: "conquanto" e "posto que" são CONCESSIVAS (equivalem a "embora"), jamais conclusivas ou causais; "porquanto" é CAUSAL/EXPLICATIVA (equivale a "porque"). Retirar ou inserir vírgulas em uma oração adjetiva ("Os policiais, que concluíram o curso, foram promovidos" vs "Os policiais que concluíram o curso foram promovidos") mantém a correção gramatical, mas ALTERA O SENTIDO (de totalidade para restrição).',
+        'Dois pontos de atenção: a troca de conectivos e as vírgulas em orações adjetivas. Lembre-se: "conquanto" e "posto que" são CONCESSIVAS (equivalem a "embora"), jamais conclusivas ou causais; "porquanto" é CAUSAL/EXPLICATIVA (equivale a "porque"). Retirar ou inserir vírgulas em uma oração adjetiva ("Os policiais, que concluíram o curso, foram promovidos" vs "Os policiais que concluíram o curso foram promovidos") mantém a correção gramatical, mas ALTERA O SENTIDO (de totalidade para restrição).',
       tabelaComparativa: {
         titulo: 'Conectivos que Geram Pegadinha',
         colunas: ['Conectivo', 'Valor Semântico', 'Equivalente Seguro', 'Pegadinha'],
@@ -299,7 +299,7 @@ export const TEORIA_EXPANSAO_PROFUNDA_1: Record<string, TopicoTeoriaItem[]> = {
         'Concurso Formal (Art. 70): 1 conduta → 2+ crimes = Próprio (exasperação 1/6 a 1/2) x Impróprio (desígnios autônomos → SOMA das penas) | Crime Continuado (Art. 71): 2+ condutas + mesmas condições de tempo/lugar/maneira = exasperação 1/6 a 2/3',
       ],
       resumoDoutrinario:
-        'O Art. 30 do CP é clássico absoluto em provas policiais: a condição de "funcionário público" é elementar do crime de peculato (Art. 312); portanto, comunica-se ao coautor ou partícipe particular, desde que este tenha ciência dessa qualidade funcional (para evitar responsabilidade objetiva). No Concurso Formal, lembre-se da regra do "cúmulo material benéfico" (Art. 70, parágrafo único): a pena exasperada nunca pode exceder a que seria cabível pela soma simples das penas.',
+        'Aplicação do art. 30 do CP: a condição de "funcionário público" é elementar do crime de peculato (Art. 312); portanto, comunica-se ao coautor ou partícipe particular, desde que este tenha ciência dessa qualidade funcional (para evitar responsabilidade objetiva). No Concurso Formal, lembre-se da regra do "cúmulo material benéfico" (Art. 70, parágrafo único): a pena exasperada nunca pode exceder a que seria cabível pela soma simples das penas.',
       armadilhaBanca:
         'Afirmar que particular nunca responde por crime funcional próprio (como peculato ou corrupção passiva) em concurso com servidor — FALSO pelo Art. 30 do CP!',
       questoesRelacionadasIds: [],
@@ -315,7 +315,7 @@ export const TEORIA_EXPANSAO_PROFUNDA_1: Record<string, TopicoTeoriaItem[]> = {
         'Falsidade Material (Art. 297/298 — altera a forma/suporte físico do documento) x Falsidade Ideológica (Art. 299 — documento formalmente verdadeiro, mas conteúdo/declaração falsa)',
       ],
       resumoDoutrinario:
-        'A tabela do Art. 109 e o Art. 115 (redução pela metade: <21 na data do fato ou >70 na data da sentença) são alvos constantes de questões de cálculo em PCMA, PF e Polícia Penal. Nos crimes contra a fé pública, distinga Falsidade Material (falsificar/alterar documento físico, ex.: trocar foto do RG) de Falsidade Ideológica (inserir declaração falsa em documento formalmente autêntico, ex.: boletim de ocorrência com fato inventado por agente). Quanto à moeda falsa (Art. 289), a competência é da Justiça Federal; se a falsificação for grosseira, desclassifica-se para estelionato (Súmula 73 STJ — Justiça Estadual).',
+        'A tabela do Art. 109 e o Art. 115 (redução pela metade: <21 na data do fato ou >70 na data da sentença) servem para calcular a prescrição. Nos crimes contra a fé pública, distinga Falsidade Material (falsificar/alterar documento físico, ex.: trocar foto do RG) de Falsidade Ideológica (inserir declaração falsa em documento formalmente autêntico, ex.: boletim de ocorrência com fato inventado por agente). Quanto à moeda falsa (Art. 289), a competência é da Justiça Federal; se a falsificação for grosseira, desclassifica-se para estelionato (Súmula 73 STJ — Justiça Estadual).',
       armadilhaBanca:
         'Trocar o marco etário do Art. 115 (dizer >70 anos na data do FATO — o certo é na data da SENTENÇA!) ou aplicar Súmula 73 STJ a nota bem falsificada.',
       questoesRelacionadasIds: [],
@@ -347,10 +347,10 @@ export const TEORIA_EXPANSAO_PROFUNDA_1: Record<string, TopicoTeoriaItem[]> = {
         'Art. 70 CPP (Competência Territorial): Em regra, pelo lugar da CONSUMAÇÃO (Teoria do Resultado — atenção: diferente do Art. 6º do CP!); na tentativa, lugar do último ato de execução',
         'Art. 70, §4º CPP (Estelionato via depósito/transferência/PIX — Lei 14.155/21): Competência do local do DOMICÍLIO DA VÍTIMA',
         'Art. 109, IV CF: Justiça Federal julga infrações em detrimento de bens, serviços ou interesses da União, suas autarquias ou empresas públicas (EXCLUÍDAS contravenções penais e sociedades de economia mista — Súmula 38 e 42 STJ)',
-        'Súmula 122 STJ: Compete à Justiça Federal o processo e julgamento unificado dos crimes conexos de competência federal e estadual (prevalece a Federal; salvo Júri x Eleitoral)',
+        'Súmula 122 STJ: Compete à Justiça Federal o processo e julgamento unificado dos crimes conexos de competência federal e estadual (prevalece a Federal)',
       ],
       resumoDoutrinario:
-        'A Lei 14.155/2021 inseriu o §4º no Art. 70 do CPP, assunto quentíssimo em PCMA e PF: no estelionato praticado mediante depósito, cheque sem fundos ou transferência bancária/PIX, a competência territorial é do DOMICÍLIO DA VÍTIMA (se pluralidade de vítimas, fixa-se pela prevenção). Lembre-se também destas súmulas: Súmula 147 STJ (crime praticado por/contra funcionário público federal em razão das funções = Justiça Federal), tráfico internacional pelos Correios com destinatário conhecido = Justiça Federal do local de DESTINO (a Súmula 528 do STJ, que mandava para o local da apreensão, foi cancelada em 2022) e Súmula 38 STJ (contravenção penal nunca vai à Justiça Federal, salvo foro por prerrogativa).',
+        'A Lei 14.155/2021 inseriu o §4º no Art. 70 do CPP: no estelionato praticado mediante depósito, cheque sem fundos ou transferência bancária/PIX, a competência territorial é do DOMICÍLIO DA VÍTIMA (se pluralidade de vítimas, fixa-se pela prevenção). Lembre-se também destas súmulas: Súmula 147 STJ (crime praticado por/contra funcionário público federal em razão das funções = Justiça Federal), tráfico internacional pelos Correios com destinatário conhecido = Justiça Federal do local de DESTINO (a Súmula 528 do STJ, que mandava para o local da apreensão, foi cancelada em 2022) e Súmula 38 STJ (contravenção penal nunca vai à Justiça Federal, salvo foro por prerrogativa).',
       armadilhaBanca:
         'Confundir a Teoria da Ubiquidade (Art. 6º CP — lei brasileira no espaço) com a Teoria do Resultado (Art. 70 CPP — competência territorial interna), ou mandar contravenção penal contra autarquia federal para a Justiça Federal.',
       questoesRelacionadasIds: [],

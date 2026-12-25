@@ -240,7 +240,7 @@ export const AULAS_INVESTIGACAO_DIGITAL = [
     disciplina: 'informatica',
     base: ['Lei nº 12.965/2014', 'Decreto nº 8.771/2016, com o Decreto nº 12.975/2026', 'Lei nº 13.709/2018, art. 4º', 'Lei nº 12.737/2012', 'Decreto nº 11.491/2023'],
     resumo:
-      'Quase toda questão desta matéria se resolve com três caixas: dado cadastral, registro e conteúdo. O cadastro pode sair por requisição de quem tem competência legal. Registro e conteúdo dependem de ordem judicial. O pedido cautelar só guarda; não entrega.',
+      'Organize a matéria em três caixas: dado cadastral, registro e conteúdo. O cadastro pode sair por requisição de quem tem competência legal. Registro e conteúdo dependem de ordem judicial. O pedido cautelar só guarda; não entrega.',
     secoes: [
       ['Três caixas', 'Dado cadastral: qualificação pessoal, filiação e endereço. Autoridade administrativa com competência legal pode requisitar (Marco Civil, art. 10, § 3º), indicando o fundamento legal e a motivação, sem pedido genérico (Decreto nº 8.771/2016, art. 11). Registros de conexão e de acesso: ordem judicial (art. 10, § 1º). Conteúdo de comunicação privada: ordem judicial, nas hipóteses da lei (art. 10, § 2º).', ['Cadastro: requisição', 'Registro e conteúdo: juiz']],
       ['Pedido ao juiz', 'O requerimento de registros precisa de três coisas, sob pena de inadmissibilidade: fundados indícios do ilícito, justificativa da utilidade dos registros e período (art. 22). Não há lista de crimes nem exigência de reclusão: isso é da interceptação telefônica e telemática, que tem regras próprias (Lei nº 9.296/1996).', ['Indícios, utilidade, período', 'Interceptação tem outra lei']],

@@ -30,7 +30,7 @@ export const TEORIA_EXPANSAO_PROFUNDA_2: Record<string, TopicoTeoriaItem[]> = {
       artigosOuFundamentos: [
         'Sistema Legal (Taxativo): Só é hediondo o crime expressamente listado no Art. 1º da Lei 8.072/90 (juiz não pode criar hediondez por gravidade concreta)',
         'Vedações (Art. 2º): Insuscetíveis de Anistia, Graça, Indulto e Fiança (NÃO impede liberdade provisória sem fiança!)',
-        'Atualizações recentes: Roubo circunstanciado pela restrição de liberdade da vítima, emprego de arma de fogo ou com lesão grave/morte (latrocínio); Furto qualificado por explosivo; Porte/posse de arma de USO PROIBIDO (uso restrito saiu com Pacote Anticrime, salvo exceções); Crimes contra crianças/adolescentes (Lei 14.811/24); Feminicídio autônomo (Lei 14.994/24); Vicaricídio (art. 121-B do CP, Lei 15.384/26); Domínio social estruturado e seu favorecimento (Lei 15.358/26)',
+        'Atualizações recentes: Roubo circunstanciado pela restrição de liberdade da vítima, emprego de arma de fogo ou com lesão grave/morte (latrocínio); Furto qualificado por explosivo; Porte/posse de arma de USO PROIBIDO (uso restrito saiu com o Pacote Anticrime); Crimes contra crianças/adolescentes (Lei 14.811/24); Feminicídio autônomo (Lei 14.994/24); Vicaricídio (art. 121-B do CP, Lei 15.384/26); Domínio social estruturado e seu favorecimento (Lei 15.358/26)',
         'Regime Inicial: STF declarou inconstitucional o regime inicialmente fechado obrigatório (HC 111.840) — aplica-se o Art. 33 do CP',
       ],
       resumoDoutrinario:
@@ -136,7 +136,7 @@ export const TEORIA_EXPANSAO_PROFUNDA_2: Record<string, TopicoTeoriaItem[]> = {
         'Art. 61 (Velocidades máximas sem sinalização): Urbanas = Trânsito Rápido 80, Arterial 60, Coletora 40, Local 30 km/h | Rurais = Pista Dupla (110 leves / 90 demais), Pista Simples (100 leves / 90 demais), Estrada não pavimentada (60 km/h todos)',
       ],
       resumoDoutrinario:
-        'As velocidades do Art. 61 (80-60-40-30 urbanas; 110/100/90/60 rurais) e a velocidade mínima (metade da máxima — Art. 62) geram centenas de questões em DETRANs e Agente de Trânsito. Atenção à atualização da Lei 14.071/20 no Art. 40: em rodovias de PISTA DUPLA, não é mais obrigatório ligar o farol baixo durante o dia (só em pista simples fora do perímetro urbano se o veículo não tiver DRL!). Em conversões à esquerda em rodovias sem local apropriado, o condutor deve aguardar no ACOSTAMENTO à direita (Art. 37).',
+        'As velocidades do Art. 61 (80-60-40-30 urbanas; 110/100/90/60 rurais) e a velocidade mínima (metade da máxima — Art. 62) precisam estar na memória. Atenção à atualização da Lei 14.071/20 no Art. 40: em rodovias de PISTA DUPLA, não é mais obrigatório ligar o farol baixo durante o dia (só em pista simples fora do perímetro urbano se o veículo não tiver DRL!). Em conversões à esquerda em rodovias sem local apropriado, o condutor deve aguardar no ACOSTAMENTO à direita (Art. 37).',
       armadilhaBanca:
         'Afirmar que farol baixo diurno ainda é obrigatório em rodovias de pista dupla ou que veículos de emergência podem cruzar sinal vermelho em alta velocidade sem cautela.',
       questoesRelacionadasIds: [],
@@ -238,7 +238,7 @@ export const TEORIA_EXPANSAO_PROFUNDA_2: Record<string, TopicoTeoriaItem[]> = {
         'Art. 127 LEP + SV 9 STF: Falta grave autoriza revogação de ATÉ 1/3 do tempo remido, recomeçando a contagem a partir da data da infração (não existe direito adquirido aos dias remidos)',
       ],
       resumoDoutrinario:
-        'A remição de pena é o assunto mais calculado em provas de Polícia Penal. Além do trabalho (3:1) e do estudo (12h em ≥3 dias = 1 dia, com bônus de +1/3 na conclusão de ciclo escolar — ou aprovação no ENEM/ENCCEJA), a Resolução CNJ nº 391/2021 regulamentou a remição pela leitura (4 dias de pena por obra lida e resenhada, até 12 obras/ano = máximo 48 dias/ano). Em caso de acidente de trabalho que impossibilite prosseguir trabalhando/estudando, o preso continua beneficiando-se da remição (Art. 126, §4º).',
+        'A remição pede conta. Além do trabalho (3:1) e do estudo (12h em ≥3 dias = 1 dia, com bônus de +1/3 na conclusão de ciclo escolar — ou aprovação no ENEM/ENCCEJA), a Resolução CNJ nº 391/2021 regulamentou a remição pela leitura (4 dias de pena por obra lida e resenhada, até 12 obras/ano = máximo 48 dias/ano). Em caso de acidente de trabalho que impossibilite prosseguir trabalhando/estudando, o preso continua beneficiando-se da remição (Art. 126, §4º).',
       armadilhaBanca:
         'Afirmar que o trabalho do preso é regido pela CLT ou remunerado com no mínimo 1 salário mínimo integral (é no mínimo 3/4 do SM!), ou que o preso provisório é obrigado a trabalhar.',
       questoesRelacionadasIds: [],

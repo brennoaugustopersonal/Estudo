@@ -165,7 +165,7 @@ const ESTADOS: Estado[] = [
       ['Geografia', 'É o terceiro maior estado, com 142 municípios desde a instalação de Boa Esperança do Norte, em 2025. Tem Amazônia ao norte, Cerrado no centro e Pantanal ao sul. As bacias são a Amazônica, a do Paraguai e a do Tocantins-Araguaia. Chapada dos Guimarães e Parecis são os planaltos principais. O estado lidera a produção de soja, milho, algodão e rebanho bovino. Sorriso, Rondonópolis e Sinop são polos. A BR-163 leva grãos ao norte, e a hidrovia Paraguai-Paraná parte de Cáceres.', ['Três biomas: Amazônia, Cerrado e Pantanal.']],
     ],
     tabela: { titulo: 'Datas de Mato Grosso', colunas: ['Ano', 'Fato', 'Detalhe'], linhas: [['1719', 'Cuiabá', 'Pascoal Moreira Cabral'], ['1748', 'Capitania', '9 de maio'], ['1752', 'Vila Bela', 'Rolim de Moura'], ['1834', 'Rusga', '30 de maio'], ['1977', 'Lei da divisão', 'Mato Grosso do Sul']] },
-    mnemonicos: [['CA-PA-CE', 'Cerrado, Amazônia, Pantanal', 'Os três biomas do estado.'], ['19-48-52', 'Cuiabá, capitania, Vila Bela', 'As datas da formação no século XVIII.']],
+    mnemonicos: [['C-A-P', 'Cerrado, Amazônia, Pantanal', 'Os três biomas do estado.'], ['19-48-52', 'Cuiabá, capitania, Vila Bela', 'As datas da formação no século XVIII.']],
     dicas: ['Ouro explica Cuiabá; fronteira explica Vila Bela.', 'A Rusga é da Regência, como a Cabanagem e a Balaiada.'],
     pegadinhas: [['A primeira capital foi Vila Bela.', 'Marcar Cuiabá.'], ['A divisão entrou em vigor em 1979.', 'Usar 1988.'], ['A Rusga atacou portugueses.', 'Descrevê-la como revolta de escravizados.']],
     armadilha: 'Confundir Pascoal Moreira Cabral, de 1719, com Miguel Sutil, de 1722.',

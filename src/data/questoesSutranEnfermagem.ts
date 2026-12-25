@@ -552,7 +552,7 @@ export const QUESTOES_SUTRAN_ENFERMAGEM: Questao[] = [
     historicoAlteracao: 'Questão inédita conferida no Art. 269 do CTB (apreensão revogada pela Lei 13.281/16).',
     foiAnulada: false,
     explicacao:
-      'O macete do "R" e do "T" resolve quase todas as questões sobre o Art. 269 do CTB: Retenção, Remoção, Recolhimento (CNH/PPD/CRLV/CLRV), Transbordo de excesso de carga, Teste de dosagem de alcoolemia, Realização de exames de aptidão física/mental. Já advertência por escrito, multa, suspensão, cassação e frequência obrigatória em curso são PENALIDADES (Art. 256), impostas apenas pela autoridade de trânsito após processo administrativo. Atenção: a antiga penalidade de "apreensão do veículo" foi expressamente REVOGADA pela Lei nº 13.281/2016.',
+      'O macete do "R" e do "T" ajuda a lembrar as medidas administrativas do art. 269 do CTB: Retenção, Remoção, Recolhimento (CNH/PPD/CRLV/CLRV), Transbordo de excesso de carga, Teste de dosagem de alcoolemia, Realização de exames de aptidão física/mental. Já advertência por escrito, multa, suspensão, cassação e frequência obrigatória em curso são PENALIDADES (Art. 256), impostas apenas pela autoridade de trânsito após processo administrativo. Atenção: a antiga penalidade de "apreensão do veículo" foi expressamente REVOGADA pela Lei nº 13.281/2016.',
     justificativaAlternativas: {
       A: 'INCORRETA. Multa e advertência por escrito são penalidades (Art. 256).',
       B: 'CORRETA. Retenção, remoção e recolhimento são medidas administrativas (Art. 269).',

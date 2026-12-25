@@ -66,7 +66,7 @@ const MUDANCAS: MudancaLegislativa[] = [
     ate: 2026,
     disciplinas: PENAIS,
     termo: /progress(ao|oes) (de|do|para o|ao) regime|progredir (de|para)|requisito objetivo.{0,60}progressao/,
-    salvo: /15\.?358|15\.?402/,
+    salvo: /15\.?358|15\.?402|exploracao de prestigio/,
     aviso: 'As Leis nº 15.358 e 15.402/2026 mudaram as frações do art. 112 da LEP para crimes praticados desde 25/3/2026. A prova usa a tabela anterior, que ainda vale para fatos mais antigos.',
   },
   {

@@ -37,7 +37,7 @@ export const TEORIA_APROFUNDAMENTO_PENAL: Record<string, ConteudoAprofundadoTopi
     },
     jurisprudenciaVinculada: [
       'Lei nº 14.994/2024 (Art. 121-A CP): Elevou o feminicídio a tipo autônomo com pena de 20 a 40 anos e vedou livramento condicional.',
-      'STF ADPF 54: Atipicidade/exclusão da punibilidade da antecipação terapêutica do parto de feto anencéfalo.',
+      'STF ADPF 54: atipicidade da antecipação terapêutica do parto de feto anencéfalo.',
     ],
     mnemonicos: [
       {
@@ -109,7 +109,7 @@ export const TEORIA_APROFUNDAMENTO_PENAL: Record<string, ConteudoAprofundadoTopi
       {
         titulo: '2. Extorsão (Art. 158), Estelionato Digital, Receptação e Latrocínio',
         conteudo:
-          'Extorsão (Art. 158) difere do Roubo pela exigência de COLABORAÇÃO DA VÍTIMA (fazer, tolerar ou deixar de fazer algo, ex: digitar senha no caixa eletrônico ou transferir via PIX sob coação). Pela Súmula 96 STJ, a extorsão consuma-se independentemente da obtenção da vantagem indevida (crime formal!). Latrocínio (Art. 157, § 3º, II): se houver morte + morte/subtração consumada ou tentada? Pela Súmula 610 STF, há latrocínio CONSUMADO quando o homicídio se consuma, AINDA QUE o agente não realize a subtração dos bens da vítima!',
+          'Extorsão (Art. 158) difere do Roubo pela exigência de COLABORAÇÃO DA VÍTIMA (fazer, tolerar ou deixar de fazer algo, ex: digitar senha no caixa eletrônico ou transferir via PIX sob coação). Pela Súmula 96 STJ, a extorsão consuma-se independentemente da obtenção da vantagem indevida (crime formal!). Latrocínio (Art. 157, § 3º, II): e se a morte se consuma, mas a subtração não? Pela Súmula 610 STF, há latrocínio CONSUMADO quando o homicídio se consuma, AINDA QUE o agente não realize a subtração dos bens da vítima!',
         pontosChave: [
           'Súmula 567 STJ: Sistema de vigilância eletrônica (câmeras/segurança de mercado) NÃO torna o crime de furto impossível.',
           'Estelionato: a Lei nº 15.397/2026 revogou o § 5º do art. 171, e a ação voltou a ser PÚBLICA INCONDICIONADA. A representação só continua exigida, como regra, para fatos anteriores (norma mais favorável ao réu).',
@@ -191,7 +191,7 @@ export const TEORIA_APROFUNDAMENTO_PENAL: Record<string, ConteudoAprofundadoTopi
           'O Art. 23 traz as quatro causas de exclusão da ilicitude (antijuridicidade): Estado de Necessidade (Art. 24), Legítima Defesa (Art. 25), Estrito Cumprimento de Dever Legal e Exercício Regular de Direito. Diferença vital entre Estado de Necessidade e Legítima Defesa: no Estado de Necessidade há CONFLITO DE BENS JURÍDICOS lícitos diante de perigo atual (não provocado voluntariamente pelo agente), podendo atingir bem de terceiro inocente; na Legítima Defesa há REAÇÃO contra INJUSTA AGRESSÃO humana atual ou iminente (nunca futura nem passada!), dirigida ao agressor.',
         pontosChave: [
           'Legítima Defesa (Parágrafo único Art. 25 — Pacote Anticrime): inclui expressamente o agente de segurança pública que repele agressão ou risco de agressão a vítima mantida refém durante a prática de crimes (é meramente declaratório dos requisitos gerais de moderação e necessidade!).',
-          'Ofendículos (cacos de vidro no muro, cerca elétrica sinalizada): enquanto desativados preventivamente são exercício regular de direito; no momento em que atuam contra invasor, configuram legítima defesa preordenada.',
+          'Ofendículos (cacos de vidro no muro, cerca elétrica sinalizada): enquanto apenas instalados, são exercício regular de direito; no momento em que atuam contra invasor, configuram legítima defesa preordenada.',
           'Excesso Punível (Art. 23, parágrafo único): O agente responde pelo excesso DOLOSO ou CULPOSO (nunca por responsabilidade objetiva!). Se houver excesso exculpante por medo/surpresa invencível, pode excluir a culpabilidade.',
         ],
       },
@@ -400,7 +400,7 @@ export const TEORIA_APROFUNDAMENTO_PENAL: Record<string, ConteudoAprofundadoTopi
       {
         sigla: 'DESISTÊNCIA = "Posso, não quero" · TENTATIVA = "Quero, não posso"',
         significado: 'Fórmula de Frank para distinguir Art. 14 II de Art. 15 do CP',
-        aplicacao: 'Resolve instantaneamente questões de interrupção do iter criminis.',
+        aplicacao: 'Use nas questões de interrupção do iter criminis.',
       },
     ],
     dicasProva: [

@@ -25,7 +25,7 @@ export const TEORIA_MESTRE_DIREITO_A: Record<string, ComplementoMestreTopico> = 
     ],
     pegadinhasExtras: [
       {
-        certo: 'A polícia marítima, aeroportuária e de fronteiras é atribuição exclusiva da Polícia Federal (art. 144, §1º, III).',
+        certo: 'A polícia marítima, aeroportuária e de fronteiras é função da Polícia Federal (art. 144, § 1º, III).',
         pegadinha: 'A Polícia Rodoviária Federal exerce com exclusividade as funções de polícia de fronteiras e polícia aeroportuária.',
       },
       {
@@ -445,7 +445,7 @@ export const TEORIA_MESTRE_DIREITO_A: Record<string, ComplementoMestreTopico> = 
       {
         titulo: '4. Erro de Tipo Acidental (Aberratio Ictus, Criminis e Error in Persona)',
         conteudo:
-          'Diferente do erro essencial, o erro ACIDENTAL não exclui dolo nem culpa — o agente responde normalmente pelo crime! Principais espécies: (a) Erro sobre a pessoa (art. 20, §3º): consideram-se as condições da vítima VIRTUAL (pretendida), não da real; (b) Aberratio ictus / erro na execução (art. 73): também considera a vítima pretendida (se atingir ambas, concurso formal!); (c) Aberratio criminis / resultado diverso do pretendido (art. 74): responde por culpa se o fato for punível culposamente; (d) Erro de execução dolo geral (aberratio causae): irrelevante para o resultado pretendido.',
+          'Diferente do erro essencial, o erro ACIDENTAL não exclui dolo nem culpa — o agente responde normalmente pelo crime! Principais espécies: (a) Erro sobre a pessoa (art. 20, §3º): consideram-se as condições da vítima VIRTUAL (pretendida), não da real; (b) Aberratio ictus / erro na execução (art. 73): também considera a vítima pretendida (se atingir ambas, concurso formal!); (c) Aberratio criminis / resultado diverso do pretendido (art. 74): responde por culpa se o fato for punível culposamente; (d) Dolo geral (aberratio causae): irrelevante para o resultado pretendido.',
       },
       {
         titulo: '5. Desistência Voluntária, Arrependimento Eficaz e Posterior',

@@ -557,7 +557,7 @@ export const TEORIA_APROFUNDAMENTO_DH_PCMA: Record<string, ConteudoAprofundadoTo
           'O PAD é automaticamente arquivado por impossibilidade de instrução.',
         ],
         corretaIndex: 0,
-        explicacao: 'No direito sancionador não há confissão presumida pela revelia; nomeia-se defensor dativo (servidor estável) para apresentar defesa.',
+        explicacao: 'No direito sancionador não há confissão presumida pela revelia; nomeia-se defensor dativo (bacharel em Direito, art. 107) para apresentar defesa.',
       },
     ],
   },

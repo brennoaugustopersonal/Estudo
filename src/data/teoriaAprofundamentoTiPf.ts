@@ -19,7 +19,7 @@ export const TEORIA_APROFUNDAMENTO_TI_PF: Record<string, ConteudoAprofundadoTopi
       {
         titulo: '2. Ecossistema de Dados em Python: NumPy, Pandas (DataFrame) e R (Comparativo PF)',
         conteudo:
-          'No bloco específico de TI da PF, Pandas e NumPy dominam as questões de análise de grandes bases investigativas: (1) `DataFrame` (tabela 2D com rótulos de linha/índice e colunas) e `Series` (coluna 1D); (2) Seleção: `df.loc[linha_rotulo, col_nome]` (BASEADO EM RÓTULOS — o fatiamento no `.loc["a":"c"]` INCLUI ambos os extremos!) vs `df.iloc[linha_pos, col_pos]` (BASEADO EM POSIÇÃO INTEIRA 0-based — exclui o último extremo igual ao Python padrão!); (3) Tratamento de nulos (`NaN`): `df.isna()`, `df.dropna()`, `df.fillna(valor)`; (4) Agregação: `df.groupby("uf")["valor"].sum()` e junção relacional `pd.merge(df1, df2, on="cpf", how="inner")`.',
+          'Pandas e NumPy servem para analisar grandes bases de dados: (1) `DataFrame` (tabela 2D com rótulos de linha/índice e colunas) e `Series` (coluna 1D); (2) Seleção: `df.loc[linha_rotulo, col_nome]` (BASEADO EM RÓTULOS — o fatiamento no `.loc["a":"c"]` INCLUI ambos os extremos!) vs `df.iloc[linha_pos, col_pos]` (BASEADO EM POSIÇÃO INTEIRA 0-based — exclui o último extremo igual ao Python padrão!); (3) Tratamento de nulos (`NaN`): `df.isna()`, `df.dropna()`, `df.fillna(valor)`; (4) Agregação: `df.groupby("uf")["valor"].sum()` e junção relacional `pd.merge(df1, df2, on="cpf", how="inner")`.',
         pontosChave: [
           'Em R: indexação começa em `1` (1-based!), atribuição idiomática usa `<-`, e `c(1, 2, 3)` cria vetores atômicos homogêneos (coerção automática se misturar string com número!).',
           'NumPy `ndarray`: arrays homogêneos vetorizados em C — `arr * 2` aplica operação elemento a elemento (broadcasting), diferente de lista Python onde `[1, 2] * 2` duplica para `[1, 2, 1, 2]`!',
@@ -118,7 +118,7 @@ export const TEORIA_APROFUNDAMENTO_TI_PF: Record<string, ConteudoAprofundadoTopi
         aplicacao: 'MD5 e SHA-1 sofreram ataques de colisão e não devem ser usados isoladamente hoje para segurança crítica.',
       },
       {
-        sigla: 'ITI = AC Raiz · AR = Identifica Presencialmente · X.509 = Chave Pública Assinada pela AC',
+        sigla: 'ITI = AC Raiz · AR = Identifica o Titular · X.509 = Chave Pública Assinada pela AC',
         significado: 'Papéis dentro da PKI ICP-Brasil',
         aplicacao: 'Revogação é consultada via CRL (lista) ou OCSP (online).',
       },
@@ -173,7 +173,7 @@ export const TEORIA_APROFUNDAMENTO_TI_PF: Record<string, ConteudoAprofundadoTopi
         conteudo:
           'Objetivo da Normalização: eliminar redundâncias e anomalias de inserção, atualização e exclusão! (1) 1ª FORMA NORMAL (1FN): TODOS os atributos devem ser ATÔMICOS (indivisíveis — SEM atributos multivalorados, repetitivos ou compostos aninhados na mesma célula!); (2) 2ª FORMA NORMAL (2FN): estar na 1FN + eliminar DEPENDÊNCIA PARCIAL — TODO atributo não-chave deve depender da chave primária INTEIRA, e não de apenas parte de uma chave composta! (Dica de ouro: se a tabela tem chave primária SIMPLES de 1 única coluna e está na 1FN, ela JÁ ESTÁ AUTOMATICAMENTE na 2FN!); (3) 3ª FORMA NORMAL (3FN): estar na 2FN + eliminar DEPENDÊNCIA TRANSITIVA — nenhum atributo não-chave pode depender funcionalmente de OUTRO atributo não-chave (ex: tabela tem `id_aluno → cep → cidade/estado` = viola a 3FN porque `cidade` depende de `cep`, não diretamente da PK!); (4) BCNF (Boyce-Codd): todo determinante deve ser uma superchave (candidata).',
         pontosChave: [
-          'Resumo infalível das Formas Normais: 1FN = Atômico (sem repetição/lista na coluna); 2FN = Sem dependência parcial (em chave composta); 3FN = Sem dependência transitiva (não-chave → não-chave)!',
+          'Resumo das Formas Normais: 1FN = Atômico (sem repetição/lista na coluna); 2FN = Sem dependência parcial (em chave composta); 3FN = Sem dependência transitiva (não-chave → não-chave)!',
           'Desnormalização controlada em Data Warehouse / BI (Modelo Dimensional Estrela/Star Schema): tabelas Dimensão costumam ser intencionalmente DESNORMALIZADAS (ficam na 2FN, violando propositalmente a 3FN) para acelerar consultas analíticas com menos JOINs!',
         ],
       },
@@ -324,7 +324,7 @@ export const TEORIA_APROFUNDAMENTO_TI_PF: Record<string, ConteudoAprofundadoTopi
       {
         titulo: '2. OWASP Top 10 (Segurança de Aplicações Web), WAF, IDS/IPS & Pentest',
         conteudo:
-          'Vulnerabilidades críticas do OWASP Top 10 cobradas na PF: (1) Broken Access Control (#1 atual! — falha ao validar se o usuário tem permissão para acessar recurso de outro, ex: IDOR mudando `?id=10` para `?id=11`); (2) Cryptographic Failures (dados sensíveis sem TLS/criptografia ou senhas em MD5 sem salt); (3) INJECTION (SQL Injection — atacante injeta comandos SQL em formulários sem consultas parametrizadas/Prepared Statements! E Command Injection); (4) Cross-Site Scripting — XSS (injeção de `<script>` JS malicioso executada no navegador da vítima: Stored/Armazenado, Reflected/Refletido ou DOM-based); (5) CSRF (Cross-Site Request Forgery — força o navegador autenticado da vítima a enviar requisição indesejada para outro site sem saber; prevenido com Tokens Anti-CSRF e atributo `SameSite` em cookies!).',
+          'Vulnerabilidades web para dominar, com a classificação da OWASP: (1) Broken Access Control (#1 atual! — falha ao validar se o usuário tem permissão para acessar recurso de outro, ex: IDOR mudando `?id=10` para `?id=11`); (2) Cryptographic Failures (dados sensíveis sem TLS/criptografia ou senhas em MD5 sem salt); (3) INJECTION (SQL Injection — atacante injeta comandos SQL em formulários sem consultas parametrizadas/Prepared Statements! E Command Injection); (4) Cross-Site Scripting — XSS, que desde 2021 está dentro de Injection (injeção de `<script>` JS malicioso executada no navegador da vítima: Stored/Armazenado, Reflected/Refletido ou DOM-based); (5) CSRF, que deixou de ter categoria própria no Top 10 em 2017 (Cross-Site Request Forgery — força o navegador autenticado da vítima a enviar requisição indesejada para outro site sem saber; prevenido com Tokens Anti-CSRF e atributo `SameSite` em cookies!).',
         pontosChave: [
           'Defesa contra SQL Injection: USO OBRIGATÓRIO DE CONSULTAS PARAMETRIZADAS (Prepared Statements / Bind Variables) + princípio do menor privilégio no usuário do banco (validação apenas no front-end JS NÃO protege contra SQLi!).',
           'IDS (Intrusion Detection System — apenas monitora e alerta passivamente, fora do caminho ou em espelho) vs IPS (Intrusion Prevention System — opera INLINE/em série na rede e BLOQUEIA ativamente o tráfego malicioso em tempo real!) vs SIEM (correlaciona logs de múltiplos dispositivos para análise forense/SOC!).',
@@ -353,7 +353,7 @@ export const TEORIA_APROFUNDAMENTO_TI_PF: Record<string, ConteudoAprofundadoTopi
       },
       {
         sigla: 'HOSTS CIDR = 2^(32 - prefixo) - 2',
-        significado: 'Fórmula rápida para qualquer questão de sub-rede IPv4',
+        significado: 'Fórmula rápida para sub-redes IPv4',
         aplicacao: 'Ex: /27 → 32-27=5 → 2^5 - 2 = 30 hosts válidos!',
       },
     ],
@@ -423,7 +423,7 @@ export const TEORIA_APROFUNDAMENTO_TI_PF: Record<string, ConteudoAprofundadoTopi
       conclusaoBanca: 'Alta acurácia no treino + queda em validação = Overfitting; repositório bruto multimídia = Data Lake.',
     },
     jurisprudenciaVinculada: [
-      'Scrum Guide (2020) & Kimball/Inmon Data Warehouse Toolkit: Conceitos padrão adotados pelo CEBRASPE.',
+      'Scrum Guide (2020) & Kimball/Inmon Data Warehouse Toolkit: obras de referência dos conceitos.',
     ],
     mnemonicos: [
       {

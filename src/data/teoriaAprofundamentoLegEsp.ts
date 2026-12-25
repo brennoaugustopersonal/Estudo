@@ -290,7 +290,7 @@ export const TEORIA_APROFUNDAMENTO_LEG_ESP: Record<string, ConteudoAprofundadoTo
     jurisprudenciaVinculada: [
       'STF Tema 506 (RE 635.659): Porte de até 40g ou 6 plantas fêmeas de maconha para consumo pessoal configura ilícito administrativo extrapenal (presunção relativa).',
       'STJ Súmulas 587 e 607: Nas majorantes de tráfico interestadual e transnacional dispensa-se a efetiva transposição da divisa/fronteira.',
-      'STJ Súmula 522: A conduta de atribuir ou divulgar falsa identidade perante autoridade policial é típica (Art. 307 CP), mesmo em situação de autodefesa.',
+      'STJ Súmula 522: A conduta de atribuir-se falsa identidade perante autoridade policial é típica (Art. 307 CP), ainda que em situação de alegada autodefesa.',
     ],
     mnemonicos: [
       {
@@ -347,7 +347,7 @@ export const TEORIA_APROFUNDAMENTO_LEG_ESP: Record<string, ConteudoAprofundadoTo
       {
         titulo: '1. Novas Hipóteses Hediondas (2020–2025): ECA, Armas Proibidas e Pacote Antifeminicídio',
         conteudo:
-          'A Lei nº 8.072/1990 passou por sucessivas expansões que são alvo certo de bancas como CEBRASPE e FGV. Além do rol tradicional, hoje são HEDIONDOS (Art. 1º e Parágrafo Único): (1) Feminicídio autônomo (Art. 121-A CP — Lei 14.994/24); (2) Induzimento/instigação/auxílio a suicídio ou automutilação realizados por meio da rede de computadores/rede social/transmissão em tempo real (Lei 14.811/24); (3) Sequestro e cárcere privado contra menor de 18 anos (Art. 148 § 1º IV CP — Lei 14.811/24); (4) Tráfico de pessoas contra criança ou adolescente (Art. 149-A § 1º II CP — Lei 14.811/24); (5) Crimes do ECA ligados a cena de sexo explícito ou pornográfica com criança ou adolescente, nas formas que o parágrafo único, VII, indica (arts. 240, 241, 241-A, 241-B, 241-D e 244-A, redação da Lei 15.487/2026)!',
+          'A Lei nº 8.072/1990 passou por sucessivas expansões. Além do rol tradicional, hoje são HEDIONDOS (Art. 1º e Parágrafo Único): (1) Feminicídio autônomo (Art. 121-A CP — Lei 14.994/24); (2) Induzimento/instigação/auxílio a suicídio ou automutilação realizados por meio da rede de computadores/rede social/transmissão em tempo real (Lei 14.811/24); (3) Sequestro e cárcere privado contra menor de 18 anos (Art. 148 § 1º IV CP — Lei 14.811/24); (4) Tráfico de pessoas contra criança ou adolescente (Art. 149-A § 1º II CP — Lei 14.811/24); (5) Crimes do ECA ligados a cena de sexo explícito ou pornográfica com criança ou adolescente, nas formas que o parágrafo único, VII, indica (arts. 240, 241, 241-A, 241-B, 241-D e 244-A, redação da Lei 15.487/2026)!',
         pontosChave: [
           'Atenção máxima à Lei nº 14.811/2024 (Medidas de Proteção contra Violência Infantil): inseriu no rol hediondo o induzimento digital a suicídio ou automutilação, sequestro de menor de 18 anos, tráfico de criança/adolescente e crimes graves de exploração sexual infantil do ECA!',
           'No Art. 1º, parágrafo único da Lei 8.072/90 também figuram: Genocídio, Posse/Porte de arma de fogo de uso PROIBIDO, Comércio Ilegal de Armas (Art. 17) e Tráfico Internacional de Armas (Art. 18) e Crime de Organização Criminosa quando direcionado à prática de crime hediondo ou equiparado!',
@@ -472,7 +472,7 @@ export const TEORIA_APROFUNDAMENTO_LEG_ESP: Record<string, ConteudoAprofundadoTo
       },
     ],
     dicasProva: [
-      'A punibilidade na lavagem de capitais NÃO desaparece só porque a infração penal antecedente prescreveu ou seu autor é desconhecido — basta prova indiciária de sua materialidade (Art. 2º, § 1º)! Só afasta a lavagem se o fato antecedente for declarado ATÍPICO.',
+      'A punibilidade na lavagem de capitais NÃO desaparece só porque a infração penal antecedente prescreveu ou seu autor é desconhecido — basta prova indiciária de sua materialidade (Art. 2º, § 1º)! A lavagem só cai se ficar reconhecido que o fato antecedente não existiu ou é ATÍPICO.',
       'A simples compra de imóvel no nome de terceiro ("laranja") após tráfico configura lavagem; gastar dinheiro roubado em viagens no próprio cartão não configura lavagem autônoma.',
     ],
     pegadinhasComparadas: [

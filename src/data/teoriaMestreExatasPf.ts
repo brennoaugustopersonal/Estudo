@@ -339,7 +339,7 @@ export const TEORIA_MESTRE_EXATAS_PF: Record<string, ComplementoMestreTopico> = 
       {
         titulo: '5. Probabilidade Total e Teorema de Bayes (Árvore de Decisão)',
         conteudo:
-          'O Teorema de Bayes atualiza a probabilidade a priori diante de uma nova evidência (ex.: teste médico positivo!): P(Aᵢ | E) = [P(Aᵢ) · P(E | Aᵢ)] / Σ [P(Aⱼ) · P(E | Aⱼ)]. Dica infalível em prova para evitar erros algébricos: monte uma tabela fictícia de base 10.000 indivíduos (ex.: prevalência 1% = 100 doentes e 9.900 sadios)! Preencha verdadeiros positivos (VP), falsos negativos (FN), falsos positivos (FP) e verdadeiros negativos (VN) — o valor preditivo positivo P(Doente | Teste +) é simplesmente VP / (VP + FP)! Isso expõe o paradoxo da baixa prevalência: mesmo um teste com 99% de sensibilidade e 95% de especificidade tem maioria de falsos positivos se a doença for rara!',
+          'O Teorema de Bayes atualiza a probabilidade a priori diante de uma nova evidência (ex.: teste médico positivo!): P(Aᵢ | E) = [P(Aᵢ) · P(E | Aᵢ)] / Σ [P(Aⱼ) · P(E | Aⱼ)]. Dica para evitar erros algébricos: monte uma tabela fictícia de base 10.000 indivíduos (ex.: prevalência 1% = 100 doentes e 9.900 sadios)! Preencha verdadeiros positivos (VP), falsos negativos (FN), falsos positivos (FP) e verdadeiros negativos (VN) — o valor preditivo positivo P(Doente | Teste +) é simplesmente VP / (VP + FP)! Isso expõe o paradoxo da baixa prevalência: mesmo um teste com 99% de sensibilidade e 95% de especificidade tem maioria de falsos positivos se a doença for rara!',
         pontosChave: [
           'Sensibilidade = P(+ | Doente) | Especificidade = P(− | Sadio).',
           'Valor Preditivo Positivo = P(Doente | +) = VP / (VP + FP) — depende da prevalência!',
@@ -374,7 +374,7 @@ export const TEORIA_MESTRE_EXATAS_PF: Record<string, ComplementoMestreTopico> = 
       {
         titulo: '5. Distribuições Discretas (Binomial, Poisson, Hipergeométrica)',
         conteudo:
-          'Saiba escolher a distribuição em 5 segundos: (1) Bernoulli: 1 ensaio (0 ou 1), E(X) = p, Var(X) = p(1−p). (2) Binomial (n, p): n ensaios independentes COM reposição, E(X) = n·p, Var(X) = n·p·(1−p) (note: Var < Média!). (3) Poisson (λ): contagem de eventos raros por unidade contínua de tempo/área/volume; característica única: MÉDIA = VARIÂNCIA = λ! (4) Geométrica: número de tentativas até o 1º sucesso. (5) Hipergeométrica: amostragem SEM reposição de população finita (ensaios dependentes!).',
+          'Como escolher a distribuição: (1) Bernoulli: 1 ensaio (0 ou 1), E(X) = p, Var(X) = p(1−p). (2) Binomial (n, p): n ensaios independentes COM reposição, E(X) = n·p, Var(X) = n·p·(1−p) (note: Var < Média!). (3) Poisson (λ): contagem de eventos raros por unidade contínua de tempo/área/volume; característica única: MÉDIA = VARIÂNCIA = λ! (4) Geométrica: número de tentativas até o 1º sucesso. (5) Hipergeométrica: amostragem SEM reposição de população finita (ensaios dependentes!).',
         pontosChave: [
           'Poisson: E(X) = Var(X) = λ! P(X = k) = (e⁻^λ · λᵏ) / k!.',
           'Binomial: E(X) = np | Var(X) = npq (sempre Var < Média, pois q < 1).',
@@ -434,7 +434,7 @@ export const TEORIA_MESTRE_EXATAS_PF: Record<string, ComplementoMestreTopico> = 
       {
         titulo: '4. Regra da Multiplicação e Independência Condicional em 3+ Eventos',
         conteudo:
-          'A probabilidade condicional exige mudança de espaço amostral: P(A | B) = P(A ∩ B) / P(B), com P(B) > 0. Daí decorre a regra do produto: P(A ∩ B) = P(A) · P(B | A). Para três eventos A, B e C, independência MÚTUA exige quatro igualdades: três pares (AB, AC, BC) E a trinca P(A ∩ B ∩ C) = P(A)·P(B)·P(C)! Atenção: independência dois a dois (par a par) NÃO garante independência mútua — há contraexemplos clássicos cobrados na PF!',
+          'A probabilidade condicional exige mudança de espaço amostral: P(A | B) = P(A ∩ B) / P(B), com P(B) > 0. Daí decorre a regra do produto: P(A ∩ B) = P(A) · P(B | A). Para três eventos A, B e C, independência MÚTUA exige quatro igualdades: três pares (AB, AC, BC) E a trinca P(A ∩ B ∩ C) = P(A)·P(B)·P(C)! Atenção: independência dois a dois (par a par) NÃO garante independência mútua — há contraexemplos conhecidos!',
         pontosChave: [
           'Independência par a par NÃO implica necessariamente independência mútua em 3+ eventos.',
           'Em sorteios SEM reposição, usa-se probabilidade condicional (o denominador diminui a cada retirada!).',
@@ -469,7 +469,7 @@ export const TEORIA_MESTRE_EXATAS_PF: Record<string, ComplementoMestreTopico> = 
       {
         titulo: '4. Distribuição Normal (Regra Empírica 68-95-99,7) e Padronização Z',
         conteudo:
-          'Para qualquer variável contínua X, a probabilidade em um ponto exato é sempre ZERO (P(X = c) = 0); portanto P(X ≤ c) = P(X < c)! Na Normal N(μ, σ²), a padronização Z = (X − μ) / σ transforma para N(0, 1). Memorize os intervalos simétricos em torno da média μ: μ ± 1σ ≈ 68,26% (~68%) | μ ± 2σ (ou 1,96σ) ≈ 95,44% (~95%) | μ ± 3σ ≈ 99,73%! Quantis obrigatórios para a PF: Z₀,₉₅ = 1,645 (unilateral 5% ou bilateral 10%) | Z₀,₉₇₅ = 1,96 (bilateral 5% — IC 95%!) | Z₀,₉₉₅ = 2,576 (bilateral 1%!).',
+          'Para qualquer variável contínua X, a probabilidade em um ponto exato é sempre ZERO (P(X = c) = 0); portanto P(X ≤ c) = P(X < c)! Na Normal N(μ, σ²), a padronização Z = (X − μ) / σ transforma para N(0, 1). Memorize os intervalos simétricos em torno da média μ: μ ± 1σ ≈ 68,26% (~68%) | μ ± 2σ (ou 1,96σ) ≈ 95,44% (~95%) | μ ± 3σ ≈ 99,73%! Quantis para memorizar: Z₀,₉₅ = 1,645 (unilateral 5% ou bilateral 10%) | Z₀,₉₇₅ = 1,96 (bilateral 5% — IC 95%!) | Z₀,₉₉₅ = 2,576 (bilateral 1%!).',
         pontosChave: [
           'Em variáveis contínuas: P(X = k) = 0 → sinais "<" e "≤" produzem exatamente a mesma probabilidade!',
           'Normal padrão Z: 1,645 (90% bilat. / 95% unilat.) | 1,96 (95% bilat.) | 2,58 (99% bilat.).',
@@ -680,7 +680,7 @@ export const TEORIA_MESTRE_EXATAS_PF: Record<string, ComplementoMestreTopico> = 
       {
         titulo: '4. As Três Formas Normais (1FN, 2FN, 3FN) e Dependência Funcional',
         conteudo:
-          'Regra mnemônica imbatível (Kent): todo atributo não-chave deve depender da chave ("1FN"), da chave INTEIRA ("2FN") e SOMENTE da chave ("3FN")! Detalhando: (1) 1FN: proíbe atributos multivalorados e compostos (todos os valores devem ser atômicos/escalares!). (2) 2FN: já está na 1FN + elimina dependência funcional PARCIAL (quando atributo não-chave depende apenas de PARTE de uma chave primária composta! Logo, tabela com PK simples já está automaticamente na 2FN!). (3) 3FN: já está na 2FN + elimina dependência funcional TRANSITIVA (quando atributo não-chave depende de outro atributo não-chave: A → B → C!). BCNF (Forma Normal de Boyce-Codd): todo determinante deve ser uma superchave (chave candidata).',
+          'Regra mnemônica (Kent): todo atributo não-chave deve depender da chave ("1FN"), da chave INTEIRA ("2FN") e SOMENTE da chave ("3FN")! Detalhando: (1) 1FN: proíbe atributos multivalorados e compostos (todos os valores devem ser atômicos/escalares!). (2) 2FN: já está na 1FN + elimina dependência funcional PARCIAL (quando atributo não-chave depende apenas de PARTE de uma chave primária composta! Logo, tabela com PK simples já está automaticamente na 2FN!). (3) 3FN: já está na 2FN + elimina dependência funcional TRANSITIVA (quando atributo não-chave depende de outro atributo não-chave: A → B → C!). BCNF (Forma Normal de Boyce-Codd): todo determinante deve ser uma superchave (chave candidata).',
         pontosChave: [
           '1FN = atomicidade. 2FN = sem dependência parcial (PK simples já satisfaz!). 3FN = sem dependência transitiva.',
           'Desnormalização controlada: usada em Data Warehouses (OLAP) para acelerar leituras agregadas.',

@@ -18,7 +18,7 @@ export const TEORIA_APROFUNDAMENTO_CONTRAN: Record<string, ConteudoAprofundadoTo
       {
         titulo: '2. Manual Brasileiro de Sinalização de Trânsito — Resoluções CONTRAN nº 973/2022 e 965/2022',
         conteudo:
-          'A Resolução CONTRAN nº 973/2022 instituiu o novo Regulamento da Sinalização Viária (com os volumes I a IX do MBST: regulamentação, advertência, indicação, horizontal, semafórica, dispositivos auxiliares, temporária, cruzamentos rodoferroviários e cicloviária). Já a Resolução CONTRAN nº 965/2022 cuida da sinalização e da credencial das vagas reservadas a PESSOAS IDOSAS e a PESSOAS COM DEFICIÊNCIA. A credencial é emitida pelo órgão de trânsito do município de domicílio, vale em todo o país e dura cinco anos (na deficiência temporária, o prazo que o médico indicar, até um ano). Os percentuais vêm das leis: 5% para idosos (Estatuto da Pessoa Idosa, art. 41, nos termos da lei local) e 2%, com no mínimo uma vaga, para pessoas com deficiência (Lei 13.146/2015, art. 47, § 1º).',
+          'A Resolução CONTRAN nº 973/2022 instituiu o novo Regulamento da Sinalização Viária (com os volumes I a IX do MBST: regulamentação, advertência, indicação, horizontal, semafórica, dispositivos auxiliares, temporária, cicloviária e cruzamento rodoferroviário). Já a Resolução CONTRAN nº 965/2022 cuida da sinalização e da credencial das vagas reservadas a PESSOAS IDOSAS e a PESSOAS COM DEFICIÊNCIA. A credencial é emitida pelo órgão de trânsito do município de domicílio, vale em todo o país e dura cinco anos (na deficiência temporária, o prazo que o médico indicar, até um ano). Os percentuais vêm das leis: 5% para idosos (Estatuto da Pessoa Idosa, art. 41, nos termos da lei local) e 2%, com no mínimo uma vaga, para pessoas com deficiência (Lei 13.146/2015, art. 47, § 1º).',
         pontosChave: [
           'Vagas reservadas: 5% para pessoas idosas, com 60 anos ou mais (Lei 10.741/2003, art. 41), e 2% para pessoas com deficiência, com no mínimo uma vaga (Lei 13.146/2015, art. 47, § 1º). A Res. CONTRAN 965/2022 trata da sinalização e da credencial, não dos percentuais.',
           'Uso da credencial: DEVE ser colocada sobre o painel do veículo com a frente voltada para cima em local visível durante o estacionamento (estacionar sem a credencial visível no painel caracteriza infração gravíssima do Art. 181 XX, mesmo que o condutor seja idoso/PCD!).',
@@ -186,7 +186,7 @@ export const TEORIA_APROFUNDAMENTO_CONTRAN: Record<string, ConteudoAprofundadoTo
       {
         titulo: '2. Primeiros Socorros no Trânsito: Sinalização do Local, O Que NÃO Fazer & Ordem de Atendimento',
         conteudo:
-          'Regra absoluta dos Primeiros Socorros em sinistros de trânsito: (1) PRIMEIRO garantir a própria segurança e SINALIZAR O LOCAL (triângulo a no mínimo 30 metros ou 1 passo largo por km/h da via — ex: via de 80 km/h = 80 passos; sob chuva/curva/neblina DOBRA a distância para 160 passos! — desligar a chave de ignição e acionar freio de estacionamento do veículo sinistrado!); (2) CHAMAR SOCORRO ESPECIALIZADO (SAMU 192 / Bombeiros 193 / PM 190 / PRF 191); (3) PROTEGER AS VÍTIMAS mantendo a respiração e imobilização cervical!',
+          'Regra absoluta dos Primeiros Socorros em sinistros de trânsito: (1) PRIMEIRO garantir a própria segurança e SINALIZAR O LOCAL (triângulo a no mínimo 30 metros ou 1 passo largo por km/h da via — ex: via de 80 km/h = 80 passos; à noite, sob chuva ou neblina, DOBRA para 160 passos; se houver curva ou lombada no caminho, vá até o fim dela e recomece a contar — desligar a chave de ignição e acionar freio de estacionamento do veículo sinistrado!); (2) CHAMAR SOCORRO ESPECIALIZADO (SAMU 192 / Bombeiros 193 / PM 190 / PRF 191); (3) PROTEGER AS VÍTIMAS mantendo a respiração e imobilização cervical!',
         pontosChave: [
           'O QUE É EXPRESSAMENTE PROIBIDO NOS PRIMEIROS SOCORROS: (a) NUNCA retirar o capacete de motociclista acidentado (risco de lesão raquimedular cervical fatal!); (b) NUNCA dar água, alimento ou remédio a vítima de trauma ou inconsciente; (c) NUNCA aplicar torniquete de rotina sem treinamento ou mover a vítima sem risco iminente de incêndio/explosão/afogamento; (d) NUNCA tentar recolocar osso fraturado no lugar nem puxar objeto encravado no corpo!',
           'Controle de hemorragia externa: COMPRESSÃO DIRETA sobre o ferimento com pano limpo ou gaze estéril e elevação do membro se não houver suspeita de fratura.',
@@ -214,9 +214,9 @@ export const TEORIA_APROFUNDAMENTO_CONTRAN: Record<string, ConteudoAprofundadoTo
         aplicacao: 'Afasta itens que colocam "velocidade" ou "sorte" como elemento da direção defensiva.',
       },
       {
-        sigla: 'SINALIZAÇÃO DE SINISTRO = 1 Passo/km·h (DOBRA na chuva, noite ou curva!)',
+        sigla: 'SINALIZAÇÃO DE SINISTRO = 1 Passo/km·h (DOBRA na chuva, na neblina e à noite)',
         significado: 'Distância prática para posicionar triângulo/ramos antes do acidente',
-        aplicacao: 'Via de 60 km/h = 60 passos em tempo bom; 120 passos sob chuva ou antes de uma curva!',
+        aplicacao: 'Via de 60 km/h = 60 passos em tempo bom; 120 passos à noite ou sob chuva. Se houver curva ou lombada no caminho, vá até o fim dela e recomece a contar do zero.',
       },
     ],
     dicasProva: [

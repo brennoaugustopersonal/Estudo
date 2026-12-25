@@ -54,7 +54,7 @@ export const TEORIA_MILITARES_CIENCIAS: ModuloDisciplinaTeoria[] = [
           {
             titulo: '3. Combustão Completa vs. Incompleta e Pontos de Temperatura',
             conteudo:
-              'Para hidrocarbonetos (ex.: CH₄, C₃H₈, C₈H₁₈), combustão completa gera CO₂ + H₂O (chama azulada, maior liberação de calor). Combustão incompleta gera CO + H₂O ou C(s) + H₂O (chama amarela/alaranjada, fumaça densa e risco letal de intoxicação por carboxihemoglobina). As provas de Bombeiros cobram três temperaturas críticas: ponto de fulgor (vapores inflamam com fonte externa, mas a chama apaga sozinha), ponto de combustão (a chama se mantém) e ponto de ignição (inflamação espontânea sem fonte externa).',
+              'Para hidrocarbonetos (ex.: CH₄, C₃H₈, C₈H₁₈), combustão completa gera CO₂ + H₂O (chama azulada, maior liberação de calor). Combustão incompleta gera CO + H₂O ou C(s) + H₂O (chama amarela/alaranjada, fumaça densa e risco letal de intoxicação por carboxihemoglobina). Separe três temperaturas: ponto de fulgor (vapores inflamam com fonte externa, mas a chama apaga sozinha), ponto de combustão (a chama se mantém) e ponto de ignição (inflamação espontânea sem fonte externa).',
             pontosChave: [
               'Fulgor < Combustão < Ignição (ordem sempre crescente!).',
               'Monóxido de carbono (CO) liga-se à hemoglobina com afinidade ~200× maior que o O₂.',
@@ -85,7 +85,7 @@ export const TEORIA_MILITARES_CIENCIAS: ModuloDisciplinaTeoria[] = [
           {
             sigla: 'PVT — "Pobre Vítima Trabalha"',
             significado: 'P₁V₁ / T₁ = P₂V₂ / T₂ (T sempre em Kelvin = °C + 273)',
-            aplicacao: 'Resolve qualquer questão de cilindro aquecido ou transformação gasosa.',
+            aplicacao: 'Serve para cilindro aquecido e para as transformações gasosas.',
           },
           {
             sigla: 'F-C-I (Ordem Térmica)',
@@ -297,7 +297,7 @@ export const TEORIA_MILITARES_CIENCIAS: ModuloDisciplinaTeoria[] = [
               'No combate a incêndio e na perícia química, três temperaturas definem o risco de um líquido combustível: (1) Ponto de Fulgor (flash point): menor temperatura em que libera vapores que incendeiam com fonte externa, mas APAGAM ao retirar a chama; (2) Ponto de Combustão (fire point): mantém a queima contínua após retirar a fonte de ignição; (3) Ponto de Ignição (autoignição): os vapores inflamam-se espontaneamente ao contato com o ar, sem necessidade de faísca externa.',
             pontosChave: [
               'Líquido INFLAMÁVEL (NR-20 / NBR): ponto de fulgor ≤ 60 °C (ex.: gasolina ≈ −43 °C, etanol ≈ 13 °C).',
-              'Líquido COMBUSTÍVEL: ponto de fulgor > 60 °C e ≤ 93 °C (ex.: óleo diesel, óleos vegetais).',
+              'Líquido COMBUSTÍVEL: ponto de fulgor > 60 °C e ≤ 93 °C (ex.: óleo combustível pesado). O diesel comum pode ter fulgor abaixo de 60 °C e entrar como inflamável; os óleos vegetais passam muito de 93 °C.',
             ],
           },
           {
@@ -327,7 +327,7 @@ export const TEORIA_MILITARES_CIENCIAS: ModuloDisciplinaTeoria[] = [
           {
             sigla: 'FUL → COMB → AUTO',
             significado: 'Ponto de Fulgor < Ponto de Combustão < Ponto de Ignição (Autoignição)',
-            aplicacao: 'Ordem crescente exata cobrada por UEMA/PAES e bancas de Bombeiros.',
+            aplicacao: 'Ordem crescente das três temperaturas.',
           },
         ],
         exemploAplicado: {
@@ -531,7 +531,7 @@ export const TEORIA_MILITARES_CIENCIAS: ModuloDisciplinaTeoria[] = [
           {
             titulo: '3. Leis de Ohm, Associação de Resistores e Potência',
             conteudo:
-              'Pela 1ª Lei de Ohm: U = R·i. Resistores em SÉRIE mantêm a mesma corrente (R_eq = R₁ + R₂); em PARALELO mantêm a mesma tensão (1/R_eq = 1/R₁ + 1/R₂, e para dois iguais R_eq = R/2). Ligar aparelhos em excesso no mesmo benjamim (associação em paralelo!) diminui a resistência equivalente, dispara a corrente total (i = U/R_eq) e provoca superaquecimento por efeito Joule (P = R·i²) — principal causa de incêndio elétrico residencial!',
+              'Pela 1ª Lei de Ohm: U = R·i. Resistores em SÉRIE mantêm a mesma corrente (R_eq = R₁ + R₂); em PARALELO mantêm a mesma tensão (1/R_eq = 1/R₁ + 1/R₂, e para dois iguais R_eq = R/2). Ligar aparelhos em excesso no mesmo benjamim (associação em paralelo!) diminui a resistência equivalente, dispara a corrente total (i = U/R_eq) e provoca superaquecimento por efeito Joule (P = R·i²) — causa conhecida de incêndio elétrico em residências!',
             pontosChave: [
               'Disjuntor/fusível deve ser ligado sempre em SÉRIE para interromper toda a corrente em sobrecarga.',
               'Consumo de energia elétrica: E = P(kW) × Δt(h) em kWh.',
@@ -619,7 +619,7 @@ export const TEORIA_MILITARES_CIENCIAS: ModuloDisciplinaTeoria[] = [
           'Teorema da Energia Cinética: W_total = ΔE_c · Conservação sem atrito: E_m(A) = E_m(B)',
         ],
         resumoDoutrinario:
-          'Mecânica é a base da Física. Dominar a conversão rápida m/s ↔ km/h, leitura de áreas em gráficos v × t (igual a ΔS!), equação de Torricelli e conservação de energia resolve a maioria absoluta das questões quantitativas em poucos segundos.',
+          'Mecânica é a base da Física. Dominar a conversão rápida m/s ↔ km/h, leitura de áreas em gráficos v × t (igual a ΔS!), equação de Torricelli e conservação de energia ajuda a resolver as questões quantitativas.',
         secoesDoutrina: [
           {
             titulo: '1. Cinemática e Gráficos v × t',
@@ -654,7 +654,7 @@ export const TEORIA_MILITARES_CIENCIAS: ModuloDisciplinaTeoria[] = [
               'Quantidade de movimento Q = m·v e Impulso I = F·Δt = ΔQ. É por isso que colchões infláveis de resgate, airbags e para-choques reduzem drasticamente a força média F de impacto: eles AUMENTAM o tempo de parada (Δt) para o mesmo ΔQ!',
             pontosChave: [
               'Em colisões isoladas, conserva-se sempre a quantidade de movimento total (Q_antes = Q_depois).',
-              'Colisão elástica conserva também energia cinética; inelástica perde energia cinética (corpos seguem juntos).',
+              'Colisão elástica conserva também energia cinética; inelástica perde energia cinética, e na perfeitamente inelástica os corpos seguem juntos.',
             ],
           },
         ],
@@ -743,7 +743,7 @@ export const TEORIA_MILITARES_CIENCIAS: ModuloDisciplinaTeoria[] = [
           'PG: a_n = a₁ · q^(n−1)  |  S_∞ = a₁ / (1 − q) quando |q| < 1',
         ],
         resumoDoutrinario:
-          'Bloco de maior densidade algébrica do PAES/UEMA (CFO-PMMA) e presente também em PMPI/PMTO. Questões de lucro máximo/altura máxima (y_v), crescimento populacional/meia-vida (exponencial/log) e soma de parcelas regulares (PA/PG) aparecem todos os anos com formato previsível.',
+          'Três situações para reconhecer: lucro máximo ou altura máxima (y_v), crescimento populacional ou meia-vida (exponencial/log) e soma de parcelas regulares (PA/PG).',
         secoesDoutrina: [
           {
             titulo: '1. Função Afim e Quadrática (Problemas de Máximo e Mínimo)',
@@ -757,7 +757,7 @@ export const TEORIA_MILITARES_CIENCIAS: ModuloDisciplinaTeoria[] = [
           {
             titulo: '2. Exponenciais e Logaritmos sem Sofrimento',
             conteudo:
-              'Em equações exponenciais, iguale as bases para igualar os expoentes (ex.: 8^x = 16 ⇒ 2^{3x} = 2⁴ ⇒ x = 4/3). Nos logaritmos, lembre as 3 propriedades: log(A·B) = log A + log B; log(A/B) = log A − log B; log(A^k) = k·log A. Valores decorados que salvam tempo: log₂ ≈ 0,301 e log₃ ≈ 0,477.',
+              'Em equações exponenciais, iguale as bases para igualar os expoentes (ex.: 8^x = 16 ⇒ 2^{3x} = 2⁴ ⇒ x = 4/3). Nos logaritmos, lembre as 3 propriedades: log(A·B) = log A + log B; log(A/B) = log A − log B; log(A^k) = k·log A. Valores decorados que salvam tempo: log 2 ≈ 0,301 e log 3 ≈ 0,477.',
             pontosChave: [
               'Condição de existência: logaritmando > 0, base > 0 e base ≠ 1!',
               'Mudança de base: log_b(a) = log(a) / log(b).',
@@ -852,12 +852,12 @@ export const TEORIA_MILITARES_CIENCIAS: ModuloDisciplinaTeoria[] = [
           'Trigonometria: SOH-CAH-TOA · Fundamental: sen²x + cos²x = 1',
         ],
         resumoDoutrinario:
-          'Geometria plana e espacial rendem pontos seguros nas provas do CFO-PMMA e PMs quando você memoriza a regra do fator 1/3 (tudo que tem ponta: pirâmide e cone!) e a lei de escala (se o lado dobra, área ×4 e volume ×8!).',
+          'Em geometria plana e espacial, memorize a regra do fator 1/3 (tudo que tem ponta: pirâmide e cone!) e a lei de escala (se o lado dobra, área ×4 e volume ×8!).',
         secoesDoutrina: [
           {
             titulo: '1. Escala Linear, de Área e de Volume',
             conteudo:
-              'Esta é uma das maiores pegadinhas de provas militares: se duas figuras semelhantes têm razão linear k, a razão das ÁREAS é k² e a razão dos VOLUMES é k³. Exemplo: dobrando o raio de um reservatório cilíndrico (mantendo a altura), o volume quadruplica (r²); dobrando todas as dimensões de uma caixa, o volume multiplica por 2³ = 8.',
+              'Se duas figuras semelhantes têm razão linear k, a razão das ÁREAS é k² e a razão dos VOLUMES é k³. Exemplo: dobrando o raio de um reservatório cilíndrico (mantendo a altura), o volume quadruplica (r²); dobrando todas as dimensões de uma caixa, o volume multiplica por 2³ = 8.',
             pontosChave: [
               '1 m³ = 1.000 litros · 1 dm³ = 1 litro · 1 cm³ = 1 mL.',
             ],
