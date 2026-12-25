@@ -509,7 +509,7 @@ export const TEORIA_MESTRE_TRANSITO: Record<string, ComplementoMestreTopico> = {
         conteudo:
           'Pela Res. CONTRAN nº 973/2022, classifique rapidamente as marcas horizontais: Longitudinais (dividem fluxos ou delimitam bordo — seccionada permite ultrapassar/mudar faixa; contínua proíbe; dupla contínua/seccionada permite apenas ao lado tracejado!). Transversais (linha de retenção, faixa de travessia de pedestres — zebrada ou paralelas —, faixa de redução de velocidade). Canalização (zebrado de proteção que proíbe circulação sobre ela). Dispositivos auxiliares: delimitadores (tachas e tachões — atenção: tachões refletivos NÃO podem ser usados como redutores de velocidade transversais!), marcadores de perigo/alinhamento, barreiras, cones e cilindros canalizadores.',
         pontosChave: [
-          'Tachas/tachões: NÃO substituem lombadas/ondulações transversais (Res. 600/973).',
+          'Tachas/tachões: NÃO substituem lombadas/ondulações transversais (Res. CONTRAN nº 973/2022).',
           'Cor azul na sinalização horizontal: delimita vagas reservadas para PcD e áreas especiais.',
           'Semáforo amarelo intermitente: indica atenção/advertência — deve-se reduzir velocidade e redobrar cuidado.',
         ],
