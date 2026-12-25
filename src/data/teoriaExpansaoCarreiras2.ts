@@ -430,7 +430,7 @@ export const TEORIA_NOVOS_MODULOS_CARREIRAS: ModuloDisciplinaTeoria[] = [
           'Teorema de Bayes: P(A | B) = [P(B | A) · P(A)] / P(B)',
         ],
         resumoDoutrinario:
-          'A pegadinha nº 1 do CEBRASPE em probabilidade é confundir "eventos mutuamente exclusivos (disjuntos)" com "eventos independentes"! Dois eventos com probabilidades positivas que são mutuamente exclusivos (P(A∩B) = 0) NUNCA são independentes, porque se um acontece o outro fica com probabilidade ZERO (logo um depende totalmente do outro!). Já o Teorema de Bayes é clássico em problemas de exames toxicológicos/periciais da PF (falso positivo vs. verdadeiro positivo): calcula a probabilidade a posteriori de o suspeito ser culpado/positivo dado que o teste deu positivo.',
+          'Pegadinha em probabilidade: confundir "eventos mutuamente exclusivos (disjuntos)" com "eventos independentes"! Dois eventos com probabilidades positivas que são mutuamente exclusivos (P(A∩B) = 0) NUNCA são independentes, porque se um acontece o outro fica com probabilidade ZERO (logo um depende totalmente do outro!). Já o Teorema de Bayes é clássico em problemas de exames toxicológicos/periciais da PF (falso positivo vs. verdadeiro positivo): calcula a probabilidade a posteriori de o suspeito ser culpado/positivo dado que o teste deu positivo.',
         armadilhaBanca:
           'Afirmar que dois eventos mutuamente exclusivos de probabilidade não nula são independentes (ERRADO — são necessariamente DEPENDENTES!).',
         questoesRelacionadasIds: ['carreira-pf-estat-02'],

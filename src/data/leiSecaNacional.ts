@@ -93,7 +93,7 @@ export const DIPLOMAS_LEI_SECA_NACIONAIS: DiplomaLegal[] = [
           {
             trecho: 'pundonor militar e o decoro da classe',
             tipo: 'PEGADINHA',
-            nota: 'Tríade clássica de prova: sentimento do dever, pundonor militar (dignidade pessoal) e decoro da classe (reputação coletiva).',
+            nota: 'Tríade: sentimento do dever, pundonor militar (dignidade pessoal) e decoro da classe (reputação coletiva).',
           },
         ],
         lacunas: ['pundonor militar', 'decoro da classe', 'dedicação e a fidelidade à Pátria'],

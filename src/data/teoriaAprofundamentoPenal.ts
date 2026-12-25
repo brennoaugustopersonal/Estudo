@@ -278,7 +278,7 @@ export const TEORIA_APROFUNDAMENTO_PENAL: Record<string, ConteudoAprofundadoTopi
           'Anterioridade e Reserva Legal (Art. 1º CP e Art. 5º XXXIX CF): não há crime sem lei anterior em sentido estrito (MEDIDA PROVISÓRIA NÃO pode criar crimes ou agravar penas — Art. 62 § 1º I "b" CF). Para o TEMPO DO CRIME, o Código Penal adota a TEORIA DA ATIVIDADE (Art. 4º CP): considera-se praticado o crime no momento da ação ou omissão, ainda que outro seja o momento do resultado. Para o LUGAR DO CRIME, adota-se a TEORIA DA UBIQUIDADE (Art. 6º CP): tanto o local da ação quanto onde ocorreu ou deveria ocorrer o resultado.',
         pontosChave: [
           'Mnemônico LUTA: Lugar = Ubiquidade; Tempo = Atividade.',
-          'Súmula 711 STF (DESPENCA EM PROVAS!): A lei penal mais grave aplica-se ao crime CONTINUADO ou ao crime PERMANENTE (ex: extorsão mediante sequestro, tráfico em depósito), se a sua vigência é anterior à cessação da continuidade ou da permanência!',
+          'Súmula 711 STF: A lei penal mais grave aplica-se ao crime CONTINUADO ou ao crime PERMANENTE (ex: extorsão mediante sequestro, tráfico em depósito), se a sua vigência é anterior à cessação da continuidade ou da permanência!',
           'Leis excepcionais e temporárias (Art. 3º CP): possuem ULTRATIVIDADE (aplicam-se aos fatos praticados durante sua vigência mesmo depois de revogado ou encerrado o período!).',
         ],
       },

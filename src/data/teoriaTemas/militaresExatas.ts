@@ -4,7 +4,7 @@ import { aula } from './construtor';
 export const AULA_MAT_BASICA = aula({
   id: 'mat-basica-numeros-equacoes',
   titulo: 'Matemática Básica: Números, Frações, MMC, MDC, Potências e Equações',
-  subtitulo: 'A base que aparece em quase todo edital militar, com método curto para cada tipo de conta',
+  subtitulo: 'A base dos editais militares, com método curto para cada tipo de conta',
   disciplina: 'matematica-militar',
   base: ['Conjuntos numéricos e operações', 'Divisibilidade, MMC e MDC', 'Potenciação, radiciação e equações do 1º e do 2º grau', 'Sistema métrico decimal'],
   resumo:

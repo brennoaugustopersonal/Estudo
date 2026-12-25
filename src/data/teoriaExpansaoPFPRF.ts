@@ -241,7 +241,7 @@ export const TEORIA_EXPANSAO_PF_PRF: Record<string, TopicoTeoriaItem[]> = {
         },
       ],
       armadilhaBanca:
-        'Banca CEBRASPE na PRF adora afirmar que a Comissão de Ética pode aplicar advertência/demissão OU que a ética se restringe à distinção entre legal e ilegal no horário de expediente.',
+        'Item falso possível: afirmar que a Comissão de Ética pode aplicar advertência/demissão OU que a ética se restringe à distinção entre legal e ilegal no horário de expediente.',
       questoesRelacionadasIds: [
         'pfprf-etica-01',
         'pfprf-etica-02',

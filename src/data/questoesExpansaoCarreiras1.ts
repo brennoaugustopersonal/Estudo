@@ -401,7 +401,7 @@ export const QUESTOES_EXPANSAO_CARREIRAS_1: Questao[] = [
       E: 'CORRETA. Confissão nunca supre corpo de delito, e o rito do art. 226 é obrigatório.',
     },
     conceitoChave: 'Art. 158 CPP (confissão não supre corpo de delito) + Art. 226 CPP (rito obrigatório — STJ).',
-    padraoCobranca: 'CEBRASPE adora cobrar jurisprudência antiga superada do art. 226 CPP.',
+    padraoCobranca: 'Jurisprudência antiga e superada do art. 226 do CPP.',
     padraoErroExplorado: 'Achar que confissão judicial dispensa perícia ou que o art. 226 é facultativo.',
     armadilhaIdentificada: 'Uso da expressão "mera recomendação legal" (entendimento superado no STJ!).',
     estrategiaResolucao: 'Vestígios = exame obrigatório (confissão NÃO supre). Art. 226 = obrigatório.',

@@ -521,7 +521,7 @@ export const TEORIA_APROFUNDAMENTO_DH_PCMA: Record<string, ConteudoAprofundadoTo
       {
         sigla: 'AFASTAMENTO PREVENTIVO = COM REMUNERAÇÃO · REVISÃO PAD = NÃO AGRAVA PENA',
         significado: 'Duas garantias universais do acusado no Processo Administrativo Disciplinar',
-        aplicacao: 'Derruba pegadinhas clássicas sobre corte salarial imediato e reformatio in pejus na revisão.',
+        aplicacao: 'Evita pegadinhas sobre corte salarial imediato e reformatio in pejus na revisão.',
       },
     ],
     dicasProva: [

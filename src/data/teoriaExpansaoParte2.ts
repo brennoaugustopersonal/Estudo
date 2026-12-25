@@ -140,7 +140,7 @@ export const TEORIA_EXPANSAO_PARTE_2: Record<string, TopicoTeoriaItem[]> = {
         'Economia Regional: Imperatriz consolidou-se historicamente após os ciclos do arroz e da madeira como o 2º maior polo econômico do Maranhão, impulsionada por serviços, comércio atacadista, indústria de celulose (Suzano) e logística rodoviária/ferroviária (Ferrovia Norte-Sul nas proximidades)',
       ],
       resumoDoutrinario:
-        'A FSADU adora contextualizar questões de História e Geografia de Imperatriz conectando aspectos urbanos e econômicos reais ao trabalho da Guarda Municipal e do Agente de Trânsito (SETRAN). Domine a localização da Ponte Dom Afonso Felipe Gregory sobre o Rio Tocantins (inaugurada em 2009 ligando Imperatriz ao Bico do Papagaio no Tocantins) e a posição do Maranhão como área de transição ecológica ("Meio-Norte" da Região Nordeste).',
+        'Estude História e Geografia de Imperatriz conectando aspectos urbanos e econômicos reais ao trabalho da Guarda Municipal e do Agente de Trânsito (SETRAN). Domine a localização da Ponte Dom Afonso Felipe Gregory sobre o Rio Tocantins (inaugurada em 2009 ligando Imperatriz ao Bico do Papagaio no Tocantins) e a posição do Maranhão como área de transição ecológica ("Meio-Norte" da Região Nordeste).',
       armadilhaBanca:
         'Afirmar que Imperatriz pertence à Região Norte do Brasil (pertence ao NORDESTE — Maranhão, sub-região do Meio-Norte) ou que o Rio Tocantins deságua no Rio São Francisco (deságua na foz amazônica / Baía de Marajó).',
       questoesRelacionadasIds: ['exp-itz-geo-01', 'exp-itz-geo-02'],
@@ -203,7 +203,7 @@ export const TEORIA_EXPANSAO_PARTE_2: Record<string, TopicoTeoriaItem[]> = {
         'Computação em Nuvem: IaaS (infraestrutura/servidores), PaaS (plataforma de desenvolvimento) e SaaS (software pronto como Gmail, Google Docs, Microsoft 365)',
       ],
       resumoDoutrinario:
-        'Protocolos de rede e navegação segura aparecem em quase todo edital policial. Um clássico de prova sobre navegação anônima/privada: ela NÃO deixa você invisível para o provedor de internet, para a rede do trabalho ou para os sites visitados — ela apenas evita salvar histórico, cookies e cache localmente no computador após fechar a janela.',
+        'Protocolos de rede e navegação segura costumam estar no programa de Informática. Sobre navegação anônima/privada: ela NÃO deixa você invisível para o provedor de internet, para a rede do trabalho ou para os sites visitados — ela apenas evita salvar histórico, cookies e cache localmente no computador após fechar a janela.',
       armadilhaBanca:
         'Afirmar que o modo anônimo do navegador oculta seu endereço IP ou impede que o administrador da rede veja os sites acessados (ERRADO — para criptografar o tráfego na rede usa-se VPN/HTTPS).',
       questoesRelacionadasIds: ['exp-info-01'],
@@ -214,12 +214,12 @@ export const TEORIA_EXPANSAO_PARTE_2: Record<string, TopicoTeoriaItem[]> = {
       subtitulo: 'Atalhos Essenciais, Referência Absoluta ($), Funções SE/PROCV/CONT.SE e Tipos de Backup',
       artigosOuFundamentos: [
         'Planilhas (Excel/LibreOffice Calc): referência relativa (A1 muda ao copiar) vs referência absoluta ($A$1 trava linha e coluna); operador ":" indica intervalo contínuo (A1:A5) e ";" indica células isoladas (A1;A5)',
-        'Funções campeãs de prova: SOMA, MÉDIA, MÁXIMO/MÍNIMO, SE(teste; verdadeiro; falso), CONT.SE(intervalo; critério) e PROCV/PROCX',
+        'Funções principais: SOMA, MÉDIA, MÁXIMO/MÍNIMO, SE(teste; verdadeiro; falso), CONT.SE(intervalo; critério) e PROCV/PROCX',
         'Atalhos Windows/Navegador: Ctrl+Shift+Esc (Gerenciador de Tarefas direto), Win+L (bloquear sessão), Ctrl+Shift+T (reabrir aba fechada), Alt+Tab (alternar janelas)',
         'Tipos de Backup: Completo (copia tudo e limpa atributo de arquivamento), Incremental (copia só o alterado desde o ÚLTIMO backup qualquer — mais rápido para gravar, restauração mais lenta) e Diferencial (copia tudo desde o último COMPLETO)',
       ],
       resumoDoutrinario:
-        'Questões práticas de fórmulas de Excel/Calc (principalmente a diferença entre `: ` intervalo e `;` união, além da função `SE` e `MÉDIA`) e atalhos do Word/Writer caem com altíssima frequência. Lembre-se que no LibreOffice Writer (muito usado em órgãos públicos), "Salvar" é Ctrl+S e "Negrito" é Ctrl+B (ou Ctrl+N no Word em português).',
+        'Questões práticas de fórmulas de Excel/Calc (principalmente a diferença entre `: ` intervalo e `;` união, além da função `SE` e `MÉDIA`) e atalhos do Word/Writer merecem treino. Lembre-se que no LibreOffice Writer (muito usado em órgãos públicos), "Salvar" é Ctrl+S e "Negrito" é Ctrl+B (ou Ctrl+N no Word em português).',
       armadilhaBanca:
         'Confundir `=SOMA(A1:A3)` (soma A1, A2 e A3) com `=SOMA(A1;A3)` (soma APENAS A1 e A3) ou inverter Incremental com Diferencial.',
       questoesRelacionadasIds: ['exp-info-02'],

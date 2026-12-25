@@ -52,7 +52,7 @@ export const TEORIA_EXPANSAO_PROFUNDA_1: Record<string, TopicoTeoriaItem[]> = {
       resumoDoutrinario:
         'Em CEBRASPE, FGV e FCC, são comuns as questões sobre troca de conectivos e sobre vírgulas em orações adjetivas. Lembre-se: "conquanto" e "posto que" são CONCESSIVAS (equivalem a "embora"), jamais conclusivas ou causais; "porquanto" é CAUSAL/EXPLICATIVA (equivale a "porque"). Retirar ou inserir vírgulas em uma oração adjetiva ("Os policiais, que concluíram o curso, foram promovidos" vs "Os policiais que concluíram o curso foram promovidos") mantém a correção gramatical, mas ALTERA O SENTIDO (de totalidade para restrição).',
       tabelaComparativa: {
-        titulo: 'Conectivos Campeões de Pegadinha em Bancas Policiais',
+        titulo: 'Conectivos que Geram Pegadinha',
         colunas: ['Conectivo', 'Valor Semântico', 'Equivalente Seguro', 'Pegadinha Clássica'],
         linhas: [
           ['Conquanto / Malgrado / Posto que', 'Concessão', 'Embora / Ainda que', 'Banca troca por "portanto" (conclusão) ou "porque" (causa)'],
@@ -283,7 +283,7 @@ export const TEORIA_EXPANSAO_PROFUNDA_1: Record<string, TopicoTeoriaItem[]> = {
         'Art. 20 CP (Erro de Tipo essencial): SEMPRE exclui o DOLO (permite punição por culpa se evitável e houver previsão culposa) | Art. 21 CP (Erro de Proibição): exclui a potencial consciência da ilicitude (culpabilidade) se inevitável; reduz pena de 1/6 a 1/3 se evitável',
       ],
       resumoDoutrinario:
-        'Diferencie os marcos temporais que derrubam candidatos: na Desistência Voluntária e no Arrependimento Eficaz (Art. 15), o crime NÃO se consuma por ato voluntário (não precisa ser espontâneo!) do agente. No Arrependimento Posterior (Art. 16), o crime JÁ SE CONSUMOU (sem violência/grave ameaça à pessoa) e a reparação ocorre até o RECEBIMENTO (não oferecimento!) da denúncia. Nas descriminantes putativas (Art. 20, §1º), se o erro recai sobre os pressupostos fáticos (ex.: acha que o desafeto vai sacar arma, mas era celular), aplica-se a teoria limitada da culpabilidade (isenta de pena se inevitável; culpa imprópria se evitável).',
+        'Diferencie os marcos temporais: na Desistência Voluntária e no Arrependimento Eficaz (Art. 15), o crime NÃO se consuma por ato voluntário (não precisa ser espontâneo!) do agente. No Arrependimento Posterior (Art. 16), o crime JÁ SE CONSUMOU (sem violência/grave ameaça à pessoa) e a reparação ocorre até o RECEBIMENTO (não oferecimento!) da denúncia. Nas descriminantes putativas (Art. 20, §1º), se o erro recai sobre os pressupostos fáticos (ex.: acha que o desafeto vai sacar arma, mas era celular), aplica-se a teoria limitada da culpabilidade (isenta de pena se inevitável; culpa imprópria se evitável).',
       armadilhaBanca:
         'Dizer que o arrependimento posterior exige espontaneidade, que cabe em roubo (tem violência/grave ameaça!) ou que pode ser feito até a sentença (o limite legal do Art. 16 é o RECEBIMENTO da denúncia).',
       questoesRelacionadasIds: [],
@@ -350,7 +350,7 @@ export const TEORIA_EXPANSAO_PROFUNDA_1: Record<string, TopicoTeoriaItem[]> = {
         'Súmula 122 STJ: Compete à Justiça Federal o processo e julgamento unificado dos crimes conexos de competência federal e estadual (prevalece a Federal; salvo Júri x Eleitoral)',
       ],
       resumoDoutrinario:
-        'A Lei 14.155/2021 inseriu o §4º no Art. 70 do CPP, assunto quentíssimo em PCMA e PF: no estelionato praticado mediante depósito, cheque sem fundos ou transferência bancária/PIX, a competência territorial é do DOMICÍLIO DA VÍTIMA (se pluralidade de vítimas, fixa-se pela prevenção). Lembre-se também das Súmulas campeãs de prova: Súmula 147 STJ (crime praticado por/contra funcionário público federal em razão das funções = Justiça Federal), tráfico internacional pelos Correios com destinatário conhecido = Justiça Federal do local de DESTINO (a Súmula 528 do STJ, que mandava para o local da apreensão, foi cancelada em 2022) e Súmula 38 STJ (contravenção penal nunca vai à Justiça Federal, salvo foro por prerrogativa).',
+        'A Lei 14.155/2021 inseriu o §4º no Art. 70 do CPP, assunto quentíssimo em PCMA e PF: no estelionato praticado mediante depósito, cheque sem fundos ou transferência bancária/PIX, a competência territorial é do DOMICÍLIO DA VÍTIMA (se pluralidade de vítimas, fixa-se pela prevenção). Lembre-se também destas súmulas: Súmula 147 STJ (crime praticado por/contra funcionário público federal em razão das funções = Justiça Federal), tráfico internacional pelos Correios com destinatário conhecido = Justiça Federal do local de DESTINO (a Súmula 528 do STJ, que mandava para o local da apreensão, foi cancelada em 2022) e Súmula 38 STJ (contravenção penal nunca vai à Justiça Federal, salvo foro por prerrogativa).',
       armadilhaBanca:
         'Confundir a Teoria da Ubiquidade (Art. 6º CP — lei brasileira no espaço) com a Teoria do Resultado (Art. 70 CPP — competência territorial interna), ou mandar contravenção penal contra autarquia federal para a Justiça Federal.',
       questoesRelacionadasIds: [],

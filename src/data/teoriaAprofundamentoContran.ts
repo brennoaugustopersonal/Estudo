@@ -89,7 +89,7 @@ export const TEORIA_APROFUNDAMENTO_CONTRAN: Record<string, ConteudoAprofundadoTo
       {
         titulo: '1. Resolução CONTRAN nº 996/2023 (Ciclomotores, Bicicletas Elétricas e Autopropelidos)',
         conteudo:
-          'NORMA CAMPEÃ DE PROVAS EM 2024–2026 (Resolução CONTRAN nº 996/2023): Definiu as regras exatas entre BICICLETA, BICICLETA ELÉTRICA, AUTOPROPELIDO (patinete/monociclo elétrico) e CICLOMOTOR! (1) CICLOMOTOR: veículo de 2 ou 3 rodas com motor à combustão até 50cm³ OU elétrico até 4 kW cuja velocidade máxima de fabricação NÃO exceda 50 km/h → EXIGE REGISTRO/EMPLACAMENTO no DETRAN, habilitação ACC ou CNH A, e uso de capacete! (Prazo final para proprietários de ciclomotores antigos regularizarem emplacamento encerrou em 31/12/2025 — a partir de 2026, todos os ciclomotores precisam estar emplacados!); (2) BICICLETA ELÉTRICA: assistência elétrica de até 1.000 W, SEM acelerador manual (o motor só ajuda quando o ciclista PEDALA — pedal assistido!), limitada a 32 km/h → NÃO exige placa nem CNH/ACC! (3) EQUIPAMENTO DE MOBILIDADE INDIVIDUAL AUTOPROPELIDO (patinetes, monociclos e também “bicicletas” com acelerador): até 1.000 W, velocidade até 32 km/h, largura <= 70 cm e distância entre eixos <= 130 cm → NÃO exige placa nem CNH/ACC!',
+          'Resolução CONTRAN nº 996/2023: Definiu as regras exatas entre BICICLETA, BICICLETA ELÉTRICA, AUTOPROPELIDO (patinete/monociclo elétrico) e CICLOMOTOR! (1) CICLOMOTOR: veículo de 2 ou 3 rodas com motor à combustão até 50cm³ OU elétrico até 4 kW cuja velocidade máxima de fabricação NÃO exceda 50 km/h → EXIGE REGISTRO/EMPLACAMENTO no DETRAN, habilitação ACC ou CNH A, e uso de capacete! (Prazo final para proprietários de ciclomotores antigos regularizarem emplacamento encerrou em 31/12/2025 — a partir de 2026, todos os ciclomotores precisam estar emplacados!); (2) BICICLETA ELÉTRICA: assistência elétrica de até 1.000 W, SEM acelerador manual (o motor só ajuda quando o ciclista PEDALA — pedal assistido!), limitada a 32 km/h → NÃO exige placa nem CNH/ACC! (3) EQUIPAMENTO DE MOBILIDADE INDIVIDUAL AUTOPROPELIDO (patinetes, monociclos e também “bicicletas” com acelerador): até 1.000 W, velocidade até 32 km/h, largura <= 70 cm e distância entre eixos <= 130 cm → NÃO exige placa nem CNH/ACC!',
         pontosChave: [
           'Acelerador de punho tira o veículo da categoria de bicicleta elétrica, mas não o torna ciclomotor por si só. Se ele respeitar 1.000 W, 32 km/h, 70 cm de largura e 130 cm entre eixos, é autopropelido e dispensa placa e habilitação. O art. 2º, § 5º, fala dos autopropelidos “que se assemelham a bicicletas com acelerador”.',
           'Acima de qualquer limite do autopropelido, é ciclomotor (até 4 kW e 50 km/h: placa, capacete e ACC ou CNH A). Acima dos limites do ciclomotor, é motocicleta ou motoneta (art. 2º, §§ 6º e 7º).',
@@ -188,7 +188,7 @@ export const TEORIA_APROFUNDAMENTO_CONTRAN: Record<string, ConteudoAprofundadoTo
         conteudo:
           'Regra absoluta dos Primeiros Socorros em sinistros de trânsito: (1) PRIMEIRO garantir a própria segurança e SINALIZAR O LOCAL (triângulo a no mínimo 30 metros ou 1 passo largo por km/h da via — ex: via de 80 km/h = 80 passos; sob chuva/curva/neblina DOBRA a distância para 160 passos! — desligar a chave de ignição e acionar freio de estacionamento do veículo sinistrado!); (2) CHAMAR SOCORRO ESPECIALIZADO (SAMU 192 / Bombeiros 193 / PM 190 / PRF 191); (3) PROTEGER AS VÍTIMAS mantendo a respiração e imobilização cervical!',
         pontosChave: [
-          'O QUE É EXPRESSAMENTE PROIBIDO NOS PRIMEIROS SOCORROS (CAI MUITO!): (a) NUNCA retirar o capacete de motociclista acidentado (risco de lesão raquimedular cervical fatal!); (b) NUNCA dar água, alimento ou remédio a vítima de trauma ou inconsciente; (c) NUNCA aplicar torniquete de rotina sem treinamento ou mover a vítima sem risco iminente de incêndio/explosão/afogamento; (d) NUNCA tentar recolocar osso fraturado no lugar nem puxar objeto encravado no corpo!',
+          'O QUE É EXPRESSAMENTE PROIBIDO NOS PRIMEIROS SOCORROS: (a) NUNCA retirar o capacete de motociclista acidentado (risco de lesão raquimedular cervical fatal!); (b) NUNCA dar água, alimento ou remédio a vítima de trauma ou inconsciente; (c) NUNCA aplicar torniquete de rotina sem treinamento ou mover a vítima sem risco iminente de incêndio/explosão/afogamento; (d) NUNCA tentar recolocar osso fraturado no lugar nem puxar objeto encravado no corpo!',
           'Controle de hemorragia externa: COMPRESSÃO DIRETA sobre o ferimento com pano limpo ou gaze estéril e elevação do membro se não houver suspeita de fratura.',
         ],
       },
@@ -211,7 +211,7 @@ export const TEORIA_APROFUNDAMENTO_CONTRAN: Record<string, ConteudoAprofundadoTo
       {
         sigla: 'C-A-P-D-H (5 Elementos Direção Defensiva)',
         significado: 'Conhecimento · Atenção · Previsão · Decisão · Habilidade',
-        aplicacao: 'Derruba questões que colocam "velocidade" ou "sorte" como elemento da direção defensiva.',
+        aplicacao: 'Afasta itens que colocam "velocidade" ou "sorte" como elemento da direção defensiva.',
       },
       {
         sigla: 'SINALIZAÇÃO DE SINISTRO = 1 Passo/km·h (DOBRA na chuva, noite ou curva!)',
@@ -345,7 +345,7 @@ export const TEORIA_APROFUNDAMENTO_CONTRAN: Record<string, ConteudoAprofundadoTo
   'contran-equipamentos-peso-dimensoes': {
     secoesDoutrina: [
       {
-        titulo: '1. Pesos e Dimensões de Veículos (Resolução CONTRAN nº 882/2021) — Campeã na PRF!',
+        titulo: '1. Pesos e Dimensões de Veículos (Resolução CONTRAN nº 882/2021)',
         conteudo:
           'A Resolução CONTRAN nº 882/2021 unificou as normas de limites de dimensões, pesos e Combinações de Veículos de Carga (CVC — substituta das antigas Res. 210 e 211!). DIMENSÕES MÁXIMAS GERAIS sem Autorização Especial de Trânsito (AET): (1) LARGURA máxima = 2,60 metros; (2) ALTURA máxima = 4,40 metros; (3) COMPRIMENTO máximo: Veículos NÃO articulados (simples, ex: caminhão toco/truck) = 14,00 metros (ônibus urbano/rodoviário de características específicas até 15,00m); Veículos ARTICULADOS com 2 unidades (caminhão-trator + semirreboque) = 18,60 metros; Veículos com REBOQUE ("Romeu e Julieta") = 19,80 metros!',
         pontosChave: [
@@ -357,9 +357,9 @@ export const TEORIA_APROFUNDAMENTO_CONTRAN: Record<string, ConteudoAprofundadoTo
       {
         titulo: '2. Equipamentos Obrigatórios (Res. 993/2023) e Transporte de Cargas Indivisíveis',
         conteudo:
-          'Equipamentos obrigatórios básicos dos automóveis (Art. 105 CTB + Res. 993/2023): para-choques, espelhos retrovisores (interno e externos), limpador de para-brisa, lavador de para-brisa, pala interna de proteção solar, faróis principais, lanternas, velocímetro, buzina, cinto de segurança para todos os ocupantes, extintor de incêndio (OPCIONAL para carros de passeio/utilitários/camionetas desde 2015, MAS OBRIGATÓRIO para caminhões, caminhões-tratores, ônibus, micro-ônibus, transporte coletivo de passageiros e produtos inflamáveis: Res. 919/2022!), estepe/macaco/chave de roda e TRIÂNGULO de sinalização, além de registrador instantâneo de velocidade e tempo (TACÓGRAFO) para transporte de escolares, passageiros > 10 lugares e carga com PBT > 4.536 kg (CTB, art. 105, II)!',
+          'Equipamentos obrigatórios básicos dos automóveis (Art. 105 CTB + Res. 993/2023): para-choques, espelhos retrovisores (interno e externos), limpador de para-brisa, lavador de para-brisa, pala interna de proteção solar, faróis principais, lanternas, velocímetro, buzina, cinto de segurança para todos os ocupantes, extintor de incêndio (OPCIONAL para carros de passeio/utilitários/camionetas desde 2015, MAS OBRIGATÓRIO para caminhões, caminhões-tratores, ônibus, micro-ônibus, e todo veículo de transporte coletivo de passageiros: Res. 919/2022, art. 2º), estepe/macaco/chave de roda e TRIÂNGULO de sinalização, além de registrador instantâneo de velocidade e tempo (TACÓGRAFO) para transporte de escolares, passageiros > 10 lugares e carga com PBT > 4.536 kg (CTB, art. 105, II)!',
         pontosChave: [
-          'Cuidado com o EXTINTOR DE INCÊNDIO: É FACULTATIVO em automóveis particulares comuns (desde a Res. 556/2015; hoje, Res. 919/2022), mas CONTINUA OBRIGATÓRIO em caminhões, caminhão-trator, micro-ônibus, ônibus, veículos destinados a produtos inflamáveis e transporte coletivo/escolar!',
+          'Cuidado com o EXTINTOR DE INCÊNDIO: É FACULTATIVO em automóveis particulares comuns (desde a Res. 556/2015; hoje, Res. 919/2022), mas CONTINUA OBRIGATÓRIO em caminhões, caminhão-trator, micro-ônibus, ônibus e em todo veículo de transporte coletivo de passageiros (art. 2º).',
           'Carga em caminhonete, camioneta, utilitário ou automóvel (Res. 955/2022): não pode passar dos limites de peso e dimensões do CONTRAN. Se a carga encobrir a sinalização ou a placa traseira, o veículo precisa de régua de sinalização e de segunda placa.',
         ],
       },
@@ -371,7 +371,7 @@ export const TEORIA_APROFUNDAMENTO_CONTRAN: Record<string, ConteudoAprofundadoTo
       analisePassoAPasso: [
         '1º — As dimensões (<= 2,60m larg., <= 4,40m alt., <= 14,00m comp.) estão todas DENTRO dos limites da Res. 882/21.',
         '2º — Caminhão com peso regulamentar de até 50 t é fiscalizado, em regra, só pelo peso bruto total (Res. 882/2021, art. 50, § 1º). Dentro da tolerância de 5% no total, os 11% no eixo não geram autuação.',
-        '3º — Carro particular de passeio não é obrigado a portar extintor de incêndio (obrigatório apenas para comerciais/pesados/escolares/inflamáveis)!',
+        '3º — Carro particular de passeio não é obrigado a portar extintor de incêndio (obrigatório para caminhão, caminhão-trator, micro-ônibus, ônibus e transporte coletivo de passageiros)!',
       ],
       conclusaoBanca: 'Dimensões regulares, 11% <= 12,5% de tolerância no eixo sem multa, e carro de passeio dispensa extintor.',
     },
@@ -401,7 +401,7 @@ export const TEORIA_APROFUNDAMENTO_CONTRAN: Record<string, ConteudoAprofundadoTo
         pegadinha: 'Dizer que a tolerância por eixo continua sendo de 7,5% ou 10% (atualizada para 12,5% pela Lei nº 14.229/21!).',
       },
       {
-        certo: 'O extintor de incêndio é facultativo para automóveis comuns de passeio, sendo obrigatório para ônibus, micro-ônibus, caminhões, escolares e veículos de carga perigosa.',
+        certo: 'O extintor de incêndio é facultativo para automóveis comuns de passeio, sendo obrigatório para ônibus, micro-ônibus, caminhões, caminhões-tratores e veículos de transporte coletivo de passageiros.',
         pegadinha: 'Autuar condutor de carro de passeio particular pelo Art. 230 IX por ausência de extintor de incêndio.',
       },
     ],

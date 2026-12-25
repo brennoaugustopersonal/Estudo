@@ -286,7 +286,7 @@ export const AULA_REDACAO_FCC = aula({
   secoes: [
     [
       'Como os 10 pontos se dividem',
-      'Tema, até 7 pontos: recorte temático (2), interpretação crítica dos textos de apoio (2) e progressão textual (3). Norma-padrão, até 3 pontos: coesão (1,60), propriedade vocabular (0,80) e morfossintaxe (0,60). A banca avisa que os itens são avaliados em conjunto. Se a abordagem for tangencial, a nota cai em todos os critérios. A aprovação exige 6,00.',
+      'Tema, até 7 pontos: recorte temático (2), interpretação crítica dos textos de apoio (2) e progressão textual (3). Norma-padrão, até 3 pontos: coesão (1,60), propriedade vocabular (0,80) e morfossintaxe (0,60). A banca avisa que os itens são avaliados em conjunto. Se a abordagem for tangencial, a nota diminui em todos os critérios. A aprovação exige 6,00.',
       ['Progressão textual é o item de maior peso: 3 pontos.', 'Coesão vale mais que ortografia, crase e concordância juntas.'],
     ],
     [

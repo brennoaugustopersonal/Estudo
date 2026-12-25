@@ -147,7 +147,7 @@ test('bancas têm filtros sem sobreposição e distinguem treino, recortes e aus
 });
 
 test('o conteúdo não inventa frequência de cobrança nem taxa de acerto', () => {
-  const invencao = /cai todo ano|cai em toda prova|despencam? (em|na)|campeã\S* de cobrança|bancas? ador\w+|100% de rigor|(mais da metade|\d{2} ?%) d[ao]s (itens|questões) d[aeo] (prova|banca|cebraspe|fgv|fcc)|acerte? \d{2} ?%/i;
+  const invencao = /cai todo ano|cai em toda prova|despencam? (em|na)|campe(ã|ão|ões|ãs)\b|bancas? ador\w+|\bcai muito|\b(caem|cai|aparecem?|cobrad\S+) (muito em|com (muita |enorme |altíssima )?frequência|constantemente|incessantemente|frequentemente|em (quase )?tod(as|os|a prova|a banca|o edital|o concurso))|favorit\S+ (d[aeo]s? |em )?(banca|prova|cebraspe|fgv|fcc|pf|prf)|despenca|derrubam? (metade|muita gente|(os )?candidatos)|ador(a|am) (cobrar|trocar|afirmar|propor|contextualizar|associar|substituir)|(pegadinha|erro) nº 1|maioria das questões|100% de rigor|(mais da metade|\d{2} ?%) d[ao]s (itens|questões) d[aeo] (prova|banca|cebraspe|fgv|fcc)|acerte? \d{2} ?%/i;
   const textos = [
     ...TEORIA_COMPLETA_DATA.map((m) => [m.id, JSON.stringify(m)]),
     ...QUESTOES_DATA.filter((q) => q.tipo !== 'REAL').map((q) => [q.id, `${q.explicacao} ${q.armadilhaIdentificada} ${q.estrategiaResolucao}`]),

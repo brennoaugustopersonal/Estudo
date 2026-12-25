@@ -115,7 +115,7 @@ const ESTATUTOS: Estatuto[] = [
     ],
     tabela: { titulo: 'Quem pratica o ato de exclusão', colunas: ['Forma', 'Autoridade'], linhas: [['Reserva remunerada', 'Governador'], ['Reforma', 'Governador'], ['Demissão', 'Governador'], ['Licenciamento', 'Comandante-Geral'], ['Anulação de incorporação', 'Comandante-Geral']] },
     mnemonicos: [['RRD é do GOV', 'Reserva, Reforma e Demissão: ato do Governador', 'O que sobra é do Comandante-Geral.'], ['AG NÃO ABRE', 'Agregação não abre vaga', 'Regra alagoana desde 2000.']],
-    dicas: ['A redação original dizia que a agregação abria vaga. É a pegadinha favorita sobre a lei.', 'Em Alagoas, a praça estável é licenciada a bem da disciplina; em outros estados o nome é exclusão.'],
+    dicas: ['A redação original dizia que a agregação abria vaga. Cuidado com material antigo.', 'Em Alagoas, a praça estável é licenciada a bem da disciplina; em outros estados o nome é exclusão.'],
     pegadinhas: [['A antiguidade conta da publicação do ato.', 'Dizer que conta da assinatura.'], ['O agregado permanece no seu lugar na escala.', 'Dizer que fica sem número.'], ['Contravenção também é violação de dever.', 'Citar só crime e transgressão.']],
     armadilha: 'Aplicar a Alagoas o conceito federal de agregação, em que o militar deixa a vaga e fica sem número.',
     exemplo: { titulo: 'Vaga para promoção', cenario: 'Um Capitão é agregado, e um 1º Tenente alega que surgiu vaga para promoção.', passos: ['O art. 80 mantém o agregado no lugar da escala.', 'O parágrafo único diz que a agregação não abre vaga para promoção.'], conclusao: 'Não há vaga nova por causa da agregação.' },

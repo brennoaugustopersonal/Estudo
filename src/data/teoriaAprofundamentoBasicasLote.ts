@@ -401,7 +401,7 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_LOTE: Record<string, ConteudoAprofund
       {
         titulo: '2. Adjunto Adverbial Deslocado, Orações Adjetivas (Restritiva x Explicativa) e Ponto e Vírgula',
         conteudo:
-          'Quando o Adjunto Adverbial vem deslocado para o início ou meio da oração: se for LONGO (3 ou mais palavras), a vírgula é OBRIGATÓRIA ("Durante a madrugada fria da última sexta-feira, a equipe efetuou a prisão"); se for CURTO (1 ou 2 palavras como "Ontem", "Aqui"), a vírgula é FACULTATIVA ("Ontem(,) choveu"). Nas orações subordinadas adjetivas: SEM vírgula = RESTRITIVA (delimita apenas parte do conjunto); COM vírgula = EXPLICATIVA (atribui característica a TODOS do conjunto). Trocar uma pela outra NÃO gera erro gramatical, mas ALTERA RADICALMENTE O SENTIDO (pegadinha nº 1 do CEBRASPE!). Use ponto e vírgula (;) antes de conjunções adversativas/conclusivas deslocadas ("Ele estudou muito; foi, porém, surpreendido") ou para separar itens extensos de enumeração com vírgulas internas.',
+          'Quando o Adjunto Adverbial vem deslocado para o início ou meio da oração: se for LONGO (3 ou mais palavras), a vírgula é OBRIGATÓRIA ("Durante a madrugada fria da última sexta-feira, a equipe efetuou a prisão"); se for CURTO (1 ou 2 palavras como "Ontem", "Aqui"), a vírgula é FACULTATIVA ("Ontem(,) choveu"). Nas orações subordinadas adjetivas: SEM vírgula = RESTRITIVA (delimita apenas parte do conjunto); COM vírgula = EXPLICATIVA (atribui característica a TODOS do conjunto). Trocar uma pela outra NÃO gera erro gramatical, mas ALTERA RADICALMENTE O SENTIDO. Use ponto e vírgula (;) antes de conjunções adversativas/conclusivas deslocadas ("Ele estudou muito; foi, porém, surpreendido") ou para separar itens extensos de enumeração com vírgulas internas.',
         pontosChave: [
           'Adjetiva sem vírgula = somente alguns (Restritiva); com vírgula = todos sem exceção (Explicativa).',
           'Antes de "e": usa-se vírgula apenas quando os sujeitos das orações forem DIFERENTES ou houver polissíndeto/adversidade.',
@@ -712,7 +712,7 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_LOTE: Record<string, ConteudoAprofund
       {
         titulo: '2. Vírgula Antes de Conjunções Coordenativas ("E", "MAS", "OU") e Elipse Verbal',
         conteudo:
-          'Embora "e" seja aditiva e geralmente dispense vírgula, ela passa a ser CORRETA/RECOMENDADA em três situações: (1) sujeitos diferentes nas orações ligadas por "e" ("O escrivão lavrou o termo, e o perito recolheu a amostra"); (2) repetição enfática do conectivo — polissíndeto ("Trabalha, e estuda, e revisa"); (3) quando o "e" assume valor adversativo (= mas: "Estudou muito, e não leu o edital"). Outro ponto campeão é a vírgula por ZEUGMA (elipse de verbo subentendido): "O investigador atua no inquérito; o guarda, no patrulhamento" (vírgula indica supressão de "atua").',
+          'Embora "e" seja aditiva e geralmente dispense vírgula, ela passa a ser CORRETA/RECOMENDADA em três situações: (1) sujeitos diferentes nas orações ligadas por "e" ("O escrivão lavrou o termo, e o perito recolheu a amostra"); (2) repetição enfática do conectivo — polissíndeto ("Trabalha, e estuda, e revisa"); (3) quando o "e" assume valor adversativo (= mas: "Estudou muito, e não leu o edital"). Outro ponto importante é a vírgula por ZEUGMA (elipse de verbo subentendido): "O investigador atua no inquérito; o guarda, no patrulhamento" (vírgula indica supressão de "atua").',
         pontosChave: [
           'Vírgula vicária (zeugma): marca a omissão de verbo já dito anteriormente ("Eu prefiro penal; você, trânsito").',
           'Antes de "ou": usa-se vírgula apenas quando indica retificação ("ou seja", "ou melhor") ou alternância enfática.',
@@ -966,7 +966,7 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_LOTE: Record<string, ConteudoAprofund
       conclusaoBanca: '25 estudam ambas e 25 estudam exclusivamente Penal (e 20 estudam exclusivamente CTB).',
     },
     jurisprudenciaVinculada: [
-      'Negação de "Todo" e contagem de interseção de 2 ou 3 conjuntos aparecem com muita frequência em RLM.',
+      'Negação de "Todo" e contagem de interseção de 2 ou 3 conjuntos merecem treino em RLM.',
     ],
     mnemonicos: [
       {
@@ -1042,7 +1042,7 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_LOTE: Record<string, ConteudoAprofund
       conclusaoBanca: 'Existem exatamente 90 formas de compor a equipe mista.',
     },
     jurisprudenciaVinculada: [
-      'Formação de equipes mistas (Combinação × Combinação) e descontos sucessivos são problemas clássicos de prova.',
+      'Formação de equipes mistas (Combinação × Combinação) e descontos sucessivos merecem treino.',
     ],
     mnemonicos: [
       {
@@ -1175,7 +1175,7 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_LOTE: Record<string, ConteudoAprofund
       {
         titulo: '2. Contagem Avançada: Permutação Circular, Repetição e Combinação Completa',
         conteudo:
-          'Além de PFC, Arranjo e Combinação simples: (1) Permutação com Repetição (ex.: anagramas de MISSÃO = 6 letras com 2 "S"): P = 6! / 2! = 360; (2) Permutação Circular (dispor n pessoas em mesa redonda sem posições marcadas): PC(n) = (n − 1)!; (3) Combinação com Repetição (distribuir r itens idênticos entre n pessoas/caixas, ou comprar 5 salgados entre 3 tipos): CR(n, r) = C(n + r − 1, r)! Esse último modelo cai frequentemente em questões da PF/CEBRASPE disfarçado de "soluções inteiras não negativas de x + y + z = k".',
+          'Além de PFC, Arranjo e Combinação simples: (1) Permutação com Repetição (ex.: anagramas de MISSÃO = 6 letras com 2 "S"): P = 6! / 2! = 360; (2) Permutação Circular (dispor n pessoas em mesa redonda sem posições marcadas): PC(n) = (n − 1)!; (3) Combinação com Repetição (distribuir r itens idênticos entre n pessoas/caixas, ou comprar 5 salgados entre 3 tipos): CR(n, r) = C(n + r − 1, r)! Esse último modelo pode vir disfarçado de "soluções inteiras não negativas de x + y + z = k".',
         pontosChave: [
           'Mesa redonda com 5 delegados = (5 − 1)! = 4! = 24 disposições distintas.',
           'Se houver restrição ("dois agentes específicos devem sentar juntos"), amarre os dois num único bloco!',

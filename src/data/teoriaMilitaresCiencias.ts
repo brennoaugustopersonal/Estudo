@@ -58,7 +58,7 @@ export const TEORIA_MILITARES_CIENCIAS: ModuloDisciplinaTeoria[] = [
             pontosChave: [
               'Fulgor < Combustão < Ignição (ordem sempre crescente!).',
               'Monóxido de carbono (CO) liga-se à hemoglobina com afinidade ~200× maior que o O₂.',
-              'CH₄ + 2 O₂ → CO₂ + 2 H₂O (balanceamento clássico de prova).',
+              'CH₄ + 2 O₂ → CO₂ + 2 H₂O.',
             ],
           },
           {
@@ -103,7 +103,7 @@ export const TEORIA_MILITARES_CIENCIAS: ModuloDisciplinaTeoria[] = [
             '3. Substitua: 3,0 / 300 = P₂ / 600 ⇒ P₂ = 6,0 atm (a pressão dobrou porque T em Kelvin dobrou!).',
           ],
           conclusaoBanca:
-            'Alternativas distratoras mostram 36,3 atm (usando 327/27 em Celsius!). Converter para Kelvin evita o erro nº 1 da UEMA/PAES.',
+            'Alternativas distratoras mostram 36,3 atm (usando 327/27 em Celsius!). Converter para Kelvin evita esse erro.',
         },
         pegadinhasComparadas: [
           {
@@ -340,7 +340,7 @@ export const TEORIA_MILITARES_CIENCIAS: ModuloDisciplinaTeoria[] = [
             'O agente extintor adequado é a espuma especial AR-AFFF (resistente a solventes polares) ou PQS.',
           ],
           conclusaoBanca:
-            'Diferenciar hidrocarbonetos apolares (gasolina) de solventes polares (etanol/acetona) é questão favorita em provas de CBMMA e produtos perigosos.',
+            'Diferenciar hidrocarbonetos apolares (gasolina) de solventes polares (etanol/acetona) é essencial em produtos perigosos.',
         },
         pegadinhasComparadas: [
           {
@@ -574,7 +574,7 @@ export const TEORIA_MILITARES_CIENCIAS: ModuloDisciplinaTeoria[] = [
             '2. Aplicando P = U·i ⇒ i = 6.600 / 220 = 30 A.',
             '3. Um disjuntor de 25 A desarmaria por sobrecarga, prevenindo incêndio Classe C por efeito Joule.',
           ],
-          conclusaoBanca: 'A UEMA e bancas de bombeiros adoram associar potência elétrica com segurança predial.',
+          conclusaoBanca: 'Associe potência elétrica com segurança predial.',
         },
         pegadinhasComparadas: [
           {
@@ -619,7 +619,7 @@ export const TEORIA_MILITARES_CIENCIAS: ModuloDisciplinaTeoria[] = [
           'Teorema da Energia Cinética: W_total = ΔE_c · Conservação sem atrito: E_m(A) = E_m(B)',
         ],
         resumoDoutrinario:
-          'Mecânica é o pilar clássico das provas de Física do CFO-PMMA (PAES/UEMA). Dominar a conversão rápida m/s ↔ km/h, leitura de áreas em gráficos v × t (igual a ΔS!), equação de Torricelli e conservação de energia resolve a maioria absoluta das questões quantitativas em poucos segundos.',
+          'Mecânica é a base da Física. Dominar a conversão rápida m/s ↔ km/h, leitura de áreas em gráficos v × t (igual a ΔS!), equação de Torricelli e conservação de energia resolve a maioria absoluta das questões quantitativas em poucos segundos.',
         secoesDoutrina: [
           {
             titulo: '1. Cinemática e Gráficos v × t',
@@ -1006,7 +1006,7 @@ export const TEORIA_MILITARES_CIENCIAS: ModuloDisciplinaTeoria[] = [
           {
             sigla: 'INVERTEU = IGUAL → COMBINAÇÃO',
             significado: 'Troque os nomes: se for o mesmo grupo, divida por p!',
-            aplicacao: 'Elimina a dúvida mais comum de combinatória em todas as bancas.',
+            aplicacao: 'Resolve uma dúvida comum de combinatória.',
           },
         ],
         exemploAplicado: {

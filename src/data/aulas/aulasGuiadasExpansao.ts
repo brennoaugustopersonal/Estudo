@@ -122,7 +122,7 @@ export const AULAS_GUIADAS_EXPANSAO: AulaGuiadaExpansao[] = [
       {
         titulo: '1. SQL Essencial: Ordem Lógica, JOINs & WHERE vs. HAVING',
         resumo:
-          'Dois erros derrubam muita gente em SQL: inverter a ordem lógica das cláusulas e filtrar função de agregação dentro do WHERE.',
+          'Dois erros são comuns em SQL: inverter a ordem lógica das cláusulas e filtrar função de agregação dentro do WHERE.',
         pontosChave: [
           'Ordem lógica de execução: FROM/JOIN → WHERE → GROUP BY → HAVING → SELECT → DISTINCT → ORDER BY → LIMIT.',
           'WHERE filtra linhas ANTES do agrupamento; HAVING filtra grupos APÓS o GROUP BY (ex.: HAVING SUM(valor) > 10000).',

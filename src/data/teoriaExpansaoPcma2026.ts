@@ -115,7 +115,7 @@ export const TEORIA_NOVOS_MODULOS_PCMA_2026: ModuloDisciplinaTeoria[] = [
           'Motivação, desempenho, recompensas e gestão de equipes de trabalho',
         ],
         resumoDoutrinario:
-          'A administração gerencial estuda como organizações combinam pessoas, recursos, processos e objetivos. No comportamento organizacional, a prova costuma cobrar cultura, poder, liderança, política, motivação e desempenho. O núcleo de Maslow é hierárquico: necessidades fisiológicas e de segurança formam a base; depois vêm necessidades sociais, de estima e de autorrealização.',
+          'A administração gerencial estuda como organizações combinam pessoas, recursos, processos e objetivos. No comportamento organizacional, estude cultura, poder, liderança, política, motivação e desempenho. O núcleo de Maslow é hierárquico: necessidades fisiológicas e de segurança formam a base; depois vêm necessidades sociais, de estima e de autorrealização.',
         secoesDoutrina: [
           {
             titulo: 'Perspectiva gerencial: eficiência, eficácia e coordenação',
@@ -248,7 +248,7 @@ export const TEORIA_NOVOS_MODULOS_PCMA_2026: ModuloDisciplinaTeoria[] = [
           },
         ],
         armadilhaBanca:
-          'O erro favorito é trocar liquidação por pagamento, aplicar estágios da despesa à receita e tratar restos a pagar como sinônimo de despesas de exercícios anteriores.',
+          'O erro comum é trocar liquidação por pagamento, aplicar estágios da despesa à receita e tratar restos a pagar como sinônimo de despesas de exercícios anteriores.',
         questoesRelacionadasIds: ['pcma26-adm-mc-03', 'pcma26-adm-ce-04', 'pcma26-adm-mc-05', 'pcma26-adm-mc-07'],
         miniQuizFixacao: [
           {

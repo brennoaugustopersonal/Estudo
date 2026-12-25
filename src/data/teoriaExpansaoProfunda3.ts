@@ -184,7 +184,7 @@ export const TEORIA_EXPANSAO_PROFUNDA_3: Record<string, TopicoTeoriaItem[]> = {
         'Criptografia para Confidencialidade (Assimétrica): Emissor cifra com a CHAVE PÚBLICA do destinatário; só o destinatário decifra com sua CHAVE PRIVADA',
       ],
       resumoDoutrinario:
-        'A troca das chaves na Assinatura Digital vs Criptografia Assimétrica é a pegadinha nº 1 da PF em Segurança da Informação: para SIGILO (confidencialidade), cifre com a chave PÚBLICA do destinatário; para ASSINATURA DIGITAL (autenticidade/integridade/irretratabilidade), assine o resumo criptográfico (hash SHA-256) com a chave PRIVADA do remetente! Em ataques Web (OWASP Top 10): SQL Injection injeta comandos SQL em entradas não parametrizadas; XSS (Cross-Site Scripting) injeta JavaScript malicioso no navegador da vítima; CSRF forja requisições autenticadas aproveitando cookies ativos.',
+        'A troca das chaves na Assinatura Digital vs Criptografia Assimétrica é pegadinha em Segurança da Informação: para SIGILO (confidencialidade), cifre com a chave PÚBLICA do destinatário; para ASSINATURA DIGITAL (autenticidade/integridade/irretratabilidade), assine o resumo criptográfico (hash SHA-256) com a chave PRIVADA do remetente! Em ataques Web (OWASP Top 10): SQL Injection injeta comandos SQL em entradas não parametrizadas; XSS (Cross-Site Scripting) injeta JavaScript malicioso no navegador da vítima; CSRF forja requisições autenticadas aproveitando cookies ativos.',
       armadilhaBanca:
         'Afirmar que a assinatura digital garante confidencialidade da mensagem ou que o emissor assina usando sua chave pública.',
       questoesRelacionadasIds: [],
@@ -219,7 +219,7 @@ export const TEORIA_EXPANSAO_PROFUNDA_3: Record<string, TopicoTeoriaItem[]> = {
         'Windows 10/11: Shift+Del (exclui permanentemente sem Lixeira), Win+L (bloqueia tela), Ctrl+Shift+Esc (Gerenciador de Tarefas direto), Win+E (Explorador de Arquivos)',
       ],
       resumoDoutrinario:
-        'Em Informática, o sistema de permissões octais do Linux e os diretórios padrão são cobrados com frequência: lembre que o Linux é CASE-SENSITIVE (Arquivo.txt ≠ arquivo.txt), usa barra normal "/" e a pasta pessoal do administrador é "/root" (e NÃO "/home/root"). No Windows, o sistema de arquivos padrão é NTFS (suporta criptografia EFS, permissões granulares e arquivos >4GB, ao contrário do FAT32).',
+        'Em Informática, o sistema de permissões octais do Linux e os diretórios padrão merecem atenção: lembre que o Linux é CASE-SENSITIVE (Arquivo.txt ≠ arquivo.txt), usa barra normal "/" e a pasta pessoal do administrador é "/root" (e NÃO "/home/root"). No Windows, o sistema de arquivos padrão é NTFS (suporta criptografia EFS, permissões granulares e arquivos >4GB, ao contrário do FAT32).',
       armadilhaBanca:
         'Afirmar que Ctrl+Shift+Esc abre o menu Iniciar ou que no Linux arquivos "Relatorio.pdf" e "relatorio.pdf" não podem coexistir na mesma pasta (no Linux podem, pois é case-sensitive!).',
       questoesRelacionadasIds: [],
@@ -286,7 +286,7 @@ export const TEORIA_EXPANSAO_PROFUNDA_3: Record<string, TopicoTeoriaItem[]> = {
         'Aumentos e Descontos Sucessivos: Fator total = (1 ± i₁)·(1 ± i₂)... — ex.: aumento de 20% seguido de desconto de 20% = 1,2 × 0,8 = 0,96 (queda líquida de 4%, e não volta ao valor original!)',
       ],
       resumoDoutrinario:
-        'Em Matemática Financeira, a pegadinha dos aumentos e descontos sucessivos é comum a todas as bancas: nunca some ou subtraia porcentagens sucessivas diretamente — multiplique os fatores! Para taxas equivalentes em juros compostos: (1 + i_anual) = (1 + i_mensal)^12; já nos juros simples, taxas proporcionais são obtidas multiplicando/dividindo diretamente (ex.: 2% a.m. = 24% a.a. no regime simples, mas >24% a.a. no composto).',
+        'Em Matemática Financeira, a pegadinha dos aumentos e descontos sucessivos exige atenção: nunca some ou subtraia porcentagens sucessivas diretamente — multiplique os fatores! Para taxas equivalentes em juros compostos: (1 + i_anual) = (1 + i_mensal)^12; já nos juros simples, taxas proporcionais são obtidas multiplicando/dividindo diretamente (ex.: 2% a.m. = 24% a.a. no regime simples, mas >24% a.a. no composto).',
       armadilhaBanca:
         'Afirmar que subir um valor em 25% e depois reduzir em 25% retorna ao preço inicial (1,25 × 0,75 = 0,9375 → perda real de 6,25%!) ou multiplicar matrizes comutativamente.',
       questoesRelacionadasIds: [],

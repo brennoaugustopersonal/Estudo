@@ -593,7 +593,7 @@ export const TEORIA_ENFERMAGEM_SUTRAN: ModuloDisciplinaTeoria[] = [
         ],
         tabelaComparativa: {
           titulo: 'Quadro Mestre de Precauções (Isolamento Hospitalar)',
-          colunas: ['Tipo de Precaução', 'EPI Obrigatório (Profissional)', 'Doenças Clássicas de Prova'],
+          colunas: ['Tipo de Precaução', 'EPI Obrigatório (Profissional)', 'Exemplos de Doenças'],
           linhas: [
             ['Contato', 'Luvas + Avental (quarto privativo/coorte)', 'KPC, MRSA, escabiose, C. difficile'],
             ['Gotículas (> 5 µm)', 'Máscara cirúrgica (até 1 m)', 'Meningite meningocócica, influenza, coqueluche, rubéola, caxumba'],

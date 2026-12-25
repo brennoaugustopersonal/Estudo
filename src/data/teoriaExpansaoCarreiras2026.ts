@@ -205,7 +205,7 @@ export const TEORIA_EXPANSAO_CARREIRAS_2026: Record<string, TopicoTeoriaItem[]> 
       resumo:
         'O estudo operacional do CTB exige memorização com comparação. Velocidade depende da classificação da via; prevalência depende da hierarquia entre agente, semáforo e sinais; pontuação da suspensão depende da quantidade de gravíssimas no período. Não basta saber números isolados: a questão costuma trocar uma variável curta e transformar a alternativa em erro.',
       aplicacao:
-        'Na prática da fiscalização, esses três blocos orientam abordagem, ordenação do tráfego e identificação de risco de suspensão. Na prova, aparecem em itens diretos e em situações-problema.',
+        'Na prática da fiscalização, esses três blocos orientam abordagem, ordenação do tráfego e identificação de risco de suspensão.',
       erroComum: 'A banca fixa limite urbano único, coloca placa acima do agente ou ignora o escalonamento 20/30/40 da suspensão.',
       comparacaoCerta: 'Ordem de prevalência: agente > semáforo > sinais > demais normas de trânsito.',
       comparacaoErrada: 'a placa de regulamentação prevalece sobre a ordem direta do agente de trânsito.',

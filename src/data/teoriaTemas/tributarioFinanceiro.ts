@@ -76,7 +76,7 @@ export const MODULO_TRIBUTARIO_FINANCEIRO: ModuloDisciplinaTeoria = {
         ['Imunidade está na Constituição.', 'Chamar de isenção a imunidade dos templos, ou o contrário.'],
         ['Mudar o vencimento não exige lei nem espera.', 'Aplicar anterioridade à data de pagamento.'],
       ],
-      armadilha: 'O IPI não espera o ano seguinte, mas espera 90 dias; o imposto de renda faz o contrário. É a troca preferida das bancas.',
+      armadilha: 'O IPI não espera o ano seguinte, mas espera 90 dias; o imposto de renda faz o contrário. Não troque os dois.',
       exemplo: {
         titulo: 'Aumento publicado em 20 de novembro',
         cenario: 'Lei publicada em 20 de novembro aumenta IOF, IPI e a alíquota do IPVA. Quando cada um pode ser cobrado?',

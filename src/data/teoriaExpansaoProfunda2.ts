@@ -66,7 +66,7 @@ export const TEORIA_EXPANSAO_PROFUNDA_2: Record<string, TopicoTeoriaItem[]> = {
         'Lei de Tortura (9.455/97): Crime COMUM em regra (qualquer pessoa pode praticar; agente público é causa de aumento de 1/6 a 1/3!), equiparado a hediondo, efeitos automáticos da condenação = perda do cargo e interdição pelo DOBRO da pena',
       ],
       resumoDoutrinario:
-        'Duas grandes diferenças derrubam candidatos: (1) A Tortura no Brasil (Lei 9.455/97) NÃO exige a condição de agente público (diferente da Convenção da ONU), sendo crime comum — salvo na modalidade tortura-castigo (exige guarda, poder ou autoridade) e tortura por omissão (dever de evitar/apurar); ademais, a perda do cargo público na tortura é EFEITO AUTOMÁTICO da condenação (dispensa motivação específica na sentença, ao contrário do Art. 92 do CP e da Lei de Abuso de Autoridade!). (2) Na Lei 9.296/96, só cabe interceptação telefônica para crimes punidos com RECLUSÃO (embora crimes conexos de detenção possam ser descobertos por encontro fortuito — serendipidade).',
+        'Duas grandes diferenças: (1) A Tortura no Brasil (Lei 9.455/97) NÃO exige a condição de agente público (diferente da Convenção da ONU), sendo crime comum — salvo na modalidade tortura-castigo (exige guarda, poder ou autoridade) e tortura por omissão (dever de evitar/apurar); ademais, a perda do cargo público na tortura é EFEITO AUTOMÁTICO da condenação (dispensa motivação específica na sentença, ao contrário do Art. 92 do CP e da Lei de Abuso de Autoridade!). (2) Na Lei 9.296/96, só cabe interceptação telefônica para crimes punidos com RECLUSÃO (embora crimes conexos de detenção possam ser descobertos por encontro fortuito — serendipidade).',
       armadilhaBanca:
         'Afirmar que tortura é crime próprio de servidor público ou que a perda do cargo público na tortura exige motivação específica como na Lei de Abuso de Autoridade (na Tortura é automática!).',
       questoesRelacionadasIds: [],
@@ -200,10 +200,10 @@ export const TEORIA_EXPANSAO_PROFUNDA_2: Record<string, TopicoTeoriaItem[]> = {
         'Art. 64 CTB + Res. 819/21: Crianças com idade INFERIOR a 10 anos que NÃO tenham atingido 1,45m de altura devem ser transportadas no banco traseiro com dispositivo de retenção adequado (bebê conforto até 1a; cadeirinha 1–4a; assento de elevação 4–7,5a; cinto traseiro 7,5–10a)',
         'Art. 244, V CTB (Lei 14.071/20): Idade mínima para transporte de criança em motocicleta passou de 7 para 10 ANOS completos',
         'Res. CONTRAN 882/21 (Dimensões máximas sem AET): Largura máxima = 2,60m; Altura máxima = 4,40m; Comprimento veículo simples = 14,00m; PBT máximo sem AET varia conforme eixos (até 57t/74t com AET)',
-        'Extintor de Incêndio (Res. 919/22): Facultativo para carros de passeio/utilitários; OBRIGATÓRIO para caminhões, caminhão-trator, micro-ônibus, ônibus e veículos de transporte de inflamáveis',
+        'Extintor de Incêndio (Res. 919/22): Facultativo para carros de passeio/utilitários; OBRIGATÓRIO para caminhões, caminhão-trator, micro-ônibus, ônibus e veículos de transporte coletivo de passageiros',
       ],
       resumoDoutrinario:
-        'Dois pontos atualizados pela Lei 14.071/20 caem incessantemente em DETRANs e Agente de Trânsito: (1) o critério duplo para o banco dianteiro de crianças (idade de 10 anos OU estatura de 1,45m — se atingir 1,45m antes dos 10 anos já pode usar apenas o cinto); (2) a idade mínima na garupa de motocicleta subiu para 10 anos completos (infração gravíssima + suspensão direta do direito de dirigir + retenção do veículo). Nas dimensões veiculares (Res. 882/21), memorize 2,60m de largura e 4,40m de altura.',
+        'Dois pontos atualizados pela Lei 14.071/20 merecem atenção: (1) o critério duplo para o banco dianteiro de crianças (idade de 10 anos OU estatura de 1,45m — se atingir 1,45m antes dos 10 anos já pode usar apenas o cinto); (2) a idade mínima na garupa de motocicleta subiu para 10 anos completos (infração gravíssima + suspensão direta do direito de dirigir + retenção do veículo). Nas dimensões veiculares (Res. 882/21), memorize 2,60m de largura e 4,40m de altura.',
       armadilhaBanca:
         'Cobrar a idade antiga de 7 anos para criança em motocicleta ou dizer que extintor de incêndio continua obrigatório em automóveis de passeio particulares.',
       questoesRelacionadasIds: [],

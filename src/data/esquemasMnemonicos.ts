@@ -180,7 +180,7 @@ export const ESQUEMAS_MNEMONICOS_POR_MODULO: Record<string, CentralEsquemasModul
         sigla: 'SEIDO',
         titulo: 'Características do Inquérito Policial',
         expansao: 'Sigiloso (SV 14 STF), Escrito, Inquisitivo, Dispensável, Oficial / Oficioso (e Indisponível — Art. 17 CPP!).',
-        gatilhoProva: 'Clássico das provas de PCMA, PC-TO, PF e PM.',
+        gatilhoProva: 'Conteúdo comum aos editais de PCMA, PC-TO, PF e PM.',
         alertaBanca: 'Delegado NUNCA pode mandar arquivar inquérito policial (Art. 17 CPP)!',
       },
       {
@@ -645,7 +645,7 @@ export const ESQUEMAS_MNEMONICOS_POR_MODULO: Record<string, CentralEsquemasModul
       {
         id: 'esq-backup-cid',
         titulo: 'Pilares CID & Tipos de Backup',
-        subtitulo: 'Segurança da informação cobrada em todas as carreiras',
+        subtitulo: 'Segurança da informação',
         tipo: 'matriz-rapida',
         etapas: [
           { badge: 'C-I-D', titulo: 'Atributos de Segurança', detalhe: 'Confidencialidade (sigilo/cripto), Integridade (hash/sem alteração), Disponibilidade (backup/redundância).' },

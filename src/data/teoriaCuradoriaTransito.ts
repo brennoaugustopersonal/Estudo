@@ -188,7 +188,7 @@ export const CURADORIA_TRANSITO: Record<string, CuradoriaTopicoTeoria> = {
         ['Capacete', 'Obrigatório para condutor e passageiro de moto, motoneta e ciclomotor', 'Arts. 54 e 55'],
         ['Excesso de peso', 'Infração média, com multa acrescida por faixa de excesso; medida: retenção para transbordo', 'Art. 231, V'],
         ['Dimensões máximas sem AET', 'Largura de 2,60 m, altura de 4,40 m e comprimento de 14 m para veículo simples', 'Res. CONTRAN 882/2021'],
-        ['Extintor de incêndio', 'Facultativo para automóveis e utilitários; obrigatório para caminhões, ônibus e veículos de produtos inflamáveis', 'Res. CONTRAN 919/2022'],
+        ['Extintor de incêndio', 'Facultativo para automóveis e utilitários; obrigatório para caminhões, ônibus, micro-ônibus e transporte coletivo de passageiros', 'Res. CONTRAN 919/2022'],
       ],
     },
   },

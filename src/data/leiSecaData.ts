@@ -761,7 +761,7 @@ const DIPLOMAS_LEI_SECA_RAW: DiplomaLegal[] = [
     esfera: 'FEDERAL',
     ultimaAtualizacao: 'Vigente 2025',
     resumoEstrategico:
-      'Cobrada em quase todas as carreiras policiais. O ponto nº 1 de prova é o elemento subjetivo específico do art. 1º, § 1º (não existe abuso culposo nem crime de hermenêutica), seguido pelos crimes de horário de busca domiciliar (21h–5h), algemas indevidas e omissão na comunicação de prisão.',
+      'O primeiro ponto a fixar é o elemento subjetivo específico do art. 1º, § 1º (não existe abuso culposo nem crime de hermenêutica), seguido pelos crimes de horário de busca domiciliar (21h–5h), algemas indevidas e omissão na comunicação de prisão.',
     concursosAlvo: [
       'pcma-investigador',
       'pf-agente',

@@ -81,7 +81,7 @@ export const TEORIA_MESTRE_BASICAS: Record<string, ComplementoMestreTopico> = {
   'interpretacao-reescrita-coesao': {
     secoesExtras: [
       {
-        titulo: '4. Os Quatro Conectivos Campeões de Reescrita em Bancas (FGV / CEBRASPE)',
+        titulo: '4. Quatro Conectivos Importantes na Reescrita',
         conteudo:
           'Questões de reescrita cobram simultaneamente dois critérios INDEPENDENTES: (1) correção gramatical e (2) manutenção do sentido original! Um período pode estar gramaticalmente perfeito e ainda assim ERRADO na questão por alterar o valor semântico. Memorize as equivalências seguras: (a) Causa: porque = já que = visto que = uma vez que = dado que = porquanto = pois (antes do verbo). (b) Concessão (oposição sem anular o fato!): embora = conquanto = ainda que = posto que = mesmo que = apesar de = não obstante (cuidado: "embora" exige modo SUBJUNTIVO; "apesar de" aceita infinitivo/substantivo!). (c) Adversidade (oposição/ressalva): mas = porém = contudo = todavia = entretanto = no entanto. (d) Conclusão: logo = portanto = por conseguinte = destarte = pois (posposto ao verbo, entre vírgulas!).',
         pontosChave: [
@@ -163,7 +163,7 @@ export const TEORIA_MESTRE_BASICAS: Record<string, ComplementoMestreTopico> = {
       {
         titulo: '5. Ponto e Vírgula, Dois-Pontos e Travessão na Reescrita',
         conteudo:
-          'Na substituição de sinais de pontuação (questão favorita do CEBRASPE!), duas vírgulas isolando aposto explicativo ou oração intercalada podem ser trocadas por DOIS travessões ou DOIS parênteses, mantendo correção e sentido (mas nunca misturando um travessão e uma vírgula — erro de simetria!). O ponto e vírgula (;) é usado para separar itens de enumeração, orações coordenadas já dotadas de vírgulas internas ou orações com conjunção adversativa/conclusiva deslocada. Já a vírgula antes de "e" só ocorre em três casos principais: (1) sujeitos diferentes ("O juiz sentenciou, e o réu recorreu"); (2) polissíndeto (repetição enfática do "e"); (3) valor adversativo (= "mas": "Estudou muito, e não passou").',
+          'Na substituição de sinais de pontuação, duas vírgulas isolando aposto explicativo ou oração intercalada podem ser trocadas por DOIS travessões ou DOIS parênteses, mantendo correção e sentido (mas nunca misturando um travessão e uma vírgula — erro de simetria!). O ponto e vírgula (;) é usado para separar itens de enumeração, orações coordenadas já dotadas de vírgulas internas ou orações com conjunção adversativa/conclusiva deslocada. Já a vírgula antes de "e" só ocorre em três casos principais: (1) sujeitos diferentes ("O juiz sentenciou, e o réu recorreu"); (2) polissíndeto (repetição enfática do "e"); (3) valor adversativo (= "mas": "Estudou muito, e não passou").',
         pontosChave: [
           'Vírgula dupla = pode virar travessão duplo ou parênteses (jamais abrir travessão e fechar vírgula).',
           'Vírgula antes de "e": lícita se sujeitos distintos ou valor adversativo ("mas").',
@@ -188,7 +188,7 @@ export const TEORIA_MESTRE_BASICAS: Record<string, ComplementoMestreTopico> = {
       {
         titulo: '4. Novo Acordo Ortográfico: Hífen, Ditongos Abertos e Acentos Diferenciais',
         conteudo:
-          'Pontos do Acordo Ortográfico que ainda derrubam candidatos: (a) Ditongos abertos "ÉI / ÓI": perderam o acento nas PAROXÍTONAS ("ideia", "jiboia", "assembleia", "heroico"), mas mantêm nas oxítonas e monossílabos tônicos ("herói", "papéis", "dói"). (b) "I" e "U" tônicos após ditongo decrescente em paroxítonas: perderam acento ("feiura", "baiuca"), mantendo nas oxítonas ("Piauí", "tuiuiú"). (c) Hiatos "oo / eem": sem acento ("voo", "enjoos", "leem", "creem", "veem"). (d) Acentos diferenciais MANTIDOS apenas em: pôr (verbo) x por (prep.); pôde (passado) x pode (presente); têm/vêm (plural) x tem/vem (singular); derivados de ter/vir (mantém/mantêm, intervém/intervêm). (e) Hífen: letras iguais se separam ("micro-ondas", "anti-inflamatório", "inter-regional"); vogais/consoantes diferentes se juntam ("autoestima", "infraestrutura"); "r/s" após vogal dobram ("antirracismo", "microssistema", "ultrassom")!',
+          'Pontos do Acordo Ortográfico que ainda confundem: (a) Ditongos abertos "ÉI / ÓI": perderam o acento nas PAROXÍTONAS ("ideia", "jiboia", "assembleia", "heroico"), mas mantêm nas oxítonas e monossílabos tônicos ("herói", "papéis", "dói"). (b) "I" e "U" tônicos após ditongo decrescente em paroxítonas: perderam acento ("feiura", "baiuca"), mantendo nas oxítonas ("Piauí", "tuiuiú"). (c) Hiatos "oo / eem": sem acento ("voo", "enjoos", "leem", "creem", "veem"). (d) Acentos diferenciais MANTIDOS apenas em: pôr (verbo) x por (prep.); pôde (passado) x pode (presente); têm/vêm (plural) x tem/vem (singular); derivados de ter/vir (mantém/mantêm, intervém/intervêm). (e) Hífen: letras iguais se separam ("micro-ondas", "anti-inflamatório", "inter-regional"); vogais/consoantes diferentes se juntam ("autoestima", "infraestrutura"); "r/s" após vogal dobram ("antirracismo", "microssistema", "ultrassom")!',
         pontosChave: [
           'Regra prática do hífen: iguais = SEPARA (com hífen) | diferentes = JUNTA (sem hífen; dobra r/s!).',
           'Atenção à regra especial de "co-" e "re-": sempre aglutinam ("coordenar", "coautor", "reedição").',
@@ -372,7 +372,7 @@ export const TEORIA_MESTRE_BASICAS: Record<string, ComplementoMestreTopico> = {
         ],
       },
       {
-        titulo: '4. Frases Que NÃO São Proposições Lógicas (Pegadinha nº 1!)',
+        titulo: '4. Frases Que NÃO São Proposições Lógicas',
         conteudo:
           'Proposição lógica é toda sentença declarativa fechada que pode ser valorada univocamente como Verdadeira (V) ou Falsa (F) (Princípios da Identidade, Não Contradição e Terceiro Excluído). NÃO são proposições lógicas: (1) Interrogativas ("Você estudou hoje?"); (2) Exclamativas ("Que prova difícil!"); (3) Imperativas/ordens ("Estude direito penal!"); (4) Optativas/desejos ("Que Deus o ajude!"); (5) Sentenças abertas (com variável livre sem quantificador: "x + 3 = 10", "Ele é delegado"); (6) Paradoxos ("Esta frase é falsa"). Atenção: "Todo x ∈ ℝ satisfaz x² ≥ 0" TEM quantificador, logo É proposição (fechada e verdadeira)!',
         pontosChave: [
@@ -539,7 +539,7 @@ export const TEORIA_MESTRE_BASICAS: Record<string, ComplementoMestreTopico> = {
       {
         titulo: '4. Partições, Subconjuntos e Princípio da Casa dos Pombos (Dirichlet)',
         conteudo:
-          'O Princípio da Casa dos Pombos cai com enorme frequência em provas policiais: se distribuirmos (n + 1) objetos em n recipientes, pelo menos um recipiente conterá 2 ou mais objetos. Nas questões de "número mínimo de retiradas para GARANTIR k itens iguais", adote sempre a estratégia do AZAR MÁXIMO: some primeiro o pior caso possível (pegar todos os demais itens que NÃO completam k iguais) e ao final some + 1! Exemplo: urna com 5 bolas pretas, 4 azuis e 3 brancas — mínimo para garantir 2 bolas da mesma cor = 1P + 1A + 1B + 1 = 4 retiradas; mínimo para garantir 2 bolas PRETAS = 4A + 3B + 2P = 9 retiradas!',
+          'Princípio da Casa dos Pombos: se distribuirmos (n + 1) objetos em n recipientes, pelo menos um recipiente conterá 2 ou mais objetos. Nas questões de "número mínimo de retiradas para GARANTIR k itens iguais", adote sempre a estratégia do AZAR MÁXIMO: some primeiro o pior caso possível (pegar todos os demais itens que NÃO completam k iguais) e ao final some + 1! Exemplo: urna com 5 bolas pretas, 4 azuis e 3 brancas — mínimo para garantir 2 bolas da mesma cor = 1P + 1A + 1B + 1 = 4 retiradas; mínimo para garantir 2 bolas PRETAS = 4A + 3B + 2P = 9 retiradas!',
         pontosChave: [
           'Pior caso / azar máximo: esgote tudo o que pode impedir o evento e depois some +1!',
           'Garantir "2 da mesma cor" (3 cores) → 3 + 1 = 4. Garantir "2 de uma cor específica (preta)" → todas as outras + 2!',
@@ -725,7 +725,7 @@ export const TEORIA_MESTRE_BASICAS: Record<string, ComplementoMestreTopico> = {
       {
         titulo: '5. Windows: Sistemas de Arquivos (NTFS vs. FAT32), Atalhos e Segurança',
         conteudo:
-          'Diferenças cruciais entre sistemas de arquivos: FAT32 (compatibilidade universal, limite de arquivo individual de até 4 GB, SEM permissões ACL nem criptografia nativa EFS); NTFS (padrão do Windows moderno — journaling, arquivos enormes >16 TB, permissões granulares, cotas, compactação e criptografia EFS — atenção: EFS é nativa do Windows Pro/Enterprise, não no Home!); ext4 (padrão mais comum no Linux). No Windows Explorer, arrastar um arquivo para outra pasta na MESMA unidade/partição MOVE o arquivo; arrastar para unidade/partição DIFERENTE COPIA o arquivo! Atalhos campeões: Win+L (bloquear tela), Win+D (mostrar área de trabalho), Win+E (Explorador), Ctrl+Shift+Esc (Gerenciador de Tarefas direto!).',
+          'Diferenças cruciais entre sistemas de arquivos: FAT32 (compatibilidade universal, limite de arquivo individual de até 4 GB, SEM permissões ACL nem criptografia nativa EFS); NTFS (padrão do Windows moderno — journaling, arquivos enormes >16 TB, permissões granulares, cotas, compactação e criptografia EFS — atenção: EFS é nativa do Windows Pro/Enterprise, não no Home!); ext4 (padrão mais comum no Linux). No Windows Explorer, arrastar um arquivo para outra pasta na MESMA unidade/partição MOVE o arquivo; arrastar para unidade/partição DIFERENTE COPIA o arquivo! Atalhos principais: Win+L (bloquear tela), Win+D (mostrar área de trabalho), Win+E (Explorador), Ctrl+Shift+Esc (Gerenciador de Tarefas direto!).',
         pontosChave: [
           'FAT32: arquivo máximo = 4 GB (sem ACL). NTFS: journaling + ACL + EFS.',
           'Arrastar arquivo no Windows: mesma partição = MOVE | partição diferente = COPIA!',

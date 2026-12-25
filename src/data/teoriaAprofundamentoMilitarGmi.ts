@@ -244,7 +244,7 @@ export const TEORIA_APROFUNDAMENTO_MILITAR_GMI: Record<string, ConteudoAprofunda
         conteudo:
           'A MENAGEM é medida cautelar alternativa à prisão provisória privativa de liberdade, concedida pelo juiz, depois de ouvir o Ministério Público (art. 264, § 1º), em crimes cuja pena máxima privativa de liberdade NÃO exceda 4 ANOS! Consiste em permanecer o indiciado/acusado livre dentro de determinado local — podendo ser cumprida NO QUARTEL/ACAMPAMENTO (para militares) OU NA PRÓPRIA RESIDÊNCIA (para civis, militares da reserva ou casos especiais em que o juiz autorize!).',
         pontosChave: [
-          'DETRAÇÃO PENAL NA MENAGEM (Art. 268 CPPM — CAI MUITO!): A menagem cumprida em RESIDÊNCIA ou CIDADE NÃO É COMPUTADA na detração (não abate da pena final!); JÁ a menagem cumprida em RECINTO MILITAR / QUARTEL ou NAVIO É COMPUTADA PARA DETRAÇÃO na execução da pena!',
+          'DETRAÇÃO PENAL NA MENAGEM (Art. 268 CPPM): A menagem cumprida em RESIDÊNCIA ou CIDADE NÃO É COMPUTADA na detração (não abate da pena final!); JÁ a menagem cumprida em RECINTO MILITAR / QUARTEL ou NAVIO É COMPUTADA PARA DETRAÇÃO na execução da pena!',
           'Cessação/Revogação da Menagem: se o beneficiado retirar-se do lugar para o qual foi concedida a menagem ou não comparecer a ato judicial sem justa causa, a menagem é cassada (art. 265) e a situação é comunicada ao juiz.',
         ],
       },

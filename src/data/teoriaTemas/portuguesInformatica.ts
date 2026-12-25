@@ -42,7 +42,7 @@ export const AULAS_PORTUGUES: TopicoTeoriaItem[] = [
       ],
     ],
     tabela: {
-      titulo: 'Parônimos campeões de prova',
+      titulo: 'Parônimos importantes',
       colunas: ['Par', 'Primeiro', 'Segundo'],
       linhas: [
         ['Ratificar / retificar', 'Confirmar', 'Corrigir'],

@@ -219,7 +219,7 @@ export const QUESTOES_NACIONAIS: Questao[] = [
     ],
     gabaritoOficial: 'B',
     explicacao:
-      'A combustão completa de hidrocarbonetos gera CO₂ + H₂O com liberação máxima de calor. Quando há insuficiência de comburente (O₂), típico de incêndios em compartimentos fechados, ocorre combustão incompleta formando monóxido de carbono (CO) e/ou carbono elementar (fuligem), além de H₂O. O CO é altamente perigoso por dois motivos clássicos de prova de EsPCEx e CBM: (1) é tóxico, pois se liga à hemoglobina com afinidade muito superior à do O₂, formando carboxi-hemoglobina e impedindo o transporte de oxigênio; e (2) é inflamável, podendo causar explosão ambiental (backdraft) se houver entrada súbita de oxigênio (razão pela qual a letra D está perigosamente errada). Toda combustão é exotérmica (ΔH < 0).',
+      'A combustão completa de hidrocarbonetos gera CO₂ + H₂O com liberação máxima de calor. Quando há insuficiência de comburente (O₂), típico de incêndios em compartimentos fechados, ocorre combustão incompleta formando monóxido de carbono (CO) e/ou carbono elementar (fuligem), além de H₂O. O CO é altamente perigoso por dois motivos: (1) é tóxico, pois se liga à hemoglobina com afinidade muito superior à do O₂, formando carboxi-hemoglobina e impedindo o transporte de oxigênio; e (2) é inflamável, podendo causar explosão ambiental (backdraft) se houver entrada súbita de oxigênio (razão pela qual a letra D está perigosamente errada). Toda combustão é exotérmica (ΔH < 0).',
     conceitoChave: 'Combustão incompleta em ambiente confinado gera CO (tóxico + inflamável) e risco de backdraft.',
     padraoCobranca: 'Integração entre estequiometria/termoquímica e segurança operacional de bombeiros.',
     padraoErroExplorado: 'Confundir combustão completa (CO₂) com incompleta (CO/C) e sinal de entalpia (exotérmica).',
@@ -255,7 +255,7 @@ export const QUESTOES_NACIONAIS: Questao[] = [
     ],
     gabaritoOficial: 'B',
     explicacao:
-      'A questão cobra dois tópicos clássicos das provas de Inglês da ESA, EEAR e EsPCEx: (1) Modal Verbs de obrigação/dever: o contexto de segurança operacional exige "must" (devem obrigatoriamente verificar se o perímetro está seguro antes de entrar); (2) False Cognates (falsos cognatos): "actually" NÃO significa "atualmente" (que em inglês é "currently" ou "nowadays"), mas sim "na verdade / de fato / realmente". Portanto, "must / na verdade" (letra B) é a única resposta correta.',
+      'A questão cobra dois tópicos de gramática: (1) Modal Verbs de obrigação/dever: o contexto de segurança operacional exige "must" (devem obrigatoriamente verificar se o perímetro está seguro antes de entrar); (2) False Cognates (falsos cognatos): "actually" NÃO significa "atualmente" (que em inglês é "currently" ou "nowadays"), mas sim "na verdade / de fato / realmente". Portanto, "must / na verdade" (letra B) é a única resposta correta.',
     conceitoChave: 'Modal verb de obrigação ("must") e falso cognato clássico ("actually" = na verdade vs "currently" = atualmente).',
     padraoCobranca: 'Lacuna com modal verb combinada com vocabulário de falso cognato.',
     padraoErroExplorado: 'Traduzir "actually" como "atualmente" por semelhança gráfica com o português.',
@@ -654,7 +654,7 @@ export const QUESTOES_NACIONAIS: Questao[] = [
     ],
     gabaritoOficial: 'B',
     explicacao:
-      'Garantia clássica cobrada em todas as PMs e CFOs do Nordeste (BA, PE, CE, MA, PI, PB, RN, AL, SE): nos termos do art. 142, § 3º, VI e VII, aplicável aos militares estaduais por força do art. 42, § 1º, da CF/88, o oficial condenado à pena privativa de liberdade superior a 2 (dois) anos será submetido a julgamento específico quanto à indignidade ou incompatibilidade para o oficialato perante Tribunal Militar permanente (nos estados com TJM — SP, MG e RS) ou Tribunal de Justiça estadual (nos demais estados). Não há perda automática por decreto do Governador nem por ato do Comandante-Geral!',
+      'Garantia constitucional: nos termos do art. 142, § 3º, VI e VII, aplicável aos militares estaduais por força do art. 42, § 1º, da CF/88, o oficial condenado à pena privativa de liberdade superior a 2 (dois) anos será submetido a julgamento específico quanto à indignidade ou incompatibilidade para o oficialato perante Tribunal Militar permanente (nos estados com TJM — SP, MG e RS) ou Tribunal de Justiça estadual (nos demais estados). Não há perda automática por decreto do Governador nem por ato do Comandante-Geral!',
     conceitoChave: 'Oficial condenado a > 2 anos: perda de posto/patente exige decisão de Tribunal (TJ ou TJM), nunca ato administrativo.',
     padraoCobranca: 'Diferenciação entre garantia de oficial (TJ/TJM) e praça.',
     padraoErroExplorado: 'Achar que condenação > 2 anos gera perda automática ou ato do Governador.',

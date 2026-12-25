@@ -119,7 +119,7 @@ const CADERNO_PCTO_BASE: CadernoCompletoOficial = {
       gabaritoOficial: 'C',
       explicacao: '"Todavia" é conjunção coordenativa adversativa (ideia de contraste/ressalva). "Entretanto" pertence à mesma classe e preserva sentido e pontuação originais. "Porquanto" indica causa/explicação; "Consoante" indica conformidade; "Por conseguinte" indica conclusão; "Outrossim" indica adição.',
       conceitoChave: 'Valor semântico das conjunções adversativas',
-      padraoCobranca: 'Substituição lexical clássica da banca CEBRASPE',
+      padraoCobranca: 'Substituição lexical',
       padraoErroExplorado: 'Confundir "porquanto" (causal) com "contudo/todavia" (adversativo).',
       armadilhaIdentificada: 'Palavras formais como "outrossim" e "porquanto" costumam enganar em substituições de adversativas.',
       estrategiaResolucao: 'Substitua mentalmente por "mas/porém": apenas "entretanto" mantém o contraste argumentativo.',

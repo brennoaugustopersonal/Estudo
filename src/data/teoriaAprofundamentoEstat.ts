@@ -43,7 +43,7 @@ export const TEORIA_APROFUNDAMENTO_ESTAT: Record<string, ConteudoAprofundadoTopi
       {
         sigla: 'DISJUNTOS (Mut. Excl.) → P(A n B) = 0 · INDEPENDENTES → P(A n B) = P(A)·P(B)',
         significado: 'Nunca misture os dois conceitos (eventos positivos disjuntos são DEPENDENTES!)',
-        aplicacao: 'Pegadinha nº 1 do CEBRASPE em questões conceituais de Probabilidade.',
+        aplicacao: 'Pegadinha em questões conceituais de Probabilidade.',
       },
     ],
     dicasProva: [
@@ -355,7 +355,7 @@ export const TEORIA_APROFUNDAMENTO_ESTAT: Record<string, ConteudoAprofundadoTopi
       },
     ],
     dicasProva: [
-      'Fórmula da Variância Uniforme Contínua `U(a, b)`: `(b - a)² / 12` (cai com frequência em questões numéricas rápidas da PF!).',
+      'Fórmula da Variância Uniforme Contínua `U(a, b)`: `(b - a)² / 12`.',
       'A soma de `k` Normais Padrão independentes elevadas ao quadrado `Z1² + Z2² + ... + Zk²` segue distribuição Qui-Quadrado com `k` graus de liberdade!',
     ],
     pegadinhasComparadas: [

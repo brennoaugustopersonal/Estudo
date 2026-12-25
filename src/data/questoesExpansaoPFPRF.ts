@@ -353,7 +353,7 @@ export const QUESTOES_EXPANSAO_PF_PRF: Questao[] = [
     ],
     gabaritoOficial: 'C',
     explicacao:
-      'CERTO. Os Itens IX, X e XXIV do Decreto nº 1.171/1994 definem exatamente essas duas regras cobradas com frequência na PRF: (1) tratar mal uma pessoa que paga seus tributos direta ou indiretamente, ou deixá-la na fila aguardando solução de competência do setor, caracteriza atitude contra a ética e grave DANO MORAL aos usuários; (2) para fins de apuração do comprometimento ético, entende-se por servidor público todo aquele que, por força de lei, contrato ou qualquer ato jurídico, preste serviços permanentes, temporários ou excepcionais, ainda que sem retribuição financeira (estagiários, voluntários, temporários).',
+      'CERTO. Os Itens IX, X e XXIV do Decreto nº 1.171/1994 definem exatamente essas duas regras: (1) tratar mal uma pessoa que paga seus tributos direta ou indiretamente, ou deixá-la na fila aguardando solução de competência do setor, caracteriza atitude contra a ética e grave DANO MORAL aos usuários; (2) para fins de apuração do comprometimento ético, entende-se por servidor público todo aquele que, por força de lei, contrato ou qualquer ato jurídico, preste serviços permanentes, temporários ou excepcionais, ainda que sem retribuição financeira (estagiários, voluntários, temporários).',
     justificativaAlternativas: {
       C: 'CORRETA. Literalidade exata dos Itens IX, X e XXIV do Decreto nº 1.171/1994.',
       E: 'INCORRETA. Ambos os postulados constam ipsis litteris do texto do Decreto nº 1.171/1994.',
@@ -681,7 +681,7 @@ export const QUESTOES_EXPANSAO_PF_PRF: Questao[] = [
       E: 'CORRETA. Forças iguais em módulo; o que muda drasticamente é a desaceleração (a = F/m).',
     },
     conceitoChave: 'Colisão entre massas desiguais: FORÇA é idêntica (3ª Lei de Newton); ACELERAÇÃO é inversamente proporcional à massa (2ª Lei).',
-    padraoCobranca: 'Questão clássica absoluta de Física na PRF em quase todos os editais.',
+    padraoCobranca: 'Física aplicada ao trânsito.',
     padraoErroExplorado: 'Confundir "força do impacto" (igual para os dois) com "efeito/dano da aceleração" (maior no veículo leve).',
     armadilhaIdentificada: 'A visualização óbvia de que o carro pequeno fica destruído faz o candidato marcar que a carreta fez força maior.',
     estrategiaResolucao: 'Par Ação-Reação: F_carreta→carro = F_carro→carreta SEMPRE! Só muda a = F/m.',
@@ -845,7 +845,7 @@ export const QUESTOES_EXPANSAO_PF_PRF: Questao[] = [
       E: 'CORRETA. A ordem de volatilidade (RFC 3227 / ISO 27037) exige coletar dados voláteis (RAM) antes do corte de energia.',
     },
     conceitoChave: 'Ordem de Volatilidade (RFC 3227): Cache → RAM → Swap → Disco → Offline. Puxar da tomada destrói chaves da RAM!',
-    padraoCobranca: 'CEBRASPE PF adora propor "puxar o cabo da tomada para não alterar o HD" como se fosse a melhor conduta.',
+    padraoCobranca: 'Item que propõe "puxar o cabo da tomada para não alterar o HD" como se fosse a melhor conduta.',
     padraoErroExplorado: 'Pensar exclusivamente no disco rígido e esquecer a existência de memória volátil e criptografia ativa.',
     armadilhaIdentificada: 'A frase "garantindo a preservação integral" soa cautelosa, mas oculta a destruição da memória RAM.',
     estrategiaResolucao: 'PC ligado com evidência volátil? Primeiro coleta RAM (live forensics), nunca puxe a tomada de imediato!',

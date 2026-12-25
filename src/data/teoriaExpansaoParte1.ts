@@ -32,7 +32,7 @@ export const TEORIA_EXPANSAO_PARTE_1: Record<string, TopicoTeoriaItem[]> = {
     {
       id: 'regencia-pronomes-relativos',
       titulo: 'Regência Verbal/Nominal e Emprego dos Pronomes Relativos',
-      subtitulo: 'Verbos Clássicos de Prova (Assistir, Visar, Implicar, Preferir, Obedecer) e Preposição Antes de QUE/ONDE/CUJO',
+      subtitulo: 'Verbos Principais (Assistir, Visar, Implicar, Preferir, Obedecer) e Preposição Antes de QUE/ONDE/CUJO',
       artigosOuFundamentos: [
         'Assistir: VTI (ver/presenciar → exige "a": assistir ao filme) | VTD ou VTI (prestar assistência: assistir o/ao paciente)',
         'Visar: VTI (objetivar/ter em vista → exige "a": visa ao cargo) | VTD (mirar ou dar visto: visou o passaporte)',
@@ -43,7 +43,7 @@ export const TEORIA_EXPANSAO_PARTE_1: Record<string, TopicoTeoriaItem[]> = {
       resumoDoutrinario:
         'A regência comanda diretamente a crase e o uso correto da preposição antes dos pronomes relativos ("o cargo A QUE aspiro", "a lei DE QUE trata o edital"). O pronome "cujo" concorda em gênero e número com o termo POSPOSTO (o possuído) e jamais admite artigo após si ("cujo o" é erro grave). Já "onde" exige antecedente espacial; para situações abstratas ou tempo, deve-se empregar "em que" ou "no qual".',
       tabelaComparativa: {
-        titulo: 'Verbos campeões de regência',
+        titulo: 'Verbos principais de regência',
         colunas: ['Verbo', 'Sentido', 'Regência Correta'],
         linhas: [
           ['Aspirar', 'Desejar / Almejar', 'VTI com "a" (aspira ao cargo) — não admite "lhe"'],
@@ -67,7 +67,7 @@ export const TEORIA_EXPANSAO_PARTE_1: Record<string, TopicoTeoriaItem[]> = {
         'Aposto explicativo e vocativo são obrigatoriamente isolados por vírgulas; aposto especificativo não leva vírgula',
       ],
       resumoDoutrinario:
-        'A pontuação na língua portuguesa obedece à sintaxe, e não à respiração. Um dos testes favoritos do CEBRASPE consiste em inserir ou retirar vírgulas em torno de uma oração adjetiva iniciada por "que": a frase permanece gramaticalmente correta, mas o SENTIDO muda radicalmente (de parcela restrita para totalidade explicativa).',
+        'A pontuação na língua portuguesa obedece à sintaxe, e não à respiração. Um tipo de item consiste em inserir ou retirar vírgulas em torno de uma oração adjetiva iniciada por "que": a frase permanece gramaticalmente correta, mas o SENTIDO muda radicalmente (de parcela restrita para totalidade explicativa).',
       armadilhaBanca:
         'Achar que um sujeito muito longo exige vírgula antes do verbo. Ainda que o sujeito tenha duas linhas inteiras, é proibido colocar uma vírgula única separando-o do verbo.',
       questoesRelacionadasIds: ['exp-pcma-port-02'],
@@ -326,7 +326,7 @@ export const TEORIA_EXPANSAO_PARTE_1: Record<string, TopicoTeoriaItem[]> = {
         'Prisão Temporária em crimes hediondos/equiparados: prazo de 30 DIAS, prorrogável por mais 30 dias (nos crimes comuns da Lei 7.960/89 é 5 + 5 dias)',
       ],
       resumoDoutrinario:
-        'A Lei de Crimes Hediondos cai constantemente em misturas de alternativas sobre prescrição, regime inicial e novas inclusões. Lembre-se de que o STF declarou inconstitucional o regime integralmente fechado e a obrigatoriedade automática do regime inicial fechado (a fixação segue as regras do art. 33 do CP). Ademais, o tráfico privilegiado (Art. 33, § 4º da Lei 11.343/06) NÃO tem natureza hedionda (Art. 112, § 5º LEP e STF).',
+        'A Lei de Crimes Hediondos pode vir em alternativas que misturam prescrição, regime inicial e novas inclusões. Lembre-se de que o STF declarou inconstitucional o regime integralmente fechado e a obrigatoriedade automática do regime inicial fechado (a fixação segue as regras do art. 33 do CP). Ademais, o tráfico privilegiado (Art. 33, § 4º da Lei 11.343/06) NÃO tem natureza hedionda (Art. 112, § 5º LEP e STF).',
       mnemonicos: [
         {
           sigla: '3Ts (Equiparados) vs RAGA (Imprescritíveis)',

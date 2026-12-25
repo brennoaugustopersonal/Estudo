@@ -213,7 +213,7 @@ export const TEORIA_APROFUNDAMENTO_LEG_ESP: Record<string, ConteudoAprofundadoTo
       },
       {
         sigla: 'AÇÃO CONTROLADA: 12.850 (Comunicação Prévia) · 11.343 Drogas (Autorização Judicial)',
-        significado: 'Diferença clássica de prova que derruba metade dos candidatos',
+        significado: 'Diferença que mais confunde',
         aplicacao: 'Veja sempre qual lei o enunciado cita para responder se precisa de comunicação ou autorização judicial.',
       },
     ],

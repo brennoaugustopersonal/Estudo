@@ -183,7 +183,7 @@ const TEORIA_BASE_DATA: ModuloDisciplinaTeoria[] = [
           {
             sigla: 'VERA FISCHER (V → F = F)',
             significado: 'Condicional Se... Então só dá Falso na ordem V com F',
-            aplicacao: 'A condicional é o conectivo mais explorado: só é falsa quando a primeira é verdadeira e a segunda é falsa.',
+            aplicacao: 'A condicional só é falsa quando a primeira é verdadeira e a segunda é falsa.',
           },
         ],
         armadilhaBanca:
@@ -424,7 +424,7 @@ const TEORIA_BASE_DATA: ModuloDisciplinaTeoria[] = [
           },
         ],
         armadilhaBanca:
-          'O Cebraspe adora trocar um termo feminino por um masculino plural (ex: "solicitou apoio a peritos") e afirmar que a crase é "facultativa". ERRADO: antes de palavra masculina a crase é PROIBIDA!',
+          'Uma troca possível no item: um termo feminino por um masculino plural (ex: "solicitou apoio a peritos") e afirmar que a crase é "facultativa". ERRADO: antes de palavra masculina a crase é PROIBIDA!',
         questoesRelacionadasIds: ['cebraspe-pcma-port-01', 'inedita-crase-pcma-01'],
       },
       {

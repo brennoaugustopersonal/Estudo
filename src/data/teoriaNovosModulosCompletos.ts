@@ -28,12 +28,12 @@ export const TEORIA_NOVOS_MODULOS_COMPLETOS: ModuloDisciplinaTeoria[] = [
           'Distância total de parada: ΔS_total = ΔS_reacao + ΔS_frenagem = v₀·t_r + v₀²/(2·μ·g)',
         ],
         resumoDoutrinario:
-          'Na prova da PRF (CEBRASPE), Cinemática é cobrada quase sempre aplicada a acidentes, frenagem de emergência, distância de segurança e ultrapassagem de caminhões. O erro clássico de candidato é misturar km/h com m/s² ou esquecer que a distância de frenagem cresce com o QUADRADO da velocidade (dobrar a velocidade quadruplica a distância de frenagem, embora apenas dobre a distância de reação).',
+          'Na carreira da PRF, a Cinemática se aplica a acidentes, frenagem de emergência, distância de segurança e ultrapassagem de caminhões. O erro clássico de candidato é misturar km/h com m/s² ou esquecer que a distância de frenagem cresce com o QUADRADO da velocidade (dobrar a velocidade quadruplica a distância de frenagem, embora apenas dobre a distância de reação).',
         secoesDoutrina: [
           {
             titulo: '1. Conversão de Unidades e Movimento Retilíneo Uniforme (MRU)',
             conteudo:
-              'A grande maioria das questões rodoviárias apresenta velocidades em km/h e aceleração gravitacional (g = 10 m/s²) ou tempo de reação em segundos. Antes de aplicar qualquer fórmula, converta km/h para m/s dividindo por 3,6. Memorize a tabuada do 3,6 para ganhar minutos preciosos: 18 km/h = 5 m/s; 36 km/h = 10 m/s; 54 km/h = 15 m/s; 72 km/h = 20 m/s; 90 km/h = 25 m/s; 108 km/h = 30 m/s; 126 km/h = 35 m/s. No MRU (velocidade constante, aceleração nula), aplica-se S = S₀ + v·t. Em problemas de ultrapassagem ou encontro de veículos, o segredo é a velocidade relativa: sentidos opostos SOMAM (v_rel = v₁ + v₂) e mesmo sentido SUBTRAEM (v_rel = |v₁ − v₂|). Lembre-se de somar o comprimento dos dois veículos (L_carro + L_caminhao) à distância relativa percorrida na ultrapassagem completa.',
+              'Problemas rodoviários costumam trazer velocidades em km/h e aceleração gravitacional (g = 10 m/s²) ou tempo de reação em segundos. Antes de aplicar qualquer fórmula, converta km/h para m/s dividindo por 3,6. Memorize a tabuada do 3,6 para ganhar minutos preciosos: 18 km/h = 5 m/s; 36 km/h = 10 m/s; 54 km/h = 15 m/s; 72 km/h = 20 m/s; 90 km/h = 25 m/s; 108 km/h = 30 m/s; 126 km/h = 35 m/s. No MRU (velocidade constante, aceleração nula), aplica-se S = S₀ + v·t. Em problemas de ultrapassagem ou encontro de veículos, o segredo é a velocidade relativa: sentidos opostos SOMAM (v_rel = v₁ + v₂) e mesmo sentido SUBTRAEM (v_rel = |v₁ − v₂|). Lembre-se de somar o comprimento dos dois veículos (L_carro + L_caminhao) à distância relativa percorrida na ultrapassagem completa.',
             pontosChave: [
               'Na fase de reação (entre perceber o obstáculo e pisar no freio), o veículo mantém velocidade constante (MRU).',
               'Ultrapassagem em mesmo sentido: ΔS_rel = L₁ + L₂ + folga_segurança, com v_rel = v_maior − v_menor.',
@@ -98,7 +98,7 @@ export const TEORIA_NOVOS_MODULOS_COMPLETOS: ModuloDisciplinaTeoria[] = [
           {
             sigla: 'R-LINEAR / F-QUADRÁTICA',
             significado: 'Reação cresce linearmente com v₀; Frenagem cresce com o quadrado (v₀²)',
-            aplicacao: 'Derruba instantaneamente itens que dizem que dobrar a velocidade dobra a distância de frenagem.',
+            aplicacao: 'Afasta itens que dizem que dobrar a velocidade dobra a distância de frenagem.',
           },
           {
             sigla: 'SOVETÃO / VOVÔ ATÔ / TORRI',
@@ -528,7 +528,7 @@ export const TEORIA_NOVOS_MODULOS_COMPLETOS: ModuloDisciplinaTeoria[] = [
           'Distinção decisiva: servidor público para fins éticos abrange até quem presta serviço gratuito ou eventual',
         ],
         resumoDoutrinario:
-          'O Decreto nº 1.171/1994 é cobrado de forma literal pelo CEBRASPE em PRF, PF e concursos federais. Os pontos campeões de erro são: (1) a única pena aplicável pela Comissão de Ética é a CENSURA; (2) a remuneração do servidor é custeada pelos tributos pagos por todos; (3) deixar o cidadão esperando em fila configura grave dano moral.',
+          'O Decreto nº 1.171/1994 está nos editais de PRF, PF e outros concursos federais. Os pontos que mais confundem são: (1) a única pena aplicável pela Comissão de Ética é a CENSURA; (2) a remuneração do servidor é custeada pelos tributos pagos por todos; (3) deixar o cidadão esperando em fila configura grave dano moral.',
         secoesDoutrina: [
           {
             titulo: '1. Alcance Conceitual e Primado do Bem Comum (Seção I)',
@@ -597,7 +597,7 @@ export const TEORIA_NOVOS_MODULOS_COMPLETOS: ModuloDisciplinaTeoria[] = [
           {
             sigla: 'SÓ CENSURA',
             significado: 'Comissão de Ética só aplica Censura (parecer assinado por todos os membros)',
-            aplicacao: 'Derruba imediatamente qualquer alternativa citando advertência, suspensão ou demissão ética.',
+            aplicacao: 'Afasta qualquer alternativa que cite advertência, suspensão ou demissão ética.',
           },
         ],
         dicasProva: [
@@ -770,7 +770,7 @@ export const TEORIA_NOVOS_MODULOS_COMPLETOS: ModuloDisciplinaTeoria[] = [
           {
             titulo: '2. Matriz Energética, Elétrica e Transição Verde',
             conteudo:
-              'Atenção à distinção clássica de prova: MATRIZ ENERGÉTICA engloba TODA a energia usada (transportes, indústria, residências — petróleo ainda tem peso relevante, embora renováveis superem ~48%, quase 3× a média mundial). Já a MATRIZ ELÉTRICA refere-se apenas à geração de eletricidade, na qual o Brasil é potência verde (~85–90% renovável: hidrelétricas, crescente participação eólica no Nordeste e solar fotovoltaica distribuída, além de biomassa/etanol). O pré-sal posiciona o país entre os maiores produtores mundiais de petróleo em águas ultraprofundas.',
+              'Atenção à distinção: MATRIZ ENERGÉTICA engloba TODA a energia usada (transportes, indústria, residências — petróleo ainda tem peso relevante, embora renováveis superem ~48%, quase 3× a média mundial). Já a MATRIZ ELÉTRICA refere-se apenas à geração de eletricidade, na qual o Brasil é potência verde (~85–90% renovável: hidrelétricas, crescente participação eólica no Nordeste e solar fotovoltaica distribuída, além de biomassa/etanol). O pré-sal posiciona o país entre os maiores produtores mundiais de petróleo em águas ultraprofundas.',
             pontosChave: [
               'Matriz elétrica (≈88% renovável) ≠ Matriz energética (≈49% renovável).',
               'Etanol e biodiesel diferenciam o transporte rodoviário brasileiro.',
@@ -873,7 +873,7 @@ export const TEORIA_NOVOS_MODULOS_COMPLETOS: ModuloDisciplinaTeoria[] = [
         subtitulo: 'Skimming, Scanning, False Friends, Modal Verbs e Referência Pronominal',
         artigosOuFundamentos: [
           'Skimming (ideia central) × Scanning (busca pontual de datas, números, siglas e nomes próprios)',
-          'Falsos cognatos campeões: pretend (fingir), push (empurrar), actually (na verdade), resume (retomar), parents (pais)',
+          'Falsos cognatos importantes: pretend (fingir), push (empurrar), actually (na verdade), resume (retomar), parents (pais)',
           'Conectivos adversativos/concessivos: however, nevertheless, although, even though, despite, in spite of',
           'Modal verbs: must (obrigação/dedução forte), should (conselho/dever moral), may/might (possibilidade/permissão)',
         ],
@@ -883,7 +883,7 @@ export const TEORIA_NOVOS_MODULOS_COMPLETOS: ModuloDisciplinaTeoria[] = [
           {
             titulo: '1. Técnicas de Leitura: Skimming, Scanning e Inferência Contextual',
             conteudo:
-              'Em vez de traduzir palavra por palavra, leia primeiro o título, o subtítulo e a primeira frase de cada parágrafo (skimming) para captar a tese central do texto. Em seguida, localize termos-chave do item (anos, percentuais, nomes próprios, siglas) com os olhos (scanning). O CEBRASPE adora substituir uma afirmação moderada do texto ("may reduce accidents") por uma absoluta no item ("will definitely eliminate accidents") — fique atento aos verbos modais!',
+              'Em vez de traduzir palavra por palavra, leia primeiro o título, o subtítulo e a primeira frase de cada parágrafo (skimming) para captar a tese central do texto. Em seguida, localize termos-chave do item (anos, percentuais, nomes próprios, siglas) com os olhos (scanning). Um item falso pode substituir uma afirmação moderada do texto ("may reduce accidents") por uma absoluta no item ("will definitely eliminate accidents") — fique atento aos verbos modais!',
             pontosChave: [
               'Title + topic sentence + conclusão revelam 80% do sentido global do artigo.',
               'Palavras-chave em negrito/itálico costumam ser alvo de referência pronominal ("it", "they", "which", "whose").',
@@ -993,7 +993,7 @@ export const TEORIA_NOVOS_MODULOS_COMPLETOS: ModuloDisciplinaTeoria[] = [
           'A proximidade entre o português e o espanhol cria uma falsa sensação de segurança que o CEBRASPE explora sem piedade com os HETEROSSEMÂNTICOS (falsos amigos) e expressões idiomáticas ("en cuanto", "todavía", "mientras tanto").',
         secoesDoutrina: [
           {
-            titulo: '1. Heterossemânticos (Falsos Amigos) Campeões de Prova',
+            titulo: '1. Heterossemânticos (Falsos Amigos)',
             conteudo:
               'Memorize os principais heterossemânticos: OFICINA = escritório (oficina mecânica é taller); LARGO = comprido (largo é ancho); EXQUISITO = refinado/delicioso; EMBARAZADA = grávida; BORRAR = apagar/deletar; ESCUCHAR = ouvir com atenção; RATO = momento/instante (rato roedor é ratón); TAZA = xícara (taça é copa); SALSA = molho (dança também); CUBIERTOS = talheres; CUELLO = pescoço; ESPALDA = costas; APELLIDO = sobrenome; FECHA = data; PRESUNTO = suposto/alegado (presunto alimentício é jamón); POLVO = poeira (molusco é pulpo); SÓTANO = porão; TALLER = oficina.',
             pontosChave: [
@@ -1056,7 +1056,7 @@ export const TEORIA_NOVOS_MODULOS_COMPLETOS: ModuloDisciplinaTeoria[] = [
           {
             sigla: 'TODAVÍA = AINDA',
             significado: 'Todavía é advérbio de tempo (= aún = ainda), nunca oposição',
-            aplicacao: 'Neutraliza a pegadinha nº 1 do espanhol CEBRASPE.',
+            aplicacao: 'Neutraliza uma pegadinha do espanhol.',
           },
         ],
         dicasProva: [
@@ -1123,7 +1123,7 @@ export const TEORIA_NOVOS_MODULOS_COMPLETOS: ModuloDisciplinaTeoria[] = [
           {
             titulo: '3. Leitura de Dados Numéricos e Variações Percentuais',
             conteudo:
-              'Atenção máxima à diferença entre "decreased by 20%" (caiu EM 20%, restam 80%) e "decreased to 20%" (caiu PARA 20%, queda de 80%). Igualmente, "points" / "percentage points" (pontos percentuais) difere de variação percentual relativa! Esse tipo de pegadinha derruba candidatos fluentes que leem depressa demais.',
+              'Atenção máxima à diferença entre "decreased by 20%" (caiu EM 20%, restam 80%) e "decreased to 20%" (caiu PARA 20%, queda de 80%). Igualmente, "points" / "percentage points" (pontos percentuais) difere de variação percentual relativa! Essa pegadinha pega até quem é fluente e lê depressa.',
             pontosChave: [
               '"by" = magnitude da variação | "to" = novo valor final atingido.',
               '"almost / nearly / roughly / over" indicam aproximação, nunca número exato.',
@@ -1388,7 +1388,7 @@ export const TEORIA_NOVOS_MODULOS_COMPLETOS: ModuloDisciplinaTeoria[] = [
           {
             titulo: '4. Microestrutura: Erros Que Mais Descontam na Folha',
             conteudo:
-              'Os cinco campeões de desconto na discursiva policial são: (1) separação do sujeito do verbo por vírgula; (2) uso indevido de crase (antes de verbo, masculino ou plural após "a" no singular); (3) translineação errada (hífen fora da linha ou divisão silábica equivocada); (4) ausência de acento gráfico e vírgula após adjunto adverbial deslocado longo; (5) uso de gerundismo/coloquialismos ("a gente", "através de" no sentido de "por meio de", "onde" sem ideia de lugar físico).',
+              'Cinco erros que custam pontos na discursiva policial: (1) separação do sujeito do verbo por vírgula; (2) uso indevido de crase (antes de verbo, masculino ou plural após "a" no singular); (3) translineação errada (hífen fora da linha ou divisão silábica equivocada); (4) ausência de acento gráfico e vírgula após adjunto adverbial deslocado longo; (5) uso de gerundismo/coloquialismos ("a gente", "através de" no sentido de "por meio de", "onde" sem ideia de lugar físico).',
             pontosChave: [
               'Em lugar de "onde" para ideias abstratas, use "em que" ou "no qual".',
               'Em caso de erro na folha definitiva, faça um único traço horizontal sobre a palavra e escreva ao lado (sem parênteses e sem rabiscos).',
@@ -1489,7 +1489,7 @@ export const TEORIA_NOVOS_MODULOS_COMPLETOS: ModuloDisciplinaTeoria[] = [
           {
             titulo: '3. Pontos Que Mais Caem em Estudos de Caso Policiais (2024–2026)',
             conteudo:
-              'Os temas favoritos das bancas em casos práticos são: (1) Ingresso domiciliar sem mandado (Tema 280 STF) + busca em celular; (2) Uso de algemas sem justificativa escrita (SV 11 STF — nulidade da prisão ou ato); (3) Cadeia de custódia (arts. 158-A a 158-F CPP); (4) Reconhecimento fotográfico irregular (art. 226 CPP — STJ exige observância formal); (5) Afastamento do agressor na Maria da Penha (art. 12-C); (6) Feminicídio autônomo (Lei nº 14.994/24); e (7) Saída temporária / exame criminológico (Lei nº 14.843/24).',
+              'Temas próprios para casos práticos: (1) Ingresso domiciliar sem mandado (Tema 280 STF) + busca em celular; (2) Uso de algemas sem justificativa escrita (SV 11 STF — nulidade da prisão ou ato); (3) Cadeia de custódia (arts. 158-A a 158-F CPP); (4) Reconhecimento fotográfico irregular (art. 226 CPP — STJ exige observância formal); (5) Afastamento do agressor na Maria da Penha (art. 12-C); (6) Feminicídio autônomo (Lei nº 14.994/24); e (7) Saída temporária / exame criminológico (Lei nº 14.843/24).',
             pontosChave: [
               'No art. 226 CPP, o STJ firmou que o reconhecimento fotográfico isolado não basta para condenação.',
             ],

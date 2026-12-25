@@ -655,7 +655,7 @@ export const ARTIGOS_EXPANSAO_POR_DIPLOMA: Record<string, ArtigoLeiSeca[]> = {
       texto:
         'Em 12 meses: 20 pontos se constarem 2 ou mais infrações gravíssimas; 30 pontos se constar 1 infração gravíssima; 40 pontos se não constar nenhuma infração gravíssima. Para condutor que exerce atividade remunerada (EAR), o limite é sempre de 40 pontos, independentemente da natureza das infrações.',
       grifos: [
-        { trecho: 'EAR), o limite é sempre de 40 pontos', tipo: 'PRAZO', nota: 'Regra 20/30/40 em 12 meses é uma das campeãs de cobrança em DETRANs, SETRAN e PRF!' },
+        { trecho: 'EAR), o limite é sempre de 40 pontos', tipo: 'PRAZO', nota: 'Regra 20/30/40 em 12 meses.' },
       ],
       lacunas: ['20 pontos', '30 pontos', '40 pontos', 'atividade remunerada'],
       disciplinaId: 'legislacao-transito',
