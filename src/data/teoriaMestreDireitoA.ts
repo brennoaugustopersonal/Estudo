@@ -252,7 +252,7 @@ export const TEORIA_MESTRE_DIREITO_A: Record<string, ComplementoMestreTopico> = 
         pegadinha: 'O crime de concussão continua sujeito à pena de 2 a 8 anos de reclusão, inferior à da corrupção passiva.',
       },
     ],
-    jurisprudenciaExtra: ['STF ADPF 496 (Constitucionalidade do desacato)', 'Súmula 599 STJ e Art. 312, §3º CP (Peculato culposo)'],
+    jurisprudenciaExtra: ['STF ADPF 496 (Constitucionalidade do desacato)', 'Súmula 599 STJ e Art. 312, §§ 2º e 3º, CP (peculato culposo e reparação do dano)'],
   },
   'crimes-contra-vida-feminicidio-2024': {
     secoesExtras: [
