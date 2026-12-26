@@ -10,7 +10,7 @@ export const TEORIA_EXPANSAO_PARTE_1: Record<string, TopicoTeoriaItem[]> = {
         'Compreensão (o que está explícito no texto) vs Interpretação (inferência legítima sustentada por pistas textuais)',
         'Coesão Referencial: uso de pronomes demonstrativos (este = próximo/catáfora; esse = já citado/anáfora), relativos e elipses',
         'Coesão Sequencial: conectivos de causa (visto que, porquanto), concessão (embora, conquanto, malgrado), consequência (tanto que) e adversidade (todavia, contudo, entretanto)',
-        'Reescrita CEBRASPE/FGV: mantém correção gramatical E sentido original? Basta violar UM dos dois critérios para o item ficar errado',
+        'Reescrita: mantém correção gramatical E sentido original? Basta violar UM dos dois critérios para o item ficar errado',
       ],
       resumoDoutrinario:
         'A troca de uma conjunção adversativa ("mas", "porém") por uma concessiva ("embora", "ainda que") altera o modo verbal (indicativo para subjuntivo) e desloca o foco argumentativo, mas pode preservar o sentido lógico geral quando feita na oração adequada. Já a troca de "mas" por "portanto" destrói o sentido (oposição vs conclusão).',

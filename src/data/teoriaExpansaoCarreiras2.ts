@@ -497,7 +497,7 @@ export const TEORIA_NOVOS_MODULOS_CARREIRAS: ModuloDisciplinaTeoria[] = [
           'Sub-rede IPv4 /n: Total de IPs = 2^(32 - n); Hosts válidos = 2^(32 - n) - 2 (desconta endereço de Rede e Broadcast)',
         ],
         resumoDoutrinario:
-          'Em provas da Polícia Federal (CEBRASPE), Redes de Computadores mistura protocolos e cálculo de sub-rede CIDR. Exemplo clássico: uma rede `192.168.10.0/26` possui `32 - 26 = 6` bits de host → `2^6 = 64` endereços totais e `64 - 2 = 62` hosts válidos (o 1º é rede e o último é broadcast). Lembre-se da hierarquia de equipamentos: Hub (Camada 1 Física — 1 domínio de colisão e 1 de broadcast), Switch (Camada 2 Enlace — separa domínios de colisão por porta, mas mantém domínio de broadcast, salvo VLAN) e Roteador (Camada 3 Rede — separa domínios de broadcast e faz roteamento IP).',
+          'Em Redes de Computadores, treine os protocolos junto com o cálculo de sub-rede CIDR. Exemplo: uma rede `192.168.10.0/26` possui `32 - 26 = 6` bits de host → `2^6 = 64` endereços totais e `64 - 2 = 62` hosts válidos (o 1º é rede e o último é broadcast). Lembre-se da hierarquia de equipamentos: Hub (Camada 1 Física — 1 domínio de colisão e 1 de broadcast), Switch (Camada 2 Enlace — separa domínios de colisão por porta, mas mantém domínio de broadcast, salvo VLAN) e Roteador (Camada 3 Rede — separa domínios de broadcast e faz roteamento IP).',
         armadilhaBanca:
           'Esquecer de subtrair 2 (endereço de rede e broadcast) ao calcular o número de hosts utilizáveis em uma sub-rede IPv4, ou dizer que UDP garante entrega ordenada dos pacotes.',
         questoesRelacionadasIds: ['carreira-pf-ti-redes-01'],

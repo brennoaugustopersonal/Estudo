@@ -318,7 +318,7 @@ export const TEORIA_APROFUNDAMENTO_ESTAT: Record<string, ConteudoAprofundadoTopi
         conteudo:
           'A Distribuição Normal (Gaussiana) é contínua, simétrica em torno da média (`Média = Mediana = Moda = mu`) e tem formato de sino mesocúrtico! Para consultar probabilidades, PADRONIZA-SE para a Normal Padrão `Z ~ N(0, 1)` via escore-Z: `Z = (X - mu) / sigma`! Valores de referência essenciais: (1) `P(-1 <= Z <= +1) ≈ 68,26%` (~68%); (2) `P(-1,96 <= Z <= +1,96) = 95%` (ou ~95,4% entre `+/- 2 DP`); (3) `P(-3 <= Z <= +3) ≈ 99,7%`! E para 90% bilateral: `Z = +/- 1,645`; para 99% bilateral: `Z = +/- 2,576`!',
         pontosChave: [
-          'Cuidado com `N(mu, sigma²)` vs `N(mu, sigma)`: na notação padrão da PF (CEBRASPE), `X ~ N(10, 25)` significa média `10` e VARIÂNCIA `25` → logo o DESVIO PADRÃO é `sigma = sqrt(25) = 5` (fique atento se o enunciado informar "variância" ou "desvio padrão"!)!',
+          'Cuidado com `N(mu, sigma²)` vs `N(mu, sigma)`: na notação usual, `X ~ N(10, 25)` significa média `10` e VARIÂNCIA `25` → logo o DESVIO PADRÃO é `sigma = sqrt(25) = 5` (fique atento se o enunciado informar "variância" ou "desvio padrão"!)!',
           'Somas lineares de Normais independentes também são Normais: se `X ~ N(mu1, s1²)` e `Y ~ N(mu2, s2²)` independentes → `X + Y ~ N(mu1 + mu2, s1² + s2²)`!',
           'Em variável contínua, P(X = c) = 0.',
           'Se X e Y são independentes, as variâncias se somam também na diferença: Var(X − Y) = Var(X) + Var(Y).',

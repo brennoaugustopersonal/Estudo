@@ -865,7 +865,7 @@ export const TEORIA_NOVOS_MODULOS_COMPLETOS: ModuloDisciplinaTeoria[] = [
     sigla: 'LE-PRF',
     concursosAlvo: ['transito-nacional', 'pf-agente'],
     descricao:
-      'Leitura instrumental para provas do CEBRASPE: skimming, scanning, cognatos e falsos cognatos (inglês e espanhol), conectivos e referência pronominal.',
+      'Leitura instrumental: skimming, scanning, cognatos e falsos cognatos (inglês e espanhol), conectivos e referência pronominal.',
     topicos: [
       {
         id: 'le-ingles-instrumental-prf',

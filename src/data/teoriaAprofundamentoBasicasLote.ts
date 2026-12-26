@@ -891,7 +891,7 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_LOTE: Record<string, ConteudoAprofund
       {
         titulo: '2. Tautologia, Contradição, Contingência & Condicionais Disfarçadas',
         conteudo:
-          'Quando toda a coluna final da tabela-verdade resulta em V, tem-se TAUTOLOGIA (ex.: p ∨ ~p — Princípio do Terceiro Excluído); quando resulta sempre em F, CONTRADIÇÃO (ex.: p ∧ ~p — Princípio da Não Contradição); quando mistura V e F, CONTINGÊNCIA. Atenção às expressões que equivalem a p → q em provas CEBRASPE: "q se p", "p implica q", "p somente se q", "quando p, q", "todo p é q". Na dúvida sobre "p somente se q", o "somente se" introduz a consequência (p → q)!',
+          'Quando toda a coluna final da tabela-verdade resulta em V, tem-se TAUTOLOGIA (ex.: p ∨ ~p — Princípio do Terceiro Excluído); quando resulta sempre em F, CONTRADIÇÃO (ex.: p ∧ ~p — Princípio da Não Contradição); quando mistura V e F, CONTINGÊNCIA. Atenção às expressões que equivalem a p → q: "q se p", "p implica q", "p somente se q", "quando p, q", "todo p é q". Na dúvida sobre "p somente se q", o "somente se" introduz a consequência (p → q)!',
         pontosChave: [
           'Número de linhas da tabela: 3 proposições distintas = 2³ = 8 linhas; 4 proposições = 2⁴ = 16 linhas.',
           '"P é condição suficiente para Q" escreve-se P → Q; "Q é condição necessária para P" também escreve-se P → Q!',

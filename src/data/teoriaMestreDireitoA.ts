@@ -474,7 +474,7 @@ export const TEORIA_MESTRE_DIREITO_A: Record<string, ComplementoMestreTopico> = 
       {
         titulo: '5. Foro por Prerrogativa de Função (STF AP 937 e Revisão 2025)',
         conteudo:
-          'Segundo a Súmula 721 / SV 45 do STF, a competência constitucional do Tribunal do Júri prevalece sobre o foro por prerrogativa de função fixado EXCLUSIVAMENTE por constituição estadual! Já no STF, a competência para deputados e senadores restringe-se a crimes praticados no exercício e em razão do cargo (AP 937 — com modulação em 2025 mantendo foro mesmo após encerramento do mandato para fatos ligados ao cargo).',
+          'Segundo a Súmula 721 / SV 45 do STF, a competência constitucional do Tribunal do Júri prevalece sobre o foro por prerrogativa de função fixado EXCLUSIVAMENTE por constituição estadual! Já no STF, a competência para deputados e senadores restringe-se a crimes praticados no exercício e em razão do cargo (AP 937; em 2025, no HC 232.627, o STF passou a manter o foro depois do fim do mandato para crimes praticados no cargo e em razão dele).',
       },
     ],
     pegadinhasExtras: [
