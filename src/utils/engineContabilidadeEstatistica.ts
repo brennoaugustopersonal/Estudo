@@ -354,7 +354,8 @@ export function gerarQuestoesContabilidadeEstatistica(): Questao[] {
       const p = psBin[pi];
       const q = Number((1 - p).toFixed(2));
       const esp = Number((n * p).toFixed(2));
-      const vari = Number((n * p * q).toFixed(2));
+      // Quatro casas: a variância precisa sair exata (ex.: 1,875), porque o item Certo/Errado a afirma sem "aproximadamente".
+      const vari = Number((n * p * q).toFixed(4));
       const dp = Number(Math.sqrt(vari).toFixed(2));
       const banca = bancas[(ni + pi) % bancas.length];
 
@@ -371,16 +372,16 @@ export function gerarQuestoesContabilidadeEstatistica(): Questao[] {
           topicoId: 'estat-probabilidade-distribuicoes',
           topicoNome: 'Distribuição Binomial — Esperança, Variância e Desvio Padrão',
           enunciado: `Em auditoria de ${n} processos independentes (n = ${n}), cada processo possui probabilidade constante p = ${formatarNum(p, 2)} de conter inconsistência fiscal (X ~ Binomial(n=${n}, p=${formatarNum(p, 2)})). A Esperança E(X) e a Variância Var(X) dessa variável aleatória são, respectivamente:`,
-          corretaTexto: `E(X) = ${formatarNum(esp, 2)} e Var(X) = ${formatarNum(vari, 2)}.`,
-          corretaJust: `Binomial: E(X) = n·p = ${n}·${formatarNum(p, 2)} = ${formatarNum(esp, 2)}; Var(X) = n·p·(1−p) = ${n}·${formatarNum(p, 2)}·${formatarNum(q, 2)} = ${formatarNum(vari, 2)}.`,
+          corretaTexto: `E(X) = ${formatarNum(esp, 2)} e Var(X) = ${formatarNum(vari, 4)}.`,
+          corretaJust: `Binomial: E(X) = n·p = ${n}·${formatarNum(p, 2)} = ${formatarNum(esp, 2)}; Var(X) = n·p·(1−p) = ${n}·${formatarNum(p, 2)}·${formatarNum(q, 2)} = ${formatarNum(vari, 4)}.`,
           distratores: [
             { texto: `E(X) = ${formatarNum(esp, 2)} e Var(X) = ${formatarNum(esp, 2)}.`, just: 'E(X) = Var(X) é propriedade da distribuição de POISSON, não da Binomial (onde Var = npq < np).' },
             p === 0.5
-              ? { texto: `E(X) = ${formatarNum(Number((n * 0.4).toFixed(2)), 2)} e Var(X) = ${formatarNum(vari, 2)}.`, just: 'Calculou a Esperança com probabilidade diferente de p = 0,5.' }
-              : { texto: `E(X) = ${formatarNum(Number((n * q).toFixed(2)), 2)} e Var(X) = ${formatarNum(vari, 2)}.`, just: 'Calculou n·(1−p) em vez de n·p para a Esperança.' },
-            { texto: `E(X) = ${formatarNum(esp, 2)} e Var(X) = ${formatarNum(Number((vari * 1.5).toFixed(2)), 2)}.`, just: `A variância é n·p·(1−p) = ${formatarNum(vari, 2)}. Aqui ela foi multiplicada por 1,5.` },
+              ? { texto: `E(X) = ${formatarNum(Number((n * 0.4).toFixed(2)), 2)} e Var(X) = ${formatarNum(vari, 4)}.`, just: 'Calculou a Esperança com probabilidade diferente de p = 0,5.' }
+              : { texto: `E(X) = ${formatarNum(Number((n * q).toFixed(2)), 2)} e Var(X) = ${formatarNum(vari, 4)}.`, just: 'Calculou n·(1−p) em vez de n·p para a Esperança.' },
+            { texto: `E(X) = ${formatarNum(esp, 2)} e Var(X) = ${formatarNum(Number((vari * 1.5).toFixed(4)), 4)}.`, just: `A variância é n·p·(1−p) = ${formatarNum(vari, 4)}. Aqui ela foi multiplicada por 1,5.` },
           ],
-          explicacao: `Na distribuição Binomial X ~ Bin(n=${n}, p=${formatarNum(p, 2)}), a Esperança vale E(X) = n·p = ${formatarNum(esp, 2)} e a Variância vale Var(X) = n·p·(1−p) = ${n}·${formatarNum(p, 2)}·${formatarNum(q, 2)} = ${formatarNum(vari, 2)}. Cuidado para não confundir com a Poisson (onde Média = Variância = λ).`,
+          explicacao: `Na distribuição Binomial X ~ Bin(n=${n}, p=${formatarNum(p, 2)}), a Esperança vale E(X) = n·p = ${formatarNum(esp, 2)} e a Variância vale Var(X) = n·p·(1−p) = ${n}·${formatarNum(p, 2)}·${formatarNum(q, 2)} = ${formatarNum(vari, 4)}. Cuidado para não confundir com a Poisson (onde Média = Variância = λ).`,
           conceitoChave: 'Binomial: E(X)=np; Var(X)=np(1−p). Poisson: E(X)=Var(X)=λ.',
           armadilha: 'Igualar variância à média (confundindo Binomial com Poisson).',
           estrategia: 'Multiplique E(X) por (1 − p) para obter Var(X) em um segundo.',
@@ -403,11 +404,11 @@ export function gerarQuestoesContabilidadeEstatistica(): Questao[] {
           disciplinaId: 'estatistica-pf',
           topicoId: 'estat-probabilidade-distribuicoes',
           topicoNome: 'Distribuição Binomial',
-          enunciado: `Se X segue distribuição Binomial com parâmetros n = ${n} e p = ${formatarNum(p, 2)}, então sua esperança é E(X) = ${formatarNum(esp, 2)} e sua variância é Var(X) = ${formatarNum(varMostrada, 2)}.`,
+          enunciado: `Se X segue distribuição Binomial com parâmetros n = ${n} e p = ${formatarNum(p, 2)}, então sua esperança é E(X) = ${formatarNum(esp, 2)} e sua variância é Var(X) = ${formatarNum(varMostrada, 4)}.`,
           gabarito: certo ? 'C' : 'E',
-          explicacao: `${certo ? 'CERTO' : 'ERRADO'}. Na distribuição Binomial(n=${n}, p=${formatarNum(p, 2)}), temos E(X) = n·p = ${formatarNum(esp, 2)} e Var(X) = n·p·(1−p) = ${formatarNum(vari, 2)}. Como (1−p) < 1, a variância binomial é sempre menor que a esperança. Na Poisson, as duas são iguais.`,
-          justC: certo ? `CORRETA. E(X)=${formatarNum(esp, 2)} e Var(X)=${formatarNum(vari, 2)}.` : `INCORRETA. Na Binomial, Var(X) = npq = ${formatarNum(vari, 2)}, sempre menor que E(X) = ${formatarNum(esp, 2)}.`,
-          justE: certo ? `INCORRETA. Os dois valores estão certos: ${formatarNum(esp, 2)} e ${formatarNum(vari, 2)}.` : `CORRETA. A assertiva igualou Var(X) a E(X), erro típico de confusão com Poisson.`,
+          explicacao: `${certo ? 'CERTO' : 'ERRADO'}. Na distribuição Binomial(n=${n}, p=${formatarNum(p, 2)}), temos E(X) = n·p = ${formatarNum(esp, 2)} e Var(X) = n·p·(1−p) = ${formatarNum(vari, 4)}. Como (1−p) < 1, a variância binomial é sempre menor que a esperança. Na Poisson, as duas são iguais.`,
+          justC: certo ? `CORRETA. E(X)=${formatarNum(esp, 2)} e Var(X)=${formatarNum(vari, 4)}.` : `INCORRETA. Na Binomial, Var(X) = npq = ${formatarNum(vari, 4)}, sempre menor que E(X) = ${formatarNum(esp, 2)}.`,
+          justE: certo ? `INCORRETA. Os dois valores estão certos: ${formatarNum(esp, 2)} e ${formatarNum(vari, 4)}.` : `CORRETA. A assertiva igualou Var(X) a E(X), erro típico de confusão com Poisson.`,
           conceitoChave: 'Binomial: Var(X) = np(1−p) < E(X).',
           armadilha: 'Confundir propriedades de Binomial com Poisson.',
           estrategia: 'Se p > 0 e p < 1, na Binomial Var(X) é SEMPRE menor que E(X).',

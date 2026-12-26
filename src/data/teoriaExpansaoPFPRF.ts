@@ -404,7 +404,7 @@ export const TEORIA_EXPANSAO_PF_PRF: Record<string, TopicoTeoriaItem[]> = {
       mnemonicos: [
         {
           sigla: 'd ∝ v² (Dobrou V → Quadruplica d)',
-          significado: 'Distância de frenagem (e Energia Cinética) varia com o QUADRADO da velocidade e INDEPENDE da massa na fórmula simplificada com atrito seco.',
+          significado: 'Distância de frenagem varia com o QUADRADO da velocidade e INDEPENDE da massa na fórmula simplificada com atrito seco. A energia cinética também cresce com v², mas depende da massa.',
           aplicacao: 'Velocidade 2× → distância 4×; Velocidade 3× → distância 9×.',
         },
         {

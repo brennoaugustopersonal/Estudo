@@ -304,7 +304,7 @@ const TEORIA_BASE_DATA: ModuloDisciplinaTeoria[] = [
           linhas: [
             ['Legítima Defesa (Art. 25 CP)', 'Repelir injusta agressão, atual ou iminente, a direito seu ou de outrem, usando moderadamente dos meios necessários.', 'Investigador dispara contra assaltante que aponta arma para a vítima.'],
             ['Estado de Necessidade (Art. 24 CP)', 'Praticar o fato para salvar de perigo atual (não provocado por sua vontade nem evitável de outro modo) direito próprio ou alheio.', 'Policial arromba porta de imóvel em chamas para salvar uma criança.'],
-            ['Estrito Cumprimento do Dever Legal', 'Cumprimento de obrigação imposta diretamente pela lei ao agente público.', 'Oficial de justiça ou policial que executa ordem legal de penhora ou busca apreensão de dia.'],
+            ['Estrito Cumprimento do Dever Legal', 'Cumprimento de obrigação imposta diretamente pela lei ao agente público.', 'Oficial de justiça ou policial que executa ordem legal de penhora ou de busca e apreensão durante o dia.'],
             ['Exercício Regular de Direito', 'Prática de conduta expressamente facultada pelo ordenamento jurídico.', 'Cirurgião que amputa membro para salvar paciente ou atleta em esporte de contato regrado.'],
           ],
         },
