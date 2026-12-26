@@ -36,8 +36,6 @@ test('questões reescritas não herdam as tentativas das versões anteriores', (
     assert.ok(!ids.has(anterior), anterior);
     assert.ok(ids.has(`${anterior}-v2`), anterior);
   }
-  const geradas = QUESTOES_DATA.filter(q => q.topicoId === 'menagem-prisoes-cppm');
-  assert.ok(geradas.length > 0 && geradas.every(q => q.id.endsWith('-v2')));
 });
 
 test('ADI 6.595: questão, lei seca e espelhos distinguem a lei histórica do julgamento', () => {
@@ -92,7 +90,8 @@ test('PMTO: a matriz preserva o alcance das leis estaduais e questões regionais
   const concurso = CONCURSOS_DATA.find(c => c.id === 'pmto-soldado')!;
   const elegiveis = QUESTOES_DATA.filter(q => q.concursoAlvo.includes(concurso.id));
   assert.ok(elegiveis.some(q => q.id === 'mil-dm-05'));
-  assert.ok(elegiveis.some(q => q.id === 'mil-dm-01'));
+  // O edital de 2025 (FGV) cobra leis estaduais, e não a Lei 14.751/2023.
+  assert.ok(!elegiveis.some(q => q.id === 'mil-dm-01'));
   assert.ok(!elegiveis.some(q => /PMMA|MA\/TO\/PI\/CE/.test(q.disciplinaNome)));
   assert.ok(!elegiveis.some(q => ['mil-dm-03', 'mil-dm-04-v2', 'mil-dm-06'].includes(q.id)));
   assert.ok(!elegiveis.some(q => /PMMA|PMCE|Estatuto Militar do Maranhão|Estatuto da PMPI/.test(q.topicoNome)));

@@ -9,25 +9,28 @@ export const TEORIA_APROFUNDAMENTO_TI_PF: Record<string, ConteudoAprofundadoTopi
       {
         titulo: '1. Estruturas de Dados, Tipagem Dinâmica, Slicing & Comprehensions em Python 3',
         conteudo:
-          'A prova da Polícia Federal (CEBRASPE) exige domínio prático de Python 3 aplicado à ciência de dados e automação pericial. Estruturas nativas críticas: (1) LISTAS ("list" — mutáveis, ordenadas, indexadas: `[1, 2, 3]`); (2) TUPLAS ("tuple" — IMUTÁVEIS, ordenadas: `(1, 2, 3)` — atenção: uma tupla de 1 único elemento precisa de vírgula `(1,)` pois `(1)` é `int`!); (3) CONJUNTOS ("set" — mutáveis, NÃO ordenados, elementos ÚNICOS sem duplicatas: `{1, 2}` — suportam união `|`, interseção `&` e diferença `-`!); (4) DICIONÁRIOS ("dict" — chave:valor hashable, mutáveis, mantêm ordem de inserção desde Python 3.7: `{"a": 1}`).',
+          'Python 3 é usado em ciência de dados e em automação pericial. Estruturas nativas principais: (1) LISTAS ("list" — mutáveis, ordenadas, indexadas: `[1, 2, 3]`); (2) TUPLAS ("tuple" — IMUTÁVEIS, ordenadas: `(1, 2, 3)` — atenção: uma tupla de 1 único elemento precisa de vírgula `(1,)` pois `(1)` é `int`!); (3) CONJUNTOS ("set" — mutáveis, NÃO ordenados, elementos ÚNICOS sem duplicatas: `{1, 2}` — suportam união `|`, interseção `&` e diferença `-`!); (4) DICIONÁRIOS ("dict" — chave:valor hashable, mutáveis, mantêm ordem de inserção desde Python 3.7: `{"a": 1}`).',
         pontosChave: [
           'Slicing `lista[inicio:fim:passo]`: O índice `fim` é EXCLUSIVO (aberto)! Índice negativo conta do final (`-1` é o último elemento); `[::-1]` inverte a lista/string!',
           'Cuidado com cópia rasa vs referência: `b = a` NÃO copia a lista — ambas apontam para o mesmo objeto na memória (alterar `b.append(9)` altera `a`!). Para copiar use `a.copy()` ou `a[:]` (e `copy.deepcopy()` para listas aninhadas)!',
           'List Comprehension: `[x**2 for x in range(5) if x % 2 == 0]` gera `[0, 4, 16]` de forma concisa (`range(5)` vai de 0 até 4!).',
+          'Mutáveis: list, dict e set. Imutáveis: int, float, str, tuple e frozenset.',
+          'Exemplo: se s = "POLICIA", então s[0:3] é "POL" e s[::-1] é "AICILOP".',
         ],
       },
       {
         titulo: '2. Ecossistema de Dados em Python: NumPy, Pandas (DataFrame) e R (Comparativo PF)',
         conteudo:
-          'No bloco específico de TI da PF, Pandas e NumPy dominam as questões de análise de grandes bases investigativas: (1) `DataFrame` (tabela 2D com rótulos de linha/índice e colunas) e `Series` (coluna 1D); (2) Seleção: `df.loc[linha_rotulo, col_nome]` (BASEADO EM RÓTULOS — o fatiamento no `.loc["a":"c"]` INCLUI ambos os extremos!) vs `df.iloc[linha_pos, col_pos]` (BASEADO EM POSIÇÃO INTEIRA 0-based — exclui o último extremo igual ao Python padrão!); (3) Tratamento de nulos (`NaN`): `df.isna()`, `df.dropna()`, `df.fillna(valor)`; (4) Agregação: `df.groupby("uf")["valor"].sum()` e junção relacional `pd.merge(df1, df2, on="cpf", how="inner")`.',
+          'Pandas e NumPy servem para analisar grandes bases de dados: (1) `DataFrame` (tabela 2D com rótulos de linha/índice e colunas) e `Series` (coluna 1D); (2) Seleção: `df.loc[linha_rotulo, col_nome]` (BASEADO EM RÓTULOS — o fatiamento no `.loc["a":"c"]` INCLUI ambos os extremos!) vs `df.iloc[linha_pos, col_pos]` (BASEADO EM POSIÇÃO INTEIRA 0-based — exclui o último extremo igual ao Python padrão!); (3) Tratamento de nulos (`NaN`): `df.isna()`, `df.dropna()`, `df.fillna(valor)`; (4) Agregação: `df.groupby("uf")["valor"].sum()` e junção relacional `pd.merge(df1, df2, on="cpf", how="inner")`.',
         pontosChave: [
-          'Em R (muito cobrado junto com Python na PF!): indexação começa em `1` (1-based!), atribuição idiomática usa `<-`, e `c(1, 2, 3)` cria vetores atômicos homogêneos (coerção automática se misturar string com número!).',
+          'Em R: indexação começa em `1` (1-based!), atribuição idiomática usa `<-`, e `c(1, 2, 3)` cria vetores atômicos homogêneos (coerção automática se misturar string com número!).',
           'NumPy `ndarray`: arrays homogêneos vetorizados em C — `arr * 2` aplica operação elemento a elemento (broadcasting), diferente de lista Python onde `[1, 2] * 2` duplica para `[1, 2, 1, 2]`!',
+          'concat() empilha linhas ou colunas; merge() junta tabelas por uma chave.',
         ],
       },
     ],
     exemploAplicado: {
-      titulo: 'Questão Estilo PF (CEBRASPE) — Slicing, Referência de Lista & Pandas loc/iloc',
+      titulo: 'Caso de treino — Slicing, Referência de Lista & Pandas loc/iloc',
       cenario:
         'Em script pericial: `a = [10, 20, 30, 40]; b = a; b[1:3] = [99]`. Qual o resultado impresso em `print(a)` e qual a diferença entre `df.loc[0:2]` e `df.iloc[0:2]` num DataFrame com índice inteiro padrão `0,1,2,3`?',
       analisePassoAPasso: [
@@ -65,7 +68,7 @@ export const TEORIA_APROFUNDAMENTO_TI_PF: Record<string, ConteudoAprofundadoTopi
         pergunta: 'No código Python `dados = [10, 20, 30, 40, 50]; sub = dados[1:4:2]`, qual será o valor exato da variável `sub`?',
         opcoes: ['[20, 40].', '[10, 30, 50].', '[20, 30, 40].'],
         corretaIndex: 0,
-        explicacao: 'Índice inicial 1 (20), até antes do índice 4 (exclui 50), com passo 2 -> pega índice 1 (20) e índice 3 (40).',
+        explicacao: 'Índice inicial 1 (20), até antes do índice 4 (exclui 50), com passo 2 → pega índice 1 (20) e índice 3 (40).',
       },
       {
         pergunta: 'Na biblioteca Pandas, para selecionar linhas pela POSIÇÃO NUMÉRICA inteira (0-based, excluindo o limite superior do slice), utiliza-se o indexador:',
@@ -81,10 +84,12 @@ export const TEORIA_APROFUNDAMENTO_TI_PF: Record<string, ConteudoAprofundadoTopi
       {
         titulo: '1. Criptografia Simétrica (AES), Assimétrica (RSA/ECC), Hash (SHA-256) e Cadeia ICP-Brasil',
         conteudo:
-          'Arquitetura criptográfica cobrada na PF: (1) SIMÉTRICA (Chave Única/Secreta — AES-128/256, ChaCha20, DES/3DES legado): altíssimo desempenho para grandes volumes de dados (ex: cifrar disco BitLocker ou fluxo TLS), MAS possui o problema da distribuição segura da chave; (2) ASSIMÉTRICA (Par de Chaves Pública + Privada — RSA, ECC/ECDSA, Diffie-Hellman): resolve a troca de chaves e permite Assinatura Digital, porém é computacionalmente muito mais lenta — por isso, na prática (TLS/HTTPS, PGP), usa-se CRIPTOGRAFIA HÍBRIDA (troca-se a chave de sessão simétrica usando assimétrica, e o tráfego pesado segue em simétrica!); (3) FUNÇÕES HASH CRIPTOGRÁFICAS (MD5/SHA-1 quebrados para colisão -> use SHA-256 / SHA-3!): função UNIDIRECIONAL (mão única, NÃO permite reverter para o texto original!), saída de tamanho FIXO (256 bits no SHA-256), determinística e resistente a colisões ("efeito avalanche": mudar 1 bit na entrada muda radicalmente ~50% dos bits do hash — base da preservação de evidências digitais forenses!).',
+          'Arquitetura criptográfica: (1) SIMÉTRICA (Chave Única/Secreta — AES-128/256, ChaCha20, DES/3DES legado): altíssimo desempenho para grandes volumes de dados (ex: cifrar disco BitLocker ou fluxo TLS), MAS possui o problema da distribuição segura da chave; (2) ASSIMÉTRICA (Par de Chaves Pública + Privada — RSA, ECC/ECDSA, Diffie-Hellman): resolve a troca de chaves e permite Assinatura Digital, porém é computacionalmente muito mais lenta — por isso, na prática (TLS/HTTPS, PGP), usa-se CRIPTOGRAFIA HÍBRIDA (troca-se a chave de sessão simétrica usando assimétrica, e o tráfego pesado segue em simétrica!); (3) FUNÇÕES HASH CRIPTOGRÁFICAS (MD5/SHA-1 quebrados para colisão → use SHA-256 / SHA-3!): função UNIDIRECIONAL (mão única, NÃO permite reverter para o texto original!), saída de tamanho FIXO (256 bits no SHA-256), determinística e resistente a colisões ("efeito avalanche": mudar 1 bit na entrada muda radicalmente ~50% dos bits do hash — base da preservação de evidências digitais forenses!).',
         pontosChave: [
-          'ICP-Brasil (MP 2.200-2/2001): Estrutura hierárquica em árvore — AC Raiz (ITI) -> Autoridades Certificadoras (ACs credenciadas) -> Autoridades de Registro (ARs, validam presencial/videoconferência a identidade do titular!). Certificados A1 (arquivo/software, validade 1 ano) vs A3 (mídia física token/smartcard/nuvem HSM, validade até 5 anos!).',
+          'ICP-Brasil (MP 2.200-2/2001): Estrutura hierárquica em árvore — AC Raiz (ITI) → Autoridades Certificadoras (ACs credenciadas) → Autoridades de Registro (ARs, validam presencial/videoconferência a identidade do titular!). Certificados A1 (arquivo/software, validade 1 ano) vs A3 (mídia física token/smartcard/nuvem HSM, validade até 5 anos!).',
           'PKI / Certificado Digital X.509: Vincula uma Chave PÚBLICA à identidade do titular, assinado digitalmente pela AC emissora! Lembre-se: o Certificado Digital NÃO contém a chave privada do usuário — contém sua Chave PÚBLICA e é assinado com a chave PRIVADA da AC!',
+          'Revogação de certificado: consulta-se a lista de certificados revogados (LCR) ou o protocolo OCSP.',
+          'ECC usa chaves bem menores que o RSA para segurança equivalente. Hash não tem chave: não se "descriptografa".',
         ],
       },
       {
@@ -118,7 +123,7 @@ export const TEORIA_APROFUNDAMENTO_TI_PF: Record<string, ConteudoAprofundadoTopi
         aplicacao: 'MD5 e SHA-1 sofreram ataques de colisão e não devem ser usados isoladamente hoje para segurança crítica.',
       },
       {
-        sigla: 'ITI = AC Raiz · AR = Identifica Presencialmente · X.509 = Chave Pública Assinada pela AC',
+        sigla: 'ITI = AC Raiz · AR = Identifica o Titular · X.509 = Chave Pública Assinada pela AC',
         significado: 'Papéis dentro da PKI ICP-Brasil',
         aplicacao: 'Revogação é consultada via CRL (lista) ou OCSP (online).',
       },
@@ -164,17 +169,20 @@ export const TEORIA_APROFUNDAMENTO_TI_PF: Record<string, ConteudoAprofundadoTopi
         conteudo:
           'No Modelo Entidade-Relacionamento (MER): ENTIDADE (retângulo — objeto distinguível do mundo real); ENTIDADE FRACA (retângulo duplo — NÃO possui chave primária própria suficiente para identificá-la, dependendo existencialmente de uma entidade forte/proprietária, ligada por relacionamento identificador de losango duplo, ex: Dependente ligado a Servidor!); ATRIBUTO (simples vs composto; monovalorado vs multivalorado = elipse dupla; armazenado vs derivado = elipse tracejada, ex: idade calculada da data_nascimento!); RELACIONAMENTO (losango — cardinalidade 1:1, 1:N, N:N e participação total [obrigatória, linha dupla] vs parcial [opcional, linha simples]!).',
         pontosChave: [
-          'Transformação MER -> Lógico Relacional: Relacionamento N:N (Muitos para Muitos) SEMPRE gera uma NOVA TABELA associativa (cuja chave primária composta é formada pelas chaves estrangeiras das duas entidades!); Relacionamento 1:N leva a FK para o lado "N" (muitos!); Atributo MULTIVALORADO também gera uma NOVA TABELA!',
+          'Transformação MER → Lógico Relacional: Relacionamento N:N (Muitos para Muitos) SEMPRE gera uma NOVA TABELA associativa (cuja chave primária composta é formada pelas chaves estrangeiras das duas entidades!); Relacionamento 1:N leva a FK para o lado "N" (muitos!); Atributo MULTIVALORADO também gera uma NOVA TABELA!',
           'Generalização / Especialização (Herança): Total vs Parcial (toda superclasse deve pertencer a pelo menos uma subclasse?) e Disjunta/Exclusiva ("d") vs Sobreposta ("o" / Overlapping).',
+          'A chave da entidade fraca junta a chave da entidade forte com o discriminador. Nenhuma parte da chave primária pode ser NULL.',
         ],
       },
       {
         titulo: '2. Normalização Relacional (1FN, 2FN, 3FN e BCNF)',
         conteudo:
-          'Objetivo da Normalização: eliminar redundâncias e anomalias de inserção, atualização e exclusão! (1) 1ª FORMA NORMAL (1FN): TODOS os atributos devem ser ATÔMICOS (indivisíveis — SEM atributos multivalorados, repetitivos ou compostos aninhados na mesma célula!); (2) 2ª FORMA NORMAL (2FN): estar na 1FN + eliminar DEPENDÊNCIA PARCIAL — TODO atributo não-chave deve depender da chave primária INTEIRA, e não de apenas parte de uma chave composta! (Dica de ouro: se a tabela tem chave primária SIMPLES de 1 única coluna e está na 1FN, ela JÁ ESTÁ AUTOMATICAMENTE na 2FN!); (3) 3ª FORMA NORMAL (3FN): estar na 2FN + eliminar DEPENDÊNCIA TRANSITIVA — nenhum atributo não-chave pode depender funcionalmente de OUTRO atributo não-chave (ex: tabela tem `id_aluno -> cep -> cidade/estado` = viola a 3FN porque `cidade` depende de `cep`, não diretamente da PK!); (4) BCNF (Boyce-Codd): todo determinante deve ser uma superchave (candidata).',
+          'Objetivo da Normalização: eliminar redundâncias e anomalias de inserção, atualização e exclusão! (1) 1ª FORMA NORMAL (1FN): TODOS os atributos devem ser ATÔMICOS (indivisíveis — SEM atributos multivalorados, repetitivos ou compostos aninhados na mesma célula!); (2) 2ª FORMA NORMAL (2FN): estar na 1FN + eliminar DEPENDÊNCIA PARCIAL — TODO atributo não-chave deve depender da chave primária INTEIRA, e não de apenas parte de uma chave composta! (Atalho: se a tabela tem chave primária SIMPLES de 1 única coluna e está na 1FN, ela JÁ ESTÁ AUTOMATICAMENTE na 2FN!); (3) 3ª FORMA NORMAL (3FN): estar na 2FN + eliminar DEPENDÊNCIA TRANSITIVA — nenhum atributo não-chave pode depender funcionalmente de OUTRO atributo não-chave (ex: tabela tem `id_aluno → cep → cidade/estado` = viola a 3FN porque `cidade` depende de `cep`, não diretamente da PK!); (4) BCNF (Boyce-Codd): todo determinante deve ser uma superchave (candidata).',
         pontosChave: [
-          'Resumo infalível das Formas Normais: 1FN = Atômico (sem repetição/lista na coluna); 2FN = Sem dependência parcial (em chave composta); 3FN = Sem dependência transitiva (não-chave -> não-chave)!',
+          'Resumo das Formas Normais: 1FN = Atômico (sem repetição/lista na coluna); 2FN = Sem dependência parcial (em chave composta); 3FN = Sem dependência transitiva (não-chave → não-chave)!',
           'Desnormalização controlada em Data Warehouse / BI (Modelo Dimensional Estrela/Star Schema): tabelas Dimensão costumam ser intencionalmente DESNORMALIZADAS (ficam na 2FN, violando propositalmente a 3FN) para acelerar consultas analíticas com menos JOINs!',
+          'Regra de Kent: o atributo depende da chave (1FN), da chave inteira (2FN) e só da chave (3FN).',
+          'A chave estrangeira garante a integridade referencial. Ela pode ser nula, salvo se a coluna for NOT NULL.',
         ],
       },
     ],
@@ -183,13 +191,13 @@ export const TEORIA_APROFUNDAMENTO_TI_PF: Record<string, ConteudoAprofundadoTopi
       cenario:
         'Tabela `ITEM_PEDIDO(id_pedido, id_produto, qtd, nome_produto)` possui chave primária composta `(id_pedido, id_produto)`; paralelamente, tabela `SERVIDOR(cpf, nome, cod_lotacao, nome_lotacao)` tem `cpf` como chave simples.',
       analisePassoAPasso: [
-        '1º — Na `ITEM_PEDIDO`, `nome_produto` depende apenas de `id_produto` (PARTE da chave composta!) -> viola a 2FN (dependência parcial)!',
-        '2º — Na `SERVIDOR`, a chave é simples (logo já está na 2FN), MAS `nome_lotacao` depende de `cod_lotacao` (outro atributo não-chave!) -> viola a 3FN (dependência transitiva)!',
+        '1º — Na `ITEM_PEDIDO`, `nome_produto` depende apenas de `id_produto` (PARTE da chave composta!) → viola a 2FN (dependência parcial)!',
+        '2º — Na `SERVIDOR`, a chave é simples (logo já está na 2FN), MAS `nome_lotacao` depende de `cod_lotacao` (outro atributo não-chave!) → viola a 3FN (dependência transitiva)!',
       ],
       conclusaoBanca: 'ITEM_PEDIDO viola 2FN (dependência parcial); SERVIDOR viola 3FN (dependência transitiva).',
     },
     jurisprudenciaVinculada: [
-      'Teoria Relacional de Codd / Elmasri & Navathe / Silberschatz: Bibliografia oficial da banca CEBRASPE para o cargo de Agente/Perito PF TI.',
+      'Teoria Relacional de Codd / Elmasri & Navathe / Silberschatz: bibliografia clássica de banco de dados.',
     ],
     mnemonicos: [
       {
@@ -200,7 +208,7 @@ export const TEORIA_APROFUNDAMENTO_TI_PF: Record<string, ConteudoAprofundadoTopi
     ],
     dicasProva: [
       'Em Data Warehouse: Star Schema (Esquema Estrela) mantém dimensões desnormalizadas (menos JOINs, consultas mais rápidas); Snowflake Schema (Floco de Neve) normaliza as dimensões para economizar espaço.',
-      'Chave Candidata -> você escolhe uma como Chave Primária (PK); as demais chaves candidatas preteridas são chamadas Chaves Alternativas (Alternate Keys)!',
+      'Chave Candidata → você escolhe uma como Chave Primária (PK); as demais chaves candidatas preteridas são chamadas Chaves Alternativas (Alternate Keys)!',
     ],
     pegadinhasComparadas: [
       {
@@ -216,7 +224,7 @@ export const TEORIA_APROFUNDAMENTO_TI_PF: Record<string, ConteudoAprofundadoTopi
       {
         pergunta: 'Em uma tabela `FUNCIONARIO(id_func, nome, id_depto, nome_depto)` onde `id_func` é a chave primária, a presença da coluna `nome_depto` violando diretamente a normalização caracteriza infração à:',
         opcoes: [
-          '3ª Forma Normal (3FN), por existir dependência transitiva entre atributos não-chave (`id_depto -> nome_depto`).',
+          '3ª Forma Normal (3FN), por existir dependência transitiva entre atributos não-chave (`id_depto → nome_depto`).',
           '2ª Forma Normal (2FN), pois a chave primária simples gera dependência parcial.',
           '1ª Forma Normal (1FN), por conter atributo multivalorado.',
         ],
@@ -237,7 +245,7 @@ export const TEORIA_APROFUNDAMENTO_TI_PF: Record<string, ConteudoAprofundadoTopi
       {
         titulo: '1. SQL (DDL, DML, DCL, TCL), JOINs, GROUP BY/HAVING & Window Functions',
         conteudo:
-          'Subconjuntos SQL (Padrão ANSI/PostgreSQL): (1) DDL (Estrutura — CREATE, ALTER, DROP, TRUNCATE — atenção: TRUNCATE apaga todas as linhas rapidamente sem log por linha, diferente de DELETE!); (2) DML (Dados — SELECT, INSERT, UPDATE, DELETE); (3) DCL (Permissões — GRANT, REVOKE); (4) TCL (Transações — COMMIT, ROLLBACK, SAVEPOINT). Ordem LÓGICA de execução do SELECT (CAI MUITO!): FROM/JOIN -> WHERE (filtra linhas ANTES de agrupar!) -> GROUP BY -> HAVING (filtra GRUPOS já agregados!) -> SELECT -> DISTINCT -> ORDER BY -> LIMIT! Atenção: funções agregadas (`COUNT`, `SUM`, `AVG`) NUNCA podem ir no `WHERE` (devem ir no `HAVING`!).',
+          'Subconjuntos SQL (Padrão ANSI/PostgreSQL): (1) DDL (Estrutura — CREATE, ALTER, DROP, TRUNCATE — atenção: TRUNCATE apaga todas as linhas rapidamente sem log por linha, diferente de DELETE!); (2) DML (Dados — SELECT, INSERT, UPDATE, DELETE); (3) DCL (Permissões — GRANT, REVOKE); (4) TCL (Transações — COMMIT, ROLLBACK, SAVEPOINT). Ordem LÓGICA de execução do SELECT: FROM/JOIN → WHERE (filtra linhas ANTES de agrupar!) → GROUP BY → HAVING (filtra GRUPOS já agregados!) → SELECT → DISTINCT → ORDER BY → LIMIT! Atenção: funções agregadas (`COUNT`, `SUM`, `AVG`) NUNCA podem ir no `WHERE` (devem ir no `HAVING`!).',
         pontosChave: [
           'COUNT(*) conta TODAS as linhas (incluindo linhas com NULL!); COUNT(coluna) IGNORA valores NULL daquela coluna! Além disso, qualquer comparação `coluna = NULL` retorna UNKNOWN (falso) — sempre use `IS NULL` ou `IS NOT NULL`!',
           'LEFT JOIN retorna todas as linhas da tabela da esquerda mesmo sem correspondência na direita (preenchendo colunas da direita com NULL); INNER JOIN retorna apenas a interseção!',
@@ -247,10 +255,11 @@ export const TEORIA_APROFUNDAMENTO_TI_PF: Record<string, ConteudoAprofundadoTopi
       {
         titulo: '2. Transações ACID, Níveis de Isolamento e NoSQL (CAP / BASE)',
         conteudo:
-          'Propriedades ACID das transações relacionais: (A) Atomicidade ("tudo ou nada" — controlada pelo gerenciador de recuperação com WAL / Undo-Redo); (C) Consistência (preserva restrições/integridade do banco de um estado válido a outro); (I) Isolamento (execução concorrente sem interferência indevida — controlado por Locks 2PL / MVCC!); (D) Durabilidade (dados após COMMIT sobrevivem a quedas — garantida por logs gravados em disco não volátil!). Anomalias de concorrência x Níveis ANSI de Isolamento (do mais permissivo ao mais rígido): Read Uncommitted (permite Leitura Suja / Dirty Read) -> Read Committed (evita Dirty Read; padrão do PostgreSQL!) -> Repeatable Read (evita Non-Repeatable Read) -> Serializable (evita inclusive Phantom Read / Leitura Fantasma!).',
+          'Propriedades ACID das transações relacionais: (A) Atomicidade ("tudo ou nada" — controlada pelo gerenciador de recuperação com WAL / Undo-Redo); (C) Consistência (preserva restrições/integridade do banco de um estado válido a outro); (I) Isolamento (execução concorrente sem interferência indevida — controlado por Locks 2PL / MVCC!); (D) Durabilidade (dados após COMMIT sobrevivem a quedas — garantida por logs gravados em disco não volátil!). Anomalias de concorrência x Níveis ANSI de Isolamento (do mais permissivo ao mais rígido): Read Uncommitted (permite Leitura Suja / Dirty Read) → Read Committed (evita Dirty Read; padrão do PostgreSQL!) → Repeatable Read (evita Non-Repeatable Read) → Serializable (evita inclusive Phantom Read / Leitura Fantasma!).',
         pontosChave: [
           'Teorema CAP (Brewer) para sistemas distribuídos / NoSQL: Em presença de Particionamento de rede (P), um sistema distribuído escolhe priorizar Consistência forte (CP — ex: MongoDB em configuração estrita, HBase) ou Disponibilidade/Availability (AP — ex: Cassandra, DynamoDB com consistência eventual BASE)!',
           'Famílias NoSQL: Chave-Valor (Redis), Documentos (MongoDB JSON/BSON), Colunar Amplo (Cassandra/HBase) e Grafos (Neo4j — ótimo para investigação policial de redes criminosas e vínculos entre CPFs!).',
+          'UNION elimina linhas repetidas; UNION ALL mantém todas e é mais rápido.',
         ],
       },
     ],
@@ -265,7 +274,7 @@ export const TEORIA_APROFUNDAMENTO_TI_PF: Record<string, ConteudoAprofundadoTopi
       conclusaoBanca: 'WHERE filtra antes, HAVING depois; COUNT(*) inclui NULL, COUNT(col) exclui NULL.',
     },
     jurisprudenciaVinculada: [
-      'Padrão SQL ANSI:92 / PostgreSQL & Silberschatz Database System Concepts: Referência oficial das provas de TI da Polícia Federal.',
+      'Padrão SQL ANSI:92 / PostgreSQL & Silberschatz Database System Concepts: bibliografia clássica de SQL.',
     ],
     mnemonicos: [
       {
@@ -274,7 +283,7 @@ export const TEORIA_APROFUNDAMENTO_TI_PF: Record<string, ConteudoAprofundadoTopi
         aplicacao: 'Jamais coloque SUM(x) > 100 no WHERE — o SGBD lança erro de sintaxe!',
       },
       {
-        sigla: 'ISOLAMENTO ANSI: Read Uncomm. -> Read Comm. (No Dirty) -> Repeatable (No Non-Rep) -> Serializable (No Phantom)',
+        sigla: 'ISOLAMENTO ANSI: Read Uncomm. → Read Comm. (No Dirty) → Repeatable (No Non-Rep) → Serializable (No Phantom)',
         significado: 'Escada de anomalias evitadas em cada nível de isolamento',
         aplicacao: 'Dirty Read = ler dado não commitado que sofre rollback depois!',
       },
@@ -314,20 +323,22 @@ export const TEORIA_APROFUNDAMENTO_TI_PF: Record<string, ConteudoAprofundadoTopi
       {
         titulo: '1. Modelo OSI (7 Camadas) vs TCP/IP, Roteamento, VLAN, NAT & IPv6',
         conteudo:
-          'As 7 camadas do Modelo OSI e seus equipamentos/PDUs: (1) Física -> Bits (Hub, Cabo, Repetidor); (2) Enlace -> Quadros/Frames + Endereço MAC (Switch Layer 2, Bridge, VLAN 802.1Q, ARP!); (3) Rede -> Pacotes/Datagramas + Endereço IP + Roteamento (Roteador, IPv4/IPv6, ICMP, IPSec!); (4) Transporte -> Segmentos/Datagramas + Portas (TCP confiável c/ 3-Way Handshake SYN/SYN-ACK/ACK e controle de congestionamento vs UDP rápido sem conexão!); (5) Sessão; (6) Apresentação (criptografia, compressão, codificação); (7) Aplicação -> Dados (HTTP, DNS, SMTP, SSH!).',
+          'As 7 camadas do Modelo OSI e seus equipamentos/PDUs: (1) Física → Bits (Hub, Cabo, Repetidor); (2) Enlace → Quadros/Frames + Endereço MAC (Switch Layer 2, Bridge, VLAN 802.1Q, ARP!); (3) Rede → Pacotes/Datagramas + Endereço IP + Roteamento (Roteador, IPv4/IPv6, ICMP, IPSec!); (4) Transporte → Segmentos/Datagramas + Portas (TCP confiável c/ 3-Way Handshake SYN/SYN-ACK/ACK e controle de congestionamento vs UDP rápido sem conexão!); (5) Sessão; (6) Apresentação (criptografia, compressão, codificação); (7) Aplicação → Dados (HTTP, DNS, SMTP, SSH!).',
         pontosChave: [
-          'IPv4 (32 bits, 4 octetos decimais, ex: 192.168.1.10) vs IPv6 (128 bits, 8 grupos hexadecimais separados por ":", SEM NAT obrigatório e SEM Broadcast — substituído por Multicast/Anycast! Loopback IPv4 = 127.0.0.1 -> IPv6 = `::1`!).',
+          'IPv4 (32 bits, 4 octetos decimais, ex: 192.168.1.10) vs IPv6 (128 bits, 8 grupos hexadecimais separados por ":", SEM NAT obrigatório e SEM Broadcast — substituído por Multicast/Anycast! Loopback IPv4 = 127.0.0.1 → IPv6 = `::1`!).',
           'ARP (Address Resolution Protocol): descobre o endereço MAC (Camada 2) a partir de um endereço IP conhecido (Camada 3)! Ataque clássico: ARP Spoofing / Poisoning para fazer Man-in-the-Middle na rede local!',
-          'Sub-redes CIDR `/24` -> máscara 255.255.255.0 -> 256 IPs totais (254 utilizáveis para hosts, tirando Rede `.0` e Broadcast `.255`!). `/26` -> 64 IPs (62 hosts)!',
+          'Sub-redes CIDR `/24` → máscara 255.255.255.0 → 256 IPs totais (254 utilizáveis para hosts, tirando Rede `.0` e Broadcast `.255`!). `/26` → 64 IPs (62 hosts)!',
         ],
       },
       {
         titulo: '2. OWASP Top 10 (Segurança de Aplicações Web), WAF, IDS/IPS & Pentest',
         conteudo:
-          'Vulnerabilidades críticas do OWASP Top 10 cobradas na PF: (1) Broken Access Control (#1 atual! — falha ao validar se o usuário tem permissão para acessar recurso de outro, ex: IDOR mudando `?id=10` para `?id=11`); (2) Cryptographic Failures (dados sensíveis sem TLS/criptografia ou senhas em MD5 sem salt); (3) INJECTION (SQL Injection — atacante injeta comandos SQL em formulários sem consultas parametrizadas/Prepared Statements! E Command Injection); (4) Cross-Site Scripting — XSS (injeção de `<script>` JS malicioso executada no navegador da vítima: Stored/Armazenado, Reflected/Refletido ou DOM-based); (5) CSRF (Cross-Site Request Forgery — força o navegador autenticado da vítima a enviar requisição indesejada para outro site sem saber; prevenido com Tokens Anti-CSRF e atributo `SameSite` em cookies!).',
+          'Vulnerabilidades web para dominar, com a classificação da OWASP: (1) Broken Access Control (#1 atual! — falha ao validar se o usuário tem permissão para acessar recurso de outro, ex: IDOR mudando `?id=10` para `?id=11`); (2) Cryptographic Failures (dados sensíveis sem TLS/criptografia ou senhas em MD5 sem salt); (3) INJECTION (SQL Injection — atacante injeta comandos SQL em formulários sem consultas parametrizadas/Prepared Statements! E Command Injection); (4) Cross-Site Scripting — XSS, que desde 2021 está dentro de Injection (injeção de `<script>` JS malicioso executada no navegador da vítima: Stored/Armazenado, Reflected/Refletido ou DOM-based); (5) CSRF, que deixou de ter categoria própria no Top 10 em 2017 (Cross-Site Request Forgery — força o navegador autenticado da vítima a enviar requisição indesejada para outro site sem saber; prevenido com Tokens Anti-CSRF e atributo `SameSite` em cookies!).',
         pontosChave: [
           'Defesa contra SQL Injection: USO OBRIGATÓRIO DE CONSULTAS PARAMETRIZADAS (Prepared Statements / Bind Variables) + princípio do menor privilégio no usuário do banco (validação apenas no front-end JS NÃO protege contra SQLi!).',
           'IDS (Intrusion Detection System — apenas monitora e alerta passivamente, fora do caminho ou em espelho) vs IPS (Intrusion Prevention System — opera INLINE/em série na rede e BLOQUEIA ativamente o tráfego malicioso em tempo real!) vs SIEM (correlaciona logs de múltiplos dispositivos para análise forense/SOC!).',
+          'Defesa contra XSS: tratar a saída (escaping), usar CSP e marcar o cookie de sessão como HttpOnly.',
+          'SSRF: o atacante faz o próprio servidor enviar requisições para a rede interna ou para os metadados da nuvem.',
         ],
       },
     ],
@@ -338,9 +349,9 @@ export const TEORIA_APROFUNDAMENTO_TI_PF: Record<string, ConteudoAprofundadoTopi
       analisePassoAPasso: [
         '1º — Injeção `' + "' OR '1'='1" + '` é SQL Injection (OWASP Injection) — corrige-se no back-end com Prepared Statements (consultas parametrizadas)!',
         '2º — Equipamento que opera em linha (inline) bloqueando ataques proativamente é IPS (Prevention), e não mero IDS (Detection).',
-        '3º — Prefixos `/26`: sobram 32 - 26 = 6 bits para host -> `2^6 = 64` endereços totais, menos rede e broadcast = `62 hosts válidos`!',
+        '3º — Prefixos `/26`: sobram 32 - 26 = 6 bits para host → `2^6 = 64` endereços totais, menos rede e broadcast = `62 hosts válidos`!',
       ],
-      conclusaoBanca: 'SQLi -> Prepared Statements; bloqueio inline -> IPS; /26 -> 62 hosts.',
+      conclusaoBanca: 'SQLi → Prepared Statements; bloqueio inline → IPS; /26 → 62 hosts.',
     },
     jurisprudenciaVinculada: [
       'OWASP Top 10 & ABNT NBR ISO/IEC 27001/27002: Controles de segurança em aplicações web e perímetro de redes.',
@@ -348,13 +359,13 @@ export const TEORIA_APROFUNDAMENTO_TI_PF: Record<string, ConteudoAprofundadoTopi
     mnemonicos: [
       {
         sigla: 'SQLi = Prepared Statements · XSS = Escapar Output / CSP · CSRF = Token + SameSite',
-        significado: 'Defesas exatas das 3 vulnerabilidades web mais cobradas na PF',
+        significado: 'A defesa certa para cada uma de 3 vulnerabilidades web',
         aplicacao: 'Lembre que validação no JavaScript do navegador pode ser burlada com cURL/Burp Suite — defesa real é sempre no servidor!',
       },
       {
         sigla: 'HOSTS CIDR = 2^(32 - prefixo) - 2',
-        significado: 'Fórmula rápida para qualquer questão de sub-rede IPv4',
-        aplicacao: 'Ex: /27 -> 32-27=5 -> 2^5 - 2 = 30 hosts válidos!',
+        significado: 'Fórmula rápida para sub-redes IPv4',
+        aplicacao: 'Ex: /27 → 32-27=5 → 2^5 - 2 = 30 hosts válidos!',
       },
     ],
     dicasProva: [
@@ -376,7 +387,7 @@ export const TEORIA_APROFUNDAMENTO_TI_PF: Record<string, ConteudoAprofundadoTopi
         pergunta: 'Para calcular quantos endereços IP válidos podem ser atribuídos a computadores (hosts) em uma sub-rede IPv4 com notação CIDR `/26`, obtém-se:',
         opcoes: ['62 hosts válidos.', '64 hosts válidos.', '30 hosts válidos.'],
         corretaIndex: 0,
-        explicacao: '32 - 26 = 6 bits de host -> 2^6 = 64 IPs totais; descontando endereço de rede e broadcast = 62 hosts utilizáveis.',
+        explicacao: '32 - 26 = 6 bits de host → 2^6 = 64 IPs totais; descontando endereço de rede e broadcast = 62 hosts utilizáveis.',
       },
       {
         pergunta: 'Qual é a medida técnica primária mais eficaz no back-end para neutralizar vulnerabilidades de SQL Injection em aplicações web?',
@@ -396,10 +407,11 @@ export const TEORIA_APROFUNDAMENTO_TI_PF: Record<string, ConteudoAprofundadoTopi
       {
         titulo: '1. Big Data (5 Vs), Data Warehouse vs Data Lake, ETL/ELT & Arquitetura Medalhão',
         conteudo:
-          'Os 5 Vs do Big Data: Volume (escala terabytes/petabytes), Velocidade (streaming em tempo real — Kafka/Spark), Variedade (dados estruturados, semiestruturados JSON/XML e não estruturados vídeo/áudio/texto!), Veracidade (confiabilidade/qualidade) e Valor (retorno estratégico/investigativo)! Diferença essencial: (1) DATA WAREHOUSE (DW — Bill Inmon/Ralph Kimball): armazena dados ESTRUTURADOS já limpos e transformados (Schema-on-Write -> ETL: Extract, Transform, Load), otimizado para BI/relatórios históricos! (2) DATA LAKE: armazena dados em formato BRUTO/nativo (estruturados, semiestruturados e não estruturados) em grande escala (Schema-on-Read -> ELT: Extract, Load, Transform), ideal para Data Science e ML! (3) Lakehouse / Arquitetura Medalhão: Bronze (bruto) -> Prata (limpo/conformado) -> Ouro (agregado pronto para consumo!).',
+          'Os 5 Vs do Big Data: Volume (escala terabytes/petabytes), Velocidade (streaming em tempo real — Kafka/Spark), Variedade (dados estruturados, semiestruturados JSON/XML e não estruturados vídeo/áudio/texto!), Veracidade (confiabilidade/qualidade) e Valor (retorno estratégico/investigativo)! Diferença essencial: (1) DATA WAREHOUSE (DW — Bill Inmon/Ralph Kimball): armazena dados ESTRUTURADOS já limpos e transformados (Schema-on-Write → ETL: Extract, Transform, Load), otimizado para BI/relatórios históricos! (2) DATA LAKE: armazena dados em formato BRUTO/nativo (estruturados, semiestruturados e não estruturados) em grande escala (Schema-on-Read → ELT: Extract, Load, Transform), ideal para Data Science e ML! (3) Lakehouse / Arquitetura Medalhão: Bronze (bruto) → Prata (limpo/conformado) → Ouro (agregado pronto para consumo!).',
         pontosChave: [
           'Características do Data Warehouse (Inmon): Orientado a Assunto (Subject-Oriented), Integrado, Não Volátil (somente carga e consulta, não sofre updates transacionais!) e Variável no Tempo (histórico)!',
           'OLTP (Sistemas Transacionais do dia a dia: normalizados 3FN, muitas escritas rápidas) vs OLAP (Sistemas Analíticos / DW: desnormalizados Estrela, leituras pesadas com agregações históricas — operações Drill-Down, Roll-Up, Slice, Dice e Pivot!).',
+          'Scrum: o Product Owner cuida do backlog, e não o Scrum Master. A Daily dura no máximo 15 minutos, e a Sprint, até um mês.',
         ],
       },
       {
@@ -409,6 +421,8 @@ export const TEORIA_APROFUNDAMENTO_TI_PF: Record<string, ConteudoAprofundadoTopi
         pontosChave: [
           'Métricas de Classificação desbalanceada (ex: fraude bancária = 1% dos casos — NUNCA confie só na Acurácia!): Precisão = VP / (VP + FP) ("dos que previ como fraude, quantos eram mesmo?"); Recall / Revocação = VP / (VP + FN) ("de todas as fraudes reais, quantas consegui capturar?"); F1-Score = média harmônica entre Precisão e Recall!',
           'Engenharia de Software (Scrum & Ágil): Product Owner (prioriza Product Backlog e maximiza valor); Scrum Master (remove impedimentos e garante o processo Scrum); Developers (auto-organizáveis). Artefatos: Product Backlog, Sprint Backlog e Incremento. DevOps/CI-CD: Integração Contínua + Entrega/Implantação Contínua com testes automatizados!',
+          'Por reforço: um agente aprende com recompensas do ambiente. É o terceiro tipo, ao lado do supervisionado e do não supervisionado.',
+          'K-Means é não supervisionado. KNN, SVM, Random Forest e árvore de decisão são supervisionados.',
         ],
       },
     ],
@@ -423,7 +437,7 @@ export const TEORIA_APROFUNDAMENTO_TI_PF: Record<string, ConteudoAprofundadoTopi
       conclusaoBanca: 'Alta acurácia no treino + queda em validação = Overfitting; repositório bruto multimídia = Data Lake.',
     },
     jurisprudenciaVinculada: [
-      'Scrum Guide (2020) & Kimball/Inmon Data Warehouse Toolkit: Conceitos padrão adotados pelo CEBRASPE.',
+      'Scrum Guide (2020) & Kimball/Inmon Data Warehouse Toolkit: obras de referência dos conceitos.',
     ],
     mnemonicos: [
       {

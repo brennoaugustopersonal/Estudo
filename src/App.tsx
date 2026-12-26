@@ -2,7 +2,6 @@ import React, { useState, useEffect, useCallback, lazy, Suspense } from 'react';
 import { useAuth } from './context/AuthContext';
 import { LandingSalesPage } from './components/LandingSalesPage';
 import { AuthModal, type ModoAuthModal } from './components/AuthModal';
-import { PaywallScreen } from './components/PaywallScreen';
 import { useTheme } from './hooks/useTheme';
 import { useOnlineStatus } from './hooks/usePWAInstall';
 import { baixarDadosLgpdUsuario } from './utils/lgpdExport';
@@ -12,6 +11,9 @@ import { Shield } from 'lucide-react';
 // A página de vendas não baixa o catálogo nem as telas de estudo: elas chegam depois do login.
 const carregarAreaDoAluno = () => import('./AreaDoAluno').then((m) => ({ default: m.AreaDoAluno }));
 const AreaDoAluno = lazy(carregarAreaDoAluno);
+const PaywallScreen = lazy(() =>
+  import('./components/PaywallScreen').then((m) => ({ default: m.PaywallScreen }))
+);
 const CHAVE_JA_ENTROU = 'metaconcursos_ja_entrou';
 const AdminPanel = lazy(() =>
   import('./components/admin/AdminPanel').then((m) => ({ default: m.AdminPanel }))
@@ -170,7 +172,9 @@ export default function App() {
             Acesso restrito: o endereço /admin é exclusivo da administração.
           </div>
         )}
-        <PaywallScreen />
+        <Suspense fallback={<TelaDeCarregamento />}>
+          <PaywallScreen />
+        </Suspense>
       </>
     );
   }

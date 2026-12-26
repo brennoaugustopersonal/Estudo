@@ -39,7 +39,7 @@ export const TEORIA_NOVOS_MODULOS_CARREIRAS: ModuloDisciplinaTeoria[] = [
           },
         ],
         armadilhaBanca:
-          'Afirmar que o trabalho do preso é regido pela CLT ou que o preso provisório é obrigado a trabalhar. ERRADO! O trabalho prisional NÃO segue a CLT (remuneração >= 3/4 do SM) e é facultativo para preso provisório.',
+          'Afirmar que o trabalho do preso é regido pela CLT ou que o preso provisório é obrigado a trabalhar. ERRADO! O trabalho prisional NÃO segue a CLT (remuneração ≥ 3/4 do SM) e é facultativo para preso provisório.',
         questoesRelacionadasIds: ['carreira-pp-lep-01'],
       },
       {
@@ -48,19 +48,19 @@ export const TEORIA_NOVOS_MODULOS_CARREIRAS: ModuloDisciplinaTeoria[] = [
         subtitulo: 'Competência do Diretor vs. Juiz, Isolamento Preventivo (10 dias) e RDD do Pacote Anticrime (até 2 anos)',
         artigosOuFundamentos: [
           'Art. 49 LEP: Faltas graves previstas em Lei Federal (LEP); faltas leves e médias definidas pela legislação local',
-          'Art. 50 LEP: Faltas graves (incitar/participar de movimento de subversão, fugir, possuir celular/rádio, provocar acidente de trabalho, recusar submissão à identificação de perfil genético)',
+          'Art. 50 LEP: Faltas graves (incitar ou participar de movimento de subversão, fugir, possuir celular ou rádio, provocar acidente de trabalho, recusar a identificação do perfil genético e, desde a Lei nº 15.410/2026, aproximar-se da casa ou do trabalho da vítima de violência doméstica, havendo medida protetiva)',
           'Art. 53 e 54 LEP: Advertência, repreensão, suspensão de direitos (até 30 dias) e isolamento na própria cela (até 30 dias) são aplicados pelo DIRETOR; RDD exige decisão do JUIZ',
           'Art. 52 LEP (Pacote Anticrime): RDD tem duração máxima de até 2 ANOS (prorrogável por períodos de 1 ano se persistir risco), visitas quinzenais de 2 pessoas por 2h (sem contato físico), banho de sol 2h/dia em grupos de até 4 presos',
         ],
         resumoDoutrinario:
-          'Tema mais cobrado da Polícia Penal (CEBRASPE): o Diretor do estabelecimento pode aplicar sanções de advertência, repreensão, suspensão/restrição de direitos (até 30 dias) e isolamento celular (até 30 dias), além de decretar isolamento PREVENTIVO por até 10 dias no interesse da disciplina (Art. 60). Porém, a inclusão no Regime Disciplinar Diferenciado (RDD) é EXCLUSIVA do Juiz da Execução (mediante requerimento do Diretor, MP ou autoridade administrativa, ouvido o MP e a defesa). O Pacote Anticrime endureceu o RDD: prazo passou de 360 dias para até 2 anos (renovável), visitas passaram a ser quinzenais sem contato físico (por parlatório/vidro), fiscalização de correspondências e entrevistas monitoradas (exceto com advogado).',
+          'Separe o que é do Diretor e o que é do Juiz: o Diretor do estabelecimento pode aplicar sanções de advertência, repreensão, suspensão/restrição de direitos (até 30 dias) e isolamento celular (até 30 dias), além de decretar isolamento PREVENTIVO por até 10 dias no interesse da disciplina (Art. 60). Porém, a inclusão no Regime Disciplinar Diferenciado (RDD) é EXCLUSIVA do Juiz da Execução (a pedido do Diretor, do MP ou de outra autoridade administrativa). Desde a Lei nº 15.407/2026, o juiz decide liminarmente e dá a decisão final em até 15 dias, depois de abrir prazo ao MP e à defesa. O Pacote Anticrime endureceu o RDD: prazo passou de 360 dias para até 2 anos (renovável), visitas passaram a ser quinzenais sem contato físico (por parlatório/vidro), fiscalização de correspondências e entrevistas monitoradas (exceto com advogado).',
         tabelaComparativa: {
           titulo: 'Regime Disciplinar Diferenciado (RDD) — Regras Vigentes (Pacote Anticrime)',
           colunas: ['Item do RDD', 'Regra Atual (Lei 13.964/19)', 'Pegadinha Antiga (Derrubada)'],
           linhas: [
             ['Duração Máxima', 'Até 2 ANOS (renovável por períodos de 1 ano)', '360 dias (texto antigo revogado!)'],
-            ['Visitas', 'Quinzenais, 2 pessoas (sem crianças), 2h, sem contato físico', 'Semanais com contato'],
-            ['Banho de Sol', '2 horas diárias, grupos de até 4 presos (mesma facção vedada)', 'Individual obrigatório apenas'],
+            ['Visitas', 'Quinzenais, 2 pessoas por vez, 2h, sem contato físico', 'Semanais, 2 pessoas, sem contar crianças (texto de 2003)'],
+            ['Banho de Sol', '2 horas diárias, grupos de até 4 presos (mesma facção vedada)', '2 horas diárias, sem regra sobre grupos (texto de 2003)'],
             ['Autoridade Competente', 'Exclusivamente JUIZ da Execução Penal', 'Diretor do Presídio (ERRADO!)'],
           ],
         },
@@ -105,7 +105,7 @@ export const TEORIA_NOVOS_MODULOS_CARREIRAS: ModuloDisciplinaTeoria[] = [
           'Regras de Mandela (ONU): Proíbe isolamento solitário indefinido e solitário prolongado (> 15 dias consecutivos); Regras de Bangkok protegem mulheres presas e gestantes',
         ],
         resumoDoutrinario:
-          'Com a Emenda Constitucional nº 104/2019, os antigos agentes penitenciários foram transformados em Policiais Penais, integrando formalmente o rol do Art. 144 da Constituição. No Sistema Penitenciário Federal (Catanduvas, Campo Grande, Porto Velho, Mossoró e Brasília — gerido pela SENAPPEN), a inclusão de presos de alta periculosidade dura até 3 anos, renovável por iguais períodos (Lei 11.671/08 alterada pela Lei 13.964/19). As Regras de Mandela da ONU proíbem tortura, celas escuras, redução de alimentação/água como castigo e confinamento solitário superior a 15 dias consecutivos; as Regras de Bangkok vedam uso de algemas em mulheres durante o trabalho de parto e pós-parto imediato (também no Art. 292, parágrafo único do CPP e SV 11 STF).',
+          'Com a Emenda Constitucional nº 104/2019, os antigos agentes penitenciários foram transformados em Policiais Penais, integrando formalmente o rol do Art. 144 da Constituição. No Sistema Penitenciário Federal (Catanduvas, Campo Grande, Porto Velho, Mossoró e Brasília — gerido pela SENAPPEN), a inclusão de presos de alta periculosidade dura até 3 anos, renovável por iguais períodos (Lei 11.671/08 alterada pela Lei 13.964/19). As Regras de Mandela da ONU proíbem tortura, celas escuras, redução de alimentação/água como castigo e confinamento solitário superior a 15 dias consecutivos; as Regras de Bangkok vedam uso de algemas em mulheres durante o trabalho de parto e pós-parto imediato (o art. 292, parágrafo único, do CPP traz a mesma vedação).',
         armadilhaBanca:
           'Afirmar que a Polícia Penal possui atribuição de polícia judiciária/investigativa (ERRADO — cabe-lhe a segurança dos estabelecimentos penais e escolta/custódia) ou que o prazo máximo no presídio federal ainda é de 360 dias (ERRADO — o Pacote Anticrime ampliou para até 3 anos renováveis!).',
         questoesRelacionadasIds: ['carreira-pp-federal-01'],
@@ -127,21 +127,21 @@ export const TEORIA_NOVOS_MODULOS_CARREIRAS: ModuloDisciplinaTeoria[] = [
         titulo: 'Estatuto dos Policiais Militares do Maranhão (Lei Estadual nº 6.513/1995)',
         subtitulo: 'Hierarquia, Disciplina, Círculos, Postos vs. Graduações, Agregação, Reversão e Exclusão',
         artigosOuFundamentos: [
-          'Lei Estadual nº 6.513/1995 (Art. 12 e 13): Hierarquia e Disciplina são a base institucional da Polícia Militar',
-          'Posto = grau hierárquico do OFICIAL (conferido por ato do Governador do Estado — Carta Patente); Graduação = grau hierárquico da PRAÇA (conferido pelo Comandante-Geral)',
+          'Lei Estadual nº 6.513/1995 (art. 17): a hierarquia e a disciplina são as bases institucionais da Polícia Militar',
+          'Posto é o grau hierárquico do OFICIAL, conferido por decreto do Governador e confirmado em Carta Patente; graduação é o grau hierárquico da PRAÇA, conferido por ato do Comandante-Geral (art. 19, §§ 1º e 2º)',
           'Agregação: situação temporária na qual o PM da ativa deixa de ocupar vaga na escala hierárquica do seu quadro, nela permanecendo sem número',
           'Reversão: retorno do policial militar agregado ao respectivo quadro, cessado o motivo que determinou a agregação',
         ],
         resumoDoutrinario:
-          'A Lei Estadual nº 6.513/1995 é o estatuto mater da Polícia Militar do Maranhão (PMMA). A hierarquia é a ordenação da autoridade em níveis diferentes dentro da estrutura da Corporação, materializada em Postos (Oficiais: 2º Tenente a Coronel) e Graduações (Praças: Soldado, Cabo, 3º/2º/1º Sargento e Subtenente; Aspirante-a-Oficial e Aluno-Oficial são praças especiais). Atenção às situações especiais muito cobradas: Ausente (mais de 24 horas consecutivas fora sem licença), Desertor (ausência superior a 8 dias — configura crime militar), Desaparecido (paradeiro ignorado por mais de 8 dias em operação/calamidade) e Extraviado (desaparecido por mais de 30 dias). Aos militares da ativa são proibidas a sindicalização, a greve e a filiação a partido político (Art. 142, § 3º, IV e V c/c Art. 42 CF).',
+          'A Lei Estadual nº 6.513/1995 é o estatuto mater da Polícia Militar do Maranhão (PMMA). A hierarquia é a ordenação da autoridade em níveis diferentes dentro da estrutura da Corporação, materializada em Postos (Oficiais: 2º Tenente a Coronel) e Graduações (Praças: Soldado, Cabo, 3º/2º/1º Sargento e Subtenente; Aspirante-a-Oficial e Aluno-Oficial são praças especiais). Atenção às situações especiais: Ausente (mais de 24 horas consecutivas fora sem licença), Desertor (ausência superior a 8 dias — configura crime militar), Desaparecido (paradeiro ignorado por mais de 8 dias em operação/calamidade) e Extraviado (desaparecido por mais de 30 dias). Aos militares da ativa são proibidas a sindicalização, a greve e a filiação a partido político (Art. 142, § 3º, IV e V c/c Art. 42 CF).',
         tabelaComparativa: {
           titulo: 'Situações Especiais do Estatuto dos Policiais Militares (Lei 6.513/95)',
           colunas: ['Instituto', 'Prazo / Conceito Legal', 'Efeito Principal'],
           linhas: [
-            ['Ausente', 'Mais de 24 horas sem licença', 'Abertura de termo de ausência; ainda não é deserção'],
+            ['Ausente', 'Mais de 24 horas consecutivas sem licença ou sem aviso (art. 111)', 'Seguem-se as formalidades da legislação específica; ainda não é deserção'],
             ['Desertor', 'Mais de 8 dias de ausência injustificada', 'Crime militar (Art. 187 CPM) + agregação/exclusão'],
-            ['Desaparecido', 'Paradeiro ignorado > 8 dias em operação/desastre', 'Declaração administrativa de desaparecimento'],
-            ['Extraviado', 'Desaparecido por mais de 30 dias', 'Gera agregação e efeitos previdenciários'],
+            ['Desaparecido', 'Paradeiro ignorado por mais de 8 dias seguidos em serviço, viagem, operação ou calamidade (art. 113)', 'Só vale se não houver indício de deserção'],
+            ['Extraviado', 'Desaparecido por mais de 30 dias (art. 114)', 'Agregação e, 6 meses depois dela, exclusão do serviço ativo (art. 146)'],
           ],
         },
         armadilhaBanca:
@@ -159,7 +159,7 @@ export const TEORIA_NOVOS_MODULOS_CARREIRAS: ModuloDisciplinaTeoria[] = [
           'Art. 125, § 4º CF: A Justiça Militar Estadual NUNCA julga civis (diferente da Justiça Militar da União, que pode julgar civis)',
         ],
         resumoDoutrinario:
-          'Questão obrigatória em PMMA e CFO: Crime militar PRÓPRIO só existe no CPM e só pode ser praticado por militar (ex.: deserção, recusa de obediência, dormir em serviço — Art. 5º, LXI CF permite prisão sem mandado em crime propriamente militar). Crime militar IMPRÓPRIO também existe na lei penal comum (ex.: homicídio, furto, lesão corporal, abuso de autoridade após a Lei 13.491/2017). REGRA DE OURO CONSTITUCIONAL: (1) A Justiça Militar Estadual (PMMA/CBMMA) JAMAIS julga civis — apenas militares estaduais nos crimes militares definidos em lei; (2) Homicídio doloso de PM contra civil vai para o Tribunal do Júri; (3) Homicídio doloso de PM contra outro PM em serviço é julgado pela Justiça Militar Estadual (Conselho de Justiça).',
+          'Crime militar PRÓPRIO só existe no CPM e só pode ser praticado por militar (ex.: deserção, recusa de obediência, dormir em serviço — Art. 5º, LXI CF permite prisão sem mandado em crime propriamente militar). Crime militar IMPRÓPRIO também existe na lei penal comum (ex.: homicídio, furto, lesão corporal, abuso de autoridade após a Lei 13.491/2017). REGRA DE OURO CONSTITUCIONAL: (1) A Justiça Militar Estadual (PMMA/CBMMA) JAMAIS julga civis — apenas militares estaduais nos crimes militares definidos em lei; (2) Homicídio doloso de PM contra civil vai para o Tribunal do Júri; (3) Homicídio doloso de PM contra outro PM em serviço é julgado pela Justiça Militar Estadual (Conselho de Justiça).',
         armadilhaBanca:
           'Afirmar que a Justiça Militar Estadual pode julgar civil que agride policial militar em serviço (ERRADO — Art. 125, § 4º CF veda expressamente!) ou que o crime de abuso de autoridade praticado por PM em serviço nunca pode ser crime militar (ERRADO — Lei 13.491/17 incluiu a legislação extravagante no Art. 9º, II!).',
         questoesRelacionadasIds: ['carreira-pmma-cpm-01'],
@@ -175,7 +175,7 @@ export const TEORIA_NOVOS_MODULOS_CARREIRAS: ModuloDisciplinaTeoria[] = [
           'Art. 187 CPM — Deserção: Ausentar-se o militar, sem licença, da unidade por MAIS DE 8 DIAS (prazo de graça contado a partir da 0h do dia seguinte ao da ausência)',
         ],
         resumoDoutrinario:
-          'Memorize as distinções clássicas cobradas pelas bancas de Polícia Militar: Motim (Art. 149) exige pluralidade de agentes (crime plurissubjetivo) DESARMADOS; se os amotinados estiverem ARMADOS, o crime passa a se chamar REVOLTA (Art. 149, parágrafo único). A Conspiração (Art. 152) pune o simples ajuste prévio para a prática de motim ou revolta (exceção à regra de que atos preparatórios são impuníveis!). O Desrespeito a superior (Art. 160) exige a presença de outro militar. Na Deserção (Art. 187), o prazo de 8 dias é chamado de "prazo de graça": o crime só se consuma no 9º dia completo de ausência.',
+          'Memorize estas distinções: Motim (Art. 149) exige pluralidade de agentes (crime plurissubjetivo) DESARMADOS; se os amotinados estiverem ARMADOS, o crime passa a se chamar REVOLTA (Art. 149, parágrafo único). A Conspiração (Art. 152) pune o simples ajuste prévio para a prática de motim ou revolta (exceção à regra de que atos preparatórios são impuníveis!). O Desrespeito a superior (Art. 160) exige a presença de outro militar. Na Deserção (Art. 187), o prazo de 8 dias é chamado de "prazo de graça": o crime só se consuma no 9º dia completo de ausência.',
         armadilhaBanca:
           'Trocar Motim (sem armas) por Revolta (armados), ou afirmar que 1 único militar sozinho pode praticar motim (ERRADO — motim é crime de concurso necessário!).',
         questoesRelacionadasIds: ['carreira-pmma-especie-01'],
@@ -188,10 +188,10 @@ export const TEORIA_NOVOS_MODULOS_CARREIRAS: ModuloDisciplinaTeoria[] = [
           'Art. 7º e 8º CPPM: Polícia Judiciária Militar exercida pelas autoridades militares (delegável a Oficial da ativa de posto superior ou mais antigo que o indiciado)',
           'Art. 20 CPPM: Prazo de conclusão do IPM — 20 DIAS se o indiciado estiver PRESO (improrrogável!); 40 DIAS se estiver SOLTO (prorrogável por mais 20 dias pela autoridade militar superior)',
           'Art. 18 CPPM: Encarregado do IPM pode determinar detenção do indiciado por até 30 dias? CUIDADO: o art. 5º, LXI, da CF exige ordem judicial fora do flagrante, com ressalva só para a transgressão militar e o crime propriamente militar.',
-          'Art. 263 CPPM: Menagem (medida cautelar militar de recolhimento em lugar designado, sem rigor carcerário, para crimes com pena máxima <= 4 anos)',
+          'Art. 263 CPPM: Menagem (medida cautelar militar de recolhimento em lugar designado, sem rigor carcerário, para crimes com pena máxima ≤ 4 anos)',
         ],
         resumoDoutrinario:
-          'Atenção total à tabela comparativa de prazos entre o Inquérito Policial Comum (CPP: 10 dias preso / 30 solto) e o Inquérito Policial Militar (CPPM: 20 dias preso / 40 dias solto + 20 de prorrogação)! No IPM, o encarregado deve ser, sempre que possível, Oficial de posto não inferior ao de Capitão (ou sempre de posto superior/mais antigo que o investigado). O encarregado do IPM pode pedir o arquivamento? NÃO — assim como no CPP, a autoridade militar NÃO pode mandar arquivar os autos do IPM (Art. 24 CPPM), cabendo a promoção ao Ministério Público Militar.',
+          'Atenção total à tabela comparativa de prazos entre o Inquérito Policial Comum (CPP: 10 dias preso / 30 solto) e o Inquérito Policial Militar (CPPM: 20 dias preso / 40 dias solto + 20 de prorrogação)! No IPM, o encarregado deve ser, sempre que possível, Oficial de posto não inferior ao de Capitão (ou sempre de posto superior/mais antigo que o investigado). Assim como no CPP, a autoridade militar NÃO pode mandar arquivar os autos do IPM (Art. 24 CPPM), cabendo a promoção ao Ministério Público Militar.',
         tabelaComparativa: {
           titulo: 'Inquérito Policial Comum (CPP) vs. IPM (CPPM) vs. PF',
           colunas: ['Procedimento', 'Indiciado Preso', 'Indiciado Solto'],
@@ -216,7 +216,7 @@ export const TEORIA_NOVOS_MODULOS_CARREIRAS: ModuloDisciplinaTeoria[] = [
     sigla: 'CONTRAN',
     concursosAlvo: ['transito-imperatriz', 'transito-nacional', 'gmi-imperatriz'],
     descricao:
-      'Resoluções CONTRAN mais cobradas em concursos de Agente de Trânsito de todos os estados (918/22, 973/22, 985/22 MBFT, 996/23, 1.031/26), Direção Defensiva e Primeiros Socorros.',
+      'Resoluções CONTRAN para concursos de Agente de Trânsito (918/22, 973/22, 985/22 MBFT, 996/23, 1.031/26), Direção Defensiva e Primeiros Socorros.',
     topicos: [
       {
         id: 'contran-918-processo-adm',
@@ -229,7 +229,7 @@ export const TEORIA_NOVOS_MODULOS_CARREIRAS: ModuloDisciplinaTeoria[] = [
           'Súmula 312 STJ: É obrigatória a dupla notificação (Autuação + Penalidade) no processo administrativo de trânsito',
         ],
         resumoDoutrinario:
-          'A Resolução CONTRAN nº 918/2022 regula toda a marcha do processo administrativo de multas cobrada em DETRANs (DF, SP, CE, PA, BA, MA) e autarquias municipais de trânsito. Após a lavratura do Auto de Infração de Trânsito (AIT), o órgão autuador tem até 30 dias para expedir a Notificação da Autuação (NA) — abrindo prazo não inferior a 30 dias para Defesa Prévia e indicação do real infrator (FICI). Indeferida ou não apresentada defesa, expede-se a Notificação de Imposição de Penalidade (NP), da qual cabe recurso em 1ª instância à JARI e, em 2ª instância, ao CETRAN/CONTRANDIFE. A adesão ao SNE (Sistema de Notificação Eletrônica) concede até 40% de desconto na multa caso o infrator reconheça a infração e abra mão de defesa/recurso.',
+          'A Resolução CONTRAN nº 918/2022 regula a marcha do processo administrativo de multas nos DETRANs e nos órgãos municipais de trânsito. Após a lavratura do Auto de Infração de Trânsito (AIT), o órgão autuador tem até 30 dias para expedir a Notificação da Autuação (NA) — abrindo prazo não inferior a 30 dias para Defesa Prévia e indicação do real infrator (FICI). Indeferida ou não apresentada defesa, expede-se a Notificação de Imposição de Penalidade (NP), da qual cabe recurso em 1ª instância à JARI e, em 2ª instância, ao CETRAN/CONTRANDIFE. A adesão ao SNE (Sistema de Notificação Eletrônica) concede até 40% de desconto na multa caso o infrator reconheça a infração e abra mão de defesa/recurso.',
         armadilhaBanca:
           'Confundir o prazo de 30 dias para expedição da Notificação da Autuação (NA) com o prazo de recebimento nos Correios (o CTB exige EXPEDIÇÃO em 30 dias!) ou confundir os prazos decadenciais de 180/360 dias da Notificação de Penalidade (NP).',
         questoesRelacionadasIds: ['carreira-transito-918-01'],
@@ -240,19 +240,19 @@ export const TEORIA_NOVOS_MODULOS_CARREIRAS: ModuloDisciplinaTeoria[] = [
         subtitulo: 'Infrações Concorrentes, Concomitantes e Sucessivas, Competências de Fiscalização e Hierarquia da Sinalização',
         artigosOuFundamentos: [
           'Resolução CONTRAN nº 985/2022: Aprova o Manual Brasileiro de Fiscalização de Trânsito (MBFT)',
-          'MBFT — Infrações Concorrentes: uma tem como pressuposto ou consequência outra -> lavra-se APENAS UM AIT (ex.: dirigir sem CNH e sem portar CNH)',
-          'MBFT — Infrações Concomitantes: condutas independentes flagradas juntas -> lavram-se DOIS OU MAIS AITs (ex.: avançar sinal vermelho + sem cinto)',
+          'MBFT — Infrações Concorrentes: uma tem como pressuposto ou consequência outra → lavra-se APENAS UM AIT (ex.: dirigir sem CNH e sem portar CNH)',
+          'MBFT — Infrações Concomitantes: condutas independentes flagradas juntas → lavram-se DOIS OU MAIS AITs (ex.: avançar sinal vermelho + sem cinto)',
           'Resolução CONTRAN nº 973/2022 e Art. 89 CTB: Ordem de prevalência: (1º) Ordens do Agente > (2º) Semáforo > (3º) Demais sinais > (4º) Normas gerais',
         ],
         resumoDoutrinario:
-          'O MBFT (Res. 985/2022) é a "bíblia" operacional do Agente de Trânsito em todo o Brasil! Diferencie com precisão cirúrgica: (a) Infrações CONCORRENTES — uma é pressuposto da outra (ex.: motorista inabilitado naturalmente não porta a CNH -> autua-se só o art. 162, I, jamais ambos); (b) Infrações CONCOMITANTES — condutas autônomas praticadas ao mesmo tempo (ex.: falar ao celular sem cinto -> dois AITs distintos); (c) Infrações CONTINUADAS/SUCESSIVAS — a mesma infração reiterada em sequência (se o condutor permanece em velocidade excessiva ou sem capacete sem interrupção, avalia-se conforme ficha do MBFT). Na Sinalização Viária (Res. 973/2022): Regulamentação = fundo branco, borda vermelha, circular (exceto R-1 Parada Obrigatória octogonal e R-2 Dê a Preferência triangular); Advertência = fundo amarelo, losangular.',
+          'O MBFT (Res. 985/2022) é a "bíblia" operacional do Agente de Trânsito em todo o Brasil! Diferencie com precisão cirúrgica: (a) Infrações CONCORRENTES — uma é pressuposto da outra (ex.: motorista inabilitado naturalmente não porta a CNH → autua-se só o art. 162, I, jamais ambos); (b) Infrações CONCOMITANTES — condutas autônomas praticadas ao mesmo tempo (ex.: falar ao celular sem cinto → dois AITs distintos); (c) Infrações CONTINUADAS/SUCESSIVAS — a mesma infração reiterada em sequência (se o condutor permanece em velocidade excessiva ou sem capacete sem interrupção, avalia-se conforme ficha do MBFT). Na Sinalização Viária (Res. 973/2022): Regulamentação = fundo branco, borda vermelha, circular (exceto R-1 Parada Obrigatória octogonal e R-2 Dê a Preferência triangular); Advertência = fundo amarelo, losangular.',
         tabelaComparativa: {
           titulo: 'Classificação Operacional de Infrações no MBFT (Res. 985/2022)',
           colunas: ['Tipo no MBFT', 'Conceito', 'Atuação do Agente'],
           linhas: [
             ['Concorrentes', 'Uma infração é pressuposto lógico da outra', 'Lavra APENAS 1 AIT (a mais específica/grave)'],
             ['Concomitantes', 'Infrações autônomas flagradas simultaneamente', 'Lavra 1 AIT para CADA infração'],
-            ['De Múltipla Competência', 'Após Lei 14.599/23: Estados e Municípios fiscalizam juntos diversas infrações', 'Observar competência da ficha MBFT'],
+            ['De Múltipla Competência', 'Após Lei 14.599/23: Estados e Municípios fiscalizam juntos diversas infrações', 'A ficha do MBFT indica quem pode autuar'],
           ],
         },
         armadilhaBanca:
@@ -264,13 +264,13 @@ export const TEORIA_NOVOS_MODULOS_CARREIRAS: ModuloDisciplinaTeoria[] = [
         titulo: 'Resoluções CONTRAN nº 996/2023 (Ciclomotores/Autopropelidos) e nº 1.031/2026 (Alcoolemia)',
         subtitulo: 'Bicicletas Elétricas vs. Autopropelidos vs. Ciclomotores e Novas Normas de Fiscalização da Lei Seca',
         artigosOuFundamentos: [
-          'Resolução CONTRAN nº 996/2023: Bicicleta elétrica (pedal assistido sem acelerador, até 1000W, velocidade assistida até 32 km/h) -> DISPENSADA de registro, emplacamento e CNH/ACC',
-          'Res. 996/2023: Equipamento de mobilidade individual autopropelido (patinete, monociclo ou bicicleta com acelerador: até 1.000 W, 32 km/h, 70 cm de largura e 130 cm entre eixos) -> dispensado de registro e CNH; em áreas de pedestres, máx. 6 km/h; em ciclovias, a velocidade definida pelo órgão de trânsito local',
-          'Res. 996/2023: Ciclomotor (até 50cc ou motor elétrico até 4 kW, velocidade máx. 50 km/h) -> EXIGE registro, licenciamento, placa, capacete e ACC ou CNH categoria A!',
+          'Resolução CONTRAN nº 996/2023: Bicicleta elétrica (pedal assistido sem acelerador, até 1000W, velocidade assistida até 32 km/h) → DISPENSADA de registro, emplacamento e CNH/ACC',
+          'Res. 996/2023: Equipamento de mobilidade individual autopropelido (patinete, monociclo ou bicicleta com acelerador: até 1.000 W, 32 km/h, 70 cm de largura e 130 cm entre eixos) → dispensado de registro e CNH; em áreas de pedestres, máx. 6 km/h; em ciclovias, a velocidade definida pelo órgão de trânsito local',
+          'Res. 996/2023: Ciclomotor (até 50cc ou motor elétrico até 4 kW, velocidade máx. 50 km/h) → EXIGE registro, licenciamento, placa, capacete e ACC ou CNH categoria A!',
           'Resolução CONTRAN nº 1.031/2026 (revogou a nº 432/2013): 0,05 mg/L no visor já é infração e 0,34 mg/L é também crime; pré-teste passivo só para triagem; pelo menos dois sinais de alteração; recusa sem dois sinais é art. 165-A, com dois sinais é art. 165',
         ],
         resumoDoutrinario:
-          'Duas das resoluções mais cobradas nos editais modernos de Trânsito! A Res. 996/2023 acabou com a confusão nas ruas brasileiras: se o veículo elétrico tem acelerador e ultrapassa os parâmetros de bicicleta/autopropelido (até 4 kW e 50 km/h), é CICLOMOTOR e exige emplacamento + ACC ou CNH A + capacete! Já a bicicleta elétrica com pedal assistido até 32 km/h (até 1.000W) não exige CNH nem placa, mas exige indicador de velocidade, campainha, sinalização noturna e espelho retrovisor esquerdo. Quanto à alcoolemia (Res. 1.031/2026), mantém-se o rigor do CTB: qualquer concentração >= 0,05 mg/L de ar alveolar já gera infração gravíssima 10x (Art. 165) e medição >= 0,34 mg/L (após desconto do erro máximo admissível de 0,04 mg/L sobre 0,30 mg/L) configura o CRIME do Art. 306 do CTB.',
+          'A Res. 996/2023 acabou com a confusão nas ruas brasileiras: se o veículo elétrico tem acelerador e ultrapassa os parâmetros de bicicleta/autopropelido (até 4 kW e 50 km/h), é CICLOMOTOR e exige emplacamento + ACC ou CNH A + capacete! Já a bicicleta elétrica com pedal assistido até 32 km/h (até 1.000W) não exige CNH nem placa, mas exige indicador de velocidade, campainha, sinalização noturna e espelho retrovisor esquerdo. Quanto à alcoolemia (Res. 1.031/2026), mantém-se o rigor do CTB: qualquer concentração ≥ 0,05 mg/L de ar alveolar já gera infração gravíssima 10x (Art. 165) e medição >= 0,34 mg/L (após desconto do erro máximo admissível de 0,04 mg/L sobre 0,30 mg/L) configura o CRIME do Art. 306 do CTB.',
         armadilhaBanca:
           'Afirmar que ciclomotor dispensa habilitação ou emplacamento, ou dizer que 0,30 mg/L no visor do etilômetro (antes do desconto do erro máximo admissível) já configura crime do Art. 306 (ERRADO — no visor é necessário >= 0,34 mg/L para restar >= 0,30 mg/L líquidos!).',
         questoesRelacionadasIds: ['carreira-transito-996-01'],
@@ -283,19 +283,19 @@ export const TEORIA_NOVOS_MODULOS_CARREIRAS: ModuloDisciplinaTeoria[] = [
           '5 Elementos da Direção Defensiva: Conhecimento, Atenção, Previsão, Decisão e Habilidade (CAPDH)',
           'Distância de Parada = Distância de Reação + Distância de Frenagem (Regra dos 2 segundos para distância de seguimento)',
           'Aquaplanagem (hidroplanagem): NÃO frear bruscamente! Tirar o pé do acelerador e segurar firmemente o volante em linha reta',
-          'Primeiros Socorros: Sinalizar o local (regra da velocidade da via em passos longos; em chuva/noite/curva dobrar distância), acionar SAMU 192 / Bombeiros 193, NUNCA retirar capacete de motociclista nem dar líquidos à vítima',
+          'Primeiros Socorros: Sinalizar o local (regra da velocidade da via em passos longos; à noite, sob chuva ou neblina, o dobro; na curva, recomeçar a contagem depois dela), acionar SAMU 192 / Bombeiros 193, NUNCA retirar capacete de motociclista nem dar líquidos à vítima',
         ],
         resumoDoutrinario:
-          'Disciplina comum nos editais de trânsito. Os sinistros decorrem principalmente de falha humana (imprudência = agir sem cautela; negligência = deixar de fazer manutenção/cuidado; imperícia = falta de técnica/habilidade). Na sinalização de sinistros de trânsito: em pista seca de dia, conte 1 passo longo por km/h da velocidade máxima da via (ex.: via de 60 km/h = 60 passos; 80 km/h = 80 passos); à noite, sob chuva ou neblina, DOBRE a distância (ex.: 60 km/h -> 120 passos). Em primeiros socorros, jamais movimente a vítima (salvo risco iminente de incêndio/explosão), jamais remova objetos encravados nem retire o capacete do motociclista.',
+          'Os sinistros decorrem principalmente de falha humana (imprudência = agir sem cautela; negligência = deixar de fazer manutenção/cuidado; imperícia = falta de técnica/habilidade). Na sinalização de sinistros de trânsito: em pista seca de dia, conte 1 passo longo por km/h da velocidade máxima da via (ex.: via de 60 km/h = 60 passos; 80 km/h = 80 passos); à noite, sob chuva ou neblina, DOBRE a distância (ex.: 60 km/h → 120 passos). Se houver curva ou lombada no caminho, vá até o fim dela e recomece a contar do zero. Em primeiros socorros, jamais movimente a vítima (salvo risco iminente de incêndio/explosão), jamais remova objetos encravados nem retire o capacete do motociclista.',
         mnemonicos: [
           {
             sigla: 'C-A-P-D-H',
             significado: 'Conhecimento, Atenção, Previsão, Decisão, Habilidade',
-            aplicacao: 'Os 5 elementos fundamentais da Direção Defensiva cobrados literalmente em provas de trânsito.',
+            aplicacao: 'Os 5 elementos da direção defensiva, na ordem dos manuais.',
           },
         ],
         armadilhaBanca:
-          'Recomendar pisar forte no freio durante aquaplanagem (ERRADO — trava rodas e causa capotamento!) ou retirar o capacete do motociclista para ajudá-lo a respirar (ERRADO — risco gravíssimo de lesão medular cervical!).',
+          'Recomendar pisar forte no freio durante aquaplanagem (ERRADO — as rodas travam e o carro perde a direção!) ou retirar o capacete do motociclista para ajudá-lo a respirar (ERRADO — risco gravíssimo de lesão medular cervical!).',
         questoesRelacionadasIds: ['carreira-transito-dd-01'],
       },
     ],
@@ -317,7 +317,7 @@ export const TEORIA_NOVOS_MODULOS_CARREIRAS: ModuloDisciplinaTeoria[] = [
         artigosOuFundamentos: [
           'CPC 00 (R2): Características qualitativas FUNDAMENTAIS = Relevância e Representação Fidedigna; de MELHORIA = Comparabilidade, Verificabilidade, Tempestividade e Compreensibilidade',
           'Equação Fundamental: ATIVO (Bens + Direitos) = PASSIVO EXIGÍVEL (Obrigações) + PATRIMÔNIO LÍQUIDO (PL)',
-          'Situação Líquida: Positiva/Superavitária (A > P -> PL > 0); Nula (A = P -> PL = 0); Negativa/Passivo a Descoberto (A < P -> PL < 0)',
+          'Situação Líquida: Positiva/Superavitária (A > P → PL > 0); Nula (A = P → PL = 0); Negativa/Passivo a Descoberto (A < P → PL < 0)',
           'Ativo (CPC 00): Recurso econômico presente CONTROLADO pela entidade como resultado de eventos passados (NÃO exige propriedade jurídica!)',
         ],
         resumoDoutrinario:
@@ -326,7 +326,7 @@ export const TEORIA_NOVOS_MODULOS_CARREIRAS: ModuloDisciplinaTeoria[] = [
           {
             sigla: 'RE-RE (Fundamentais) vs. CO-VE-TE-CO (Melhoria)',
             significado: 'Relevância e Representação Fidedigna | Comparabilidade, Verificabilidade, Tempestividade, Compreensibilidade',
-            aplicacao: 'CEBRASPE mistura características fundamentais com de melhoria para testar se você sabe quais são só duas.',
+            aplicacao: 'CEBRASPE pode misturar características fundamentais com de melhoria para testar se você sabe quais são só duas.',
           },
         ],
         armadilhaBanca:
@@ -339,7 +339,7 @@ export const TEORIA_NOVOS_MODULOS_CARREIRAS: ModuloDisciplinaTeoria[] = [
         subtitulo: 'Débito vs. Crédito, 1ª a 4ª Fórmulas de Lançamento e Fatos Permutativos, Modificativos e Mistos',
         artigosOuFundamentos: [
           'Regra de Natureza: ATIVO e DESPESAS têm natureza DEVEDORA (aumentam a Débito); PASSIVO, PL e RECEITAS têm natureza CREDORA (aumentam a Crédito)',
-          'Contas Retificadoras: Têm natureza INVERSA ao grupo (ex.: Depreciação Acumulada é retificadora do Ativo -> natureza CREDORA; Ações em Tesouraria é retificadora do PL -> natureza DEVEDORA)',
+          'Contas Retificadoras: Têm natureza INVERSA ao grupo (ex.: Depreciação Acumulada é retificadora do Ativo → natureza CREDORA; Ações em Tesouraria é retificadora do PL → natureza DEVEDORA)',
           'Fato Permutativo (Qualitativo): NÃO altera o PL (ex.: compra de veículo à vista ou a prazo)',
           'Fato Modificativo (Quantitativo): ALTERA o PL (ex.: pagamento de despesa de aluguel, recebimento de receita de serviços); Fato Misto: permuta + altera o PL (ex.: pagamento de duplicata com juros ou desconto)',
         ],
@@ -383,7 +383,7 @@ export const TEORIA_NOVOS_MODULOS_CARREIRAS: ModuloDisciplinaTeoria[] = [
           'CMV (Custo das Mercadorias Vendidas) = Estoque Inicial (EI) + Compras Líquidas (C) - Estoque Final (EF)',
           'Critérios de Estoque: PEPS (Primeiro que Entra, Primeiro que Sai — maior lucro em inflação), Média Ponderada Móvel (MPM); UEPS (Último que Entra, Primeiro que Sai) é VEDADO pelo CPC 16 e pelo Fisco brasileiro',
           'Depreciação Linear Anual = (Valor de Aquisição - Valor Residual) / Vida Útil (terrenos NÃO sofrem depreciação)',
-          'CPC 25: Provisão (obrigação presente + saída PROVÁVEL + estimativa confiável -> CONTABILIZA no Passivo); Passivo Contingente (saída POSSÍVEL -> apenas NOTA EXPLICATIVA; REMOTA -> nada)',
+          'CPC 25: Provisão (obrigação presente + saída PROVÁVEL + estimativa confiável → CONTABILIZA no Passivo); Passivo Contingente (saída POSSÍVEL → apenas NOTA EXPLICATIVA; REMOTA → nada)',
         ],
         resumoDoutrinario:
           'As questões de CMV e depreciação são de conta curta: vale automatizar as fórmulas. Lembre-se que em economia inflacionária (preços crescentes): PEPS gera MENOR CMV, MAIOR Estoque Final e MAIOR Lucro Bruto; UEPS (proibido no Brasil) geraria o inverso; Média Ponderada fica sempre no meio. Na depreciação linear, JAMAIS esqueça de subtrair o Valor Residual antes de dividir pela vida útil, e lembre que terrenos (em regra) não depreciam. No CPC 25 (Provisões): somente obrigações com probabilidade PROVÁVEL (>50%) são reconhecidas no Balanço; passivos contingentes possíveis vão apenas em notas explicativas.',
@@ -414,7 +414,7 @@ export const TEORIA_NOVOS_MODULOS_CARREIRAS: ModuloDisciplinaTeoria[] = [
           'Desvio Padrão = √Variância; Coeficiente de Variação (CV) = (Desvio Padrão / Média) × 100% (medida adimensional de dispersão relativa)',
         ],
         resumoDoutrinario:
-          'Propriedades de ouro cobradas pelo CEBRASPE na PF: (1) Somar uma constante k a todos os dados soma k à Média/Mediana/Moda, mas NÃO ALTERA a Variância nem o Desvio Padrão! (2) Multiplicar todos os dados por uma constante k multiplica a Média e o Desvio Padrão por |k|, e multiplica a Variância por k²! (3) A Mediana equivale ao 2º Quartil (Q2) e ao 50º Percentil (P50). (4) O Coeficiente de Variação (CV) permite comparar a dispersão entre grandezas de unidades diferentes (ex.: altura em cm vs. peso em kg): quanto menor o CV, mais homogêneo é o conjunto.',
+          'Propriedades da média e da dispersão: (1) Somar uma constante k a todos os dados soma k à Média/Mediana/Moda, mas NÃO ALTERA a Variância nem o Desvio Padrão! (2) Multiplicar todos os dados por uma constante k multiplica a Média por k e o Desvio Padrão por |k|, e multiplica a Variância por k²! (3) A Mediana equivale ao 2º Quartil (Q2) e ao 50º Percentil (P50). (4) O Coeficiente de Variação (CV) permite comparar a dispersão entre grandezas de unidades diferentes (ex.: altura em cm vs. peso em kg): quanto menor o CV, mais homogêneo é o conjunto.',
         armadilhaBanca:
           'Dizer que somar 10 pontos a todas as notas de uma turma aumenta o desvio padrão em 10 (ERRADO — translação não altera dispersão!) ou esquecer de ordenar os dados antes de achar a mediana.',
         questoesRelacionadasIds: ['carreira-pf-estat-01'],
@@ -430,7 +430,7 @@ export const TEORIA_NOVOS_MODULOS_CARREIRAS: ModuloDisciplinaTeoria[] = [
           'Teorema de Bayes: P(A | B) = [P(B | A) · P(A)] / P(B)',
         ],
         resumoDoutrinario:
-          'A pegadinha nº 1 do CEBRASPE em probabilidade é confundir "eventos mutuamente exclusivos (disjuntos)" com "eventos independentes"! Dois eventos com probabilidades positivas que são mutuamente exclusivos (P(A∩B) = 0) NUNCA são independentes, porque se um acontece o outro fica com probabilidade ZERO (logo um depende totalmente do outro!). Já o Teorema de Bayes é clássico em problemas de exames toxicológicos/periciais da PF (falso positivo vs. verdadeiro positivo): calcula a probabilidade a posteriori de o suspeito ser culpado/positivo dado que o teste deu positivo.',
+          'Pegadinha em probabilidade: confundir "eventos mutuamente exclusivos (disjuntos)" com "eventos independentes"! Dois eventos com probabilidades positivas que são mutuamente exclusivos (P(A∩B) = 0) NUNCA são independentes, porque se um acontece o outro fica com probabilidade ZERO (logo um depende totalmente do outro!). Já o Teorema de Bayes serve, por exemplo, para exames toxicológicos e periciais (falso positivo vs. verdadeiro positivo): calcula a probabilidade a posteriori de o suspeito ser culpado/positivo dado que o teste deu positivo.',
         armadilhaBanca:
           'Afirmar que dois eventos mutuamente exclusivos de probabilidade não nula são independentes (ERRADO — são necessariamente DEPENDENTES!).',
         questoesRelacionadasIds: ['carreira-pf-estat-02'],
@@ -474,7 +474,7 @@ export const TEORIA_NOVOS_MODULOS_CARREIRAS: ModuloDisciplinaTeoria[] = [
           'WHERE filtra linhas ANTES do agrupamento (não aceita SUM/COUNT); HAVING filtra grupos DEPOIS do GROUP BY',
         ],
         resumoDoutrinario:
-          'Banco de Dados é o pilar central do Bloco II da Polícia Federal! Entenda com clareza: Chave Primária (PK) identifica unicamente cada tupla e NÃO pode ser nula (Integridade de Entidade); Chave Estrangeira (FK) referencia uma PK de outra tabela (ou dela mesma) e PODE ser nula (salvo restrição NOT NULL), garantindo Integridade Referencial. Em SQL, o `INNER JOIN` retorna apenas correspondências nas duas tabelas, enquanto `LEFT JOIN` preserva todas as linhas da tabela da esquerda preenchendo com `NULL` onde não houver par. Para Data Warehouse (OLAP — análise histórica): dados são orientados a assunto, integrados, variantes no tempo e NÃO VOLÁTEIS (não sofrem DELETE/UPDATE operacionais como OLTP).',
+          'Comece pelas chaves: Chave Primária (PK) identifica unicamente cada tupla e NÃO pode ser nula (Integridade de Entidade); Chave Estrangeira (FK) referencia uma PK de outra tabela (ou dela mesma) e PODE ser nula (salvo restrição NOT NULL), garantindo Integridade Referencial. Em SQL, o `INNER JOIN` retorna apenas correspondências nas duas tabelas, enquanto `LEFT JOIN` preserva todas as linhas da tabela da esquerda preenchendo com `NULL` onde não houver par. Para Data Warehouse (OLAP — análise histórica): dados são orientados a assunto, integrados, variantes no tempo e NÃO VOLÁTEIS (não sofrem DELETE/UPDATE operacionais como OLTP).',
         mnemonicos: [
           {
             sigla: 'A-C-I-D',
@@ -497,7 +497,7 @@ export const TEORIA_NOVOS_MODULOS_CARREIRAS: ModuloDisciplinaTeoria[] = [
           'Sub-rede IPv4 /n: Total de IPs = 2^(32 - n); Hosts válidos = 2^(32 - n) - 2 (desconta endereço de Rede e Broadcast)',
         ],
         resumoDoutrinario:
-          'Em provas da Polícia Federal (CEBRASPE), Redes de Computadores mistura protocolos e cálculo de sub-rede CIDR. Exemplo clássico: uma rede `192.168.10.0/26` possui `32 - 26 = 6` bits de host -> `2^6 = 64` endereços totais e `64 - 2 = 62` hosts válidos (o 1º é rede e o último é broadcast). Lembre-se da hierarquia de equipamentos: Hub (Camada 1 Física — 1 domínio de colisão e 1 de broadcast), Switch (Camada 2 Enlace — separa domínios de colisão por porta, mas mantém domínio de broadcast, salvo VLAN) e Roteador (Camada 3 Rede — separa domínios de broadcast e faz roteamento IP).',
+          'Em Redes de Computadores, treine os protocolos junto com o cálculo de sub-rede CIDR. Exemplo: uma rede `192.168.10.0/26` possui `32 - 26 = 6` bits de host → `2^6 = 64` endereços totais e `64 - 2 = 62` hosts válidos (o 1º é rede e o último é broadcast). Lembre-se da hierarquia de equipamentos: Hub (Camada 1 Física — 1 domínio de colisão e 1 de broadcast), Switch (Camada 2 Enlace — separa domínios de colisão por porta, mas mantém domínio de broadcast, salvo VLAN) e Roteador (Camada 3 Rede — separa domínios de broadcast e faz roteamento IP).',
         armadilhaBanca:
           'Esquecer de subtrair 2 (endereço de rede e broadcast) ao calcular o número de hosts utilizáveis em uma sub-rede IPv4, ou dizer que UDP garante entrega ordenada dos pacotes.',
         questoesRelacionadasIds: ['carreira-pf-ti-redes-01'],
@@ -513,7 +513,7 @@ export const TEORIA_NOVOS_MODULOS_CARREIRAS: ModuloDisciplinaTeoria[] = [
           'Big Data (5 Vs): Volume, Velocidade, Variedade, Veracidade e Valor',
         ],
         resumoDoutrinario:
-          'O CEBRASPE cobra leitura e execução mental de pequenos trechos de código Python na prova da PF! Regras essenciais: (1) `lista[1:4]` pega os índices `1, 2, 3` (NUNCA o índice 4!); (2) Índice negativo `lista[-1]` retorna o ÚLTIMO elemento; (3) `set([1, 2, 2, 3])` elimina duplicatas ficando com tamanho 3; (4) `range(1, 5)` gera `1, 2, 3, 4`. Em Ciência de Dados / Machine Learning: Classificação (prever categoria, ex.: fraude/não-fraude) e Regressão (prever número contínuo) são Supervisionados; Clustering (ex.: K-Means — agrupar suspeitos sem rótulo prévio) é Não Supervisionado.',
+          'O CEBRASPE pode cobrar leitura e execução mental de pequenos trechos de código Python na prova da PF! Regras essenciais: (1) `lista[1:4]` pega os índices `1, 2, 3` (NUNCA o índice 4!); (2) Índice negativo `lista[-1]` retorna o ÚLTIMO elemento; (3) `set([1, 2, 2, 3])` elimina duplicatas ficando com tamanho 3; (4) `range(1, 5)` gera `1, 2, 3, 4`. Em Ciência de Dados / Machine Learning: Classificação (prever categoria, ex.: fraude/não-fraude) e Regressão (prever número contínuo) são Supervisionados; Clustering (ex.: K-Means — agrupar suspeitos sem rótulo prévio) é Não Supervisionado.',
         armadilhaBanca:
           'Incluir o índice final no slicing Python (`lista[1:3]` tem 2 elementos, índices 1 e 2, e NÃO 3!) ou classificar K-Means/Clustering como aprendizado supervisionado.',
         questoesRelacionadasIds: ['carreira-pf-ti-python-01'],
@@ -526,12 +526,12 @@ export const TEORIA_NOVOS_MODULOS_CARREIRAS: ModuloDisciplinaTeoria[] = [
           'Criptografia Simétrica (AES, 3DES): mesma chave cifra e decifra — muito rápida, garante CONFIDENCIALIDADE',
           'Criptografia Assimétrica (RSA, ECC): par de chaves (Pública e Privada); o que uma cifra só a outra decifra',
           'Função Hash (SHA-256, SHA-3): mão única (irreversível), tamanho fixo — garante INTEGRIDADE (base da cadeia de custódia digital forense!)',
-          'Assinatura Digital: gera-se o HASH do documento e cifra-se com a CHAVE PRIVADA do remetente -> garante Autenticidade, Integridade e Não Repúdio (NÃO garante confidencialidade por si só!)',
+          'Assinatura Digital: gera-se o HASH do documento e cifra-se com a CHAVE PRIVADA do remetente → garante Autenticidade, Integridade e Não Repúdio (NÃO garante confidencialidade por si só!)',
         ],
         resumoDoutrinario:
           'Para garantir CONFIDENCIALIDADE com chave assimétrica, o remetente cifra a mensagem com a CHAVE PÚBLICA do destinatário (pois só o destinatário possui sua própria chave privada para ler). Já na ASSINATURA DIGITAL, o remetente cifra o resumo criptográfico (hash) com a SUA PRÓPRIA CHAVE PRIVADA — qualquer pessoa valida com a chave pública do remetente, provando Autenticidade, Integridade e Irretratabilidade (Não Repúdio), mas NÃO sigilo! Na perícia digital policial, calcula-se o hash SHA-256 da imagem forense do disco/celular para comprovar que a evidência digital não foi alterada na cadeia de custódia.',
         tabelaComparativa: {
-          titulo: 'Qual Chave Usar? (Tabela Definitiva CEBRASPE)',
+          titulo: 'Qual Chave Usar?',
           colunas: ['Objetivo', 'Chave usada pelo Remetente', 'Chave usada pelo Destinatário'],
           linhas: [
             ['Confidencialidade (Sigilo)', 'Chave PÚBLICA do Destinatário', 'Chave PRIVADA do Destinatário'],

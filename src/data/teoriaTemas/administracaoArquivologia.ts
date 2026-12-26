@@ -82,7 +82,7 @@ export const MODULO_ADMINISTRACAO_ARQUIVOLOGIA: ModuloDisciplinaTeoria = {
           'Engajar o grupo: dirigir.',
           'Comparar e corrigir: controlar.',
         ],
-        conclusao: 'As quatro funções aparecem no mesmo caso; a questão costuma perguntar só uma.',
+        conclusao: 'As quatro funções aparecem no mesmo caso; a questão pode perguntar só uma.',
       },
       quiz: [
         ['Dividir tarefas e atribuir autoridade é função de:', ['Planejamento', 'Organização', 'Direção', 'Controle'], 1, 'Organizar é estruturar trabalho e recursos.'],
@@ -152,7 +152,7 @@ export const MODULO_ADMINISTRACAO_ARQUIVOLOGIA: ModuloDisciplinaTeoria = {
         ['Pareto prioriza causas.', 'Atribuir a ele a identificação das causas, que é papel de Ishikawa.'],
         ['Efeito halo generaliza uma característica.', 'Confundi-lo com tendência central.'],
       ],
-      armadilha: 'Na letra C do PDCA (check) ocorre a comparação com a meta; no A (act), a correção ou padronização. A banca troca as duas.',
+      armadilha: 'Na letra C do PDCA (check) ocorre a comparação com a meta; no A (act), a correção ou padronização. Não troque as duas.',
       exemplo: {
         titulo: 'Avaliação injusta',
         cenario: 'O chefe dá nota máxima em todos os itens a um policial porque ele é muito pontual, sem olhar a qualidade dos relatórios.',
@@ -307,7 +307,7 @@ export const MODULO_ADMINISTRACAO_ARQUIVOLOGIA: ModuloDisciplinaTeoria = {
         ['A descrição vai do geral ao particular.', 'Começar pelo item documental.'],
         ['Digitalizar reduz o manuseio.', 'Dizer que a digitalização substitui a política de preservação.'],
       ],
-      armadilha: 'Classificação fala da fase corrente; arranjo, da permanente. Os dois organizam, mas a banca pede o nome certo da fase.',
+      armadilha: 'Classificação fala da fase corrente; arranjo, da permanente. Os dois organizam, mas a banca pode pedir o nome certo da fase.',
       exemplo: {
         titulo: 'Fotos antigas de operações',
         cenario: 'O arquivo permanente de uma polícia quer divulgar fotografias dos anos 1960, frágeis e muito procuradas.',

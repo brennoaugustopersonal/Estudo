@@ -312,9 +312,9 @@ export const AccountModal: React.FC<AccountModalProps> = ({
               </span>
             </div>
             <p className="text-xs leading-relaxed text-slate-600 dark:text-slate-300">
-              Sua conta leva para outro aparelho as respostas, o caderno de erros, as revisões, os flashcards e o
-              resumo do progresso (até 600 tópicos e 300 favoritas). Discursivas, anotações de aula e de lei,
-              cronograma, edital marcado, recortes e TAF ficam neste aparelho: para levá-los, baixe o backup no painel.
+              Sua conta leva para outro aparelho as respostas, o caderno de erros, as revisões, os flashcards, as
+              discursivas, as anotações, o edital marcado, o cronograma, os recortes, o TAF e o resumo do progresso (até
+              600 tópicos e 300 favoritas). Só o simulado em andamento continua no aparelho em que começou.
               Dados antigos sem conta não são associados automaticamente.
             </p>
             {erroPersistencia && <p role="alert">{erroPersistencia}</p>}

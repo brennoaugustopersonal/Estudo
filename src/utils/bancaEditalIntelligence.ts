@@ -340,7 +340,7 @@ export function calcularProximosPassosEdital(
         motivo = 'Aula concluída. Agora resolva questões.';
       } else if (lerLei) {
         acaoRecomendada = 'leiSeca';
-        motivo = 'Leia os artigos que a prova cobra.';
+        motivo = 'Leia os artigos ligados a este tópico.';
       } else if (faltaRevisao && links.teoriaModuloId) {
         acaoRecomendada = 'teoria';
         motivo = 'Hora de revisar a aula.';

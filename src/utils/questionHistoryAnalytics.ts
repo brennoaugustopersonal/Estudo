@@ -9,6 +9,7 @@ import {
   formatarSegundosCurto,
   type PeriodoGrafico,
 } from './dashboardCharts';
+import { criarBusca } from './buscaTexto';
 import { obterRotuloTipoErro } from './studyAnalytics';
 
 export type FiltroResultadoHistorico =
@@ -551,7 +552,7 @@ export function filtrarHistoricoDetalhado(
   filtroResultado: FiltroResultadoHistorico,
   busca: string
 ): ItemHistoricoDetalhado[] {
-  const termo = busca.trim().toLowerCase();
+  const encontra = criarBusca(busca);
   return itens.filter((item) => {
     if (filtroResultado === 'acertos' && !item.acertou) return false;
     if (filtroResultado === 'erros' && item.acertou) return false;
@@ -565,14 +566,7 @@ export function filtrarHistoricoDetalhado(
     ) {
       return false;
     }
-    if (!termo) return true;
-    return (
-      item.disciplinaNome.toLowerCase().includes(termo) ||
-      item.topicoNome.toLowerCase().includes(termo) ||
-      item.banca.toLowerCase().includes(termo) ||
-      item.enunciadoResumo.toLowerCase().includes(termo) ||
-      item.questaoId.toLowerCase().includes(termo)
-    );
+    return encontra(`${item.disciplinaNome} ${item.topicoNome} ${item.banca} ${item.enunciadoResumo} ${item.questaoId}`);
   });
 }
 

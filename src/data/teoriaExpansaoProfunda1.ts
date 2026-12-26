@@ -43,19 +43,19 @@ export const TEORIA_EXPANSAO_PROFUNDA_1: Record<string, TopicoTeoriaItem[]> = {
     {
       id: 'port-sintaxe-periodo-composto',
       titulo: 'Sintaxe do Período Composto: Coordenação, Subordinação & Conectivos',
-      subtitulo: 'Relações Lógico-Semânticas, Reescrita CEBRASPE/FGV e Equivalência de Conjunções',
+      subtitulo: 'Relações Lógico-Semânticas, Reescrita e Equivalência de Conjunções',
       artigosOuFundamentos: [
         'Coordenadas: Aditivas, Adversativas (mas, porém, contudo, todavia, entretanto, no entanto), Alternativas, Conclusivas (logo, portanto, pois posposto) e Explicativas (pois anteposto, porque, que)',
         'Subordinadas Adverbiais: Causais, Consecutivas (tão... que), Concessivas (embora, conquanto, malgrado, posto que, ainda que), Condicionais, Conformativas, Comparativas, Finais, Proporcionais e Temporais',
         'Subordinadas Adjetivas: Restritivas (SEM vírgula — delimitam o grupo) x Explicativas (COM vírgula — generalizam para todo o conjunto)',
       ],
       resumoDoutrinario:
-        'Em CEBRASPE, FGV e FCC, são comuns as questões sobre troca de conectivos e sobre vírgulas em orações adjetivas. Lembre-se: "conquanto" e "posto que" são CONCESSIVAS (equivalem a "embora"), jamais conclusivas ou causais; "porquanto" é CAUSAL/EXPLICATIVA (equivale a "porque"). Retirar ou inserir vírgulas em uma oração adjetiva ("Os policiais, que concluíram o curso, foram promovidos" vs "Os policiais que concluíram o curso foram promovidos") mantém a correção gramatical, mas ALTERA O SENTIDO (de totalidade para restrição).',
+        'Dois pontos de atenção: a troca de conectivos e as vírgulas em orações adjetivas. Lembre-se: "conquanto" e "posto que" são CONCESSIVAS (equivalem a "embora"), jamais conclusivas ou causais; "porquanto" é CAUSAL/EXPLICATIVA (equivale a "porque"). Retirar ou inserir vírgulas em uma oração adjetiva ("Os policiais, que concluíram o curso, foram promovidos" vs "Os policiais que concluíram o curso foram promovidos") mantém a correção gramatical, mas ALTERA O SENTIDO (de totalidade para restrição).',
       tabelaComparativa: {
-        titulo: 'Conectivos Campeões de Pegadinha em Bancas Policiais',
-        colunas: ['Conectivo', 'Valor Semântico', 'Equivalente Seguro', 'Pegadinha Clássica'],
+        titulo: 'Conectivos que Geram Pegadinha',
+        colunas: ['Conectivo', 'Valor Semântico', 'Equivalente Seguro', 'Pegadinha'],
         linhas: [
-          ['Conquanto / Malgrado / Posto que', 'Concessão', 'Embora / Ainda que', 'Banca troca por "portanto" (conclusão) ou "porque" (causa)'],
+          ['Conquanto / Malgrado / Posto que', 'Concessão', 'Embora / Ainda que', 'Não troque por "portanto" (conclusão) ou "porque" (causa)'],
           ['Porquanto', 'Causa / Explicação', 'Porque / Visto que', 'Confundir com "conquanto" (concessivo)'],
           ['Destarte / Dessarte / Logo', 'Conclusão', 'Portanto / Por conseguinte', 'Confundir com adversativa'],
           ['Pois (após o verbo, entre vírgulas)', 'Conclusão', 'Portanto', 'Pois antes do verbo é explicativo; após o verbo é conclusivo'],
@@ -93,7 +93,7 @@ export const TEORIA_EXPANSAO_PROFUNDA_1: Record<string, TopicoTeoriaItem[]> = {
         'Pronomes de Tratamento: Concordam na 3ª pessoa ("Vossa Excelência informou sua decisão", jamais "vossa decisão"); "Vossa" = com quem se fala; "Sua" = de quem se fala',
       ],
       resumoDoutrinario:
-        'Na interpretação de textos (especialidade da FGV e CEBRASPE), diferencie compreensão (o que está explícito no texto) de inferência legítima (conclusão logicamente sustentada pelas premissas do texto) e de extrapolação (afirmação que vai além do texto — quase sempre ERRADA). Na Redação Oficial (3ª edição do MRPR), eliminou-se o vocativo "Digníssimo" e "Ilustríssimo", unificou-se Aviso/Ofício/Memorando no Padrão Ofício e manteve-se "Excelentíssimo Senhor" apenas para Chefes dos Três Poderes (Presidente da República, Presidente do Congresso Nacional e Presidente do STF).',
+        'Na interpretação de textos, diferencie compreensão (o que está explícito no texto) de inferência legítima (conclusão logicamente sustentada pelas premissas do texto) e de extrapolação (afirmação que vai além do que o texto autoriza). Na Redação Oficial (3ª edição do MRPR), eliminou-se o vocativo "Digníssimo" e "Ilustríssimo", unificou-se Aviso/Ofício/Memorando no Padrão Ofício e manteve-se "Excelentíssimo Senhor" apenas para Chefes dos Três Poderes (Presidente da República, Presidente do Congresso Nacional e Presidente do STF).',
       armadilhaBanca:
         'Empregar "Digníssimo Senhor Delegado" (proibido pelo MRPR), usar "Vossa Excelência" com pronome possessivo "vossa" ("vossa assinatura" → errado; certo: "sua assinatura") ou afirmar que Memorando ainda existe separado no MRPR 3ª ed.',
       questoesRelacionadasIds: [],
@@ -130,7 +130,7 @@ export const TEORIA_EXPANSAO_PROFUNDA_1: Record<string, TopicoTeoriaItem[]> = {
       subtitulo: 'Brasileiros Natos x Naturalizados, Cargos Privativos (MP3.COM), Perda da Nacionalidade e Inelegibilidades',
       artigosOuFundamentos: [
         'Art. 12, §3º CF (Cargos privativos de brasileiro NATO): Presidente e Vice-Presidente da República, Presidente da Câmara, Presidente do Senado, Ministro do STF, Carreira Diplomática, Oficial das Forças Armadas e Ministro de Estado da Defesa',
-        'EC nº 131/2023 (Art. 12, §4º CF): A aquisição de outra nacionalidade NÃO gera mais perda automática da nacionalidade brasileira; exige pedido expresso de renúncia (salvo apatrídia)',
+        'EC nº 131/2023 (Art. 12, §4º CF): A aquisição de outra nacionalidade NÃO gera mais perda automática da nacionalidade brasileira; exige pedido expresso de renúncia (salvo apatridia)',
         'Art. 14, §3º, VI CF (Idades mínimas): 35 anos (Pres/Vice/Senador), 30 (Gov/Vice-Gov), 21 (Dep. Fed/Est/Dist, Prefeito, Vice-Prefeito, Juiz de Paz), 18 (Vereador)',
         'Art. 15 CF: É VEDADA a cassação de direitos políticos; admite-se perda ou suspensão (condenação criminal transitada em julgado, improbidade, cancelamento de naturalização, incapacidade civil absoluta, recusa de obrigação a todos imposta)',
       ],
@@ -168,13 +168,13 @@ export const TEORIA_EXPANSAO_PROFUNDA_1: Record<string, TopicoTeoriaItem[]> = {
       titulo: 'Poderes da República, Funções Essenciais à Justiça & Defesa do Estado (Arts. 44–143)',
       subtitulo: 'CPI, Medidas Provisórias, Ministério Público, Estado de Defesa x Estado de Sítio',
       artigosOuFundamentos: [
-        'Art. 58, §3º CF (CPI): Possui poderes de investigação próprios de autoridades judiciais (quebra de sigilo bancário/fiscal/dados telefônicos), mas NÃO tem reserva de jurisdição (não pode decretar prisão salvo flagrante, busca domiciliar nem interceptação telefônica)',
+        'Art. 58, §3º CF (CPI): Possui poderes de investigação próprios de autoridades judiciais (quebra de sigilo bancário/fiscal/dados telefônicos), mas não alcança os atos sob reserva de jurisdição (prisão, salvo em flagrante, busca domiciliar e interceptação telefônica)',
         'Art. 62 CF (Medida Provisória): Prazo 60 dias + prorrogação única de 60 dias; VEDADA em matéria penal, processual penal, processual civil, nacionalidade e direitos políticos',
         'Art. 127–129 CF (Ministério Público): Princípios institucionais = Unidade, Indivisibilidade e Independência Funcional; titular privativo da ação penal pública e controle externo da atividade policial',
         'Estado de Defesa (Art. 136 — decreta primeiro, submete ao Congresso em 24h; até 30d + 30d) x Estado de Sítio (Art. 137 — exige AUTORIZAÇÃO PRÉVIA do Congresso por maioria absoluta)',
       ],
       resumoDoutrinario:
-        'A distinção entre os limites de uma CPI e a cláusula de reserva de jurisdição é questão recorrente na PF e PC: CPI pode quebrar sigilo bancário, fiscal e registros telefônicos (extratos de ligações), mas NUNCA interceptação telefônica (escuta em tempo real), busca e apreensão domiciliar ou prisão preventiva. Quanto às medidas excepcionais, no Estado de Defesa o Presidente decreta e submete ao Congresso em 24h; no Estado de Sítio, solicita autorização prévia do Congresso Nacional.',
+        'A distinção entre os limites de uma CPI e a cláusula de reserva de jurisdição é ponto central: CPI pode quebrar sigilo bancário, fiscal e registros telefônicos (extratos de ligações), mas NUNCA interceptação telefônica (escuta em tempo real), busca e apreensão domiciliar ou prisão preventiva. Quanto às medidas excepcionais, no Estado de Defesa o Presidente decreta e submete ao Congresso em 24h; no Estado de Sítio, solicita autorização prévia do Congresso Nacional.',
       armadilhaBanca:
         'Afirmar que CPI pode autorizar interceptação telefônica ou que Medida Provisória pode tipificar crimes ou criar regras de prisão processual penal (expressamente vedado pelo Art. 62, §1º, I, "b" CF).',
       questoesRelacionadasIds: [],
@@ -210,7 +210,7 @@ export const TEORIA_EXPANSAO_PROFUNDA_1: Record<string, TopicoTeoriaItem[]> = {
       titulo: 'Agentes Públicos, Regime Constitucional (Arts. 37–41) & Lei nº 8.112/1990',
       subtitulo: 'Provimento, Vacância, Estabilidade (3 anos), Acumulação de Cargos e PAD',
       artigosOuFundamentos: [
-        'Art. 37, XVI CF (Acumulação remunerada permitida se compatibilidade de horários): 2 de professor; 1 de professor + 1 técnico/científico; 2 privativos de profissionais de saúde com profissões regulamentadas (EC 101/19 estendeu aos militares estaduais)',
+        'Art. 37, XVI CF (Acumulação remunerada permitida se compatibilidade de horários): 2 de professor; 1 de professor + 1 de qualquer natureza (EC 138/2025); 2 privativos de profissionais de saúde com profissões regulamentadas (EC 101/19 estendeu aos militares estaduais)',
         'Formas de Provimento (Lei 8.112/90): Nomeação (único originário), Promoção, Readaptação, Reversão, Aproveitamento, Reintegração e Recondução (PAN 4R)',
         'Estabilidade (Art. 41 CF): 3 anos de efetivo exercício + avaliação especial de desempenho; perda por sentença transitada em julgado, PAD com ampla defesa, avaliação periódica insuficiente ou excesso de despesa com pessoal (Art. 169 §4º)',
         'Prazos Lei 8.112/90: Posse = 30 dias da publicação; Exercício = 15 dias da posse; Sindicância = 30+30d; PAD = 60+60d',
@@ -283,7 +283,7 @@ export const TEORIA_EXPANSAO_PROFUNDA_1: Record<string, TopicoTeoriaItem[]> = {
         'Art. 20 CP (Erro de Tipo essencial): SEMPRE exclui o DOLO (permite punição por culpa se evitável e houver previsão culposa) | Art. 21 CP (Erro de Proibição): exclui a potencial consciência da ilicitude (culpabilidade) se inevitável; reduz pena de 1/6 a 1/3 se evitável',
       ],
       resumoDoutrinario:
-        'Diferencie os marcos temporais que derrubam candidatos: na Desistência Voluntária e no Arrependimento Eficaz (Art. 15), o crime NÃO se consuma por ato voluntário (não precisa ser espontâneo!) do agente. No Arrependimento Posterior (Art. 16), o crime JÁ SE CONSUMOU (sem violência/grave ameaça à pessoa) e a reparação ocorre até o RECEBIMENTO (não oferecimento!) da denúncia. Nas descriminantes putativas (Art. 20, §1º), se o erro recai sobre os pressupostos fáticos (ex.: acha que o desafeto vai sacar arma, mas era celular), aplica-se a teoria limitada da culpabilidade (isenta de pena se inevitável; culpa imprópria se evitável).',
+        'Diferencie os marcos temporais: na Desistência Voluntária e no Arrependimento Eficaz (Art. 15), o crime NÃO se consuma por ato voluntário (não precisa ser espontâneo!) do agente. No Arrependimento Posterior (Art. 16), o crime JÁ SE CONSUMOU (sem violência/grave ameaça à pessoa) e a reparação ocorre até o RECEBIMENTO (não oferecimento!) da denúncia. Nas descriminantes putativas (Art. 20, §1º), se o erro recai sobre os pressupostos fáticos (ex.: acha que o desafeto vai sacar arma, mas era celular), aplica-se a teoria limitada da culpabilidade (isenta de pena se inevitável; culpa imprópria se evitável).',
       armadilhaBanca:
         'Dizer que o arrependimento posterior exige espontaneidade, que cabe em roubo (tem violência/grave ameaça!) ou que pode ser feito até a sentença (o limite legal do Art. 16 é o RECEBIMENTO da denúncia).',
       questoesRelacionadasIds: [],
@@ -299,7 +299,7 @@ export const TEORIA_EXPANSAO_PROFUNDA_1: Record<string, TopicoTeoriaItem[]> = {
         'Concurso Formal (Art. 70): 1 conduta → 2+ crimes = Próprio (exasperação 1/6 a 1/2) x Impróprio (desígnios autônomos → SOMA das penas) | Crime Continuado (Art. 71): 2+ condutas + mesmas condições de tempo/lugar/maneira = exasperação 1/6 a 2/3',
       ],
       resumoDoutrinario:
-        'O Art. 30 do CP é clássico absoluto em provas policiais: a condição de "funcionário público" é elementar do crime de peculato (Art. 312); portanto, comunica-se ao coautor ou partícipe particular, desde que este tenha ciência dessa qualidade funcional (para evitar responsabilidade objetiva). No Concurso Formal, lembre-se da regra do "cúmulo material benéfico" (Art. 70, parágrafo único): a pena exasperada nunca pode exceder a que seria cabível pela soma simples das penas.',
+        'Aplicação do art. 30 do CP: a condição de "funcionário público" é elementar do crime de peculato (Art. 312); portanto, comunica-se ao coautor ou partícipe particular, desde que este tenha ciência dessa qualidade funcional (para evitar responsabilidade objetiva). No Concurso Formal, lembre-se da regra do "cúmulo material benéfico" (Art. 70, parágrafo único): a pena exasperada nunca pode exceder a que seria cabível pela soma simples das penas.',
       armadilhaBanca:
         'Afirmar que particular nunca responde por crime funcional próprio (como peculato ou corrupção passiva) em concurso com servidor — FALSO pelo Art. 30 do CP!',
       questoesRelacionadasIds: [],
@@ -315,7 +315,7 @@ export const TEORIA_EXPANSAO_PROFUNDA_1: Record<string, TopicoTeoriaItem[]> = {
         'Falsidade Material (Art. 297/298 — altera a forma/suporte físico do documento) x Falsidade Ideológica (Art. 299 — documento formalmente verdadeiro, mas conteúdo/declaração falsa)',
       ],
       resumoDoutrinario:
-        'A tabela do Art. 109 e o Art. 115 (redução pela metade: <21 na data do fato ou >70 na data da sentença) são alvos constantes de questões de cálculo em PCMA, PF e Polícia Penal. Nos crimes contra a fé pública, distinga Falsidade Material (falsificar/alterar documento físico, ex.: trocar foto do RG) de Falsidade Ideológica (inserir declaração falsa em documento formalmente autêntico, ex.: boletim de ocorrência com fato inventado por agente). Quanto à moeda falsa (Art. 289), a competência é da Justiça Federal; se a falsificação for grosseira, desclassifica-se para estelionato (Súmula 73 STJ — Justiça Estadual).',
+        'A tabela do Art. 109 e o Art. 115 (redução pela metade: <21 na data do fato ou >70 na data da sentença) servem para calcular a prescrição. Nos crimes contra a fé pública, distinga Falsidade Material (falsificar/alterar documento físico, ex.: trocar foto do RG) de Falsidade Ideológica (inserir declaração falsa em documento formalmente autêntico, ex.: boletim de ocorrência com fato inventado por agente). Quanto à moeda falsa (Art. 289), a competência é da Justiça Federal; se a falsificação for grosseira, desclassifica-se para estelionato (Súmula 73 STJ — Justiça Estadual).',
       armadilhaBanca:
         'Trocar o marco etário do Art. 115 (dizer >70 anos na data do FATO — o certo é na data da SENTENÇA!) ou aplicar Súmula 73 STJ a nota bem falsificada.',
       questoesRelacionadasIds: [],
@@ -326,15 +326,15 @@ export const TEORIA_EXPANSAO_PROFUNDA_1: Record<string, TopicoTeoriaItem[]> = {
     {
       id: 'cpp-acao-penal-anpp',
       titulo: 'Ação Penal (Pública e Privada) & Acordo de Não Persecução Penal (ANPP — Art. 28-A)',
-      subtitulo: 'Princípios, Prazos de Decadência (6 meses), Requisitos do ANPP e Arquivamento do IP (Art. 28)',
+      subtitulo: 'Princípios, Prazos de Decadência (6 e 12 meses), Requisitos do ANPP e Arquivamento do IP (Art. 28)',
       artigosOuFundamentos: [
         'Ação Penal Pública: Princípios da Obrigatoriedade (mitigada por transação/ANPP), Indisponibilidade, Oficialidade e Intranscendência',
         'Ação Penal Privada: Princípios da Oportunidade/Conveniência, Disponibilidade (perdão/perempção) e Indivisibilidade (renúncia a um estende-se a todos — Art. 49 CPP)',
-        'Decadência (Art. 38 CPP): Prazo fatal e improrrogável de 6 meses contados do conhecimento da AUTORIA do crime (não da data do fato!)',
+        'Decadência (Art. 38 CPP): Prazo fatal e improrrogável de 6 meses contados do conhecimento da AUTORIA do crime (não da data do fato!). Na violência doméstica e familiar contra a mulher são 12 meses (§ 2º, Lei 15.438/2026)',
         'ANPP (Art. 28-A CPP): Infração SEM violência ou grave ameaça + pena MÍNIMA inferior a 4 anos + confissão formal e circunstanciada + não cabimento de transação penal + vedado em violência doméstica contra mulher',
       ],
       resumoDoutrinario:
-        'No Pacote Anticrime (Lei 13.964/19), o ANPP (Art. 28-A) tornou-se o principal instituto despenalizador cobrado em carreiras policiais. Fique atento ao critério objetivo: pena MÍNIMA inferior a 4 anos (incluídas causas de aumento e diminuição), crime sem violência ou grave ameaça, e confissão formal. É VEDADO em crimes praticados no âmbito de violência doméstica ou familiar contra a mulher ou contra o gênero feminino, bem como para agente reincidente ou que tenha se beneficiado de ANPP/transação/suspensão nos 5 anos anteriores. No arquivamento do IP (Art. 28 com interpretação conforme do STF nas ADIs 6298/6305), o MP comunica vítima, investigado e autoridade policial e submete à revisão judicial/instância revisional.',
+        'No Pacote Anticrime (Lei 13.964/19), o ANPP (Art. 28-A) é o acordo que evita a ação penal nos casos previstos em lei. Fique atento ao critério objetivo: pena MÍNIMA inferior a 4 anos (incluídas causas de aumento e diminuição), crime sem violência ou grave ameaça, e confissão formal. É VEDADO em crimes praticados no âmbito de violência doméstica ou familiar contra a mulher ou contra o gênero feminino, bem como para agente reincidente ou que tenha se beneficiado de ANPP/transação/suspensão nos 5 anos anteriores. No arquivamento do IP (Art. 28 com interpretação conforme do STF nas ADIs 6298/6305), o MP submete a manifestação ao juiz competente e comunica vítima, investigado e autoridade policial, podendo enviar os autos à instância de revisão ministerial.',
       armadilhaBanca:
         'Dizer que o ANPP usa pena MÁXIMA de 4 anos (ERRADO: é pena MÍNIMA inferior a 4 anos!) ou que o prazo decadencial de 6 meses conta da data do fato (conta do conhecimento da autoria!).',
       questoesRelacionadasIds: [],
@@ -347,10 +347,10 @@ export const TEORIA_EXPANSAO_PROFUNDA_1: Record<string, TopicoTeoriaItem[]> = {
         'Art. 70 CPP (Competência Territorial): Em regra, pelo lugar da CONSUMAÇÃO (Teoria do Resultado — atenção: diferente do Art. 6º do CP!); na tentativa, lugar do último ato de execução',
         'Art. 70, §4º CPP (Estelionato via depósito/transferência/PIX — Lei 14.155/21): Competência do local do DOMICÍLIO DA VÍTIMA',
         'Art. 109, IV CF: Justiça Federal julga infrações em detrimento de bens, serviços ou interesses da União, suas autarquias ou empresas públicas (EXCLUÍDAS contravenções penais e sociedades de economia mista — Súmula 38 e 42 STJ)',
-        'Súmula 122 STJ: Compete à Justiça Federal o processo e julgamento unificado dos crimes conexos de competência federal e estadual (prevalece a Federal; salvo Júri x Eleitoral)',
+        'Súmula 122 STJ: Compete à Justiça Federal o processo e julgamento unificado dos crimes conexos de competência federal e estadual (prevalece a Federal)',
       ],
       resumoDoutrinario:
-        'A Lei 14.155/2021 inseriu o §4º no Art. 70 do CPP, assunto quentíssimo em PCMA e PF: no estelionato praticado mediante depósito, cheque sem fundos ou transferência bancária/PIX, a competência territorial é do DOMICÍLIO DA VÍTIMA (se pluralidade de vítimas, fixa-se pela prevenção). Lembre-se também das Súmulas campeãs de prova: Súmula 147 STJ (crime praticado por/contra funcionário público federal em razão das funções = Justiça Federal), tráfico internacional pelos Correios com destinatário conhecido = Justiça Federal do local de DESTINO (a Súmula 528 do STJ, que mandava para o local da apreensão, foi cancelada em 2022) e Súmula 38 STJ (contravenção penal nunca vai à Justiça Federal, salvo foro por prerrogativa).',
+        'A Lei 14.155/2021 inseriu o §4º no Art. 70 do CPP: no estelionato praticado mediante depósito, cheque sem fundos ou transferência bancária/PIX, a competência territorial é do DOMICÍLIO DA VÍTIMA (se pluralidade de vítimas, fixa-se pela prevenção). Lembre-se também destas súmulas: Súmula 147 STJ (crime praticado por/contra funcionário público federal em razão das funções = Justiça Federal), tráfico internacional pelos Correios com destinatário conhecido = Justiça Federal do local de DESTINO (a Súmula 528 do STJ, que mandava para o local da apreensão, foi cancelada em 2022) e Súmula 38 STJ (contravenção penal nunca vai à Justiça Federal, salvo foro por prerrogativa).',
       armadilhaBanca:
         'Confundir a Teoria da Ubiquidade (Art. 6º CP — lei brasileira no espaço) com a Teoria do Resultado (Art. 70 CPP — competência territorial interna), ou mandar contravenção penal contra autarquia federal para a Justiça Federal.',
       questoesRelacionadasIds: [],
@@ -382,7 +382,7 @@ export const TEORIA_EXPANSAO_PROFUNDA_1: Record<string, TopicoTeoriaItem[]> = {
         'Habeas Corpus (Art. 5º LXVIII CF / Art. 647 CPP): Ação autônoma de impugnação, gratuita, dispensa advogado, cabível para proteger liberdade de locomoção contra ilegalidade ou abuso de poder (NÃO cabe contra pena exclusivamente de multa — Súmula 693 STF)',
       ],
       resumoDoutrinario:
-        'Distinguir o cabimento de Apelação (sentenças definitivas de condenação/absolvição e impronúncia) e de RESE (decisões interlocutórias listadas taxativamente no Art. 581, como rejeição da denúncia, pronúncia, concessão/revogação de prisão preventiva ou liberdade provisória) é essencial em provas de Polícia Civil e Federal. No Habeas Corpus, memorize as Súmulas do STF: não cabe HC quando já extinta a pena privativa de liberdade (Súmula 695), nem contra decisão condenatória a pena de multa (Súmula 693), nem contra punição disciplinar militar quanto ao mérito (Art. 142, §2º CF — mas cabe para analisar legalidade/competência!).',
+        'Distinguir o cabimento de Apelação (sentenças definitivas de condenação/absolvição e impronúncia) e de RESE (decisões interlocutórias listadas taxativamente no Art. 581, como rejeição da denúncia, pronúncia, indeferimento ou revogação da prisão preventiva e concessão de liberdade provisória) é essencial em provas de Polícia Civil e Federal. No Habeas Corpus, memorize as Súmulas do STF: não cabe HC quando já extinta a pena privativa de liberdade (Súmula 695), nem contra decisão condenatória a pena de multa (Súmula 693), nem contra punição disciplinar militar quanto ao mérito (Art. 142, §2º CF — mas cabe para analisar legalidade/competência!).',
       armadilhaBanca:
         'Afirmar que não cabe Habeas Corpus em hipótese alguma contra punição disciplinar militar — ERRADO! O STF admite HC para verificar pressupostos de legalidade (hierarquia, competência, tipicidade disciplinar), vedando apenas o mérito.',
       questoesRelacionadasIds: [],

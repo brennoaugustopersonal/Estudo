@@ -64,6 +64,18 @@ const TermoOculto: React.FC<{ texto: string }> = ({ texto }) => {
   );
 };
 
+/** O que o STF derrubou continua no texto oficial: o aviso precisa saltar aos olhos. */
+const Nota: React.FC<{ texto: string }> = ({ texto }) => {
+  const derrubado = /^(Inconstitucional|Execução suspensa)/.test(texto);
+  const recente = !derrubado && anoDaNota(texto) >= 2025;
+  const estilo = derrubado
+    ? 'text-[11px] font-semibold text-rose-800 bg-rose-50 border border-rose-200 rounded px-1.5 py-0.5'
+    : recente
+      ? 'text-[11px] font-semibold text-emerald-800 bg-emerald-50 border border-emerald-200 rounded px-1.5 py-0.5 whitespace-nowrap'
+      : 'font-normal text-xs text-slate-500';
+  return <span className={`font-sans ml-1.5 ${estilo}`}>{derrubado || recente ? texto : `(${texto})`}</span>;
+};
+
 const Paragrafo: React.FC<{ p: ParagrafoLei; termos: string[]; memoria: boolean; abertura?: React.ReactNode }> = ({
   p,
   termos,
@@ -73,7 +85,6 @@ const Paragrafo: React.FC<{ p: ParagrafoLei; termos: string[]; memoria: boolean;
   const texto = textoDe(p);
   const nota = notaDe(p);
   if (nota === 'rubrica') return <p className="font-sans text-sm font-semibold text-slate-900 pt-2">{texto}</p>;
-  const recente = anoDaNota(nota) >= 2025;
   return (
     <p className={`${recuoDe(texto)} ${/^Penas?\b/.test(texto) ? 'font-semibold' : ''}`}>
       {abertura}
@@ -82,17 +93,7 @@ const Paragrafo: React.FC<{ p: ParagrafoLei; termos: string[]; memoria: boolean;
             t.oculto ? <TermoOculto key={i} texto={t.texto} /> : <React.Fragment key={i}>{t.texto}</React.Fragment>
           )
         : destacar(texto, termos)}
-      {nota && (
-        <span
-          className={`font-sans font-normal ml-1.5 ${
-            recente
-              ? 'text-[11px] font-semibold text-emerald-800 bg-emerald-50 border border-emerald-200 rounded px-1.5 py-0.5 whitespace-nowrap'
-              : 'text-xs text-slate-500'
-          }`}
-        >
-          {recente ? nota : `(${nota})`}
-        </span>
-      )}
+      {nota?.split(' · ').map((parte) => <Nota key={parte} texto={parte} />)}
     </p>
   );
 };

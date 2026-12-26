@@ -1,12 +1,13 @@
 import type { ItemRevisaoEspacada, TentativaRegistro } from '../types';
 import type { Medalha, RegistroHistoricoXP } from '../types/gamification';
+import type { ExtrasRemotos } from './extrasNuvem';
 import type { AvaliacaoCard, RegistroFlashcard, RegistrosFlashcards } from './flashcards';
 import {
   sanitizarHistoricoXPImportado, sanitizarItensRevisaoImportados, sanitizarMapaSeguro, sanitizarTentativasImportadas,
 } from './urlSecurity';
 
 /**
- * Caderno de erros e flashcards na nuvem: `estudos/{uid}/partes/{parte}`.
+ * Estudo do aluno na nuvem: `estudos/{uid}/partes/{parte}`.
  *
  * Cada registro vira uma linha [id, carimbo, ...campos] e as linhas ficam repartidas em documentos
  * pequenos, para gravar só o que mudou. Unir é sempre "o que falta entra, o mais novo vence, no
@@ -27,6 +28,8 @@ export interface Estudo {
   historicoXP: RegistroHistoricoXP[];
   /** Data de desbloqueio de cada medalha já ganha. */
   medalhas: Record<string, string>;
+  /** Edital marcado, discursivas, cronograma, TAF, anotações de lei e de aula, recortes (ver extrasNuvem). */
+  extras: ExtrasRemotos;
 }
 
 /** O Firestore aceita 1 MiB por documento; a folga cobre os outros campos. */
@@ -40,6 +43,19 @@ function parteDoId(tipo: keyof typeof REPARTIDAS, id: string): string {
   let h = 0x811c9dc5;
   for (let i = 0; i < id.length; i++) h = Math.imul(h ^ id.charCodeAt(i), 0x01000193);
   return `${tipo}-${(h >>> 0) % REPARTIDAS[tipo]}`;
+}
+
+/**
+ * Os extras usam números de `f-` que os flashcards não usam: as regras publicadas já aceitam, e uma
+ * versão antiga do app, ainda aberta em outro aparelho, descarta as linhas em vez de ler errado.
+ * Textos longos (discursivas, rascunhos e recortes) ficam à parte, para uma marcação não regravar todos.
+ */
+const PRIMEIRA_PARTE_EXTRAS = 10;
+const ehParteDeExtras = (parte: string) => parte[0] === 'f' && Number(parte.slice(2)) >= PRIMEIRA_PARTE_EXTRAS;
+
+function parteDoExtra(chave: string): string {
+  const n = Number(parteDoId('r', chave).slice(2));
+  return `f-${PRIMEIRA_PARTE_EXTRAS + n + ('dwq'.includes(chave[0]) ? REPARTIDAS.r : 0)}`;
 }
 
 /** Dez dias por documento: "t-2026-12-2" guarda de 20 a 29 de dezembro. */
@@ -79,6 +95,7 @@ export function repartir(estudo: Estudo): Partes {
     // As boas-vindas nascem de novo em cada aparelho.
     if (h.id !== 'xp-init') por(parteDoDia('x', h.data), [h.id, '', h.descricao, h.pontosXP, h.data, h.origem]);
   }
+  for (const [chave, { em, valor }] of Object.entries(estudo.extras)) por(parteDoExtra(chave), [chave, em, valor ?? '']);
   for (const [id, data] of Object.entries(estudo.medalhas)) por('m-0', [id, '', data]);
   return partes;
 }
@@ -101,11 +118,14 @@ export function juntar(partes: Iterable<[string, Linha[]]>): Estudo {
   const notas: Record<string, unknown> = {};
   const flashcards: Record<string, unknown> = {};
   const medalhas: Record<string, unknown> = {};
+  const extras: Record<string, unknown> = {};
   const numero = (v: unknown) => (typeof v === 'number' ? v : undefined);
   const texto = (v: unknown) => (typeof v === 'string' && v ? v : undefined);
   for (const [parte, linhas] of partes) {
     for (const [id, em, ...c] of linhas) {
-      if (parte[0] === 't') {
+      if (ehParteDeExtras(parte)) {
+        extras[id] = { em, valor: texto(c[0]) ?? null };
+      } else if (parte[0] === 't') {
         tentativas.push({
           id, questaoId: c[0], respostaUsuario: c[1], acertou: c[2] === 1, tempoSegundos: c[3], confianca: c[4],
           tipoErro: c[5], dataTentativa: c[6], atualizadoEm: em,
@@ -144,6 +164,7 @@ export function juntar(partes: Iterable<[string, Linha[]]>): Estudo {
       NOTAS_FLASHCARD.includes((v as RegistroFlashcard).avaliacao)),
     historicoXP: sanitizarHistoricoXPImportado(historicoXP),
     medalhas: sanitizarMapaSeguro(medalhas, (v): v is string => typeof v === 'string'),
+    extras: sanitizarMapaSeguro(extras, (v): v is ExtrasRemotos[string] => !!v),
   };
 }
 

@@ -13,7 +13,7 @@ export const AULAS_PORTUGUES: TopicoTeoriaItem[] = [
       'Coesão (ligação entre partes) e coerência (sentido do conjunto)',
     ],
     resumo:
-      'O erro mais comum é aceitar uma frase verdadeira no mundo, mas que o texto não diz. Leia primeiro o comando, descubra se ele pede o que está escrito ou o que se pode concluir e procure no texto a frase que sustenta cada alternativa.',
+      'Um erro a evitar é aceitar uma frase verdadeira no mundo, mas que o texto não diz. Leia primeiro o comando, descubra se ele pede o que está escrito ou o que se pode concluir e procure no texto a frase que sustenta cada alternativa.',
     secoes: [
       [
         'Leia o comando antes do texto',
@@ -21,7 +21,7 @@ export const AULAS_PORTUGUES: TopicoTeoriaItem[] = [
         ['Se você precisou de conhecimento de fora para marcar, desconfie.'],
       ],
       [
-        'Três erros que as bancas fabricam',
+        'Três erros de leitura',
         'Extrapolação: acrescenta o que o texto não diz. Redução: toma uma parte como se fosse o todo. Contradição: inverte uma relação, troca causa por consequência ou apaga um "não". Olhe com cuidado para palavras absolutas (sempre, nunca, todos, apenas, exclusivamente) e para verbos que mudam a força da afirmação (pode x deve, sugere x comprova).',
         ['O texto diz "pode reduzir" e a alternativa diz "reduz": extrapolou.', 'O texto cita um exemplo e a alternativa o trata como regra: reduziu.'],
       ],
@@ -42,7 +42,7 @@ export const AULAS_PORTUGUES: TopicoTeoriaItem[] = [
       ],
     ],
     tabela: {
-      titulo: 'Parônimos campeões de prova',
+      titulo: 'Parônimos importantes',
       colunas: ['Par', 'Primeiro', 'Segundo'],
       linhas: [
         ['Ratificar / retificar', 'Confirmar', 'Corrigir'],
@@ -59,14 +59,14 @@ export const AULAS_PORTUGUES: TopicoTeoriaItem[] = [
     ],
     dicas: [
       'Sublinhe no texto a linha que comprova sua resposta. Se não achar, elimine.',
-      'No CEBRASPE, uma palavra absoluta que o texto não usa costuma tornar o item errado.',
+      'Se o item traz palavra absoluta (sempre, nunca, só) que o texto não autoriza, a afirmação extrapola o texto.',
     ],
     pegadinhas: [
       ['Verdade no mundo pode ser errada para o texto.', 'Marcar por concordar com a frase.'],
       ['"Pode" indica possibilidade.', 'Transformar possibilidade em certeza.'],
       ['Troca de sinônimo exige olhar a regência.', 'Aceitar a troca só pelo sentido.'],
     ],
-    armadilha: 'Alternativas que copiam palavras do texto parecem certas. A banca copia o vocabulário e muda a relação entre as ideias.',
+    armadilha: 'Alternativas que copiam palavras do texto parecem certas. Confira se a relação entre as ideias é a mesma do texto, e não só o vocabulário.',
     exemplo: {
       titulo: 'Texto curto, três alternativas',
       cenario: 'Texto: "Câmeras corporais já reduziram as queixas contra policiais em algumas cidades, embora ainda faltem estudos no interior do país."',
@@ -135,7 +135,7 @@ export const AULAS_PORTUGUES: TopicoTeoriaItem[] = [
     },
     mnemonicos: [
       ['NaDEIA', 'NArrar, Descrever, Expor, Injungir (instruir) e Argumentar', 'Os cinco tipos textuais.'],
-      ['Tem COMO, é COMparação', 'Com conectivo, comparação; sem, metáfora', 'Resolve a dupla mais cobrada.'],
+      ['Tem COMO, é COMparação', 'Com conectivo, comparação; sem, metáfora', 'Separa comparação de metáfora.'],
     ],
     dicas: [
       'Imperativo dirigido ao leitor: injuntivo e conativo.',
@@ -176,7 +176,7 @@ export const AULAS_INFORMATICA: TopicoTeoriaItem[] = [
       'Sistema binário: 1 byte tem 8 bits; múltiplos de 1.024 (KiB) ou 1.000 (KB)',
     ],
     resumo:
-      'Quanto mais perto do processador, mais rápida, mais cara e menor é a memória. RAM perde os dados sem energia; SSD, HD e ROM não. A banca costuma narrar um problema de lentidão e pedir a peça responsável.',
+      'Quanto mais perto do processador, mais rápida, mais cara e menor é a memória. RAM perde os dados sem energia; SSD, HD e ROM não. A banca pode narrar um problema de lentidão e pedir a peça responsável.',
     secoes: [
       [
         'Processador',
@@ -255,7 +255,7 @@ export const AULAS_INFORMATICA: TopicoTeoriaItem[] = [
       'Formatos: DOCX, DOTX (modelo), PPTX, PPSX (abre em apresentação) e PDF',
     ],
     resumo:
-      'As bancas pedem onde fica o comando e o que ele faz. Guarde por lógica: o que se insere está em Inserir; margens e colunas, em Layout; sumário e notas, em Referências; mala direta, em Correspondências; controlar alterações, em Revisão.',
+      'As bancas podem pedir onde fica o comando e o que ele faz. Guarde por lógica: o que se insere está em Inserir; margens e colunas, em Layout; sumário e notas, em Referências; mala direta, em Correspondências; controlar alterações, em Revisão.',
     secoes: [
       [
         'Formatação e estilos',
@@ -296,7 +296,7 @@ export const AULAS_INFORMATICA: TopicoTeoriaItem[] = [
     },
     mnemonicos: [
       ['Word fala português; Writer fala inglês', 'N de Negrito e T de Tudo; B de Bold e A de All', 'Lógica dos atalhos.'],
-      ['TRANSição TRANSfere de slide', 'Animação mexe com objeto', 'Diferença mais cobrada em apresentações.'],
+      ['TRANSição TRANSfere de slide', 'Animação mexe com objeto', 'Diferença mais importante em apresentações.'],
     ],
     dicas: [
       'Mudou só uma parte do documento? A resposta passa por quebra de seção.',
@@ -334,7 +334,7 @@ export const AULAS_INFORMATICA: TopicoTeoriaItem[] = [
       'Lei 13.709/2018 (LGPD): tratamento de dados pessoais, inclusive decisões automatizadas',
     ],
     resumo:
-      'Busca boa usa operadores. Navegação anônima apaga o rastro no computador, não na rede. Software livre fala de liberdade, não de preço. Sobre inteligência artificial, as provas recentes cobram conceitos: aprendizado de máquina, modelos generativos, alucinação, viés e conteúdo falso.',
+      'Busca boa usa operadores. Navegação anônima apaga o rastro no computador, não na rede. Software livre fala de liberdade, não de preço. Sobre inteligência artificial, domine os conceitos: aprendizado de máquina, modelos generativos, alucinação, viés e conteúdo falso.',
     secoes: [
       [
         'Operadores de busca',

@@ -2,7 +2,7 @@ import React from 'react';
 import { ArrowRight, CheckCircle2, Circle } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import type { BlocoEstudoDia } from '../../types/autonomy';
-import { resolverTreinoDaAula } from '../../utils/treinoAula';
+import { resolverTreinoDaAula, resolverTreinoDaDisciplina } from '../../utils/treinoAula';
 
 interface BlocoPlanoProps {
   bloco: BlocoEstudoDia;
@@ -33,20 +33,18 @@ export const BlocoPlano: React.FC<BlocoPlanoProps> = ({ bloco, dataIso, concluid
       return abrirLeiSecaComFiltro({ leiId: bloco.lei.id, artigo: bloco.lei.artigo });
     }
     if (bloco.tipo === 'QUESTOES') {
+      const disciplina = concursoAtivo.disciplinas.find((d) => d.id === bloco.disciplinaId);
       const treino = bloco.teoriaTopicoId
         ? resolverTreinoDaAula(todasQuestoes, bloco.teoriaTopicoId, concursoAtivo.id)
-        : undefined;
+        : disciplina && resolverTreinoDaDisciplina(todasQuestoes, concursoAtivo, disciplina);
       if (treino) {
         return abrirQuestoesComFiltro({
           concursoId: treino.daCarreira ? concursoAtivo.id : 'TODOS',
           topicosIds: treino.topicosIds,
-          topicoNome: bloco.titulo.replace(/^Questões: /, ''),
+          topicoNome: bloco.titulo.replace(/^Questões(:| de) /, ''),
         });
       }
-      return abrirQuestoesComFiltro({
-        concursoId: bloco.questoesOutrasCarreiras ? 'TODOS' : concursoAtivo.id,
-        disciplinaId: bloco.questoesDisciplinaId,
-      });
+      return abrirQuestoesComFiltro({ concursoId: concursoAtivo.id });
     }
     setAbaAtiva(bloco.abaDestino);
   };

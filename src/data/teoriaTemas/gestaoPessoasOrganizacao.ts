@@ -102,7 +102,7 @@ export const AULAS_GESTAO_PESSOAS = [
     disciplina,
     base: [EDITAL, 'Robbins: “Comportamento Organizacional”', 'French e Raven: cinco fontes de poder; Thomas e Kilmann: cinco estilos de conflito'],
     resumo:
-      'O tema tem três níveis: indivíduo (percepção, personalidade, motivação), grupo (equipe, conflito, liderança) e organização (estrutura e cultura). A banca narra um caso e pede o nome do comportamento.',
+      'O tema tem três níveis: indivíduo (percepção, personalidade, motivação), grupo (equipe, conflito, liderança) e organização (estrutura e cultura). A banca pode narrar um caso e pedir o nome do comportamento.',
     secoes: [
       ['Indivíduo', 'Percepção é como a pessoa organiza e interpreta o que recebe. Erros frequentes: percepção seletiva, estereótipo, projeção, efeito halo e efeito de contraste. Na atribuição, tende-se a culpar a pessoa pelo erro do outro e a situação pelo próprio erro. Inteligência emocional (Goleman): autoconsciência, autocontrole, automotivação, empatia e habilidade social. Dissonância cognitiva é o desconforto de agir contra o que se pensa.', ['“Cheguei tarde pelo trânsito; ele, por preguiça”: erro de atribuição.']],
       ['Grupos e equipes', 'Grupo reúne pessoas que compartilham informação; equipe tem objetivo comum, papéis complementares e responsabilidade coletiva. Tuckman: formação, conflito (tormenta), normatização, desempenho e dissolução. Tipos: funcional, multifuncional, autogerenciada e virtual. A folga social é o esforço menor quando a pessoa se esconde no grupo. Coesão alta ajuda, mas pode levar ao pensamento de grupo, em que ninguém discorda.', ['Equipe tem sinergia positiva: o resultado supera a soma individual.']],

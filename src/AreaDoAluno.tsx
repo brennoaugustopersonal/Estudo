@@ -3,6 +3,7 @@ import { AppProvider, useApp } from './context/AppContext';
 import { useAuth } from './context/AuthContext';
 import { useCloudProgressSync } from './hooks/useCloudProgressSync';
 import { useNuvemEstudo } from './hooks/useNuvemEstudo';
+import { useSessaoConteudo } from './hooks/useSessaoConteudo';
 import { TopBar } from './components/TopBar';
 import { MobileBottomNav } from './components/MobileBottomNav';
 import { OfflineIndicator } from './components/OfflineIndicator';
@@ -546,8 +547,34 @@ const Conteudo: React.FC<AreaDoAlunoProps> = ({ aoVoltarAoAdmin, avisoAcessoNega
 };
 
 /** Tudo o que só existe depois do login: catálogo de carreiras, progresso e telas de estudo. */
-export const AreaDoAluno: React.FC<AreaDoAlunoProps & { uid: string }> = ({ uid, ...props }) => (
-  <AppProvider key={uid} uid={uid}>
-    <Conteudo {...props} />
-  </AppProvider>
-);
+export const AreaDoAluno: React.FC<AreaDoAlunoProps & { uid: string }> = ({ uid, ...props }) => {
+  const { sessao, tentarDeNovo } = useSessaoConteudo(uid);
+  const { sair } = useAuth();
+  if (sessao === 'negada') {
+    return (
+      <main className="min-h-screen grid place-content-center p-6 text-center gap-3 bg-white text-slate-900 dark:bg-[#050506] dark:text-white">
+        <h1 className="text-xl font-bold">Não foi possível liberar o conteúdo</h1>
+        <p role="status" className="max-w-sm text-sm">
+          O servidor ainda não confirmou o seu acesso. Se você acabou de pagar, espere um minuto e tente de novo. Confira
+          também se a data e a hora do aparelho estão certas.
+        </p>
+        <button type="button" className="min-h-11 rounded-xl bg-slate-900 text-white dark:bg-orange-700" onClick={tentarDeNovo}>
+          Tentar de novo
+        </button>
+        <button type="button" className="min-h-11 underline" onClick={() => void sair()}>Sair</button>
+      </main>
+    );
+  }
+  if (sessao === 'pendente') {
+    return (
+      <div role="status" className="min-h-screen grid place-content-center text-xs font-semibold text-slate-600 bg-[#f8fafc] dark:bg-[#050506] dark:text-[#9898a6]">
+        Abrindo seus estudos...
+      </div>
+    );
+  }
+  return (
+    <AppProvider key={uid} uid={uid}>
+      <Conteudo {...props} />
+    </AppProvider>
+  );
+};

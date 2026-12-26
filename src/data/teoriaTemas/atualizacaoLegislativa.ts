@@ -2,7 +2,7 @@ import type { ModuloDisciplinaTeoria } from '../teoriaCompleta';
 import { aula } from './construtor';
 
 const AVISO_EDITAL =
-  'Vale a lei em vigor na data que o edital fixar. Se ele nada disser, a banca costuma usar a data da publicação do edital: confira antes de decorar o número novo.';
+  'Vale a lei em vigor na data que o edital fixar. Se ele nada disser, a banca pode usar a data da publicação do edital: confira antes de decorar o número novo.';
 
 export const MODULO_ATUALIZACAO_LEGISLATIVA: ModuloDisciplinaTeoria = {
   id: 'atualizacao-legislativa-2025-2026',
@@ -23,7 +23,7 @@ export const MODULO_ATUALIZACAO_LEGISLATIVA: ModuloDisciplinaTeoria = {
         'Leis 15.159, 15.160, 15.163, 15.181 e 15.280, de 2025, e 15.384, 15.425, 15.438, 15.487 e 15.517, de 2026',
       ],
       resumo:
-        'As penas dos crimes patrimoniais subiram em bloco em 30 de abril de 2026. Junto vieram crimes novos, como o vicaricídio, e regras de ação penal diferentes. Lei mais grave não retroage: o fato praticado antes segue a pena antiga, e é esse o ponto preferido das questões de aplicação da lei no tempo.',
+        'As penas dos crimes patrimoniais subiram em bloco em 30 de abril de 2026. Junto vieram crimes novos, como o vicaricídio, e regras de ação penal diferentes. Lei mais grave não retroage: o fato praticado antes segue a pena antiga.',
       secoes: [
         [
           'Patrimônio: as penas novas',
@@ -105,7 +105,7 @@ export const MODULO_ATUALIZACAO_LEGISLATIVA: ModuloDisciplinaTeoria = {
         'Leis 15.383, 15.384, 15.411, 15.412 e 15.438, de 2026: Maria da Penha; Lei 15.587, de 15/12/2026: fauna',
       ],
       resumo:
-        'Três mudanças valem mais pontos: a audiência de custódia por videoconferência, os critérios escritos de periculosidade na preventiva e a tabela nova de progressão. Na Lei Maria da Penha, o delegado pode mandar colocar tornozeleira onde não há sede de comarca.',
+        'Três mudanças pedem mais atenção: a audiência de custódia por videoconferência, os critérios escritos de periculosidade na preventiva e a tabela nova de progressão. Na Lei Maria da Penha, o delegado pode mandar colocar tornozeleira onde não há sede de comarca.',
       secoes: [
         [
           'Audiência de custódia',
@@ -119,7 +119,7 @@ export const MODULO_ATUALIZACAO_LEGISLATIVA: ModuloDisciplinaTeoria = {
         ],
         [
           'Progressão de regime',
-          'Regra geral: ao menos 1/6 da pena e mérito. Com violência ou grave ameaça: 25% o primário e 30% o reincidente. Reincidente sem violência: 20%. Hediondo: 70% o primário e 80% o reincidente específico. Hediondo com morte: 75% e 85%, sem livramento condicional. Também 75% para quem comanda organização criminosa voltada a hediondo e para o feminicídio de réu primário. Para fatos até 24/3/2026, valem as frações do Pacote Anticrime (16% a 70%).',
+          'Regra geral: ao menos 1/6 da pena e mérito. Com violência ou grave ameaça: 25% o primário e 30% o reincidente. Reincidente sem violência: 20%. Hediondo: 70% o primário e 80% o reincidente específico. Hediondo com morte: 75% e 85%, sem livramento condicional. Também 75% para quem comanda organização criminosa voltada a hediondo e para o feminicídio de réu primário. Para fatos até 24/3/2026, valem as frações do Pacote Anticrime (16% a 70%). A regra geral de 1/6 é da Lei 15.402 e só alcança fatos posteriores a 8/5/2026; até ali, o primário sem violência segue com 16%.',
           ['Requisitos objetivos mais graves não retroagem.'],
         ],
         [

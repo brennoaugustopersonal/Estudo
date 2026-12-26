@@ -2,6 +2,7 @@ import React, { useMemo, useRef, useState } from 'react';
 import { Printer, Search } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import type { Questao } from '../types';
+import { criarBusca } from '../utils/buscaTexto';
 import { buscarQuestaoCaderno } from '../utils/revisaoCadernos';
 import { calcularCausaMaisFrequente, obterRotuloTipoErro } from '../utils/studyAnalytics';
 import { vinculos } from '../utils/versoesQuestoes';
@@ -68,12 +69,12 @@ export const CadernoErrosView: React.FC = () => {
     [questoes, ultimas]
   );
   const filtradas = useMemo(() => {
-    const termo = busca.trim().toLowerCase();
+    const encontra = criarBusca(busca);
     return questoes.filter(
       (q) =>
         (materia === 'TODAS' || q.disciplinaNome === materia) &&
         (causa === 'TODAS' || (ultimas.get(q.id)?.tipoErro ?? 'FALTA_CONHECIMENTO') === causa) &&
-        (!termo || `${q.enunciado} ${q.disciplinaNome} ${q.topicoNome} ${q.conceitoChave ?? ''}`.toLowerCase().includes(termo))
+        encontra(`${q.enunciado} ${q.disciplinaNome} ${q.topicoNome} ${q.conceitoChave ?? ''}`)
     );
   }, [questoes, materia, causa, busca, ultimas]);
   const causaPrincipal = useMemo(() => calcularCausaMaisFrequente(estatisticas.distribuicaoErros), [estatisticas.distribuicaoErros]);

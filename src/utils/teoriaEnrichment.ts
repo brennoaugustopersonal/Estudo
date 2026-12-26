@@ -29,19 +29,21 @@ import { TEORIA_APROFUNDAMENTO_CONTAB } from '../data/teoriaAprofundamentoContab
 import { TEORIA_APROFUNDAMENTO_ESTAT } from '../data/teoriaAprofundamentoEstat';
 import type { ComplementoMestreTopico } from '../data/teoriaMestreTypes';
 import { TEORIA_MESTRE_TOCANTINS } from '../data/teoriaMestreTocantins';
+import { COMPLEMENTOS_PROVAS } from '../data/teoriaComplementosProvas';
 import { TEORIA_MESTRE_DIREITO_A } from '../data/teoriaMestreDireitoA';
 import { TEORIA_MESTRE_DIREITO_B } from '../data/teoriaMestreDireitoB';
 import { TEORIA_MESTRE_CARREIRAS } from '../data/teoriaMestreCarreiras';
 import { TEORIA_MESTRE_TRANSITO } from '../data/teoriaMestreTransito';
 import { TEORIA_MESTRE_BASICAS } from '../data/teoriaMestreBasicas';
 import { TEORIA_MESTRE_EXATAS_PF } from '../data/teoriaMestreExatasPf';
-import { MAPA_MODULO_TEORIA_PARA_ESTUDO } from './editalLinks';
+import { DISCIPLINA_DAS_QUESTOES_POR_AULA, MAPA_MODULO_TEORIA_PARA_ESTUDO } from './editalLinks';
 import type { CuradoriaTopicoTeoria } from '../data/teoriaCuradoriaTypes';
 import { CURADORIA_DIREITO_A } from '../data/teoriaCuradoriaDireitoA';
 import { CURADORIA_DIREITO_B } from '../data/teoriaCuradoriaDireitoB';
 import { CURADORIA_TRANSITO } from '../data/teoriaCuradoriaTransito';
 import { CURADORIA_EXATAS } from '../data/teoriaCuradoriaExatas';
 import { CURADORIA_GERAIS } from '../data/teoriaCuradoriaGerais';
+import { distribuirExercicio } from './ordemEstavel';
 
 // Conteúdo escrito manualmente para completar os tópicos (tabelas, dicas, mnemônicos, quizzes e seções).
 const CURADORIA_FINAL: Record<string, CuradoriaTopicoTeoria> = {
@@ -105,6 +107,23 @@ const COMPLEMENTOS_MESTRES: Record<string, ComplementoMestreTopico> = {
   ...TEORIA_MESTRE_BASICAS,
   ...TEORIA_MESTRE_EXATAS_PF,
 };
+
+/** Números das normas citadas em uma referência ("Súmula 599", "art. 97", "RE 608.588"), sem os anos. */
+const numerosCitados = (s: string) =>
+  new Set((s.match(/\d[\d.]*/g) ?? []).map((n) => n.replace(/\.+$/, '')).filter((n) => !/^(19|20)\d\d$/.test(n)));
+
+/** Tira a referência curta que só repete o número de outra já explicada na lista. */
+function semReferenciaRepetida(lista: string[]): string[] {
+  return lista.filter((item, i) => {
+    const numeros = numerosCitados(item);
+    if (!numeros.size || item.length > 110) return true;
+    return !lista.some((outra, j) => {
+      if (i === j || outra.length < item.length || (outra.length === item.length && j > i)) return false;
+      const daOutra = numerosCitados(outra);
+      return [...numeros].every((n) => daOutra.has(n));
+    });
+  });
+}
 
 function dedupeStrings(lista: string[]): string[] {
   const vistos = new Set<string>();
@@ -225,7 +244,7 @@ function construirExemploPadrao(modulo: ModuloDisciplinaTeoria, topico: TopicoTe
     analisePassoAPasso: [
       `1º Passo — Identificar o núcleo normativo do enunciado: ${base1}`,
       `2º Passo — Confrontar com os limites e requisitos específicos: ${base2}`,
-      `3º Passo — Checar a armadilha recorrente da banca: ${topico.armadilhaBanca}`,
+      `3º Passo — Checar a armadilha possível: ${topico.armadilhaBanca}`,
     ],
     conclusaoBanca: `A alternativa correta respeita integralmente os requisitos de "${topico.titulo}" sem cair na generalização apontada na armadilha da banca.`,
   };
@@ -251,6 +270,7 @@ export function enriquecerTopicoTeoria(
     ...secoesBaseIniciais,
     ...(mestre?.secoesExtras ?? []),
     ...(final?.secoesExtras ?? []),
+    ...(COMPLEMENTOS_PROVAS[topico.id] ?? []),
   ];
 
   const exemploAplicado =
@@ -266,8 +286,8 @@ export function enriquecerTopicoTeoria(
       : final?.jurisprudenciaVinculada ?? [];
 
   const jurisprudenciaVinculada = mestre?.jurisprudenciaExtra?.length
-    ? dedupeStrings([...jurisprudenciaBase, ...mestre.jurisprudenciaExtra])
-    : jurisprudenciaBase;
+    ? semReferenciaRepetida(dedupeStrings([...jurisprudenciaBase, ...mestre.jurisprudenciaExtra]))
+    : semReferenciaRepetida(jurisprudenciaBase);
 
   const miniQuizBase =
     topico.miniQuizFixacao && topico.miniQuizFixacao.length > 0
@@ -277,12 +297,13 @@ export function enriquecerTopicoTeoria(
       : [];
 
   // Com menos de duas perguntas próprias, completa só com perguntas escritas para o tópico.
-  const miniQuizFixacao =
+  const miniQuizFixacao = (
     miniQuizBase.length >= 2
       ? miniQuizBase
       : [...miniQuizBase, ...(final?.miniQuizFixacao ?? [])].filter(
           (q, i, lista) => lista.findIndex((o) => o.pergunta === q.pergunta) === i
-        );
+        )
+  ).map(distribuirExercicio);
 
   const mnemonicos =
     topico.mnemonicos && topico.mnemonicos.length > 0
@@ -324,7 +345,7 @@ export function enriquecerTopicoTeoria(
 
   const tabelaComparativa = topico.tabelaComparativa || final?.tabelaComparativa;
 
-  const questoesDisciplinaId = normalizarQuestoesDisciplinaId(
+  const questoesDisciplinaId = DISCIPLINA_DAS_QUESTOES_POR_AULA[topico.id] ?? normalizarQuestoesDisciplinaId(
     topico.questoesDisciplinaId,
     defaultsModulo?.questoesDisciplinaId || modulo.id
   );

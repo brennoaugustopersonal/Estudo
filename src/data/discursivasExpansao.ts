@@ -3,13 +3,13 @@ import { ProvaDiscursivaCaso } from './discursivas';
 /** Estudos de caso e redações técnicas de treino. Os da PC-TO ficam em discursivasPoliciais.ts. */
 export const CASOS_DISCURSIVOS_EXPANSAO: ProvaDiscursivaCaso[] = [
   // =========================================================
-  // TRÂNSITO NACIONAL / PRF (+4 casos -> total 5)
+  // TRÂNSITO NACIONAL / PRF (+4 casos → total 5)
   // =========================================================
   {
     id: 'discursiva-prf-01',
     concursoId: 'transito-nacional',
     para: ['prf-policial'],
-    titulo: 'PRF / Trânsito Nacional: Homicídio Culposo na Direção (Art. 302 § 3º) e Impossibilidade de Fiança',
+    titulo: 'PRF / Trânsito Nacional: Homicídio Culposo na Direção (Art. 302 § 3º) e Fiança pelo Delegado',
     contextoCasoPratico:
       'Na BR-010, condutor com capacidade psicomotora alterada por ingestão de álcool (0,42 mg/L no etilômetro) realizou ultrapassagem em curva com faixa dupla contínua e causou a morte de um motociclista. Conduzido à delegacia, a defesa requereu concessão de fiança pelo Delegado de Polícia e conversão da pena em restritiva de direitos.',
     perguntaComando:
@@ -22,7 +22,7 @@ export const CASOS_DISCURSIVOS_EXPANSAO: ProvaDiscursivaCaso[] = [
       { criterio: 'Clareza e Terminologia do CTB', pesoMaximo: 4, descricao: 'Redação técnico-jurídica clara e objetiva.' },
     ],
     dicasRedacaoBanca: [
-      'A vedação de PRD do art. 312-B do CTB é novidade pós-Lei 14.071/20 muito explorada pelo CEBRASPE.',
+      'A vedação de PRD do art. 312-B do CTB foi incluída pela Lei 14.071/20.',
     ],
   },
   {
@@ -42,7 +42,7 @@ export const CASOS_DISCURSIVOS_EXPANSAO: ProvaDiscursivaCaso[] = [
       { criterio: 'Regime Jurídico do Cronotacógrafo', pesoMaximo: 6, descricao: 'Relacionar obrigatoriedade e validade probatória.' },
     ],
     dicasRedacaoBanca: [
-      'Mostre passo a passo a fórmula utilizada para assegurar pontuação parcial e total na banca CEBRASPE.',
+      'Em cada cálculo, escreva a fórmula, a substituição dos valores e a unidade do resultado.',
     ],
   },
   {
@@ -62,7 +62,7 @@ export const CASOS_DISCURSIVOS_EXPANSAO: ProvaDiscursivaCaso[] = [
       { criterio: 'Proteção de Direitos Humanos e Interinstitucionalidade', pesoMaximo: 7, descricao: 'Acionar PF, MPT e Auditoria Fiscal preservando as vítimas.' },
     ],
     dicasRedacaoBanca: [
-      'A integração entre Direitos Humanos e fiscalização rodoviária é marca registrada da banca da PRF.',
+      'A integração entre Direitos Humanos e fiscalização rodoviária rende bons argumentos: ligue a regra de trânsito ao direito protegido.',
     ],
   },
   {
@@ -71,11 +71,11 @@ export const CASOS_DISCURSIVOS_EXPANSAO: ProvaDiscursivaCaso[] = [
     para: ['prf-policial', 'detran-sutran'],
     titulo: 'PRF / Trânsito Nacional: Competências da Lei 14.599/2023 e Limite da Fiscalização Municipal x Federal',
     contextoCasoPratico:
-      'Um motorista autuado por excesso de carga e alcoolemia na via urbana municipal contestou a validade do Auto de Infração sustentando que apenas a PRF poderia fiscalizar tais infrações, e que a retenção por lâmpada queimada deveria gerar remoção imediata ao pátio.',
+      'Um motorista autuado por excesso de carga e alcoolemia na via urbana municipal contestou a validade do Auto de Infração sustentando que apenas a PRF poderia fiscalizar tais infrações, e que a retenção por buzina inoperante (art. 230, IX) deveria gerar remoção imediata ao pátio.',
     perguntaComando:
       'Responda com base no CTB atualizado pela Lei nº 14.599/2023 e na Resolução CONTRAN 985/2022 (MBFT): (1) a competência concorrente entre órgãos rodoviários e municipais; (2) a diferença entre fiscalização em rodovias federais (art. 20) e vias urbanas (art. 24); e (3) a legalidade do saneamento no local (art. 270).',
     padraoRespostaOficial:
-      'A Lei nº 14.599/2023 redefiniu competências no CTB, reforçando a atuação concorrente entre órgãos executivos estaduais e municipais para infrações de alcoolemia, habilitação e excesso de peso/dimensões em suas circunscrições (art. 24), enquanto à PRF compete o patrulhamento ostensivo e fiscalização nas rodovias e estradas federais (art. 20). Assim, a autuação municipal em via urbana é plenamente válida. Quanto à lâmpada queimada, aplica-se a retenção (art. 270), liberando-se o veículo após saneamento no local; não sendo possível sanar sem risco à segurança, libera-se sob recibo com prazo máximo de 30 dias para regularização.',
+      'A Lei nº 14.599/2023 redefiniu competências no CTB, reforçando a atuação concorrente entre órgãos executivos estaduais e municipais para infrações de alcoolemia, habilitação e excesso de peso/dimensões em suas circunscrições (art. 24), enquanto à PRF compete o patrulhamento ostensivo e fiscalização nas rodovias e estradas federais (art. 20). Assim, a autuação municipal em via urbana é plenamente válida. Quanto à buzina inoperante (equipamento obrigatório, art. 230, IX), aplica-se a retenção (art. 270), liberando-se o veículo após o saneamento no local; não sendo possível sanar ali, mas havendo condições de segurança para circular, libera-se contra recibo, com prazo máximo de 30 dias para regularização.',
     criteriosAvaliacao: [
       { criterio: 'Art. 20 x Art. 24 CTB pós-Lei 14.599/2023', pesoMaximo: 8, descricao: 'Explicar repartição e competências concorrentes.' },
       { criterio: 'Art. 270 CTB (Retenção e prazo de 30 dias)', pesoMaximo: 8, descricao: 'Diferenciar retenção/saneamento de remoção imediata.' },
@@ -87,7 +87,7 @@ export const CASOS_DISCURSIVOS_EXPANSAO: ProvaDiscursivaCaso[] = [
   },
 
   // =========================================================
-  // POLÍCIA FEDERAL (+3 casos -> total 5)
+  // POLÍCIA FEDERAL (+3 casos → total 5)
   // =========================================================
   {
     id: 'discursiva-pf-03',
@@ -98,7 +98,7 @@ export const CASOS_DISCURSIVOS_EXPANSAO: ProvaDiscursivaCaso[] = [
     perguntaComando:
       'Disserte no padrão CEBRASPE abordando: (1) a tipificação agravada do art. 154-A do CP e furto mediante fraude eletrônica (art. 155, § 4º-B, Lei nº 14.155/2021); (2) a competência da Polícia Federal (art. 109, IV, CF e Súmula 42 STJ); e (3) as obrigações de segurança da LGPD (Lei nº 13.709/2018).',
     padraoRespostaOficial:
-      'A invasão de dispositivo informático com obtenção de comunicações eletrônicas ou dados privados configura o art. 154-A, § 3º, do CP (reclusão de 2 a 5 anos após a Lei nº 14.155/2021), e eventual subtração patrimonial via ambiente digital amolda-se ao furto mediante fraude eletrônica (art. 155, § 4º-B, reclusão de 4 a 10 anos desde a Lei nº 15.397/2026). Por atingir bens e serviços de empresa pública federal (diferentemente de sociedade de economia mista, Súmula 42 STJ), compete à Justiça Federal e à Polícia Federal a persecução (art. 109, IV, CF). Sob a LGPD, incidentes com dados sensíveis impõem comunicação imediata à ANPD e aos titulares, além de responsabilização administrativa e civil.',
+      'A invasão de dispositivo informático com obtenção de comunicações eletrônicas ou dados privados configura o art. 154-A, § 3º, do CP (reclusão de 2 a 5 anos após a Lei nº 14.155/2021), e eventual subtração patrimonial via ambiente digital amolda-se ao furto mediante fraude eletrônica (art. 155, § 4º-B, reclusão de 4 a 10 anos desde a Lei nº 15.397/2026). Por atingir bens e serviços de empresa pública federal (diferentemente de sociedade de economia mista, Súmula 42 STJ), compete à Justiça Federal e à Polícia Federal a persecução (art. 109, IV, CF). Sob a LGPD, o incidente que possa causar risco ou dano relevante deve ser comunicado à ANPD e aos titulares no prazo fixado pela ANPD (art. 48), além de responsabilização administrativa e civil.',
     criteriosAvaliacao: [
       { criterio: 'Lei 14.155/21 (Arts. 154-A e 155 §4º-B CP)', pesoMaximo: 7, descricao: 'Tipificar corretamente invasão e fraude eletrônica com penas atualizadas.' },
       { criterio: 'Competência Federal (Art. 109 IV CF e Súmula 42 STJ)', pesoMaximo: 7, descricao: 'Diferenciar empresa pública federal de sociedade de economia mista.' },
@@ -115,7 +115,7 @@ export const CASOS_DISCURSIVOS_EXPANSAO: ProvaDiscursivaCaso[] = [
     contextoCasoPratico:
       'Na análise contábil de organização investigada por fraude licitatória, constatou-se Ativo Circulante de R$ 900.000 (sendo R$ 300.000 em estoques superavaliados) e Passivo Circulante de R$ 600.000, além da omissão proposital de duplicatas a pagar no balanço patrimonial.',
     perguntaComando:
-      'Explique tecnicamente: (1) o cálculo da Liquidez Corrente (LC) e da Liquidez Seca (LS) segundo os dados apresentados; (2) o impacto da exclusão dos estoques superavaliados; e (3) a violação aos princípios da fidedignidade e da oportunidade (NBC TG Estrutura Conceitual).',
+      'Explique tecnicamente: (1) o cálculo da Liquidez Corrente (LC) e da Liquidez Seca (LS) segundo os dados apresentados; (2) o impacto da exclusão dos estoques superavaliados; e (3) a violação à representação fidedigna (NBC TG Estrutura Conceitual).',
     padraoRespostaOficial:
       'A Liquidez Corrente (LC = Ativo Circulante / Passivo Circulante) equivale a 900.000 / 600.000 = 1,50, indicando aparente folga financeira. Já a Liquidez Seca (LS = [Ativo Circulante − Estoques] / Passivo Circulante) cai para 600.000 / 600.000 = 1,00, evidenciando dependência crítica de estoques possivelmente superavaliados para honrar dívidas de curto prazo. A omissão deliberada de passivos viola a representação fidedigna (completa, neutra e livre de erro material), distorcendo artificialmente o Patrimônio Líquido e configurando indício de fraude contábil sujeito a investigação financeira.',
     criteriosAvaliacao: [
@@ -143,12 +143,12 @@ export const CASOS_DISCURSIVOS_EXPANSAO: ProvaDiscursivaCaso[] = [
       { criterio: 'Dispensa (Art. 75) x Inexigibilidade (Art. 74)', pesoMaximo: 6, descricao: 'Diferenciar competição viável de inviabilidade de competição.' },
     ],
     dicasRedacaoBanca: [
-      'A banca ama cobrar a diferença entre rol taxativo (dispensa) e rol exemplificativo (inexigibilidade).',
+      'Deixe clara a diferença entre rol taxativo (dispensa) e rol exemplificativo (inexigibilidade).',
     ],
   },
 
   // =========================================================
-  // POLÍCIA PENAL (+3 casos -> total 5)
+  // POLÍCIA PENAL (+3 casos → total 5)
   // =========================================================
   {
     id: 'discursiva-pp-03',
@@ -167,7 +167,7 @@ export const CASOS_DISCURSIVOS_EXPANSAO: ProvaDiscursivaCaso[] = [
       { criterio: 'Deveres e Revogação na LEP (Art. 146-B a D)', pesoMaximo: 6, descricao: 'Apontar consequências da violação da tornozeleira.' },
     ],
     dicasRedacaoBanca: [
-      'A Súmula Vinculante 56 é obrigatória em praticamente toda prova de Polícia Penal.',
+      'A Súmula Vinculante 56 é o fundamento central quando falta vaga no regime adequado.',
     ],
   },
   {
@@ -187,18 +187,18 @@ export const CASOS_DISCURSIVOS_EXPANSAO: ProvaDiscursivaCaso[] = [
       { criterio: 'SV 11 STF e Responsabilidades', pesoMaximo: 6, descricao: 'Citar tríplice responsabilização e proteção à dignidade humana.' },
     ],
     dicasRedacaoBanca: [
-      'A proibição de algemas no parto e puerpério imediato é questão recorrente em direitos humanos prisionais.',
+      'A proibição de algemas no parto e puerpério imediato deve ser citada com o seu fundamento legal.',
     ],
   },
   {
     id: 'discursiva-pp-05',
     concursoId: 'policia-penal',
     para: ['POLICIA_PENAL'],
-    titulo: 'Polícia Penal: Órgãos da Execução Penal, Trabalho do Preso e Remição por Leitura/Estudo',
+    titulo: 'Polícia Penal: Trabalho do Preso e Remição por Estudo',
     contextoCasoPratico:
-      'Apenado cumpre pena em regime fechado e acumula 36 horas de estudo regular distribuídas em 9 dias, concluindo o ensino médio durante o cumprimento da pena. Pretende remir pena também pela dispensa do vínculo celetista no trabalho interno.',
+      'Apenado cumpre pena em regime fechado e acumula 36 horas de estudo regular distribuídas em 9 dias, concluindo o ensino médio durante o cumprimento da pena. Também trabalha na oficina interna da unidade, sem carteira assinada, e pede o reconhecimento de vínculo pela CLT e salário mínimo integral.',
     perguntaComando:
-      'Responda com base na LEP (arts. 28, 29, 61 e 126): (1) o cálculo exato dos dias remidos pelo estudo com o bônus de conclusão escolar; (2) a natureza jurídica e remuneração mínima do trabalho prisional; e (3) a exclusão da CLT.',
+      'Responda com base na LEP (arts. 28, 29 e 126): (1) o cálculo exato dos dias remidos pelo estudo com o bônus de conclusão escolar; (2) a natureza jurídica e remuneração mínima do trabalho prisional; e (3) a exclusão da CLT.',
     padraoRespostaOficial:
       'Pelo art. 126, § 1º, I, da LEP, cada 12 horas de frequência escolar divididas em no mínimo 3 dias remem 1 dia de pena: 36 horas ÷ 12 = 3 dias remidos. Como concluiu o ensino médio durante a execução, incide o acréscimo de 1/3 (§ 5º), totalizando 4 dias remidos. Quanto ao trabalho prisional (arts. 28 e 29), possui natureza de dever social e condição de dignidade humana, não se sujeitando ao regime da Consolidação das Leis do Trabalho (CLT), devendo ser remunerado com piso mínimo não inferior a 3/4 (três quartos) do salário mínimo.',
     criteriosAvaliacao: [
@@ -212,7 +212,7 @@ export const CASOS_DISCURSIVOS_EXPANSAO: ProvaDiscursivaCaso[] = [
   },
 
   // =========================================================
-  // PMMA (+3 casos -> total 5)
+  // PMMA (+3 casos → total 5)
   // =========================================================
   {
     id: 'discursiva-pmma-03',
@@ -230,7 +230,7 @@ export const CASOS_DISCURSIVOS_EXPANSAO: ProvaDiscursivaCaso[] = [
       { criterio: 'Norma-Padrão e Clareza', pesoMaximo: 4, descricao: 'Fundamentação constitucional direta.' },
     ],
     dicasRedacaoBanca: [
-      'A banca afirma "não cabe HC em hipótese alguma": ERRADO — cabe sempre para vício de legalidade!',
+      'A banca pode afirmar "não cabe HC em hipótese alguma": ERRADO — cabe sempre para vício de legalidade!',
     ],
   },
   {
@@ -268,12 +268,12 @@ export const CASOS_DISCURSIVOS_EXPANSAO: ProvaDiscursivaCaso[] = [
       { criterio: 'Coesão e Linguagem Jurídica Militar', pesoMaximo: 4, descricao: 'Redação clara e técnica.' },
     ],
     dicasRedacaoBanca: [
-      'A maioria dos candidatos erra achando que abandono de posto exige 24h de ausência: consuma-se de imediato!',
+      'Abandono de posto não exige 24h de ausência: consuma-se de imediato.',
     ],
   },
 
   // =========================================================
-  // GMI IMPERATRIZ (+2 casos -> total 5)
+  // GMI IMPERATRIZ (+2 casos → total 5)
   // =========================================================
   {
     id: 'discursiva-gmi-03',
@@ -291,7 +291,7 @@ export const CASOS_DISCURSIVOS_EXPANSAO: ProvaDiscursivaCaso[] = [
       { criterio: 'Estrutura Formal FSADU', pesoMaximo: 4, descricao: 'Objetividade, coesão e precisão normativa.' },
     ],
     dicasRedacaoBanca: [
-      'Macete do efetivo da Lei 13.022/14: quanto MAIOR a cidade, MENOR o percentual (0,4% -> 0,3% -> 0,2%).',
+      'Macete do efetivo da Lei 13.022/14: quanto MAIOR a cidade, MENOR o percentual (0,4% → 0,3% → 0,2%).',
     ],
   },
   {
@@ -303,19 +303,19 @@ export const CASOS_DISCURSIVOS_EXPANSAO: ProvaDiscursivaCaso[] = [
     perguntaComando:
       'Avalie a legalidade da conduta à luz dos princípios mínimos do art. 3º da Lei nº 13.022/2014 e da Lei nº 13.060/2014 (instrumentos de menor potencial ofensivo).',
     padraoRespostaOficial:
-      'A conduta foi ilícita e desproporcional. O art. 3º da Lei nº 13.022/2014 estabelece como princípios mínimos das guardas municipais a preservação da vida, a redução do sofrimento e o uso progressivo da força. Em complemento, a Lei nº 13.060/2014 determina prioridade aos instrumentos de menor potencial ofensivo e veda expressamente (art. 2º, parágrafo único) o uso de arma de fogo contra pessoa em fuga desarmada ou que não represente risco imediato de morte ou lesão grave aos agentes ou terceiros.',
+      'A conduta foi ilícita e desproporcional. O art. 3º da Lei nº 13.022/2014 estabelece como princípios mínimos das guardas municipais a preservação da vida, a redução do sofrimento e o uso progressivo da força. Em complemento, a Lei nº 13.060/2014 determina prioridade aos instrumentos de menor potencial ofensivo e veda expressamente (art. 2º, parágrafo único) o uso de arma de fogo contra pessoa em fuga desarmada ou que não represente risco imediato de morte ou de lesão aos agentes ou a terceiros.',
     criteriosAvaliacao: [
       { criterio: 'Princípios do Art. 3º da Lei 13.022/14', pesoMaximo: 8, descricao: 'Citar preservação da vida, patrulhamento preventivo e uso progressivo.' },
       { criterio: 'Vedações da Lei nº 13.060/14', pesoMaximo: 8, descricao: 'Condenar disparo contra fugitivo desarmado sem risco iminente.' },
       { criterio: 'Correção Gramatical e Clareza', pesoMaximo: 4, descricao: 'Argumentação técnico-administrativa coesa.' },
     ],
     dicasRedacaoBanca: [
-      'Cite as duas exceções de proibição absoluta da Lei 13.060/14: fuga desarmada sem risco imediato e veículo furando bloqueio sem risco letal.',
+      'Cite os dois casos em que a Lei 13.060/14 considera ilegítimo o disparo: fuga desarmada sem risco imediato e veículo furando bloqueio sem risco de morte ou lesão.',
     ],
   },
 
   // =========================================================
-  // TRÂNSITO IMPERATRIZ (+2 casos -> total 5)
+  // TRÂNSITO IMPERATRIZ (+2 casos → total 5)
   // =========================================================
   {
     id: 'discursiva-transito-itz-04',
@@ -333,7 +333,7 @@ export const CASOS_DISCURSIVOS_EXPANSAO: ProvaDiscursivaCaso[] = [
       { criterio: 'Clareza e Precisão Normativa', pesoMaximo: 4, descricao: 'Linguagem técnica clara para agente de trânsito.' },
     ],
     dicasRedacaoBanca: [
-      'A Súmula 312 do STJ + SV 21 do STF (proibição de depósito prévio para recorrer) são a dupla clássica de processo administrativo de trânsito.',
+      'A Súmula 312 do STJ + SV 21 do STF (proibição de depósito prévio para recorrer) são os dois enunciados centrais do processo administrativo de trânsito.',
     ],
   },
   {
@@ -357,14 +357,14 @@ export const CASOS_DISCURSIVOS_EXPANSAO: ProvaDiscursivaCaso[] = [
   },
 
   // =========================================================
-  // PCMA (+1 caso -> total 6)
+  // PCMA (+1 caso → total 6)
   // =========================================================
   {
     id: 'discursiva-pcma-06',
     concursoId: 'pcma-investigador',
     titulo: 'PCMA: Estatuto PCMA (Lei 8.508/06), Regime Disciplinar e Lei Estadual 6.107/94',
     contextoCasoPratico:
-      'Oficial Investigador de Polícia Civil do Maranhão cumpre diligência de forma diligente, mas envolve-se em sindicância disciplinar após extravio acidental de documento não sigiloso. A defesa alega nulidade por ausência de advogado constituído na oitiva administrativa e confusão entre normas estaduais do Maranhão e de outros estados.',
+      'Oficial Investigador de Polícia Civil do Maranhão cumpre uma diligência com zelo, mas envolve-se em sindicância disciplinar após extravio acidental de documento não sigiloso. A defesa alega nulidade por ausência de advogado constituído na oitiva administrativa e confusão entre normas estaduais do Maranhão e de outros estados.',
     perguntaComando:
       'Responda com base na Lei Estadual MA nº 8.508/2006, na Lei Estadual MA nº 6.107/1994 e na Súmula Vinculante nº 5 do STF: (1) quais os diplomas estaduais que regem a PCMA; (2) se a ausência de advogado no PAD anula o procedimento; e (3) a aplicação subsidiária da Lei 6.107/94.',
     padraoRespostaOficial:

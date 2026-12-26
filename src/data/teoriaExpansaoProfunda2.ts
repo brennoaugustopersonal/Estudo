@@ -30,11 +30,11 @@ export const TEORIA_EXPANSAO_PROFUNDA_2: Record<string, TopicoTeoriaItem[]> = {
       artigosOuFundamentos: [
         'Sistema Legal (Taxativo): Só é hediondo o crime expressamente listado no Art. 1º da Lei 8.072/90 (juiz não pode criar hediondez por gravidade concreta)',
         'Vedações (Art. 2º): Insuscetíveis de Anistia, Graça, Indulto e Fiança (NÃO impede liberdade provisória sem fiança!)',
-        'Atualizações recentes: Roubo circunstanciado pela restrição de liberdade da vítima, emprego de arma de fogo ou com lesão grave/morte (latrocínio); Furto qualificado por explosivo; Porte/posse de arma de USO PROIBIDO (uso restrito saiu com Pacote Anticrime, salvo exceções); Crimes contra crianças/adolescentes (Lei 14.811/24); Feminicídio autônomo (Lei 14.994/24); Vicaricídio (art. 121-B do CP, Lei 15.384/26); Domínio social estruturado e seu favorecimento (Lei 15.358/26)',
+        'Atualizações recentes: Roubo circunstanciado pela restrição de liberdade da vítima, emprego de arma de fogo ou com lesão grave/morte (latrocínio); Furto qualificado por explosivo; Porte/posse de arma de USO PROIBIDO (uso restrito saiu com o Pacote Anticrime); Crimes contra crianças/adolescentes (Lei 14.811/24); Feminicídio autônomo (Lei 14.994/24); Vicaricídio (art. 121-B do CP, Lei 15.384/26); Domínio social estruturado e seu favorecimento (Lei 15.358/26)',
         'Regime Inicial: STF declarou inconstitucional o regime inicialmente fechado obrigatório (HC 111.840) — aplica-se o Art. 33 do CP',
       ],
       resumoDoutrinario:
-        'A Lei 8.072/90 sofreu sucessivas ampliações pelo Pacote Anticrime (13.964/19), pela Lei 14.811/24 (crimes graves contra crianças/adolescentes como pornografia infantil, tráfico de crianças e indução ao suicídio via rede) e pela Lei 14.994/24 (Feminicídio autônomo no Art. 121-A CP). Lembre-se da pegadinha clássica: o Art. 1º, parágrafo único, inclui posse/porte ilegal de arma de fogo de USO PROIBIDO (e NÃO mais de uso restrito de forma genérica), além de comércio ilegal e tráfico internacional de armas.',
+        'A Lei 8.072/90 sofreu sucessivas ampliações pelo Pacote Anticrime (13.964/19), pela Lei 14.811/24 (crimes graves contra crianças/adolescentes como pornografia infantil, tráfico de crianças e indução ao suicídio via rede) e pela Lei 14.994/24 (Feminicídio autônomo no Art. 121-A CP). Lembre-se da pegadinha: o Art. 1º, parágrafo único, inclui posse/porte ilegal de arma de fogo de USO PROIBIDO (e NÃO mais de uso restrito de forma genérica), além de comércio ilegal e tráfico internacional de armas.',
       armadilhaBanca:
         'Afirmar que homicídio simples é sempre hediondo (só quando praticado em atividade típica de grupo de extermínio!), que hediondo proíbe liberdade provisória ou que impõe regime inicial fechado obrigatório.',
       questoesRelacionadasIds: [],
@@ -50,7 +50,7 @@ export const TEORIA_EXPANSAO_PROFUNDA_2: Record<string, TopicoTeoriaItem[]> = {
         'Lavagem de Dinheiro (Lei 9.613/98 — 3ª Geração): Qualquer infração penal antecedente (inclusive contravenção penal como jogo do bicho!); 3 fases = Colocação (Placement), Ocultação/Dissimulação (Layering) e Integração (Integration)',
       ],
       resumoDoutrinario:
-        'Na PF e PCMA, a comparação entre Ação Controlada na Lei 12.850/13 (prévia comunicação ao juiz) e na Lei de Drogas 11.343/06 (prévia autorização judicial) é muito cobrada. Já na Lavagem de Capitais (Lei 9.613/98 com redação da Lei 12.683/12), aboliu-se o rol taxativo de crimes antecedentes (3ª geração): qualquer crime OU contravenção penal pode gerar ativos laváveis, e o processo de lavagem independe do julgamento ou condenação prévia pela infração antecedente (autonomia processual), exigindo-se apenas indícios suficientes da materialidade do delito prévio.',
+        'A ação controlada não tem o mesmo requisito em todas as leis: na Lei 12.850/13 basta a prévia comunicação ao juiz; na Lei de Drogas (11.343/06), é preciso prévia autorização judicial. Já na Lavagem de Capitais (Lei 9.613/98 com redação da Lei 12.683/12), aboliu-se o rol taxativo de crimes antecedentes (3ª geração): qualquer crime OU contravenção penal pode gerar ativos laváveis, e o processo de lavagem independe do julgamento ou condenação prévia pela infração antecedente (autonomia processual), exigindo-se apenas indícios suficientes da materialidade do delito prévio.',
       armadilhaBanca:
         'Afirmar que a ORCRIM exige 3 pessoas (são 4 ou mais! 3 pessoas é Associação Criminosa do Art. 288 CP) ou que contravenção penal não pode ser infração antecedente da lavagem de dinheiro.',
       questoesRelacionadasIds: [],
@@ -66,7 +66,7 @@ export const TEORIA_EXPANSAO_PROFUNDA_2: Record<string, TopicoTeoriaItem[]> = {
         'Lei de Tortura (9.455/97): Crime COMUM em regra (qualquer pessoa pode praticar; agente público é causa de aumento de 1/6 a 1/3!), equiparado a hediondo, efeitos automáticos da condenação = perda do cargo e interdição pelo DOBRO da pena',
       ],
       resumoDoutrinario:
-        'Duas grandes diferenças derrubam candidatos: (1) A Tortura no Brasil (Lei 9.455/97) NÃO exige a condição de agente público (diferente da Convenção da ONU), sendo crime comum — salvo na modalidade tortura-castigo (exige guarda, poder ou autoridade) e tortura por omissão (dever de evitar/apurar); ademais, a perda do cargo público na tortura é EFEITO AUTOMÁTICO da condenação (dispensa motivação específica na sentença, ao contrário do Art. 92 do CP e da Lei de Abuso de Autoridade!). (2) Na Lei 9.296/96, só cabe interceptação telefônica para crimes punidos com RECLUSÃO (embora crimes conexos de detenção possam ser descobertos por encontro fortuito — serendipidade).',
+        'Duas grandes diferenças: (1) A Tortura no Brasil (Lei 9.455/97) NÃO exige a condição de agente público (diferente da Convenção da ONU), sendo crime comum — salvo na modalidade tortura-castigo (exige guarda, poder ou autoridade) e tortura por omissão (dever de evitar/apurar); ademais, a perda do cargo público na tortura é EFEITO AUTOMÁTICO da condenação (dispensa motivação específica na sentença, ao contrário do Art. 92 do CP e da Lei de Abuso de Autoridade!). (2) Na Lei 9.296/96, só cabe interceptação telefônica para crimes punidos com RECLUSÃO (embora crimes conexos de detenção possam ser descobertos por encontro fortuito — serendipidade).',
       armadilhaBanca:
         'Afirmar que tortura é crime próprio de servidor público ou que a perda do cargo público na tortura exige motivação específica como na Lei de Abuso de Autoridade (na Tortura é automática!).',
       questoesRelacionadasIds: [],
@@ -97,13 +97,13 @@ export const TEORIA_EXPANSAO_PROFUNDA_2: Record<string, TopicoTeoriaItem[]> = {
       artigosOuFundamentos: [
         'Regras de Mandela (ONU 2015): Proibição absoluta de tortura; vedação de isolamento prolongado (>15 dias consecutivos) ou indefinido; separação entre presos provisórios e condenados, homens e mulheres, jovens e adultos',
         'Regras de Bangkok (ONU 2010): Diretrizes específicas para mulheres presas — vedação de algemas durante trabalho de parto e pós-parto imediato (incorporada ao Art. 292 parágrafo único do CPP!)',
-        'Lei nº 13.060/2014 (Uso de Instrumentos de Menor Potencial Ofensivo — IMPO): Princípios da Legalidade, Necessidade, Razoabilidade e Proporcionalidade; proibição absoluta de disparo de arma de fogo contra pessoa em fuga desarmada ou contra veículo que desrespeite bloqueio policial sem risco letal',
+        'Lei nº 13.060/2014 (Uso de Instrumentos de Menor Potencial Ofensivo — IMPO): Princípios da Legalidade, Necessidade, Razoabilidade e Proporcionalidade; não é legítimo atirar em pessoa em fuga desarmada ou que não represente risco imediato, nem em veículo que desrespeite bloqueio, salvo se o ato trouxer risco de morte ou lesão',
         'Princípios Básicos da ONU (1990): Arma de fogo é medida EXTREMA, apenas em legítima defesa ou defesa de outrem contra ameaça iminente de morte ou ferimento grave',
       ],
       resumoDoutrinario:
-        'Essencial para Polícia Penal, PCMA, PMMA, PF e GMI: a Lei 13.060/2014 proíbe expressamente o uso de arma de fogo contra pessoa em fuga que esteja desarmada ou não represente risco imediato de morte ou lesão aos agentes ou a terceiros, bem como contra veículo que simplesmente fure bloqueio policial (salvo se houver risco real à vida/integridade). Nas Regras de Mandela (revisão 2015 das Regras Mínimas da ONU), o isolamento solitário prolongado (mais de 15 dias seguidos) equipara-se a tratamento cruel/desumano e é vedado para gestantes, lactantes e pessoas com deficiência mental.',
+        'Essencial para Polícia Penal, PCMA, PMMA, PF e GMI: a Lei 13.060/2014 proíbe expressamente o uso de arma de fogo contra pessoa em fuga que esteja desarmada ou não represente risco imediato de morte ou lesão aos agentes ou a terceiros, bem como contra veículo que simplesmente fure bloqueio policial (salvo se houver risco real à vida/integridade). Nas Regras de Mandela (revisão 2015 das Regras Mínimas da ONU), o isolamento solitário prolongado (mais de 15 dias seguidos) é proibido. As Regras de Bangkok vedam o isolamento disciplinar de gestantes, lactantes e mães com filhos, e a Regra 45 de Mandela o proíbe para presos com deficiência quando agravar a sua condição.',
       armadilhaBanca:
-        'Dizer que a Lei 13.060/2014 autoriza disparo de advertência contra veículo que fura blitz de trânsito sem oferecer risco letal — EXPRESSAMENTE PROIBIDO pelo Art. 2º, parágrafo único, II!',
+        'Dizer que a Lei 13.060/2014 autoriza atirar no veículo que fura a blitz sem oferecer risco de morte ou lesão. O art. 2º, parágrafo único, II, diz que não é legítimo.',
       questoesRelacionadasIds: [],
     },
   ],
@@ -115,7 +115,7 @@ export const TEORIA_EXPANSAO_PROFUNDA_2: Record<string, TopicoTeoriaItem[]> = {
       subtitulo: 'Órgãos Normativos (CONTRAN/CETRAN/CONTRANDIFE) x Executivos (SENATRAN/DETRAN/Município) x Rodoviários (PRF/PM)',
       artigosOuFundamentos: [
         'CONTRAN: Coordenador do SNT e órgão máximo NORMATIVO e consultivo da União (define resoluções, modelos de CNH/CRLV, câmaras temáticas)',
-        'Órgãos Executivos de Trânsito dos Municípios (Art. 24 — após Lei 14.599/23): Fiscalizar e autuar infrações de circulação, estacionamento, parada, excesso de peso/dimensão e infrações concorrentes previstas no CTB',
+        'Órgãos Executivos de Trânsito dos Municípios (Art. 24 — após Lei 14.599/23): Fiscalizar e autuar as infrações do CTB, exceto as reservadas ao Estado (art. 22, § 2º). Estacionamento, parada e velocidade são só do Município (art. 24, § 4º)',
         'DETRAN (Art. 22 — Órgão Executivo Estadual): Registrar, emplacar, licenciar veículos, expedir CNH/ACC/PPD, aplicar penalidades de suspensão/cassação do direito de dirigir',
         'PRF (Art. 20 — Rodovias e Estradas Federais) x PM (Art. 23, III — policiamento ostensivo de trânsito mediante CONVÊNIO como agente do órgão competente)',
       ],
@@ -131,12 +131,12 @@ export const TEORIA_EXPANSAO_PROFUNDA_2: Record<string, TopicoTeoriaItem[]> = {
       subtitulo: 'Regras de Preferência em Cruzamentos/Rotatórias, Ultrapassagem, Conversões, Luzes e Velocidades (Art. 61)',
       artigosOuFundamentos: [
         'Art. 29, III (Preferência em cruzamento NÃO sinalizado): 1º quem circula por RODOVIA; 2º quem circula por ROTATÓRIA; 3º nos demais casos, quem vier pela DIREITA do condutor',
-        'Art. 29, VII (Veículos de Emergência — Polícia, Bombeiros, Ambulância): Prioridade de trânsito e livre circulação/estacionamento/parada quando em serviço de urgência com dispositivo sonoro + iluminação intermitente acionados (devem reduzir velocidade ao cruzar sinal vermelho!)',
+        'Art. 29, VII (Veículos de Emergência — Polícia, Bombeiros, Ambulância): Prioridade de trânsito e livre circulação/estacionamento/parada quando em serviço de urgência, de policiamento ostensivo ou de preservação da ordem pública, com dispositivo sonoro + iluminação intermitente acionados (para estacionar, basta a luz). A preferência no cruzamento exige velocidade reduzida e os devidos cuidados',
         'Art. 40 (Farol baixo durante o dia — Lei 14.071/20): Obrigatório em rodovias de PISTA SIMPLES fora de perímetro urbano para veículos sem DRL (Luz de Rodagem Diurna), em túneis e sob chuva/neblina/cerração',
         'Art. 61 (Velocidades máximas sem sinalização): Urbanas = Trânsito Rápido 80, Arterial 60, Coletora 40, Local 30 km/h | Rurais = Pista Dupla (110 leves / 90 demais), Pista Simples (100 leves / 90 demais), Estrada não pavimentada (60 km/h todos)',
       ],
       resumoDoutrinario:
-        'As velocidades do Art. 61 (80-60-40-30 urbanas; 110/100/90/60 rurais) e a velocidade mínima (metade da máxima — Art. 62) geram centenas de questões em DETRANs e Agente de Trânsito. Atenção à atualização da Lei 14.071/20 no Art. 40: em rodovias de PISTA DUPLA, não é mais obrigatório ligar o farol baixo durante o dia (só em pista simples fora do perímetro urbano se o veículo não tiver DRL!). Em conversões à esquerda em rodovias sem local apropriado, o condutor deve aguardar no ACOSTAMENTO à direita (Art. 37).',
+        'As velocidades do Art. 61 (80-60-40-30 urbanas; 110/100/90/60 rurais) e a velocidade mínima (metade da máxima — Art. 62) precisam estar na memória. Atenção à atualização da Lei 14.071/20 no Art. 40: em rodovias de PISTA DUPLA, não é mais obrigatório ligar o farol baixo durante o dia (só em pista simples fora do perímetro urbano se o veículo não tiver DRL!). Em conversões à esquerda em rodovias sem local apropriado, o condutor deve aguardar no ACOSTAMENTO à direita (Art. 37).',
       armadilhaBanca:
         'Afirmar que farol baixo diurno ainda é obrigatório em rodovias de pista dupla ou que veículos de emergência podem cruzar sinal vermelho em alta velocidade sem cautela.',
       questoesRelacionadasIds: [],
@@ -147,7 +147,7 @@ export const TEORIA_EXPANSAO_PROFUNDA_2: Record<string, TopicoTeoriaItem[]> = {
       subtitulo: 'Prazos Decadenciais (30/180/360 Dias), FICI (30 Dias), Desconto SNE (40%) e Efeito Suspensivo',
       artigosOuFundamentos: [
         'Art. 281, § 1º, II CTB: Auto de Infração será ARQUIVADO se a Notificação da Autuação (NA) não for expedida no prazo máximo de 30 dias',
-        'Art. 281-A / Art. 282 §6º (Lei 14.229/21): Prazo para expedir Notificação da Penalidade (NP) = 180 dias (se não houve defesa prévia) ou 360 dias (se houve defesa prévia tempestiva), sob pena de decadência!',
+        'Art. 282, § 6º (Lei 14.229/21): Prazo para expedir Notificação da Penalidade (NP) = 180 dias (se não houve defesa prévia) ou 360 dias (se houve defesa prévia tempestiva), sob pena de decadência!',
         'Art. 257, §7º (FICI — Indicação de Real Infrator): Prazo de 30 dias (ampliado pela Lei 14.071/20; antes eram 15 dias!) contados da notificação da autuação',
         'Art. 284, §1º (SNE — Sistema de Notificação Eletrônica): Desconto de 40% se o infrator reconhecer o cometimento da infração e renunciar à defesa/recurso até o vencimento (sem SNE, desconto padrão é 20%)',
       ],
@@ -178,7 +178,7 @@ export const TEORIA_EXPANSAO_PROFUNDA_2: Record<string, TopicoTeoriaItem[]> = {
   'contran-mbft': [
     {
       id: 'contran-sinalizacao-viaria-973',
-      titulo: 'Sinalização Viária Completa (Res. CONTRAN nº 973/2022 — Volumes I a VIII)',
+      titulo: 'Sinalização Viária Completa (Res. CONTRAN nº 973/2022 — Volumes I a IX)',
       subtitulo: 'Ordem de Prevalência (Art. 89 CTB), Placas R/A/I, Marcas Longitudinais Amarelas x Brancas e Gestos',
       artigosOuFundamentos: [
         'Art. 89 CTB (Hierarquia da Sinalização): 1º Ordens do Agente de Trânsito > 2º Indicações do Semáforo > 3º Demais sinais (placas/marcas) > 4º Normas gerais do CTB',
@@ -200,10 +200,10 @@ export const TEORIA_EXPANSAO_PROFUNDA_2: Record<string, TopicoTeoriaItem[]> = {
         'Art. 64 CTB + Res. 819/21: Crianças com idade INFERIOR a 10 anos que NÃO tenham atingido 1,45m de altura devem ser transportadas no banco traseiro com dispositivo de retenção adequado (bebê conforto até 1a; cadeirinha 1–4a; assento de elevação 4–7,5a; cinto traseiro 7,5–10a)',
         'Art. 244, V CTB (Lei 14.071/20): Idade mínima para transporte de criança em motocicleta passou de 7 para 10 ANOS completos',
         'Res. CONTRAN 882/21 (Dimensões máximas sem AET): Largura máxima = 2,60m; Altura máxima = 4,40m; Comprimento veículo simples = 14,00m; PBT máximo sem AET varia conforme eixos (até 57t/74t com AET)',
-        'Extintor de Incêndio (Res. 919/22): Facultativo para carros de passeio/utilitários; OBRIGATÓRIO para caminhões, caminhão-trator, micro-ônibus, ônibus e veículos de transporte de inflamáveis',
+        'Extintor de Incêndio (Res. 919/22): Facultativo para carros de passeio/utilitários; OBRIGATÓRIO para caminhões, caminhão-trator, micro-ônibus, ônibus e veículos de transporte coletivo de passageiros',
       ],
       resumoDoutrinario:
-        'Dois pontos atualizados pela Lei 14.071/20 caem incessantemente em DETRANs e Agente de Trânsito: (1) o critério duplo para o banco dianteiro de crianças (idade de 10 anos OU estatura de 1,45m — se atingir 1,45m antes dos 10 anos já pode usar apenas o cinto); (2) a idade mínima na garupa de motocicleta subiu para 10 anos completos (infração gravíssima + suspensão direta do direito de dirigir + retenção do veículo). Nas dimensões veiculares (Res. 882/21), memorize 2,60m de largura e 4,40m de altura.',
+        'Dois pontos atualizados pela Lei 14.071/20 merecem atenção: (1) o critério duplo para o banco dianteiro de crianças (idade de 10 anos OU estatura de 1,45m — se atingir 1,45m antes dos 10 anos já pode usar apenas o cinto); (2) a idade mínima na garupa de motocicleta subiu para 10 anos completos (infração gravíssima + suspensão direta do direito de dirigir + retenção do veículo). Nas dimensões veiculares (Res. 882/21), memorize 2,60m de largura e 4,40m de altura.',
       armadilhaBanca:
         'Cobrar a idade antiga de 7 anos para criança em motocicleta ou dizer que extintor de incêndio continua obrigatório em automóveis de passeio particulares.',
       questoesRelacionadasIds: [],
@@ -235,10 +235,10 @@ export const TEORIA_EXPANSAO_PROFUNDA_2: Record<string, TopicoTeoriaItem[]> = {
         'Art. 11 LEP (6 Assistências — M-S-J-E-S-R): Material, à Saúde, Jurídica, Educacional, Social e Religiosa (extensíveis ao egresso no que couber; egresso = liberado definitivo por 1 ano ou em livramento condicional)',
         'Trabalho do Condenado (Art. 28–37 LEP): Obrigatório para o condenado definitivo (dever social; recusa = falta grave Art. 50 VI) e FACULTATIVO para o preso provisório e preso político; NÃO sujeito à CLT; remuneração mínima = 3/4 do salário mínimo',
         'Remição (Art. 126 LEP): 1 dia de pena a cada 3 dias de trabalho OU a cada 12 horas de estudo (divididas em no mínimo 3 dias); acréscimo de 1/3 no tempo remido por estudo em caso de conclusão de ensino fundamental, médio ou superior; cumulação permitida',
-        'Art. 127 LEP + SV 9 STF: Falta grave autoriza revogação de ATÉ 1/3 do tempo remido, recomeçando a contagem a partir da data da infração (não existe direito adquirido aos dias remidos)',
+        'Art. 127 LEP: falta grave autoriza revogação de ATÉ 1/3 do tempo remido, recomeçando a contagem a partir da data da infração (não existe direito adquirido aos dias remidos)',
       ],
       resumoDoutrinario:
-        'A remição de pena é o assunto mais calculado em provas de Polícia Penal. Além do trabalho (3:1) e do estudo (12h em ≥3 dias = 1 dia, com bônus de +1/3 na conclusão de ciclo escolar — ou aprovação no ENEM/ENCCEJA), a Resolução CNJ nº 391/2021 regulamentou a remição pela leitura (4 dias de pena por obra lida e resenhada, até 12 obras/ano = máximo 48 dias/ano). Em caso de acidente de trabalho que impossibilite prosseguir trabalhando/estudando, o preso continua beneficiando-se da remição (Art. 126, §4º).',
+        'A remição pede conta. Além do trabalho (3:1) e do estudo (12h em ≥3 dias = 1 dia, com bônus de +1/3 na conclusão de ciclo escolar — ou aprovação no ENEM/ENCCEJA), a Resolução CNJ nº 391/2021 regulamentou a remição pela leitura (4 dias de pena por obra lida e resenhada, até 12 obras/ano = máximo 48 dias/ano). Em caso de acidente de trabalho que impossibilite prosseguir trabalhando/estudando, o preso continua beneficiando-se da remição (Art. 126, §4º).',
       armadilhaBanca:
         'Afirmar que o trabalho do preso é regido pela CLT ou remunerado com no mínimo 1 salário mínimo integral (é no mínimo 3/4 do SM!), ou que o preso provisório é obrigado a trabalhar.',
       questoesRelacionadasIds: [],
@@ -248,7 +248,7 @@ export const TEORIA_EXPANSAO_PROFUNDA_2: Record<string, TopicoTeoriaItem[]> = {
       titulo: 'Disciplina Prisional, Faltas Graves (Art. 50), Sanções & RDD (Art. 52 LEP)',
       subtitulo: 'Competência do Diretor vs Juiz, Limites de Isolamento (30 Dias), RDD de 2 Anos e Súmulas do STJ',
       artigosOuFundamentos: [
-        'Art. 50 LEP (Faltas Graves — rol taxativo em lei federal): Incitar/participar de movimento de subversão, fugir, possuir instrumento capaz de ofender integridade, provocar acidente de trabalho, descumprir condições do regime aberto, inobservar deveres do Art. 39 II/V, possuir celular/rádio (inc. VII), recusar coleta de DNA (inc. VIII — Pacote Anticrime!)',
+        'Art. 50 LEP (Faltas Graves — rol taxativo em lei federal): Incitar/participar de movimento de subversão, fugir, possuir instrumento capaz de ofender integridade, provocar acidente de trabalho, descumprir condições do regime aberto, inobservar deveres do Art. 39 II/V, possuir celular/rádio (inc. VII), recusar a identificação do perfil genético (inc. VIII) e aproximar-se da casa ou do trabalho da vítima de violência doméstica, havendo medida protetiva (inc. IX, incluído pela Lei nº 15.410/2026)',
         'Sanções Disciplinares (Art. 53–58): Advertência, repreensão, suspensão/restrição de direitos (até 30d), isolamento na própria cela (até 30d) — aplicadas pelo DIRETOR do presídio; RDD = EXCLUSIVO do JUIZ da execução!',
         'RDD Pós-Pacote Anticrime (Art. 52): Duração até 2 ANOS (sem prejuízo de repetição por nova falta/liderança de ORCRIM), cela individual, visitas quinzenais (2 pessoas, 2h, por parlatório/vidro, sem contato físico), banho de sol de 2h em grupos de até 4 presos, fiscalização de correspondência',
         'Súmulas STJ: Súm. 533 (PAD obrigatório com defesa técnica para reconhecer falta grave), Súm. 534 (falta grave interrompe prazo de progressão, mas NÃO interrompe livramento condicional — Súm. 441 — nem comutação/indulto — Súm. 535)',
@@ -284,14 +284,14 @@ export const TEORIA_EXPANSAO_PROFUNDA_2: Record<string, TopicoTeoriaItem[]> = {
       subtitulo: 'Motim x Revolta (Armados), Insubordinação, Deserção (8 Dias), Abandono de Posto e Embriaguez em Serviço',
       artigosOuFundamentos: [
         'Motim (Art. 149 CPM — reunião de militares desarmados agindo contra ordem/superior) x Revolta (Art. 149 parágrafo único — os agentes estavam ARMADOS!)',
-        'Insubmissão (Art. 183 — civil convocado que deixa de apresentar-se à incorporação; crime propriamente militar praticado por civil!) x Deserção (Art. 187 — militar que se ausenta sem licença por MAIS DE 8 DIAS)',
+        'Insubmissão (Art. 183 — civil convocado que deixa de apresentar-se à incorporação; crime que só o convocado pratica, antes de ser incorporado) x Deserção (Art. 187 — militar que se ausenta sem licença por MAIS DE 8 DIAS)',
         'Abandono de Posto (Art. 195 CPM): Crime propriamente militar, formal/de perigo abstrato — consuma-se no instante em que o militar deixa o posto sem ordem superior',
         'Dormir em Serviço (Art. 203 CPM) e Embriaguez em Serviço (Art. 202 CPM): Crimes propriamente militares contra o serviço',
       ],
       resumoDoutrinario:
-        'No Código Penal Militar, a diferença entre Motim e Revolta é objetiva: havendo uso ou porte de armas pelos amotinados, qualifica-se como REVOLTA. Na Deserção (Art. 187), os 8 dias de graça contam-se a partir da zero hora do dia seguinte à verificação da ausência (Súmula STM), consumando-se no 9º dia; é crime permanente e propriamente militar (só militar da ativa comete). Já o desacato a superior (Art. 298) e o desrespeito a superior (Art. 160) exigem a presença de outro militar (no Art. 160) ou ofensa à dignidade/decoro funcional.',
+        'No Código Penal Militar, a diferença entre Motim e Revolta é objetiva: havendo uso ou porte de armas pelos amotinados, qualifica-se como REVOLTA. Na Deserção (Art. 187), os 8 dias de graça contam-se a partir da zero hora do dia seguinte à verificação da ausência (art. 451, § 1º, do CPPM), consumando-se no 9º dia; é crime permanente e propriamente militar (só militar da ativa comete). Já o desacato a superior (Art. 298) e o desrespeito a superior (Art. 160) exigem a presença de outro militar (no Art. 160) ou ofensa à dignidade/decoro funcional.',
       armadilhaBanca:
-        'Dizer que a deserção consuma-se no 8º dia de ausência (ERRADO: o Art. 187 exige MAIS de 8 dias → consuma-se no 9º dia!) ou afirmar que civil não pode praticar crime propriamente militar (pode na Insubmissão — Art. 183!).',
+        'Dizer que a deserção consuma-se no 8º dia de ausência (ERRADO: o Art. 187 exige MAIS de 8 dias → consuma-se no 9º dia!) ou confundir deserção (quem já é militar) com insubmissão (o convocado que não se apresenta, art. 183).',
       questoesRelacionadasIds: [],
     },
     {
@@ -301,11 +301,11 @@ export const TEORIA_EXPANSAO_PROFUNDA_2: Record<string, TopicoTeoriaItem[]> = {
       artigosOuFundamentos: [
         'Art. 20 CPPM (Prazos do IPM): 20 DIAS se o indiciado estiver PRESO (improrrogáveis!) | 40 DIAS se estiver SOLTO, prorrogáveis por mais 20 dias pela autoridade militar superior',
         'Art. 7º/15 CPPM: O Encarregado do IPM deve ser OFICIAL de posto SUPERIOR (ou mais antigo no mesmo posto) ao do indiciado; se surgir indiciado mais antigo durante o IPM, o encarregado delega/remete para substituição',
-        'Art. 243–253 CPPM (Prisão em Flagrante): Qualquer pessoa PODE e militares DEVEM prender quem esteja em flagrante de crime militar; relaxamento/conversão segue garantias constitucionais',
+        'Art. 243–253 CPPM (Prisão em Flagrante): Qualquer pessoa PODE e militares DEVEM prender quem esteja em flagrante de crime militar; a prisão é comunicada ao juiz, com audiência de custódia',
         'Menagem (Art. 263 CPPM): Medida cautelar restritiva (cumprida em casa, quartel ou cidade) para crimes cuja pena máxima não exceda 4 anos; tempo cumprido em quartel/prisão é computado na pena (detração), mas em residência não se computa (Art. 268)',
       ],
       resumoDoutrinario:
-        'Os prazos do IPM no CPPM são cobrados de forma direta: 20 dias (preso — improrrogável) e 40 dias + 20 de prorrogação (solto). O IPM tem natureza inquisitorial e dispensável (Art. 28 CPPM) quando o MP Militar já dispõe de elementos suficientes. Diferente do CPP comum, o CPPM prevê a figura do Escrivão do IPM (designado pelo encarregado: 2º ou 1º Tenente se indiciado for oficial; sargento/subtenente nos demais casos).',
+        'Prazos do IPM no CPPM: 20 dias (preso — improrrogável) e 40 dias + 20 de prorrogação (solto). O IPM tem natureza inquisitorial e dispensável (Art. 28 CPPM) quando o MP Militar já dispõe de elementos suficientes. Diferente do CPP comum, o CPPM prevê a figura do Escrivão do IPM (designado pelo encarregado: 2º ou 1º Tenente se indiciado for oficial; sargento/subtenente nos demais casos).',
       armadilhaBanca:
         'Trocar o prazo do IPM (20d preso / 40+20d solto) pelo prazo do IP comum do CPP (10d preso / 30d solto) ou afirmar que o prazo de 20 dias com indiciado preso pode ser prorrogado por mais 20 dias.',
       questoesRelacionadasIds: [],
@@ -316,12 +316,12 @@ export const TEORIA_EXPANSAO_PROFUNDA_2: Record<string, TopicoTeoriaItem[]> = {
       subtitulo: 'Círculos Hierárquicos (Oficiais x Praças), Agregação, Reserva/Reforma e Sanções Disciplinares',
       artigosOuFundamentos: [
         'Lei Estadual nº 6.513/1995 (Estatuto PMMA): Polícia Militar é força auxiliar e reserva do Exército, baseada na HIERARQUIA e DISCIPLINA, subordinada ao Governador do Estado',
-        'Posto (grau hierárquico do OFICIAL, conferido por ato do Governador + Carta Patente) x Graduação (grau hierárquico da PRAÇA, conferido pelo Comandante-Geral)',
+        'Posto é o grau hierárquico do OFICIAL, conferido por decreto do Governador e confirmado em Carta Patente; graduação é o grau da PRAÇA, conferido por ato do Comandante-Geral (art. 19)',
         'Agregação: Situação transitória na qual o PM da ativa deixa de ocupar vaga na escala hierárquica (ex.: licença médica >1 ano, exercício de cargo civil temporário não eletivo, aguardando transferência para reserva)',
-        'Reforma (inatividade definitiva — nunca retorna à ativa) x Reserva Remunerada (inatividade com possibilidade de convocação/designação para serviço ativo em casos legais)',
+        'Reforma é a dispensa definitiva do serviço ativo; na reserva remunerada, o militar ainda pode ser convocado (arts. 2º, 122 e 125)',
       ],
       resumoDoutrinario:
-        'No Estatuto dos Policiais Militares do Maranhão (Lei 6.513/95), domine a distinção exata entre Posto (Oficial — Coronel, Tenente-Coronel, Major, Capitão, 1º Tenente, 2º Tenente) e Graduação (Praça — Subtenente, 1º, 2º e 3º Sargento, Cabo, Soldado). Aspirante-a-Oficial e Cadete (Aluno-Oficial) são Praças Especiais! A precedência entre militares de mesmo grau hierárquico define-se pela antiguidade no posto/graduação. Na ADI 6.595, o STF declarou a Lei nº 13.967/2019 inconstitucional por vícios formais e materiais.',
+        'No Estatuto dos Policiais Militares do Maranhão (Lei 6.513/95), domine a distinção exata entre Posto (Oficial — Coronel, Tenente-Coronel, Major, Capitão, 1º Tenente, 2º Tenente) e Graduação (Praça — Subtenente, 1º, 2º e 3º Sargento, Cabo, Soldado). Aspirante-a-Oficial e Cadete (Aluno-Oficial) são Praças Especiais! A precedência entre militares de mesmo grau define-se pela antiguidade, salvo precedência funcional prevista em lei (art. 20, II). Na ADI 6.595, o STF declarou a Lei nº 13.967/2019 inconstitucional por vícios formais e materiais.',
       armadilhaBanca:
         'Afirmar que "Sargento possui posto" (ERRADO: Praça possui GRADUAÇÃO; Oficial possui POSTO!) ou que Aspirante-a-Oficial já é Oficial (é Praça Especial!).',
       questoesRelacionadasIds: [],
@@ -340,7 +340,7 @@ export const TEORIA_EXPANSAO_PROFUNDA_2: Record<string, TopicoTeoriaItem[]> = {
         'Região Metropolitana do Sudoeste Maranhense (RMSM): Criada pela LC Estadual nº 89/2005, tendo Imperatriz como município-polo regional',
       ],
       resumoDoutrinario:
-        'A posição geográfica estratégica do Maranhão — ponte entre a Amazônia Legal e o Nordeste — torna a logística e os biomas temas centrais nas provas da PMMA, Polícia Penal MA, PCMA, GMI e SETRAN Imperatriz. Imperatriz lidera a Região Metropolitana do Sudoeste Maranhense (RMSM), servida pela BR-010 (Belém-Brasília), BR-226 e proximidade estratégica da Ferrovia Norte-Sul e da EFC (em Açailândia), consolidando-se como principal entreposto comercial, universitário e de saúde do sul do estado, sul do Pará e norte do Tocantins.',
+        'A posição geográfica estratégica do Maranhão — ponte entre a Amazônia Legal e o Nordeste — torna a logística e os biomas temas de estudo para PMMA, Polícia Penal MA, PCMA, GMI e SETRAN Imperatriz. Imperatriz lidera a Região Metropolitana do Sudoeste Maranhense (RMSM), servida pela BR-010 (Belém-Brasília) e com proximidade estratégica da Ferrovia Norte-Sul e da EFC (em Açailândia), consolidando-se como principal entreposto comercial, universitário e de saúde do sul do estado, sul do Pará e norte do Tocantins.',
       armadilhaBanca:
         'Trocar o Rio Itapecuru ou Mearim pelo Rio Tocantins como divisor natural entre Maranhão e Tocantins, ou excluir o Maranhão da Amazônia Legal (a porção oeste do MA integra a Amazônia Legal!).',
       questoesRelacionadasIds: [],

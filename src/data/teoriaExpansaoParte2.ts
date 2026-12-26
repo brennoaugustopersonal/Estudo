@@ -10,10 +10,10 @@ export const TEORIA_EXPANSAO_PARTE_2: Record<string, TopicoTeoriaItem[]> = {
         'Órgãos Normativos e Consultivos: CONTRAN (federal, coordenador máximo), CETRAN (estadual) e CONTRANDIFE (DF)',
         'Órgãos Executivos de Trânsito: SENATRAN (federal), DETRAN (estadual/DF) e órgãos municipais integrados ao SNT',
         'Art. 24 CTB (Competência Municipal): planejar, projetar, regulamentar e operar o trânsito de veículos, pedestres e animais; implantar sinalização; fiscalizar infrações de circulação, estacionamento e parada, além de excesso de peso/dimensões/lotação',
-        'Lei 14.599/2023: ampliou e redefiniu competências fiscalizatórias compartilhadas entre Estados e Municípios (inclusive fiscalização de licenciamento, equipamentos obrigatórios e habilitação quando conveniados/previstos no Art. 24)',
+        'Lei 14.599/2023: Estados e Municípios fiscalizam todas as infrações do CTB, sem precisar de convênio entre si, menos as reservadas ao Município (art. 24, § 4º) e as reservadas ao Estado (art. 22, § 2º)',
       ],
       resumoDoutrinario:
-        'O Art. 24 do CTB é a base de toda prova de agente municipal e aparece em PRF e DETRAN para separar competências. O município integrado ao SNT tem competência originária sobre circulação, estacionamento e parada nas vias urbanas municipais, além de arrecadar os valores das multas aplicadas (Art. 320: receita vinculada exclusivamente a sinalização, engenharia de tráfego/campo, policiamento, fiscalização, renovação de frota circulante e educação de trânsito, com 5% destinados ao FUNSET).',
+        'O Art. 24 do CTB separa as competências do município das demais. O município integrado ao SNT tem competência originária sobre circulação, estacionamento e parada nas vias urbanas municipais, além de arrecadar os valores das multas aplicadas (Art. 320: receita vinculada exclusivamente a sinalização, engenharia de tráfego/campo, policiamento, fiscalização, renovação de frota circulante, educação de trânsito e habilitação de condutores de baixa renda, esta incluída pela Lei 15.153/2025; 5% vão para o FUNSET).',
       tabelaComparativa: {
         titulo: 'Divisão Funcional dos Órgãos do SNT',
         colunas: ['Tipo de Órgão', 'Esfera Federal', 'Esfera Estadual', 'Esfera Municipal'],
@@ -34,13 +34,13 @@ export const TEORIA_EXPANSAO_PARTE_2: Record<string, TopicoTeoriaItem[]> = {
       subtitulo: 'Preferência em Cruzamentos Não Sinalizados, Rotatória, Ultrapassagem, Velocidades e Emergência',
       artigosOuFundamentos: [
         'Art. 29, III (Cruzamento NÃO sinalizado): 1º) quem circula por RODOVIA; 2º) na ROTATÓRIA, quem já está circulando por ela; 3º) nos demais casos, o veículo que vier pela DIREITA do condutor',
-        'Art. 29, VII: Veículos de salvamento, polícia, fiscalização e ambulância gozam de livre circulação, estacionamento e parada SOMENTE em serviço de urgência e devidamente identificados por dispositivos de alarme sonoro E iluminação intermitente',
+        'Art. 29, VII: Veículos de salvamento, polícia, fiscalização e ambulância gozam de livre circulação, estacionamento e parada SOMENTE em serviço de urgência, de policiamento ostensivo ou de preservação da ordem pública. Para circular e parar, exigem-se alarme sonoro E iluminação intermitente; para estacionar, basta a iluminação intermitente',
         'Art. 61 (Velocidades na ausência de sinalização): Urbanas = Trânsito Rápido 80 km/h, Arterial 60 km/h, Coletora 40 km/h, Local 30 km/h | Rurais = Rodovia pista dupla (110 automóveis / 90 demais), pista simples (100 automóveis / 90 demais), Estrada 60 km/h',
         'Art. 62: A velocidade MÍNIMA não poderá ser inferior à METADE da velocidade máxima estabelecida, respeitadas as condições operacionais',
         'Art. 40 (Lei 14.071/20): Farol baixo aceso durante o dia em rodovias de PISTA SIMPLES situadas fora dos perímetros urbanos para veículos sem DRL (luz de rodagem diurna)',
       ],
       resumoDoutrinario:
-        'As bancas exploram em detalhe as regras de preferência e os limites de velocidade na ausência de placas. Lembre-se da regra da ultrapassagem (Art. 29, IX): faz-se pela ESQUERDA, salvo quando o veículo a ser ultrapassado estiver sinalizando o propósito de entrar à esquerda. Em relação aos ciclistas, o condutor deve guardar distância lateral mínima de 1,50m ao passar ou ultrapassar bicicleta (Art. 201 CTB — infração média).',
+        'Estude as regras de preferência e os limites de velocidade na ausência de placas. Lembre-se da regra da ultrapassagem (Art. 29, IX): faz-se pela ESQUERDA, salvo quando o veículo a ser ultrapassado estiver sinalizando o propósito de entrar à esquerda. Em relação aos ciclistas, o condutor deve guardar distância lateral mínima de 1,50m ao passar ou ultrapassar bicicleta (Art. 201 CTB — infração média).',
       tabelaComparativa: {
         titulo: 'Classificação das Vias e Velocidades Máximas sem Placa (Art. 61 CTB)',
         colunas: ['Tipo de Via', 'Característica Principal', 'Máxima', 'Mínima (Art. 62)'],
@@ -79,13 +79,13 @@ export const TEORIA_EXPANSAO_PARTE_2: Record<string, TopicoTeoriaItem[]> = {
       subtitulo: 'Categorias A–E, Regra Escalonada da Lei 14.071/20, Prazos de Notificação (30 dias) e Recursos (JARI/CETRAN)',
       artigosOuFundamentos: [
         'Art. 261 (Suspensão por Pontos em 12 meses — Lei 14.071/20): 20 pontos (com 2 ou mais gravíssimas); 30 pontos (com 1 gravíssima); 40 pontos (SEM gravíssima, OU para condutor com EAR — Exerce Atividade Remunerada — independentemente da natureza das infrações)',
-        'Validade do Exame de Aptidão Física e Mental (Art. 147 — Lei 14.071/20): 10 anos (< 50 anos); 5 anos (50 a 69 anos); 3 anos (>= 70 anos)',
+        'Validade do Exame de Aptidão Física e Mental (Art. 147 — Lei 14.071/20): 10 anos (< 50 anos); 5 anos (50 a 69 anos); 3 anos (≥ 70 anos)',
         'Permissão para Dirigir (PPD — 1 ano): NÃO pode cometer nenhuma infração GRAVÍSSIMA ou GRAVE, nem ser REINCIDENTE em infração MÉDIA (infrações leves não impedem a CNH definitiva)',
         'Art. 281, § 1º, II: O auto de infração será ARQUIVADO se a Notificação de Autuação (NA) não for expedida no prazo máximo de 30 DIAS (contados da infração)',
-        'Art. 282, § 6º-A (Lei 14.229/21): Prazo de 180 dias (sem defesa prévia) ou 360 dias (com defesa prévia) para expedir a Notificação de Penalidade, sob pena de decadência do direito de aplicar a penalidade',
+        'Art. 282, § 6º (Lei 14.229/21): Prazo de 180 dias (sem defesa prévia) ou 360 dias (com defesa prévia) para expedir a Notificação de Penalidade, sob pena de decadência do direito de aplicar a penalidade',
       ],
       resumoDoutrinario:
-        'As mudanças trazidas pelas Leis 14.071/2020 e 14.229/2021 revolucionaram as provas de trânsito. Memorize especialmente o teto de 40 pontos fixo para quem possui EAR na CNH (motoristas profissionais) e o prazo de 30 dias para EXPEDIÇÃO (não necessariamente recebimento!) da notificação de autuação. Também atenção às categorias: C (carga > 3.500 kg PBT), D (passageiros > 8 lugares excluído motorista — exige 21 anos), E (combinação com unidade acoplada >= 6.000 kg ou > 8 lugares).',
+        'As mudanças trazidas pelas Leis 14.071/2020 e 14.229/2021 mudaram pontos importantes do CTB. Memorize especialmente o teto de 40 pontos fixo para quem possui EAR na CNH (motoristas profissionais) e o prazo de 30 dias para EXPEDIÇÃO (não necessariamente recebimento!) da notificação de autuação. Também atenção às categorias: C (carga > 3.500 kg PBT), D (passageiros > 8 lugares excluído motorista — exige 21 anos), E (combinação com unidade acoplada >= 6.000 kg ou > 8 lugares).',
       armadilhaBanca:
         'Dizer que o condutor com PPD perde o direito à CNH definitiva se cometer uma única infração média (ERRADO — só se for REINCIDENTE em média, ou cometer 1 grave ou 1 gravíssima) ou cobrar os antigos prazos de 5/3 anos de validade da CNH.',
       questoesRelacionadasIds: ['exp-transito-ctb-05', 'exp-transito-ctb-06'],
@@ -101,7 +101,7 @@ export const TEORIA_EXPANSAO_PARTE_2: Record<string, TopicoTeoriaItem[]> = {
         'Art. 6º: O Município pode criar, por LEI, sua guarda municipal (subordinada ao chefe do Poder Executivo municipal — Prefeito)',
         'Art. 7º (Limites de Efetivo): 0,4% da população em municípios até 50 mil hab.; 0,3% entre 50 mil e 500 mil hab. (ex.: Imperatriz); 0,2% acima de 500 mil hab.',
         'Art. 10 (Requisitos Básicos de Investidura): nacionalidade brasileira, gozo dos direitos políticos, quitação militar/eleitoral, nível MÉDIO completo de escolaridade, idade mínima de 18 anos, aptidão física/mental/psicológica e idoneidade moral',
-        'Art. 13 (Controle): Interno por CORREGEDORIA própria (obrigatória em guardas com efetivo superior a 50 servidores E em todas que utilizem arma de fogo); Externo por OUVIDORIA (independente da direção da guarda)',
+        'Art. 13 (Controle): Interno por CORREGEDORIA própria (obrigatória em guardas com efetivo superior a 50 servidores E em todas que utilizem arma de fogo); Externo por OUVIDORIA (independente da direção da guarda e obrigatória com qualquer efetivo)',
         'Art. 15: Os cargos em comissão da guarda municipal deverão ser providos por membros EFETIVOS do quadro de carreira do órgão (garante direção técnica de carreira)',
       ],
       resumoDoutrinario:
@@ -140,7 +140,7 @@ export const TEORIA_EXPANSAO_PARTE_2: Record<string, TopicoTeoriaItem[]> = {
         'Economia Regional: Imperatriz consolidou-se historicamente após os ciclos do arroz e da madeira como o 2º maior polo econômico do Maranhão, impulsionada por serviços, comércio atacadista, indústria de celulose (Suzano) e logística rodoviária/ferroviária (Ferrovia Norte-Sul nas proximidades)',
       ],
       resumoDoutrinario:
-        'A FSADU adora contextualizar questões de História e Geografia de Imperatriz conectando aspectos urbanos e econômicos reais ao trabalho da Guarda Municipal e do Agente de Trânsito (SETRAN). Domine a localização da Ponte Dom Afonso Felipe Gregory sobre o Rio Tocantins (inaugurada em 2009 ligando Imperatriz ao Bico do Papagaio no Tocantins) e a posição do Maranhão como área de transição ecológica ("Meio-Norte" da Região Nordeste).',
+        'Estude História e Geografia de Imperatriz conectando aspectos urbanos e econômicos reais ao trabalho da Guarda Municipal e do Agente de Trânsito (SETRAN). Domine a localização da Ponte Dom Afonso Felipe Gregory sobre o Rio Tocantins (inaugurada em 2009 ligando Imperatriz ao Bico do Papagaio no Tocantins) e a posição do Maranhão como área de transição ecológica ("Meio-Norte" da Região Nordeste).',
       armadilhaBanca:
         'Afirmar que Imperatriz pertence à Região Norte do Brasil (pertence ao NORDESTE — Maranhão, sub-região do Meio-Norte) ou que o Rio Tocantins deságua no Rio São Francisco (deságua na foz amazônica / Baía de Marajó).',
       questoesRelacionadasIds: ['exp-itz-geo-01', 'exp-itz-geo-02'],
@@ -160,7 +160,7 @@ export const TEORIA_EXPANSAO_PARTE_2: Record<string, TopicoTeoriaItem[]> = {
         'Equivalência de Diagramas: "Todo A é B" significa que o círculo A está CONTIDO dentro do círculo B (mas NÃO significa que "Todo B é A"!)',
       ],
       resumoDoutrinario:
-        'Questões de diagramas lógicos e negação de quantificadores são frequentes em RLM. Use o mnemônico PEA (Pelo menos um, Existe, Algum): para negar um quantificador UNIVERSAL (Todo/Nenhum), troque por um EXISTENCIAL (PEA) e inverta o verbo (se era afirmativo, nega; se era "Nenhum", afirma).',
+        'Para diagramas lógicos e negação de quantificadores, use o mnemônico PEA (Pelo menos um, Existe, Algum): para negar um quantificador UNIVERSAL (Todo/Nenhum), troque por um EXISTENCIAL (PEA) e inverta o verbo (se era afirmativo, nega; se era "Nenhum", afirma).',
       mnemonicos: [
         {
           sigla: 'PEA + Inverte',
@@ -178,14 +178,14 @@ export const TEORIA_EXPANSAO_PARTE_2: Record<string, TopicoTeoriaItem[]> = {
       subtitulo: 'Aumentos e Descontos Sucessivos, Grandezas Inversamente Proporcionais e Permutação/Combinação',
       artigosOuFundamentos: [
         'Aumentos e Descontos Sucessivos: NUNCA some porcentagens diretamente! Use fatores multiplicativos: +20% seguido de −20% resulta em 1,20 × 0,80 = 0,96 (queda líquida de 4%, não 0%!)',
-        'Regra de Três Composta: compare cada grandeza com a incógnita — se Diretamente Proporcional (mais -> mais), mantém a fração; se Inversamente Proporcional (mais agentes -> menos horas), INVERTE a fração',
+        'Regra de Três Composta: compare cada grandeza com a incógnita — se Diretamente Proporcional (mais → mais), mantém a fração; se Inversamente Proporcional (mais agentes → menos horas), INVERTE a fração',
         'Arranjo (a ORDEM importa — ex.: pódio, senha, cargo de chefe e vice) vs Combinação (a ORDEM NÃO importa — ex.: formar equipe de patrulha de 3 guardas entre 8): C(n,p) = n! / [p!(n−p)!]',
         'Probabilidade Clássica: P(E) = Casos Favoráveis / Casos Possíveis; eventos independentes multiplicam-se (E = ×); eventos mutuamente exclusivos somam-se (OU = +)',
       ],
       resumoDoutrinario:
         'Em prova policial e de trânsito, matemática aplicada envolve problemas rápidos de porcentagem em multas/efetivo, regra de três inversamente proporcional (equipes vs tempo de operação) e contagem de escalas de plantão (combinação). Sempre verifique primeiro se a ordem altera o resultado antes de escolher entre Arranjo e Combinação.',
       armadilhaBanca:
-        'Somar dois aumentos de 10% como 20% (na verdade 1,10 × 1,10 = 1,21 -> 21%) ou esquecer de inverter a fração quando o número de agentes aumenta e o tempo da tarefa diminui.',
+        'Somar dois aumentos de 10% como 20% (na verdade 1,10 × 1,10 = 1,21 → 21%) ou esquecer de inverter a fração quando o número de agentes aumenta e o tempo da tarefa diminui.',
       questoesRelacionadasIds: ['exp-rlm-02', 'exp-rlm-03'],
     },
   ],
@@ -196,14 +196,14 @@ export const TEORIA_EXPANSAO_PARTE_2: Record<string, TopicoTeoriaItem[]> = {
       titulo: 'Redes de Computadores, Protocolos (TCP/IP, HTTPS, DNS, VPN) e Nuvem',
       subtitulo: 'Portas e Funções dos Protocolos de Internet, Criptografia TLS, IaaS/PaaS/SaaS e Navegação Privada',
       artigosOuFundamentos: [
-        'HTTP (porta 80, texto claro) vs HTTPS (porta 443, HTTP + TLS/SSL com criptografia ponta-a-ponta e autenticação por certificado digital)',
+        'HTTP (porta 80, texto claro) vs HTTPS (porta 443, HTTP + TLS, com criptografia entre o navegador e o servidor e autenticação por certificado digital)',
         'Protocolos de E-mail: SMTP (envio/saída — "Sua Mensagem Tá Partindo"), POP3 (baixa e em regra apaga do servidor) e IMAP (sincroniza mensagens no servidor entre vários dispositivos)',
         'DNS (Domain Name System): traduz nomes amigáveis (ex.: imperatriz.ma.gov.br) em endereços IP; DHCP atribui endereços IP automaticamente na rede',
         'VPN (Virtual Private Network): cria túnel criptografado sobre rede pública (Internet) garantindo confidencialidade e acesso seguro a intranets corporativas/policiais',
         'Computação em Nuvem: IaaS (infraestrutura/servidores), PaaS (plataforma de desenvolvimento) e SaaS (software pronto como Gmail, Google Docs, Microsoft 365)',
       ],
       resumoDoutrinario:
-        'Protocolos de rede e navegação segura aparecem em quase todo edital policial. Um clássico de prova sobre navegação anônima/privada: ela NÃO deixa você invisível para o provedor de internet, para a rede do trabalho ou para os sites visitados — ela apenas evita salvar histórico, cookies e cache localmente no computador após fechar a janela.',
+        'A navegação anônima/privada NÃO deixa você invisível para o provedor de internet, para a rede do trabalho ou para os sites visitados — ela apenas evita salvar histórico, cookies e cache localmente no computador após fechar a janela.',
       armadilhaBanca:
         'Afirmar que o modo anônimo do navegador oculta seu endereço IP ou impede que o administrador da rede veja os sites acessados (ERRADO — para criptografar o tráfego na rede usa-se VPN/HTTPS).',
       questoesRelacionadasIds: ['exp-info-01'],
@@ -214,12 +214,12 @@ export const TEORIA_EXPANSAO_PARTE_2: Record<string, TopicoTeoriaItem[]> = {
       subtitulo: 'Atalhos Essenciais, Referência Absoluta ($), Funções SE/PROCV/CONT.SE e Tipos de Backup',
       artigosOuFundamentos: [
         'Planilhas (Excel/LibreOffice Calc): referência relativa (A1 muda ao copiar) vs referência absoluta ($A$1 trava linha e coluna); operador ":" indica intervalo contínuo (A1:A5) e ";" indica células isoladas (A1;A5)',
-        'Funções campeãs de prova: SOMA, MÉDIA, MÁXIMO/MÍNIMO, SE(teste; verdadeiro; falso), CONT.SE(intervalo; critério) e PROCV/PROCX',
+        'Funções principais: SOMA, MÉDIA, MÁXIMO/MÍNIMO, SE(teste; verdadeiro; falso), CONT.SE(intervalo; critério) e PROCV/PROCX',
         'Atalhos Windows/Navegador: Ctrl+Shift+Esc (Gerenciador de Tarefas direto), Win+L (bloquear sessão), Ctrl+Shift+T (reabrir aba fechada), Alt+Tab (alternar janelas)',
         'Tipos de Backup: Completo (copia tudo e limpa atributo de arquivamento), Incremental (copia só o alterado desde o ÚLTIMO backup qualquer — mais rápido para gravar, restauração mais lenta) e Diferencial (copia tudo desde o último COMPLETO)',
       ],
       resumoDoutrinario:
-        'Questões práticas de fórmulas de Excel/Calc (principalmente a diferença entre `: ` intervalo e `;` união, além da função `SE` e `MÉDIA`) e atalhos do Word/Writer caem com altíssima frequência. Lembre-se que no LibreOffice Writer (muito usado em órgãos públicos), "Salvar" é Ctrl+S e "Negrito" é Ctrl+B (ou Ctrl+N no Word em português).',
+        'Questões práticas de fórmulas de Excel/Calc (principalmente a diferença entre `: ` intervalo e `;` união, além da função `SE` e `MÉDIA`) e atalhos do Word/Writer merecem treino. Lembre-se que no LibreOffice Writer (muito usado em órgãos públicos), "Salvar" é Ctrl+S e "Negrito" é Ctrl+B (ou Ctrl+N no Word em português).',
       armadilhaBanca:
         'Confundir `=SOMA(A1:A3)` (soma A1, A2 e A3) com `=SOMA(A1;A3)` (soma APENAS A1 e A3) ou inverter Incremental com Diferencial.',
       questoesRelacionadasIds: ['exp-info-02'],
@@ -232,15 +232,15 @@ export const TEORIA_EXPANSAO_PARTE_2: Record<string, TopicoTeoriaItem[]> = {
       titulo: 'Uso Progressivo da Força (ONU), Regras de Mandela e Grupos Vulneráveis',
       subtitulo: 'Princípios da Legalidade/Necessidade/Proporcionalidade, Súmula Vinculante 11 e Estatutos Protetivos',
       artigosOuFundamentos: [
-        'Princípios Básicos da ONU sobre o Uso da Força e Armas de Fogo (1990) & Lei 13.060/2014: regidos pela Legalidade, Necessidade, Proporcionalidade, Moderação e Conveniência',
-        'Lei 13.060/2014 (Art. 2º, parágrafo único): É vedado o uso de arma de fogo contra pessoa em FUGA que esteja desarmada ou que não represente risco imediato de morte ou de lesão grave aos agentes ou a terceiros',
+        'Lei 13.060/2014, art. 2º: legalidade, necessidade, razoabilidade e proporcionalidade. O Decreto nº 12.341/2024 acrescenta precaução, responsabilização e não discriminação',
+        'Lei 13.060/2014 (Art. 2º, parágrafo único): É vedado o uso de arma de fogo contra pessoa em FUGA que esteja desarmada ou que não represente risco imediato de morte ou de lesão aos agentes ou a terceiros',
         'Súmula Vinculante 11 (Algemas): só é lícito em casos de resistência, fundado receio de fuga ou perigo à integridade física própria ou alheia, justificado POR ESCRITO, sob pena de responsabilidade disciplinar/civil/penal e nulidade do ato',
         'Regras de Mandela (ONU): regras mínimas para tratamento de presos — proíbe tortura, solitária prolongada (> 15 dias) e obriga separação entre presos provisórios e condenados',
       ],
       resumoDoutrinario:
-        'Direitos Humanos nas carreiras de segurança pública (PCMA e GMI) não é abstrato: foca diretamente na conduta policial legal. O agente deve priorizar instrumentos de menor potencial ofensivo (IMPO — Lei 13.060/14) sempre que não colocar em risco a integridade física ou psíquica dos agentes, reservando a força letal exclusivamente para defesa contra risco iminente de morte ou lesão grave.',
+        'Direitos Humanos nas carreiras de segurança pública (PCMA e GMI) não é abstrato: foca diretamente na conduta policial legal. O agente deve priorizar instrumentos de menor potencial ofensivo (IMPO — Lei 13.060/14) sempre que não colocar em risco a integridade física ou psíquica dos agentes, deixando a arma de fogo como último recurso (Decreto nº 12.341/2024, art. 3º, § 2º).',
       armadilhaBanca:
-        'Afirmar que o policial pode efetuar disparo de advertência ou atirar contra suspeito desarmado em fuga para impedir que escape de flagrante (vedado expressamente pela Lei 13.060/2014 e pelos Princípios da ONU).',
+        'Afirmar que o policial pode efetuar disparo de advertência ou atirar contra suspeito desarmado em fuga para impedir que escape de flagrante (a Lei 13.060/2014 não admite o tiro contra a pessoa desarmada em fuga que não ofereça risco imediato).',
       questoesRelacionadasIds: ['exp-dh-01'],
     },
   ],
@@ -252,12 +252,12 @@ export const TEORIA_EXPANSAO_PARTE_2: Record<string, TopicoTeoriaItem[]> = {
       subtitulo: 'Aplicação Subsidiária à PCMA, Prazos de Posse/Exercício (30 + 30 dias) e Regime Disciplinar Estadual',
       artigosOuFundamentos: [
         'Aplicação subsidiária: O Estatuto da Polícia Civil do Maranhão (Lei Estadual nº 8.508/2006) rege as normas específicas da carreira policial, aplicando-se subsidiariamente a Lei Estadual nº 6.107/1994 (Estatuto dos Servidores Públicos Civis do MA)',
-        'Prazos na Lei Estadual 6.107/94: Posse em 30 dias da publicação do ato de provimento (prorrogável por mais 30); Exercício em 30 DIAS contados da data da posse (atenção: diferente dos 15 dias da esfera federal/municipal!)',
+        'Prazos na Lei Estadual 6.107/94: Posse em 30 dias da publicação do ato de provimento (prorrogável por mais 30); Exercício em 30 DIAS contados da data da posse (atenção: diferente dos 15 dias da União e dos 5 dias úteis de Imperatriz!)',
         'Estágio Probatório (Art. 41 CF): 3 anos (36 meses) de efetivo exercício avaliados quanto à assiduidade, disciplina, capacidade de iniciativa, produtividade e responsabilidade',
-        'Acúmulo com Magistério: servidor policial civil (cargo técnico/científico ou dedicação exclusiva conforme estatuto específico) sujeita-se às regras de acumulação do Art. 37, XVI da CF e às restrições de incompatibilidade horária e funcional da Lei 8.508/06',
+        'Acúmulo com Magistério: servidor policial civil (sem a exigência de cargo técnico ou científico desde a EC 138/2025, mas com a dedicação do estatuto próprio) sujeita-se às regras de acumulação do Art. 37, XVI da CF e às restrições de incompatibilidade horária e funcional da Lei 8.508/06',
       ],
       resumoDoutrinario:
-        'Candidatos que prestam tanto PCMA quanto concursos municipais de Imperatriz frequentemente perdem pontos trocando o prazo de entrada em exercício: no Estado do Maranhão (Lei 6.107/94), o exercício ocorre em 30 dias após a posse; na União (Lei 8.112/90) e no Município de Imperatriz (Lei 1.593/2015), o prazo de exercício é de 15 dias.',
+        'Não troque o prazo de entrada em exercício: no Estado do Maranhão (Lei 6.107/94), o exercício ocorre em 30 dias após a posse; na União (Lei 8.112/90), em 15 dias; e no Município de Imperatriz (Lei 1.593/2015), em 5 dias úteis.',
       armadilhaBanca:
         'Aplicar automaticamente o prazo de 15 dias da Lei 8.112/90 em questão que pergunta expressamente pelo Estatuto Estadual do Maranhão (Lei 6.107/94 — 30 dias).',
       questoesRelacionadasIds: ['exp-pcma-est-01'],

@@ -1,4 +1,5 @@
 import type { Questao, TentativaRegistro } from '../types';
+import { termosDaBusca, textoDeBusca } from './buscaTexto';
 import { filtrarQuestoesPorEstadoEstudo, type FiltroEstadoQuestao } from './simuladoQuestoesIntelligence';
 
 export function filtrarQuestoesPorIds(questoes: Questao[], ids: Iterable<string>): Questao[] {
@@ -21,23 +22,19 @@ export function filtrarEstadoDaSessao(
   return filtrarQuestoesPorIds(questoes, [...mantidos, ...filtradas.map((q) => q.id)]);
 }
 
-function normalizar(texto: string) {
-  return texto.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
-}
-
 // Índice sob demanda. Recortes substituídos com o mesmo ID recebem seu próprio texto.
 export function criarBuscaQuestoes() {
   const indice = new WeakMap<Questao, string>();
   return (questoes: Questao[], termo: string) => {
-    const chave = normalizar(termo).trim();
-    if (!chave) return questoes;
+    const termos = termosDaBusca(termo);
+    if (!termos.length) return questoes;
     return questoes.filter((q) => {
       let texto = indice.get(q);
       if (texto === undefined) {
-        texto = normalizar(`${q.enunciado} ${q.topicoNome} ${q.assunto ?? ''} ${q.conceitoChave} ${q.concursoOrigem} ${q.cargoOrigem} ${q.ano}`);
+        texto = textoDeBusca(`${q.enunciado} ${q.topicoNome} ${q.assunto ?? ''} ${q.conceitoChave} ${q.concursoOrigem} ${q.cargoOrigem} ${q.ano}`);
         indice.set(q, texto);
       }
-      return texto.includes(chave);
+      return termos.every((t) => texto!.includes(t));
     });
   };
 }

@@ -5,15 +5,15 @@ export const TEORIA_EXPANSAO_PARTE_1: Record<string, TopicoTeoriaItem[]> = {
     {
       id: 'interpretacao-reescrita-coesao',
       titulo: 'Interpretação de Texto, Coesão, Coerência e Reescrita',
-      subtitulo: 'Inferência, Pressupostos, Referenciação Anafórica e Substituição de Conectivos (CEBRASPE/FGV)',
+      subtitulo: 'Inferência, Pressupostos, Referenciação Anafórica e Substituição de Conectivos',
       artigosOuFundamentos: [
         'Compreensão (o que está explícito no texto) vs Interpretação (inferência legítima sustentada por pistas textuais)',
         'Coesão Referencial: uso de pronomes demonstrativos (este = próximo/catáfora; esse = já citado/anáfora), relativos e elipses',
         'Coesão Sequencial: conectivos de causa (visto que, porquanto), concessão (embora, conquanto, malgrado), consequência (tanto que) e adversidade (todavia, contudo, entretanto)',
-        'Reescrita CEBRASPE/FGV: mantém correção gramatical E sentido original? Basta violar UM dos dois critérios para o item ficar errado',
+        'Reescrita: mantém correção gramatical E sentido original? Basta violar UM dos dois critérios para o item ficar errado',
       ],
       resumoDoutrinario:
-        'Em provas de Português da CEBRASPE e da FGV, mais da metade dos itens envolve compreensão textual e reescrita de períodos. A troca de uma conjunção adversativa ("mas", "porém") por uma concessiva ("embora", "ainda que") altera o modo verbal (indicativo para subjuntivo) e desloca o foco argumentativo, mas pode preservar o sentido lógico geral quando feita na oração adequada. Já a troca de "mas" por "portanto" destrói o sentido (oposição vs conclusão).',
+        'A troca de uma conjunção adversativa ("mas", "porém") por uma concessiva ("embora", "ainda que") altera o modo verbal (indicativo para subjuntivo) e desloca o foco argumentativo, mas pode preservar o sentido lógico geral quando feita na oração adequada. Já a troca de "mas" por "portanto" destrói o sentido (oposição vs conclusão).',
       tabelaComparativa: {
         titulo: 'Principais Conectivos e Substituições Seguras em Prova',
         colunas: ['Valor Semântico', 'Conectivos Equivalentes', 'Cuidado de Prova'],
@@ -26,16 +26,16 @@ export const TEORIA_EXPANSAO_PARTE_1: Record<string, TopicoTeoriaItem[]> = {
         ],
       },
       armadilhaBanca:
-        'Extrapolação (ir além do que o texto autoriza) e redução (restringir o que o texto afirmou de modo amplo). Na CEBRASPE, "posto que" costuma ser testado como se fosse causal — na norma culta tradicional, é concessivo ("embora").',
+        'Extrapolação (ir além do que o texto autoriza) e redução (restringir o que o texto afirmou de modo amplo). Cuidado também com "posto que": na norma culta tradicional é concessivo ("embora"), e não causal.',
       questoesRelacionadasIds: ['exp-pcma-port-01', 'exp-pcma-port-02'],
     },
     {
       id: 'regencia-pronomes-relativos',
       titulo: 'Regência Verbal/Nominal e Emprego dos Pronomes Relativos',
-      subtitulo: 'Verbos Clássicos de Prova (Assistir, Visar, Implicar, Preferir, Obedecer) e Preposição Antes de QUE/ONDE/CUJO',
+      subtitulo: 'Verbos Principais (Assistir, Visar, Implicar, Preferir, Obedecer) e Preposição Antes de QUE/ONDE/CUJO',
       artigosOuFundamentos: [
-        'Assistir: VTI (ver/presenciar -> exige "a": assistir ao filme) | VTD ou VTI (prestar assistência: assistir o/ao paciente)',
-        'Visar: VTI (objetivar/ter em vista -> exige "a": visa ao cargo) | VTD (mirar ou dar visto: visou o passaporte)',
+        'Assistir: VTI (ver/presenciar → exige "a": assistir ao filme) | VTD ou VTI (prestar assistência: assistir o/ao paciente)',
+        'Visar: VTI (objetivar/ter em vista → exige "a": visa ao cargo) | VTD (mirar ou dar visto: visou o passaporte)',
         'Implicar (acarretar): VTD — NÃO leva preposição "em" (correto: "A medida implica redução de custos")',
         'Preferir: VTD + VTI com "a" (NUNCA usar "do que" nem intensificadores como "muito mais")',
         'Pronomes relativos: ONDE só retoma lugar físico; CUJO indica posse (sempre entre dois substantivos, sem artigo depois)',
@@ -43,7 +43,7 @@ export const TEORIA_EXPANSAO_PARTE_1: Record<string, TopicoTeoriaItem[]> = {
       resumoDoutrinario:
         'A regência comanda diretamente a crase e o uso correto da preposição antes dos pronomes relativos ("o cargo A QUE aspiro", "a lei DE QUE trata o edital"). O pronome "cujo" concorda em gênero e número com o termo POSPOSTO (o possuído) e jamais admite artigo após si ("cujo o" é erro grave). Já "onde" exige antecedente espacial; para situações abstratas ou tempo, deve-se empregar "em que" ou "no qual".',
       tabelaComparativa: {
-        titulo: 'Verbos campeões de regência',
+        titulo: 'Verbos principais de regência',
         colunas: ['Verbo', 'Sentido', 'Regência Correta'],
         linhas: [
           ['Aspirar', 'Desejar / Almejar', 'VTI com "a" (aspira ao cargo) — não admite "lhe"'],
@@ -67,7 +67,7 @@ export const TEORIA_EXPANSAO_PARTE_1: Record<string, TopicoTeoriaItem[]> = {
         'Aposto explicativo e vocativo são obrigatoriamente isolados por vírgulas; aposto especificativo não leva vírgula',
       ],
       resumoDoutrinario:
-        'A pontuação na língua portuguesa obedece à sintaxe, e não à respiração. Um dos testes favoritos do CEBRASPE consiste em inserir ou retirar vírgulas em torno de uma oração adjetiva iniciada por "que": a frase permanece gramaticalmente correta, mas o SENTIDO muda radicalmente (de parcela restrita para totalidade explicativa).',
+        'A pontuação na língua portuguesa obedece à sintaxe, e não à respiração. Um tipo de item consiste em inserir ou retirar vírgulas em torno de uma oração adjetiva iniciada por "que": a frase permanece gramaticalmente correta, mas o SENTIDO muda radicalmente (de parcela restrita para totalidade explicativa).',
       armadilhaBanca:
         'Achar que um sujeito muito longo exige vírgula antes do verbo. Ainda que o sujeito tenha duas linhas inteiras, é proibido colocar uma vírgula única separando-o do verbo.',
       questoesRelacionadasIds: ['exp-pcma-port-02'],
@@ -83,9 +83,9 @@ export const TEORIA_EXPANSAO_PARTE_1: Record<string, TopicoTeoriaItem[]> = {
         'Proibição absoluta: não se inicia frase com pronome oblíquo átono ("Me dê" está errado; correto: "Dê-me") nem se usa ênclise em verbo no futuro do presente/pretérito',
       ],
       resumoDoutrinario:
-        'Acentuação gráfica (especialmente a distinção entre paroxítonas terminadas em ditongo crescente, proparoxítonas e acentos diferenciais como "pôde/pode" e "têm/tem") e colocação pronominal são cobradas de forma direta. Lembre-se de que nos verbos "ter" e "vir" (e derivados como "manter", "deter", "intervir"), o acento circunflexo marca o plural na 3ª pessoa ("ele detém" vs "eles detêm").',
+        'Acentuação gráfica (especialmente a distinção entre paroxítonas terminadas em ditongo crescente, proparoxítonas e acentos diferenciais como "pôde/pode" e "têm/tem") e colocação pronominal merecem atenção. Lembre-se de que nos verbos "ter" e "vir" (e derivados como "manter", "deter", "intervir"), o acento circunflexo marca o plural na 3ª pessoa ("ele detém" vs "eles detêm").',
       armadilhaBanca:
-        'Colocar vírgula após um advérbio anula a atração proclítica: "Hoje se realiza" (sem vírgula -> próclise), mas "Hoje, realiza-se" (com vírgula -> ênclise obrigatória).',
+        'Colocar vírgula após um advérbio anula a atração proclítica: "Hoje se realiza" (sem vírgula → próclise), mas "Hoje, realiza-se" (com vírgula → ênclise obrigatória).',
       questoesRelacionadasIds: ['exp-gmi-port-02'],
     },
   ],
@@ -120,12 +120,12 @@ export const TEORIA_EXPANSAO_PARTE_1: Record<string, TopicoTeoriaItem[]> = {
       subtitulo: 'Concurso Público, Acumulação Remunerada, Teto, Estabilidade e Direito de Greve Policial',
       artigosOuFundamentos: [
         'Art. 37, III: Prazo de validade do concurso público é de ATÉ 2 anos, prorrogável UMA vez por igual período',
-        'Art. 37, XVI: Regra é vedar acumulação remunerada, salvo havendo compatibilidade de horários: 2 professores; 1 professor + 1 técnico/científico; ou 2 cargos privativos de profissionais de saúde',
+        'Art. 37, XVI: Regra é vedar acumulação remunerada, salvo havendo compatibilidade de horários: 2 cargos de professor; 1 de professor + 1 de qualquer natureza (EC 138/2025; antes, só técnico ou científico); ou 2 privativos de profissionais de saúde',
         'STF (ARE 654.432 / Tema 541): É INCONSTITUCIONAL o exercício do direito de greve por policiais civis e todos os servidores que atuem diretamente na área de segurança pública',
         'Art. 41: Estabilidade após 3 anos de efetivo exercício + avaliação especial de desempenho; perda do cargo por sentença judicial transitada em julgado, PAD com ampla defesa ou avaliação periódica',
       ],
       resumoDoutrinario:
-        'O capítulo constitucional da Administração Pública conecta diretamente Constitucional e Administrativo. Para carreiras policiais, dois pontos despencam: (1) a proibição constitucional de greve dos policiais civis fixada pelo STF por analogia aos militares; e (2) o prazo de validade dos concursos (até 2 anos + 1 prorrogação por igual período — se o edital fixou 1 ano, prorroga por mais 1 ano, e não por 2).',
+        'O capítulo constitucional da Administração Pública conecta diretamente Constitucional e Administrativo. Para carreiras policiais, dois pontos merecem atenção: (1) a proibição constitucional de greve dos policiais civis fixada pelo STF por analogia aos militares; e (2) o prazo de validade dos concursos (até 2 anos + 1 prorrogação por igual período — se o edital fixou 1 ano, prorroga por mais 1 ano, e não por 2).',
       armadilhaBanca:
         'Afirmar que concurso de validade de 1 ano pode ser prorrogado por 2 anos. ERRADO: "por igual período" significa que 1 ano só prorroga por mais 1 ano.',
       questoesRelacionadasIds: ['exp-pcma-const-02', 'exp-gmi-const-01'],
@@ -203,7 +203,7 @@ export const TEORIA_EXPANSAO_PARTE_1: Record<string, TopicoTeoriaItem[]> = {
         'Nova Lei de Licitações (Lei 14.133/21): 5 modalidades — Pregão, Concorrência, Concurso, Leilão e Diálogo Competitivo (extintas Tomada de Preços e Convite)',
       ],
       resumoDoutrinario:
-        'A Lei 9.784/99 aplica-se subsidiariamente a processos administrativos estaduais e municipais sem norma própria. Na seara disciplinar, a Súmula Vinculante 5 (dispensa de advogado obrigatório no PAD) e a Súmula 591 do STJ (admissibilidade de prova emprestada do processo penal para o PAD, desde que respeitado o contraditório) são recorrentes em provas policiais.',
+        'A Lei 9.784/99 aplica-se subsidiariamente a processos administrativos estaduais e municipais sem norma própria. Na seara disciplinar, a Súmula Vinculante 5 (dispensa de advogado obrigatório no PAD) e a Súmula 591 do STJ (admissibilidade de prova emprestada do processo penal para o PAD, desde que respeitado o contraditório) completam o tema.',
       mnemonicos: [
         {
           sigla: 'CE-NO-RA (Indelegáveis)',
@@ -224,12 +224,12 @@ export const TEORIA_EXPANSAO_PARTE_1: Record<string, TopicoTeoriaItem[]> = {
       subtitulo: 'Art. 121 (Privilegiado x Qualificado) e o Novo Art. 121-A do Código Penal (Pena 20 a 40 Anos)',
       artigosOuFundamentos: [
         'Lei nº 14.994/2024 (Pacote Antifeminicídio): Feminicídio DEIXOU de ser qualificadora do art. 121 e tornou-se CRIME AUTÔNOMO no Art. 121-A do CP',
-        'Pena do Feminicídio (Art. 121-A): reclusão de 20 a 40 anos (maior pena-base de tipo simples no Código Penal); progressão de regime exige 75% da pena para o réu primário (Lei 15.358/2026; eram 55%), vedados o livramento condicional e a visita íntima',
+        'Pena do Feminicídio (Art. 121-A): reclusão de 20 a 40 anos; progressão de regime exige 75% da pena para o réu primário (Lei 15.358/2026; eram 55%), vedados o livramento condicional e a visita íntima',
         'Homicídio Privilegiado-Qualificado (híbrido): possível quando o privilégio (subjetivo) convive com qualificadora OBJETIVA (meio/modo de execução), e NÃO é crime hediondo',
         'Homicídio Culposo (Art. 121, § 3º): admite perdão judicial (§ 5º) quando as consequências da infração atingirem o próprio agente de forma tão grave que a sanção se torne desnecessária',
       ],
       resumoDoutrinario:
-        'A mudança legislativa mais quente para provas policiais recentes é a Lei nº 14.994/2024. O feminicídio passou a constar do Art. 121-A do CP ("Matar mulher por razões da condição do sexo feminino" — envolvendo violência doméstica/familiar ou menosprezo/discriminação à condição de mulher), com pena de 20 a 40 anos e causas de aumento de 1/3 até 1/2 (gestação ou 3 meses pós-parto, vítima menor de 14 ou maior de 60, presença física ou virtual de descendente/ascendente, descumprimento de medida protetiva, ou emprego de veneno/fogo/emboscada/traição).',
+        'Mudança legislativa que muda a resposta de prova antiga: a Lei nº 14.994/2024. O feminicídio passou a constar do Art. 121-A do CP ("Matar mulher por razões da condição do sexo feminino" — envolvendo violência doméstica/familiar ou menosprezo/discriminação à condição de mulher), com pena de 20 a 40 anos e causas de aumento de 1/3 até 1/2 (gestação ou 3 meses pós-parto, vítima menor de 14 ou maior de 60, presença física ou virtual de descendente/ascendente, descumprimento de medida protetiva, ou emprego de veneno/fogo/emboscada/traição).',
       tabelaComparativa: {
         titulo: 'Feminicídio: Antes vs Depois da Lei nº 14.994/2024',
         colunas: ['Aspecto', 'Regra Anterior (Revogada)', 'Regra Vigente (Lei 14.994/2024)'],
@@ -256,7 +256,7 @@ export const TEORIA_EXPANSAO_PARTE_1: Record<string, TopicoTeoriaItem[]> = {
         'Penas de 2026 (Lei 15.397): furto simples 1 a 6 anos; furto de celular, de veículo levado a outro Estado, de arma ou por fraude eletrônica 4 a 10; roubo 6 a 10; latrocínio 24 a 30; receptação 2 a 6',
       ],
       resumoDoutrinario:
-        'Os crimes patrimoniais dominam casos práticos de Oficial Investigador. Atenção às qualificadoras recentes: furto mediante fraude cometida por meio de dispositivo eletrônico/informático (Art. 155, § 4º-B — reclusão de 4 a 10 anos desde a Lei 15.397/2026) vs estelionato por fraude eletrônica (Art. 171, § 2º-A — reclusão de 4 a 8 anos). No roubo, o emprego de arma de fogo de uso permitido aumenta a pena em 2/3, e de uso restrito/proibido aplica a pena em DOBRO (§ 2º-B).',
+        'Nos crimes patrimoniais, atenção às qualificadoras recentes: furto mediante fraude cometida por meio de dispositivo eletrônico/informático (Art. 155, § 4º-B — reclusão de 4 a 10 anos desde a Lei 15.397/2026) vs estelionato por fraude eletrônica (Art. 171, § 2º-A — reclusão de 4 a 8 anos). No roubo, o emprego de arma de fogo de uso permitido aumenta a pena em 2/3, e de uso restrito/proibido aplica a pena em DOBRO (§ 2º-B).',
       armadilhaBanca:
         'Afirmar que o furto em supermercado com câmeras é crime impossível (Súmula 567 STJ nega) ou que o roubo só se consuma se o ladrão fugir da perseguição policial (Súmula 582 STJ nega).',
       questoesRelacionadasIds: ['exp-pcma-penal-02', 'fgv-pcma-penal-01'],
@@ -291,7 +291,7 @@ export const TEORIA_EXPANSAO_PARTE_1: Record<string, TopicoTeoriaItem[]> = {
         'Interceptação Telefônica (Lei 9.296/96): somente por ORDEM JUDICIAL, em crimes punidos com RECLUSÃO (não detenção), se não houver outro meio de prova; prazo de 15 dias renovável por igual período',
       ],
       resumoDoutrinario:
-        'A legalidade da prova obtida na abordagem policial e no ingresso domiciliar é o tema mais cobrado em jurisprudência processual penal. Se o policial invade residência sem mandado baseando-se apenas em denúncia anônima não confirmada por diligências prévias, toda a droga/arma apreendida será declarada ilícita e o processo anulado. Da mesma forma, o juiz que conhece do conteúdo de prova declarada inadmissível não poderá proferir a sentença (Art. 157, § 5º CPP — Pacote Anticrime).',
+        'A legalidade da prova obtida na abordagem policial e no ingresso domiciliar é um tema central da jurisprudência processual penal. Se o policial invade residência sem mandado baseando-se apenas em denúncia anônima não confirmada por diligências prévias, toda a droga/arma apreendida será declarada ilícita e o processo anulado. O art. 157, § 5º, do CPP impedia de sentenciar o juiz que conhecesse a prova inadmissível, mas o STF declarou essa regra inconstitucional (ADI 6.298): ele pode julgar, desde que não use a prova ilícita.',
       armadilhaBanca:
         'Afirmar que a autoridade policial (Delegado) pode autorizar interceptação telefônica em caso de urgência ou que a interceptação cabe para crimes punidos com detenção. ERRADO: exige reserva de jurisdição e crime punido com RECLUSÃO.',
       questoesRelacionadasIds: ['exp-pcma-cpp-01', 'exp-gmi-cpp-01'],
@@ -326,7 +326,7 @@ export const TEORIA_EXPANSAO_PARTE_1: Record<string, TopicoTeoriaItem[]> = {
         'Prisão Temporária em crimes hediondos/equiparados: prazo de 30 DIAS, prorrogável por mais 30 dias (nos crimes comuns da Lei 7.960/89 é 5 + 5 dias)',
       ],
       resumoDoutrinario:
-        'A Lei de Crimes Hediondos cai constantemente em misturas de alternativas sobre prescrição, regime inicial e novas inclusões. Lembre-se de que o STF declarou inconstitucional o regime integralmente fechado e a obrigatoriedade automática do regime inicial fechado (a fixação segue as regras do art. 33 do CP). Ademais, o tráfico privilegiado (Art. 33, § 4º da Lei 11.343/06) NÃO tem natureza hedionda (Art. 112, § 5º LEP e STF).',
+        'A Lei de Crimes Hediondos pode vir em alternativas que misturam prescrição, regime inicial e novas inclusões. Lembre-se de que o STF declarou inconstitucional o regime integralmente fechado e a obrigatoriedade automática do regime inicial fechado (a fixação segue as regras do art. 33 do CP). Ademais, o tráfico privilegiado (Art. 33, § 4º da Lei 11.343/06) NÃO tem natureza hedionda (Art. 112, § 5º LEP e STF).',
       mnemonicos: [
         {
           sigla: '3Ts (Equiparados) vs RAGA (Imprescritíveis)',
@@ -344,12 +344,12 @@ export const TEORIA_EXPANSAO_PARTE_1: Record<string, TopicoTeoriaItem[]> = {
       subtitulo: 'Crime Comum na Tortura, Efeito Automático da Condenação e Equiparação da Injúria Racial',
       artigosOuFundamentos: [
         'Lei 9.455/97 (Tortura): Crime COMUM (pode ser praticado por qualquer pessoa, não exige ser servidor público; se for agente público, aumenta a pena de 1/6 a 1/3)',
-        'Tortura-Omissão (Art. 1º, § 2º): quem se omite perante a tortura quando tinha dever de evitá-la ou apurá-la responde por detenção de 1 a 4 anos (NÃO é hediondo segundo o STF)',
+        'Tortura-Omissão (Art. 1º, § 2º): quem se omite perante a tortura quando tinha dever de evitá-la ou apurá-la responde por detenção de 1 a 4 anos (a doutrina majoritária NÃO a trata como equiparada a hediondo)',
         'Efeito AUTOMÁTICO da condenação por tortura (Art. 1º, § 5º): perda do cargo, função ou emprego público e interdição para seu exercício pelo DOBRO do prazo da pena aplicada (dispensa motivação específica na sentença, ao contrário do Abuso de Autoridade)',
         'Lei 14.532/2023: transferiu a Injúria Racial para a Lei 7.716/89 (Art. 2º-A, pena 2 a 5 anos) — crime IMPRESCRITÍVEL, inafiançável e de ação penal pública INCONDICIONADA',
       ],
       resumoDoutrinario:
-        'Um comparativo clássico do CEBRASPE coloca lado a lado a perda do cargo na Lei de Tortura (automática) e na Lei de Abuso de Autoridade (NÃO automática, exige reincidência específica e motivação expressa). Já a Lei 14.532/2023 consolidou a jurisprudência do STF equiparando a injúria racial ao racismo, tornando-a inafiançável, imprescritível e de ação pública incondicionada.',
+        'Compare a perda do cargo na Lei de Tortura (automática) e na Lei de Abuso de Autoridade (NÃO automática, exige reincidência específica e motivação expressa). Já a Lei 14.532/2023 consolidou a jurisprudência do STF equiparando a injúria racial ao racismo, tornando-a inafiançável, imprescritível e de ação pública incondicionada.',
       armadilhaBanca:
         'Afirmar que a tortura é crime próprio (só policial pode praticar) ou que a injúria racial ainda depende de representação da vítima.',
       questoesRelacionadasIds: ['exp-pcma-leg-02'],
@@ -361,7 +361,7 @@ export const TEORIA_EXPANSAO_PARTE_1: Record<string, TopicoTeoriaItem[]> = {
       artigosOuFundamentos: [
         'Art. 1º, § 1º (Conceito ORCRIM): associação de 4 ou MAIS pessoas, estruturalmente ordenada e com divisão de tarefas, para obter vantagem mediante infrações penais com pena máxima SUPERIOR a 4 anos (ou transnacionais)',
         'Ação Controlada (Art. 8º): retardamento da intervenção policial/flagrante para o momento mais eficaz; exige PRÉVIA COMUNICAÇÃO ao juiz (NÃO exige autorização judicial prévia, diferente da Lei de Drogas que exige autorização)',
-        'Infiltração de Agentes (Art. 10): exige prévia AUTORIZAÇÃO JUDICIAL, prazo de até 6 meses (prorrogável), vedado ao juiz participar das negociações',
+        'Infiltração de Agentes (Art. 10): exige prévia AUTORIZAÇÃO JUDICIAL, prazo de até 6 meses (renovável); só cabe se a prova não puder ser produzida por outros meios',
         'Colaboração Premiada (Art. 4º, § 16): nenhuma medida cautelar real/pessoal, recebimento de denúncia ou sentença condenatória pode se fundar APENAS nas declarações do colaborador (regra da corroboração)',
       ],
       resumoDoutrinario:

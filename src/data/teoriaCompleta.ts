@@ -98,8 +98,8 @@ const TEORIA_BASE_DATA: ModuloDisciplinaTeoria[] = [
           colunas: ['Ano', 'Marco Histórico', 'Significado / Efeito'],
           linhas: [
             ['1852', 'Fundação Fluvial', 'Instalação do povoado na margem direita do Rio Tocantins por Frei Manoel Procópio.'],
-            ['1856', 'Freguesia / Distrito', 'Criação da Freguesia de Santa Teresa de Imperatriz pela Província do Maranhão.'],
-            ['1882', 'Vila Autônoma', 'Desmembramento de Carolina e elevação à condição de Vila de Imperatriz.'],
+            ['1856', 'Elevação a vila', 'Lei Provincial nº 398, de 27 de agosto: Vila Nova da Imperatriz, com território desmembrado de Chapada (atual Grajaú).'],
+            ['1862', 'Nome atual', 'Lei Provincial nº 631, de 5 de dezembro: a vila passa a chamar-se Imperatriz.'],
             ['1924', 'Elevação a Cidade', 'Lei Estadual nº 1.179 concede foro de cidade a Imperatriz.'],
             ['1958-60', 'Abertura da BR-010', 'Construção da Rodovia Belém-Brasília rompe o isolamento fluvial e deflagra o boom migratório.'],
           ],
@@ -108,11 +108,11 @@ const TEORIA_BASE_DATA: ModuloDisciplinaTeoria[] = [
           {
             sigla: '16-07-1852 (SANTA TERESA)',
             significado: 'Dia da Fundação de Imperatriz por Frei Manoel Procópio',
-            aplicacao: 'A FSADU cobra com frequência a data exata e o nome do capelão fundador.',
+            aplicacao: 'Guarde a data exata e o nome do capelão fundador.',
           },
         ],
         armadilhaBanca:
-          'A banca costuma afirmar que Imperatriz nasceu em decorrência da ferrovia de Carajás. ERRADO! A ferrovia é da década de 1980; Imperatriz foi fundada no século XIX (1852) via navegação fluvial pelo Rio Tocantins.',
+          'A banca pode afirmar que Imperatriz nasceu em decorrência da ferrovia de Carajás. ERRADO! A ferrovia é da década de 1980; Imperatriz foi fundada no século XIX (1852) via navegação fluvial pelo Rio Tocantins.',
         questoesRelacionadasIds: ['fsadu-gmi-historia-01'],
       },
       {
@@ -128,7 +128,7 @@ const TEORIA_BASE_DATA: ModuloDisciplinaTeoria[] = [
         resumoDoutrinario:
           'Imperatriz é o segundo município mais populoso e o segundo maior polo econômico do Maranhão. É banhada pelo Rio Tocantins, que delimita a divisa natural com o estado do Tocantins. A economia do município viveu ciclos marcantes: o ciclo inicial da borracha e castanha, o ciclo da madeira nas décadas de 1960 e 1970 impulsionado pela rodovia Belém-Brasília (BR-010), o ciclo agropecuário e, modernamente, consolida-se como polo de serviços, comércio atacadista, polo universitário e indústria de celulose (Suzano).',
         armadilhaBanca:
-          'Atenção: A FSADU frequentemente troca o rio principal da cidade, afirmando ser o Rio Itapecuru ou Rio Parnaíba. Imperatriz é banhada pelo RIO TOCANTINS!',
+          'Atenção: a banca pode trocar o rio principal da cidade, afirmando ser o Rio Itapecuru ou Rio Parnaíba. Imperatriz é banhada pelo RIO TOCANTINS!',
         questoesRelacionadasIds: ['fsadu-gmi-geografia-01'],
       },
       {
@@ -174,16 +174,16 @@ const TEORIA_BASE_DATA: ModuloDisciplinaTeoria[] = [
           linhas: [
             ['e', '^', 'Conjunção', 'Só é VERDADE quando TODAS forem verdades (V ^ V = V). Basta um falso para ser falso.'],
             ['ou', 'v', 'Disjunção Inclusiva', 'Só é FALSO se TODAS forem falsas (F v F = F). Basta um verdadeiro para ser verdadeiro.'],
-            ['se... então', '->', 'Condicional', 'Só é FALSO no caso "VERA FISCHER": V -> F = FALSO. Nos demais casos, é sempre verdadeiro.'],
+            ['se... então', '→', 'Condicional', 'Só é FALSO no caso "VERA FISCHER": V → F = FALSO. Nos demais casos, é sempre verdadeiro.'],
             ['ou... ou', 'v_', 'Disjunção Exclusiva', 'Só é VERDADE se os valores forem DIFERENTES (V e F ou F e V).'],
-            ['se e somente se', '<->', 'Bicondicional', 'Só é VERDADE quando os valores forem IGUAIS (V <-> V = V e F <-> F = V).'],
+            ['se e somente se', '<→', 'Bicondicional', 'Só é VERDADE quando os valores forem IGUAIS (V <→ V = V e F <→ F = V).'],
           ],
         },
         mnemonicos: [
           {
-            sigla: 'VERA FISCHER (V -> F = F)',
+            sigla: 'VERA FISCHER (V → F = F)',
             significado: 'Condicional Se... Então só dá Falso na ordem V com F',
-            aplicacao: 'A condicional é o conectivo mais explorado: só é falsa quando a primeira é verdadeira e a segunda é falsa.',
+            aplicacao: 'A condicional só é falsa quando a primeira é verdadeira e a segunda é falsa.',
           },
         ],
         armadilhaBanca:
@@ -197,20 +197,20 @@ const TEORIA_BASE_DATA: ModuloDisciplinaTeoria[] = [
         artigosOuFundamentos: [
           'Negação de P ^ Q: ~P v ~Q (Nega a primeira, troca o E por OU, nega a segunda)',
           'Negação de P v Q: ~P ^ ~Q (Nega a primeira, troca o OU por E, nega a segunda)',
-          'Negação de P -> Q: P ^ ~Q (Regra do MANÉ: Mantém a primeira E Nega a segunda)',
-          'Equivalência da Condicional: P -> Q <-> ~Q -> ~P (Contrapositiva)',
+          'Negação de P → Q: P ^ ~Q (Regra do MANÉ: Mantém a primeira E Nega a segunda)',
+          'Equivalência da Condicional: P → Q <→ ~Q → ~P (Contrapositiva)',
         ],
         resumoDoutrinario:
-          'As questões mais recorrentes de RLM cobram a negação da condicional "Se... então". O candidato deve aplicar a técnica do "MANÉ": Mantém a primeira proposição na íntegra, substitui o "Se... então" pela conjunção "E", e Nega a segunda proposição.',
+          'Um ponto central de RLM é a negação da condicional "Se... então". O candidato deve aplicar a técnica do "MANÉ": Mantém a primeira proposição na íntegra, substitui o "Se... então" pela conjunção "E", e Nega a segunda proposição.',
         mnemonicos: [
           {
             sigla: 'MA-NÉ (Mantém E Nega)',
-            significado: 'Negação de P -> Q vira: Mantém P E Nega Q (P ^ ~Q)',
-            aplicacao: 'Exemplo: "Se bebo, não dirijo" -> Negação: "Bebo E dirijo".',
+            significado: 'Negação de P → Q vira: Mantém P E Nega Q (P ^ ~Q)',
+            aplicacao: 'Exemplo: "Se bebo, não dirijo" → Negação: "Bebo E dirijo".',
           },
         ],
         armadilhaBanca:
-          'A banca costuma negar "Se chove, fico em casa" dizendo "Se não chove, não fico em casa". ERRADO! A negação de uma condicional NUNCA vira outra condicional.',
+          'A banca pode negar "Se chove, fico em casa" dizendo "Se não chove, não fico em casa". ERRADO! A negação de uma condicional NUNCA vira outra condicional.',
         questoesRelacionadasIds: ['fsadu-rlm-negacao-01'],
       },
     ],
@@ -257,7 +257,7 @@ const TEORIA_BASE_DATA: ModuloDisciplinaTeoria[] = [
           },
         ],
         armadilhaBanca:
-          'O Cebraspe afirma que a Polícia Penal não é órgão constitucional de segurança pública. ERRADO: a Emenda Constitucional 104/2019 incluiu expressamente as polícias penais federal, estaduais e distrital no rol do art. 144, inciso VI.',
+          'A banca pode afirmar que a Polícia Penal não é órgão constitucional de segurança pública. ERRADO: a Emenda Constitucional 104/2019 incluiu expressamente as polícias penais federal, estaduais e distrital no rol do art. 144, inciso VI.',
         questoesRelacionadasIds: ['cebraspe-pcma-const-01'],
       },
       {
@@ -292,7 +292,7 @@ const TEORIA_BASE_DATA: ModuloDisciplinaTeoria[] = [
         titulo: 'Teoria Analítica do Crime: Fato Típico, Ilicitude e Culpabilidade',
         subtitulo: 'Conduta, Resultado, Nexo Causal, Tipicidade e Excludentes',
         artigosOuFundamentos: [
-          'Conceito Tripartite: Crime = Fato Típico + Ilicitude + Culpabilidade (adotado pelo CP brasileiro)',
+          'Conceito Tripartite: Crime = Fato Típico + Ilicitude + Culpabilidade (corrente majoritária no Brasil)',
           'Excludentes de Ilicitude (Art. 23 CP): Estado de necessidade, Legítima defesa, Estrito cumprimento de dever legal e Exercício regular de direito',
           'Elementos da Culpabilidade: Imputabilidade, Potencial consciência da ilicitude e Exigibilidade de conduta diversa',
         ],
@@ -304,7 +304,7 @@ const TEORIA_BASE_DATA: ModuloDisciplinaTeoria[] = [
           linhas: [
             ['Legítima Defesa (Art. 25 CP)', 'Repelir injusta agressão, atual ou iminente, a direito seu ou de outrem, usando moderadamente dos meios necessários.', 'Investigador dispara contra assaltante que aponta arma para a vítima.'],
             ['Estado de Necessidade (Art. 24 CP)', 'Praticar o fato para salvar de perigo atual (não provocado por sua vontade nem evitável de outro modo) direito próprio ou alheio.', 'Policial arromba porta de imóvel em chamas para salvar uma criança.'],
-            ['Estrito Cumprimento do Dever Legal', 'Cumprimento de obrigação imposta diretamente pela lei ao agente público.', 'Oficial de justiça ou policial que executa ordem legal de penhora ou busca apreensão de dia.'],
+            ['Estrito Cumprimento do Dever Legal', 'Cumprimento de obrigação imposta diretamente pela lei ao agente público.', 'Oficial de justiça ou policial que executa ordem legal de penhora ou de busca e apreensão durante o dia.'],
             ['Exercício Regular de Direito', 'Prática de conduta expressamente facultada pelo ordenamento jurídico.', 'Cirurgião que amputa membro para salvar paciente ou atleta em esporte de contato regrado.'],
           ],
         },
@@ -323,7 +323,7 @@ const TEORIA_BASE_DATA: ModuloDisciplinaTeoria[] = [
           'Art. 319: Prevaricação (RETARDAR ou DEIXAR de praticar ato para satisfazer interesse pessoal)',
         ],
         resumoDoutrinario:
-          'A distinção clássica dos crimes funcionais é cobrança obrigatória: se o agente EXIGE, comete Concussão (verbo impositivo com coação); se o agente SOLICITA ou RECEBE, comete Corrupção Passiva; se o policial deixa de autuar um amigo por mero afeto pessoal ou interesse próprio, comete Prevaricação.',
+          'Separe os crimes funcionais pelo verbo: se o agente EXIGE, comete Concussão (verbo impositivo com coação); se o agente SOLICITA ou RECEBE, comete Corrupção Passiva; se o policial deixa de autuar um amigo por mero afeto pessoal ou interesse próprio, comete Prevaricação.',
         mnemonicos: [
           {
             sigla: 'EXIGE = CONCUSSÃO / PEDE = CORRUPÇÃO PASSIVA / DEIXA DE FAZER P/ SI = PREVARICAÇÃO',
@@ -332,7 +332,7 @@ const TEORIA_BASE_DATA: ModuloDisciplinaTeoria[] = [
           },
         ],
         armadilhaBanca:
-          'Dizer que o policial que EXIGE dinheiro comete corrupção passiva. EXIGIR É CONCUSSÃO (art. 316), punida mais severamente com reclusão de 2 a 12 anos.',
+          'Dizer que o policial que EXIGE dinheiro comete corrupção passiva. EXIGIR É CONCUSSÃO (art. 316), com pena de reclusão de 2 a 12 anos.',
         questoesRelacionadasIds: ['cebraspe-pcma-penal-02'],
       },
     ],
@@ -357,16 +357,16 @@ const TEORIA_BASE_DATA: ModuloDisciplinaTeoria[] = [
           'Art. 17 CPP: A autoridade policial (delegado) NUNCA poderá mandar arquivar autos de inquérito',
         ],
         resumoDoutrinario:
-          'O inquérito policial prepara a ação penal. Suas características essenciais são sintetizadas no mnemônico "SEIDO". O delegado de polícia preside o inquérito, mas jamais pode arquivá-lo. Com o Pacote Anticrime (Lei 13.964/19), o arquivamento do inquérito passa a ser ato do próprio Ministério Público no modelo acusatório, submetido à instância de revisão ministerial interna.',
+          'O inquérito policial prepara a ação penal. Suas características essenciais são sintetizadas no mnemônico "SEIDO". O delegado de polícia preside o inquérito, mas jamais pode arquivá-lo. Com o Pacote Anticrime (Lei 13.964/19), quem decide pelo arquivamento é o Ministério Público. Pela leitura do STF (ADI 6.298 e outras), ele submete a manifestação ao juiz e comunica a vítima, o investigado e a polícia, podendo enviar os autos à revisão ministerial.',
         mnemonicos: [
           {
             sigla: 'S-E-I-D-O (Inquérito Policial)',
             significado: 'Sigiloso, Escrito, Inquisitivo, Dispensável, Oficioso/Oficial e Indisponível',
-            aplicacao: 'Ajuda a memorizar as 6 características cobradas em questões conceituais.',
+            aplicacao: 'Ajuda a memorizar as 6 características.',
           },
         ],
         armadilhaBanca:
-          'O examinador afirma que "o delegado de polícia pode arquivar o inquérito se constatar que o fato é manifestamente atípico". NUNCA! O art. 17 do CPP veda categoricamente o arquivamento pelo delegado.',
+          'O examinador pode afirmar que "o delegado de polícia pode arquivar o inquérito se constatar que o fato é manifestamente atípico". NUNCA! O art. 17 do CPP veda categoricamente o arquivamento pelo delegado.',
         questoesRelacionadasIds: ['cebraspe-pcma-procpenal-01'],
       },
       {
@@ -375,13 +375,13 @@ const TEORIA_BASE_DATA: ModuloDisciplinaTeoria[] = [
         subtitulo: 'Flagrante Próprio, Impróprio e Ficto; Prazo de Audiência de Custódia e Nota de Culpa',
         artigosOuFundamentos: [
           'Art. 302 do CPP: Espécies de flagrante (próprio incisos I e II; impróprio inciso III; ficto inciso IV)',
-          'Audiência de Custódia: Prazo improrrogável de 24 horas após a realização da prisão (Art. 310 CPP)',
+          'Audiência de custódia: em até 24 horas após a prisão (art. 310 do CPP)',
           'Prisão Temporária (Lei 7.960/89): Prazo de 5 dias (+5) em crimes comuns e 30 dias (+30) em crimes hediondos',
         ],
         resumoDoutrinario:
           'O flagrante delito divide-se em: 1) Flagrante Próprio (está cometendo ou acabou de cometer); 2) Flagrante Impróprio/Quase-flagrante (é perseguido logo após em situação que faça presumir ser ele o autor); 3) Flagrante Ficto/Presumido (é encontrado logo depois com instrumentos, armas ou objetos que façam presumir ser o autor). Lavrado o flagrante, a autoridade policial tem 24h para entregar a nota de culpa ao preso e encaminhar o auto à justiça e à Defensoria Pública para a audiência de custódia.',
         armadilhaBanca:
-          'A banca costuma trocar a perseguição (impróprio) com o encontro dos objetos (ficto). Memorize: PERSEGUIÇÃO = IMPRÓPRIO; ENCONTRO DOS BENS = FICTO/PRESUMIDO.',
+          'A banca pode trocar a perseguição (impróprio) com o encontro dos objetos (ficto). Memorize: PERSEGUIÇÃO = IMPRÓPRIO; ENCONTRO DOS BENS = FICTO/PRESUMIDO.',
         questoesRelacionadasIds: ['cebraspe-pcma-procpenal-02'],
       },
     ],
@@ -424,7 +424,7 @@ const TEORIA_BASE_DATA: ModuloDisciplinaTeoria[] = [
           },
         ],
         armadilhaBanca:
-          'O Cebraspe adora trocar um termo feminino por um masculino plural (ex: "solicitou apoio a peritos") e afirmar que a crase é "facultativa". ERRADO: antes de palavra masculina a crase é PROIBIDA!',
+          'Uma troca possível no item: um termo feminino por um masculino plural (ex: "solicitou apoio a peritos") e afirmar que a crase é "facultativa". ERRADO: antes de palavra masculina a crase é PROIBIDA!',
         questoesRelacionadasIds: ['cebraspe-pcma-port-01', 'inedita-crase-pcma-01'],
       },
       {
@@ -441,13 +441,13 @@ const TEORIA_BASE_DATA: ModuloDisciplinaTeoria[] = [
           'A concordância verbal com o verbo haver no sentido existencial e com a partícula "se" apassivadora é onde mais se erra por confiar no ouvido. Se o verbo for transitivo direto, a presença do "se" transforma o complemento em sujeito paciente: logo, se o sujeito estiver no plural, o verbo DEVE ir para o plural ("Identificaram-se os suspeitos"). Por outro lado, o verbo haver JAMAIS vai para o plural no sentido de existir ("Haviam suspeitos" é erro crasso; o correto é "Havia suspeitos").',
         mnemonicos: [
           {
-            sigla: 'HAVER = EXISTIR -> CONGELA NO SINGULAR',
+            sigla: 'HAVER = EXISTIR → CONGELA NO SINGULAR',
             significado: 'Verbo haver no sentido de existir não tem sujeito e fica no singular',
             aplicacao: 'Havia muitas pistas (e nunca "haviam muitas pistas").',
           },
         ],
         armadilhaBanca:
-          'A banca flexiona "haviam muitas irregularidades" para induzir o candidato que concorda pelo ouvido. Verbo haver no sentido de existir é sempre singular!',
+          'A frase "haviam muitas irregularidades" está errada, embora soe natural. Verbo haver no sentido de existir é sempre singular!',
         questoesRelacionadasIds: ['cebraspe-pcma-concordancia-01'],
       },
     ],
@@ -472,7 +472,7 @@ const TEORIA_BASE_DATA: ModuloDisciplinaTeoria[] = [
           'Medida Administrativa: Adotada no local da abordagem pelo AGENTE DE TRÂNSITO para cessar a irregularidade',
         ],
         resumoDoutrinario:
-          'A diferença entre penalidade e medida administrativa cai em toda prova de trânsito: PRF, DETRAN, agente municipal e guarda. O agente de trânsito em campo NUNCA aplica multa no ato da blitz; ele lavra o Auto de Infração de Trânsito (AIT) e aplica as Medidas Administrativas necessárias (como reter o veículo até que o condutor coloque o cinto de segurança). Quem aplica a penalidade pecuniária de multa é o dirigente do órgão executivo de trânsito após o devido processo administrativo.',
+          'A diferença entre penalidade e medida administrativa interessa a quem estuda para PRF, DETRAN, agente municipal e guarda. O agente de trânsito em campo NUNCA aplica multa no ato da blitz; ele lavra o Auto de Infração de Trânsito (AIT) e aplica as Medidas Administrativas necessárias (como reter o veículo até que o condutor coloque o cinto de segurança). Quem aplica a penalidade pecuniária de multa é o dirigente do órgão executivo de trânsito após o devido processo administrativo.',
         tabelaComparativa: {
           titulo: 'Diferenciação Dogmática: Penalidade vs Medida Administrativa',
           colunas: ['Critério', 'Penalidade (Art. 256 CTB)', 'Medida Administrativa (Art. 269 CTB)'],
@@ -491,7 +491,7 @@ const TEORIA_BASE_DATA: ModuloDisciplinaTeoria[] = [
           },
         ],
         armadilhaBanca:
-          'A banca afirma que o agente de trânsito, ao flagrar o motorista sem cinto, "aplica penalidade de multa no local". ERRADO! O agente aplica a MEDIDA ADMINISTRATIVA de retenção até a colocação do cinto e autua.',
+          'A banca pode afirmar que o agente de trânsito, ao flagrar o motorista sem cinto, "aplica penalidade de multa no local". ERRADO! O agente aplica a MEDIDA ADMINISTRATIVA de retenção até a colocação do cinto e autua.',
         questoesRelacionadasIds: ['fsadu-transito-ctb-01'],
       },
       {
@@ -502,7 +502,7 @@ const TEORIA_BASE_DATA: ModuloDisciplinaTeoria[] = [
           'Art. 165 CTB: Dirigir sob a influência de álcool (Infração Gravíssima x10 + suspensão de 12 meses + recolhimento CNH e retenção)',
           'Art. 165-A CTB: Recusa à realização de teste/bafômetro (mesmas sanções administrativas do art. 165)',
           'Tema 1.079 STF: Plena constitucionalidade da sanção administrativa de multa pela recusa ao bafômetro',
-          'Art. 306 CTB: Crime de Embriaguez ao Volante (exige alteração psicomotora com >= 0,34 mg/L no ar alveolar ou 6 dg/L no sangue ou sinais clínicos notórios)',
+          'Art. 306 CTB: Crime de Embriaguez ao Volante (capacidade psicomotora alterada, provada por 0,3 mg/L ou mais no ar alveolar, 6 dg/L ou mais no sangue, ou sinais de alteração; no visor do etilômetro, o valor é 0,34 mg/L por causa da margem de erro)',
         ],
         resumoDoutrinario:
           'O sistema de fiscalização de alcoolemia do CTB atua em duas órbitas distintas: a administrativa e a penal. A recusa ao teste do etilômetro (Art. 165-A) é infração administrativa autônoma e gravíssima, gerando multa multiplicada por 10 (R$ 2.934,70) e suspensão do direito de dirigir por 12 meses. O STF pacificou que tal punição administrativa não ofende o direito de não autoincriminação. Por outro lado, para haver o CRIME do Art. 306 (detenção de 6 meses a 3 anos), é obrigatória a demonstração de alteração da capacidade psicomotora.',
@@ -537,11 +537,11 @@ const TEORIA_BASE_DATA: ModuloDisciplinaTeoria[] = [
           {
             sigla: 'D-V-P-E-F (Princípios das Guardas)',
             significado: 'Direitos Humanos, Vida, Patrulhamento Preventivo, Evolução Social e Força Progressiva',
-            aplicacao: 'A FSADU cobra categoricamente a identificação dos 5 princípios do Art. 3º em questões de exceção.',
+            aplicacao: 'Use para achar a alternativa que não traz um dos 5 princípios do art. 3º.',
           },
         ],
         armadilhaBanca:
-          'A banca costuma inserir "subordinação hierárquica às Forças Armadas" ou "natureza militar" entre os princípios. As guardas municipais são civis e subordinadas unicamente ao Prefeito Municipal!',
+          'A banca pode inserir "subordinação hierárquica às Forças Armadas" ou "natureza militar" entre os princípios. As guardas municipais são civis e subordinadas unicamente ao Prefeito Municipal!',
         questoesRelacionadasIds: ['fsadu-gmi-especifica-01'],
       },
     ],
@@ -568,7 +568,7 @@ const TEORIA_BASE_DATA: ModuloDisciplinaTeoria[] = [
         resumoDoutrinario:
           'O art. 28 da Lei 11.343/06 despenalizou o consumo pessoal, eliminando qualquer sanção de prisão (nem detenção, nem reclusão). Não cabe prisão em flagrante nem fiança; a autoridade policial lavra TCO e encaminha ao Juizado Especial Criminal. Por outro lado, o crime de tráfico (art. 33) é formal e equiparado a hediondo, bastando guardar ou transportar para caracterizar o tipo. O tráfico privilegiado (§ 4º) afasta a hediondez (STF e Lei 13.964/19).',
         armadilhaBanca:
-          'O Cebraspe afirma que a reincidência do usuário do art. 28 autoriza conversão em pena de prisão. FALSO! A reincidência apenas eleva o prazo de prestação de serviços de 5 para 10 meses.',
+          'A banca pode afirmar que a reincidência do usuário do art. 28 autoriza conversão em pena de prisão. FALSO! A reincidência apenas eleva o prazo de prestação de serviços de 5 para 10 meses.',
         questoesRelacionadasIds: ['cebraspe-pcma-drogas-01'],
       },
       {
@@ -616,15 +616,15 @@ const TEORIA_BASE_DATA: ModuloDisciplinaTeoria[] = [
           'Spyware (Keylogger e Screenlogger): Software espião que monitora e captura digitação e cliques secretamente',
         ],
         resumoDoutrinario:
-          'A prova policial cobra informática com foco prático: ambiente de trabalho e repressão a fraudes. O candidato precisa distinguir precisamente o comportamento de cada vetor de ataque: enquanto o ransomware bloqueia o equipamento ou criptografa os dados para extorsão, o spyware permanece oculto apenas coletando informações confidenciais sem danificar os arquivos.',
+          'Para a prova, distinga precisamente o comportamento de cada vetor de ataque: enquanto o ransomware bloqueia o equipamento ou criptografa os dados para extorsão, o spyware permanece oculto apenas coletando informações confidenciais sem danificar os arquivos.',
         tabelaComparativa: {
           titulo: 'Taxonomia dos Principais Códigos Maliciosos em Provas',
-          colunas: ['Tipo de Malware', 'Comportamento Característico', 'Objetivo Principal'],
+          colunas: ['Ameaça', 'Comportamento Característico', 'Objetivo Principal'],
           linhas: [
             ['Ransomware', 'Criptografa/bloqueia arquivos do sistema', 'Extorsão financeira exigindo resgate (bitcoins)'],
             ['Phishing', 'Mensagens fraudulentas simulando órgãos oficiais', 'Roubo de credenciais e senhas por indução ao erro'],
             ['Spyware / Keylogger', 'Grava toques no teclado e telas do usuário', 'Espionagem de dados pessoais e senhas'],
-            ['Trojan (Cavalo de Troia)', 'Apresenta-se como programa legítimo e útil', 'Abre portas dos fundos (backdoor) para o invasor'],
+            ['Trojan (Cavalo de Troia)', 'Apresenta-se como programa legítimo e útil', 'Abre uma porta dos fundos (backdoor) para o invasor'],
           ],
         },
         mnemonicos: [
@@ -635,7 +635,7 @@ const TEORIA_BASE_DATA: ModuloDisciplinaTeoria[] = [
           },
         ],
         armadilhaBanca:
-          'A banca costuma definir um ataque que criptografa arquivos e pede resgate e rotulá-lo como spyware. ERRADO: criptografia com pedido de resgate é exclusivamente RANSOMWARE.',
+          'A banca pode definir um ataque que criptografa arquivos e pede resgate e rotulá-lo como spyware. ERRADO: criptografia com pedido de resgate é exclusivamente RANSOMWARE.',
         questoesRelacionadasIds: ['cebraspe-pcma-info-01', 'fsadu-gmi-info-01'],
       },
     ],
@@ -679,7 +679,7 @@ const TEORIA_BASE_DATA: ModuloDisciplinaTeoria[] = [
           },
         ],
         armadilhaBanca:
-          'O Cebraspe afirma que o Poder Judiciário pode revogar ato administrativo inconveniente ou que a anulação gera efeitos ex nunc. Ambos são FALSOS!',
+          'Pegadinha: dizer que o Poder Judiciário pode revogar ato administrativo inconveniente ou que a anulação gera efeitos ex nunc. Ambos são FALSOS!',
         questoesRelacionadasIds: ['cebraspe-pcma-adm-01'],
       },
       {
@@ -752,11 +752,11 @@ const TEORIA_BASE_DATA: ModuloDisciplinaTeoria[] = [
         artigosOuFundamentos: [
           'Art. 144, § 4º CF/88 e Lei 8.508/06: Polícia Civil é órgão permanente do Poder Executivo estadual, dirigida por Delegado de Polícia de carreira',
           'Atribuição: Polícia judiciária e apuração de infrações penais, exceto as militares e as de competência da União',
-          'Princípios institucionais: Hierarquia, disciplina, indivisibilidade funcional e autonomia técnico-investigativa',
+          'Princípios institucionais (art. 3º): respeito ao Estado Democrático de Direito, defesa da cidadania e dos direitos humanos, hierarquia, disciplina, legalidade e probidade',
           'Regime disciplinar: Toda sanção disciplinar (advertência, suspensão, demissão) exige devido processo legal, contraditório e ampla defesa',
         ],
         resumoDoutrinario:
-          'A Polícia Civil do Estado do Maranhão integra o Poder Executivo estadual (subordinada ao Governador do Estado) e exerce função essencial à Justiça na investigação criminal e formalização do inquérito policial. O Oficial Investigador de Polícia atua sob coordenação da autoridade policial em diligências de campo, oitivas, cumprimento de mandados e preservação de provas.',
+          'A Polícia Civil do Estado do Maranhão integra o Poder Executivo estadual (subordinada ao Governador do Estado) e é, pelo art. 1º da lei, essencial à justiça e indispensável à segurança pública. O Oficial Investigador de Polícia atua sob coordenação da autoridade policial em diligências de campo, oitivas, cumprimento de mandados e preservação de provas.',
         armadilhaBanca:
           'Dizer que a Polícia Civil é vinculada ao Poder Judiciário ou que pode ser chefiada por oficial militar. Ambas são inconstitucionais.',
         questoesRelacionadasIds: ['cebraspe-pcma-estatuto-01'],
@@ -772,9 +772,9 @@ const TEORIA_BASE_DATA: ModuloDisciplinaTeoria[] = [
           'Lei 10.826/03: Posse irregular (Art. 12 — dentro de casa/trabalho, detenção 1–3a) x Porte ilegal (Art. 14 — fora de casa/via pública, reclusão 2–4a) x Uso restrito/numeração raspada (Art. 16)',
         ],
         resumoDoutrinario:
-          'Nas carreiras policiais, Maria da Penha e Desarmamento figuram entre os tópicos mais frequentes. Na Lei Maria da Penha, memorize o bloco de vedações protetivas do STJ (sem 9.099, sem insignificância, sem cesta básica, lesão corporal incondicionada). No Estatuto do Desarmamento, o divisor central é geográfico: manter arma irregular intramuros (residência ou estabelecimento do qual seja titular) é POSSE (Art. 12); sair com a arma para rua ou carro é PORTE (Art. 14); se a arma for de uso restrito/proibido ou tiver numeração suprimida, incide o Art. 16.',
+          'Nas carreiras policiais, Maria da Penha e Desarmamento merecem atenção. Na Lei Maria da Penha, memorize o bloco de vedações protetivas do STJ (sem 9.099, sem insignificância, sem cesta básica, lesão corporal incondicionada). No Estatuto do Desarmamento, o divisor central é geográfico: manter arma irregular intramuros (residência ou estabelecimento do qual seja titular) é POSSE (Art. 12); sair com a arma para rua ou carro é PORTE (Art. 14); se a arma for de uso restrito/proibido ou tiver numeração suprimida, incide o Art. 16.',
         armadilhaBanca:
-          'Cebraspe tenta cobrar a antiga regra de inafiançabilidade do Art. 14 do Estatuto do Desarmamento — o STF (ADI 3112) declarou essa vedação inconstitucional.',
+          'Pegadinha: cobrar a antiga regra de inafiançabilidade do Art. 14 do Estatuto do Desarmamento — o STF (ADI 3112) declarou essa vedação inconstitucional.',
         questoesRelacionadasIds: ['cebraspe-pcma-maria-penha-01', 'cebraspe-pcma-desarmamento-01'],
       },
       {

@@ -23,7 +23,7 @@ export const MODULO_TRIBUTARIO_FINANCEIRO: ModuloDisciplinaTeoria = {
         'EC 132/2023: IBS, CBS e Imposto Seletivo, com transição até 2033',
       ],
       resumo:
-        'Tributo não é punição: multa não é tributo, mas a renda de atividade ilícita pode ser tributada. Imposto não depende de contraprestação; taxa depende de poder de polícia ou de serviço específico e divisível. As exceções à anterioridade são o que mais cai, seguidas da diferença entre imunidade (Constituição) e isenção (lei).',
+        'Tributo não é punição: multa não é tributo, mas a renda de atividade ilícita pode ser tributada. Imposto não depende de contraprestação; taxa depende de poder de polícia ou de serviço específico e divisível. Dê atenção às exceções à anterioridade e à diferença entre imunidade (Constituição) e isenção (lei).',
       secoes: [
         [
           'Espécies tributárias',
@@ -46,7 +46,7 @@ export const MODULO_TRIBUTARIO_FINANCEIRO: ModuloDisciplinaTeoria = {
           ['O livro eletrônico e o leitor dedicado são imunes (Súmula Vinculante 57).', 'Imóvel alugado de entidade imune continua imune se a renda for para a atividade essencial (Súmula Vinculante 52).', 'A imunidade de templo não alcança taxas.'],
         ],
         [
-          'Princípios que a banca mistura',
+          'Princípios para não misturar',
           'Isonomia: tratar igualmente quem está em situação equivalente. Capacidade contributiva: impostos pessoais e graduados sempre que possível. Não confisco: vale também para multa. Irretroatividade: a lei não alcança fato anterior; a exceção benéfica existe só para penalidade não definitivamente julgada e para lei interpretativa. Uniformidade geográfica: a União não cria tributo desigual entre Estados, salvo incentivo regional. Desde a EC 132, o sistema observa simplicidade, transparência, justiça tributária, cooperação e defesa do meio ambiente.',
           ['Lei que reduz multa retroage; lei que reduz tributo, não.'],
         ],
@@ -76,7 +76,7 @@ export const MODULO_TRIBUTARIO_FINANCEIRO: ModuloDisciplinaTeoria = {
         ['Imunidade está na Constituição.', 'Chamar de isenção a imunidade dos templos, ou o contrário.'],
         ['Mudar o vencimento não exige lei nem espera.', 'Aplicar anterioridade à data de pagamento.'],
       ],
-      armadilha: 'O IPI não espera o ano seguinte, mas espera 90 dias; o imposto de renda faz o contrário. É a troca preferida das bancas.',
+      armadilha: 'O IPI não espera o ano seguinte, mas espera 90 dias; o imposto de renda faz o contrário. Não troque os dois.',
       exemplo: {
         titulo: 'Aumento publicado em 20 de novembro',
         cenario: 'Lei publicada em 20 de novembro aumenta IOF, IPI e a alíquota do IPVA. Quando cada um pode ser cobrado?',

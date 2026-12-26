@@ -18,77 +18,96 @@ export const CrimesTransitoModule: React.FC = () => {
   // Simulador de Alcoolemia e Dosimetria
   const [teorAlcoolico, setTeorAlcoolico] = useState<number>(0.35); // mg/L ar alveolar
   const [recusouTeste, setRecusouTeste] = useState<boolean>(false);
-  const [houveVitima, setHouveVitima] = useState<'NENHUMA' | 'LESAO' | 'MORTE'>('NENHUMA');
+  const [resultado, setResultado] = useState<'NENHUMA' | 'LESAO_LEVE' | 'LESAO_GRAVE' | 'MORTE'>('NENHUMA');
 
-  // Cálculo da tipificação jurídica
+  // Leitura no visor do etilômetro (Resolução Contran 1.031/2026): a partir de 0,05 mg/L há infração
+  // e a partir de 0,34 mg/L também há crime. Com recusa não existe leitura.
+  const comTeorDeCrime = !recusouTeste && teorAlcoolico >= 0.34;
+  const comTeorDeInfracao = !recusouTeste && teorAlcoolico >= 0.05 && teorAlcoolico < 0.34;
+  const MULTA = 'Multa de R$ 2.934,70 (dez vezes), suspensão do direito de dirigir por 12 meses, recolhimento da CNH e retenção do veículo.';
+  const INFRACAO_JUNTO = recusouTeste
+    ? ' Some-se a infração do art. 165-A pela recusa. A influência de álcool ainda pode ser provada por vídeo, testemunha ou exame clínico, e aí o enquadramento muda.'
+    : comTeorDeInfracao
+      ? ' Some-se a infração do art. 165. Se outras provas mostrarem a influência de álcool na direção, o enquadramento pode mudar.'
+      : '';
+
   const getEnquadramento = () => {
-    if (houveVitima === 'MORTE') {
-      if (teorAlcoolico >= 0.34 || recusouTeste) {
+    if (resultado === 'MORTE') {
+      if (comTeorDeCrime) {
         return {
-          crime: 'Art. 302, § 3º do CTB (Homicídio Culposo Qualificado por Embriaguez)',
-          pena: 'Reclusão de 5 a 8 anos e suspensão do direito de dirigir.',
+          crime: 'Art. 302, § 3º, do CTB (homicídio culposo sob influência de álcool)',
+          pena: 'Reclusão de 5 a 8 anos e suspensão ou proibição do direito de dirigir.',
           esfera: 'PENAL QUALIFICADA',
-          detalhe: 'Não admite fiança arbitrada por delegado (pena superior a 4 anos); sem suspensão condicional do processo.',
+          detalhe: 'O delegado não pode arbitrar fiança, porque a pena máxima passa de 4 anos (art. 322 do CPP). Quem presta pronto e integral socorro não é preso em flagrante (art. 301 do CTB).',
         };
       }
       return {
-        crime: 'Art. 302, caput do CTB (Homicídio Culposo na Direção)',
-        pena: 'Detenção de 2 a 4 anos e suspensão da habilitação.',
+        crime: 'Art. 302, caput, do CTB (homicídio culposo na direção)',
+        pena: 'Detenção de 2 a 4 anos e suspensão ou proibição do direito de dirigir.',
         esfera: 'PENAL SIMPLES',
-        detalhe: 'Admite fiança na delegacia.',
+        detalhe: `O delegado pode arbitrar fiança, salvo se houver causa de aumento que leve a pena máxima acima de 4 anos.${INFRACAO_JUNTO}`,
       };
     }
 
-    if (houveVitima === 'LESAO') {
-      if (teorAlcoolico >= 0.34) {
+    if (resultado === 'LESAO_GRAVE' && comTeorDeCrime) {
+      return {
+        crime: 'Art. 303, § 2º, do CTB (lesão culposa grave ou gravíssima com embriaguez)',
+        pena: 'Reclusão de 2 a 5 anos, sem prejuízo das outras penas do artigo.',
+        esfera: 'PENAL QUALIFICADA',
+        detalhe: 'Ação penal pública incondicionada: não depende de representação da vítima (art. 291, § 1º, I).',
+      };
+    }
+
+    if (resultado === 'LESAO_LEVE' || resultado === 'LESAO_GRAVE') {
+      if (comTeorDeCrime) {
         return {
-          crime: 'Art. 303, § 2º do CTB c/c Art. 291, § 1º (Lesão Culposa com Embriaguez)',
-          pena: 'Reclusão de 2 a 5 anos.',
-          esfera: 'PENAL QUALIFICADA',
-          detalhe: 'Ação penal pública incondicionada (não depende de representação da vítima).',
+          crime: 'Art. 303, caput, do CTB (lesão culposa leve), com o art. 306 também em análise',
+          pena: 'Detenção de 6 meses a 2 anos pela lesão. O § 2º não se aplica, porque exige lesão grave ou gravíssima.',
+          esfera: 'PENAL',
+          detalhe: 'Por causa do álcool, a ação é pública incondicionada e exige inquérito policial (art. 291, §§ 1º, I, e 2º).',
         };
       }
       return {
-        crime: 'Art. 303, caput do CTB',
-        pena: 'Detenção de 6 meses a 2 anos.',
+        crime: 'Art. 303, caput, do CTB (lesão corporal culposa na direção)',
+        pena: 'Detenção de 6 meses a 2 anos e suspensão ou proibição do direito de dirigir.',
         esfera: 'PENAL SIMPLES (JECRIM)',
-        detalhe: 'Ação pública condicionada à representação.',
+        detalhe: `Em regra, a ação é pública condicionada à representação da vítima.${INFRACAO_JUNTO}`,
       };
     }
 
     // Sem vítima
-    if (teorAlcoolico >= 0.34) {
+    if (comTeorDeCrime) {
       return {
-        crime: 'Art. 306 do CTB (Crime de Embriaguez ao Volante)',
-        pena: 'Detenção de 6 meses a 3 anos, multa e suspensão da CNH.',
+        crime: 'Art. 306 do CTB (embriaguez ao volante)',
+        pena: 'Detenção de 6 meses a 3 anos, multa e suspensão ou proibição do direito de dirigir.',
         esfera: 'CRIME DE PERIGO ABSTRATO',
-        detalhe: 'Prisão em flagrante + Infração gravíssima do art. 165 (R$ 2.934,70).',
+        detalhe: 'Prisão em flagrante, com fiança que o delegado pode arbitrar, mais a infração gravíssima do art. 165 (R$ 2.934,70).',
       };
     }
 
     if (recusouTeste) {
       return {
-        crime: 'Infração Administrativa do Art. 165-A do CTB (Recusa ao Teste)',
-        pena: 'Multa de R$ 2.934,70 (10x), suspensão da CNH por 12 meses e retenção do veículo.',
+        crime: 'Art. 165-A do CTB (recusa ao teste)',
+        pena: MULTA,
         esfera: 'ADMINISTRATIVA AUTÔNOMA',
-        detalhe: 'Não há crime se não houver sinais notórios de alteração da capacidade psicomotora.',
+        detalhe: 'A recusa não é crime. Mas, se houver sinais de alteração da capacidade psicomotora, eles podem provar o crime do art. 306.',
       };
     }
 
-    if (teorAlcoolico > 0 && teorAlcoolico < 0.34) {
+    if (comTeorDeInfracao) {
       return {
-        crime: 'Infração Administrativa do Art. 165 do CTB (Tolerância Zero)',
-        pena: 'Multa de R$ 2.934,70 (10x), suspensão da CNH por 12 meses.',
+        crime: 'Art. 165 do CTB (dirigir sob influência de álcool)',
+        pena: MULTA,
         esfera: 'ADMINISTRATIVA',
-        detalhe: 'Abaixo do limite penal de 0,34 mg/L. Não há prisão em flagrante.',
+        detalhe: 'Abaixo de 0,34 mg/L no visor, o teste sozinho não prova o crime. Sinais de alteração da capacidade psicomotora ainda podem prová-lo.',
       };
     }
 
     return {
-      crime: 'Conduta Regular',
-      pena: 'Nenhuma sanção aplicável.',
+      crime: teorAlcoolico > 0 ? 'Dentro da margem de tolerância do aparelho' : 'Nenhuma infração por álcool',
+      pena: 'Nenhuma sanção por álcool.',
       esfera: 'REGULAR',
-      detalhe: 'Condutor sóbrio dentro das normas viárias.',
+      detalhe: 'O CTB pune qualquer concentração, mas a leitura abaixo de 0,05 mg/L fica na margem de tolerância fixada pelo Contran (art. 276, parágrafo único).',
     };
   };
 
@@ -133,10 +152,10 @@ export const CrimesTransitoModule: React.FC = () => {
         <div>
           <span className="text-sm text-slate-500 block mb-0.5">Simulador Operacional de Trânsito</span>
           <h3 className="text-base font-bold text-slate-900">
-            Laboratório de Tipificação: Álcool, Recusa & Resultado Danoso
+            Álcool, recusa e resultado: qual é o enquadramento?
           </h3>
           <p className="text-sm text-slate-600">
-            Ajuste os parâmetros da abordagem viária para verificar a subsunção penal e administrativa:
+            Ajuste os parâmetros da abordagem viária e veja o crime ou a infração que cabe:
           </p>
         </div>
 
@@ -146,23 +165,23 @@ export const CrimesTransitoModule: React.FC = () => {
             <div className="flex justify-between">
               <label className="font-semibold text-slate-800">Teor no Etilômetro:</label>
               <span className="font-mono font-bold text-slate-900">
-                {recusouTeste ? 'Recusou' : `${teorAlcoolico.toFixed(2)} mg/L`}
+                {recusouTeste ? 'Recusou' : `${teorAlcoolico.toFixed(2).replace('.', ',')} mg/L`}
               </span>
             </div>
             <input
               type="range"
               min="0"
               max="0.80"
-              step="0.02"
+              step="0.01"
               disabled={recusouTeste}
               value={teorAlcoolico}
               onChange={(e) => setTeorAlcoolico(Number(e.target.value))}
               className="w-full disabled:opacity-40"
             />
             <div className="flex justify-between text-xs text-slate-500 font-mono">
-              <span>0.00</span>
-              <span className="text-amber-600 font-bold">0.05 (tolerância)</span>
-              <span className="text-rose-600 font-bold">0.34 (limite crime)</span>
+              <span>0,00</span>
+              <span className="text-amber-600 font-bold">0,05 (infração)</span>
+              <span className="text-rose-600 font-bold">0,34 (crime)</span>
             </div>
           </div>
 
@@ -200,13 +219,14 @@ export const CrimesTransitoModule: React.FC = () => {
             <label className="font-semibold text-slate-800 block">Resultado Fático:</label>
             <select
                   aria-label="Resultado fático"
-              value={houveVitima}
-              onChange={(e) => setHouveVitima(e.target.value as any)}
+              value={resultado}
+              onChange={(e) => setResultado(e.target.value as typeof resultado)}
               className="w-full p-2 text-sm rounded-lg border border-slate-300 bg-white"
             >
-              <option value="NENHUMA">Sem vítimas (Mera circulação)</option>
-              <option value="LESAO">Houve Lesão Corporal (Art. 303)</option>
-              <option value="MORTE">Houve Homicídio (Art. 302)</option>
+              <option value="NENHUMA">Sem vítimas</option>
+              <option value="LESAO_LEVE">Lesão corporal leve (art. 303)</option>
+              <option value="LESAO_GRAVE">Lesão grave ou gravíssima (art. 303)</option>
+              <option value="MORTE">Morte (art. 302)</option>
             </select>
           </div>
         </div>
@@ -221,11 +241,11 @@ export const CrimesTransitoModule: React.FC = () => {
           </div>
 
           <p className="text-slate-800 font-medium">
-            <strong>Penalidade Oficial:</strong> {enquadramento.pena}
+            <strong>Penalidade:</strong> {enquadramento.pena}
           </p>
 
           <p className="text-slate-600 text-xs leading-relaxed">
-            <strong>Aspecto Processual Decisivo:</strong> {enquadramento.detalhe}
+            <strong>Na prática:</strong> {enquadramento.detalhe}
           </p>
         </div>
       </div>
@@ -260,7 +280,7 @@ export const CrimesTransitoModule: React.FC = () => {
 
               {crime.causasAumento.length > 0 && (
                 <div className="pt-2 border-t border-slate-200/60 text-xs text-slate-500">
-                  <strong className="text-slate-700 block mb-0.5">Causas de Aumento de Pena:</strong>
+                  <strong className="text-slate-700 block mb-0.5">Causas de aumento e formas mais graves:</strong>
                   <ul className="list-disc pl-4 space-y-0.5">
                     {crime.causasAumento.map((causa, i) => (
                       <li key={i}>{causa}</li>

@@ -13,12 +13,13 @@ export const TEORIA_APROFUNDAMENTO_ADM: Record<string, ConteudoAprofundadoTopico
         pontosChave: [
           'Criação por lei específica (Art. 37, XIX CF/88): Autarquia é CRIADA diretamente por lei específica; Fundação Pública, Empresa Pública e Sociedade de Economia Mista têm criação AUTORIZADA por lei específica (dependendo do registro dos atos constitutivos).',
           'Autarquias têm personalidade jurídica de Direito Público, bens públicos impenhoráveis, imunidade tributária recíproca (Art. 150 § 2º CF) e regime de precatórios.',
+          'O controle da entidade pelo ente que a criou é de finalidade (supervisão), dentro do que a lei prevê. Não há recurso hierárquico comum contra ato de autarquia: o recurso ao ministério só cabe se a lei o previr (recurso hierárquico impróprio).',
         ],
       },
       {
         titulo: '2. Empresas Estatais (EP vs SEM) e Consórcios Públicos (Lei 11.107/05)',
         conteudo:
-          'Empresa Pública (ex: Caixa, Correios) e Sociedade de Economia Mista (ex: Banco do Brasil, Petrobras) possuem personalidade jurídica de DIREITO PRIVADO e regime celetista (empregados públicos concursados). Diferenças vitais cobradas em prova: (a) Forma societária: EP aceita qualquer forma admitida em direito (inclusive unipessoal); SEM é obrigatoriamente S.A. (Sociedade Anônima); (b) Capital: EP tem capital 100% público; SEM tem capital misto com maioria das ações com direito a voto pertencente ao Poder Público; (c) Foro na União: EP federal vai à Justiça Federal (Art. 109, I CF); SEM federal vai à Justiça ESTADUAL (Súmula 42 STJ / Súmula 556 STF), salvo interesse direto da União.',
+          'Empresa Pública (ex: Caixa, Correios) e Sociedade de Economia Mista (ex: Banco do Brasil, Petrobras) possuem personalidade jurídica de DIREITO PRIVADO e regime celetista (empregados públicos concursados). Diferenças: (a) Forma societária: EP aceita qualquer forma admitida em direito (inclusive unipessoal); SEM é obrigatoriamente S.A. (Sociedade Anônima); (b) Capital: EP tem capital 100% público; SEM tem capital misto com maioria das ações com direito a voto pertencente ao Poder Público; (c) Foro na União: EP federal vai à Justiça Federal (Art. 109, I CF); SEM federal vai à Justiça ESTADUAL (Súmula 42 STJ / Súmula 556 STF), salvo interesse direto da União.',
         pontosChave: [
           'Agências Reguladoras (Lei 13.848/19): são autarquias em regime especial, com dirigentes em mandato fixo, estabilidade reforçada e autonomia técnica/decisória.',
           'Terceiro Setor (Paraestatais — OS, OSCIP, Sistema S): NÃO integram a Administração Pública Direta nem Indireta; atuam em colaboração via contrato de gestão (OS) ou termo de parceria (OSCIP).',
@@ -26,18 +27,18 @@ export const TEORIA_APROFUNDAMENTO_ADM: Record<string, ConteudoAprofundadoTopico
       },
     ],
     exemploAplicado: {
-      titulo: 'Casos Clássicos — Foro da SEM Federal e Criação de Autarquia',
+      titulo: 'Dois Casos — Criação de Autarquia e Foro da SEM Federal',
       cenario:
-        'A União cria, por decreto presidencial autônomo, uma autarquia federal de pesquisa e é demandada judicialmente junto a uma Sociedade de Economia Mista federal por acidente de trabalho.',
+        'No primeiro caso, a União cria uma autarquia federal de pesquisa por decreto presidencial autônomo. No segundo, um motorista processa apenas uma Sociedade de Economia Mista federal por causa de um acidente de trânsito.',
       analisePassoAPasso: [
         '1º — Autarquia só nasce por LEI ESPECÍFICA (Art. 37, XIX CF), jamais por decreto presidencial.',
-        '2º — Sociedade de Economia Mista federal não figura no Art. 109, I da CF/88: suas causas correm na Justiça Estadual, salvo intervenção da União como assistente.',
+        '2º — Sociedade de Economia Mista federal não figura no Art. 109, I da CF/88: suas causas correm na Justiça Estadual, salvo se a União intervier no processo com interesse próprio.',
       ],
       conclusaoBanca: 'Criação da autarquia por decreto é inconstitucional; foro comum da SEM federal é a Justiça Estadual.',
     },
     jurisprudenciaVinculada: [
       'STF Súmula 556 e STJ Súmula 42: Compete à Justiça Comum Estadual processar e julgar causas em que é parte sociedade de economia mista (exceto justiça trabalhista/eleitoral ou intervenção da União).',
-      'STF RE 599.628: Empresas estatais prestadoras de serviço público essencial em regime não concorrencial (ex: Correios, Infraero) submetem-se ao regime de precatórios.',
+      'STF, RE 220.906 (Correios) e ADPF 387: estatal que presta serviço público essencial, sem concorrência e sem distribuir lucros, paga por precatórios. No Tema 253 (RE 599.628), o STF negou esse regime à sociedade de economia mista que concorre no mercado ou distribui lucros.',
     ],
     mnemonicos: [
       {
@@ -99,16 +100,18 @@ export const TEORIA_APROFUNDAMENTO_ADM: Record<string, ConteudoAprofundadoTopico
       {
         titulo: '2. Omissão Estatal, Excludentes e Casos Policiais (STF)',
         conteudo:
-          'Na responsabilidade por OMISSÃO genérica (falha geral de policiamento/manutenção), predomina no STF a teoria SUBJETIVA da culpa do serviço ("faute du service"), exigindo prova de que o serviço não funcionou, funcionou mal ou tardiamente, quando era exigível agir. Já na omissão ESPECÍFICA — quando o Estado tem o dever especial de custódia sobre pessoas ou coisas (preso que morre ou se suicida na cela, custodiado assassinado em delegacia, paiol militar que explode) — a responsabilidade do Estado é OBJETIVA pela teoria do risco administrativo!',
+          'Na responsabilidade por OMISSÃO genérica (falha geral de policiamento/manutenção), a doutrina majoritária e o STJ adotam a teoria SUBJETIVA da culpa do serviço ("faute du service"), exigindo prova de que o serviço não funcionou, funcionou mal ou tardiamente, quando era exigível agir. O STF aplica o art. 37, § 6º, também à omissão, mas só quando havia dever específico de agir e ele foi descumprido (RE 841.526). Na omissão ESPECÍFICA — quando o Estado tem o dever especial de custódia sobre pessoas ou coisas (preso que morre ou se suicida na cela, custodiado assassinado em delegacia, paiol militar que explode) — a responsabilidade do Estado é OBJETIVA pela teoria do risco administrativo!',
         pontosChave: [
           'Excludentes do nexo causal (afastam a responsabilidade estatal): Caso fortuito ou força maior, culpa EXCLUSIVA da vítima e fato exclusivo de terceiro.',
           'Culpa CONCORRENTE da vítima: NÃO exclui a responsabilidade do Estado; apenas atenua (reduz proporcionalmente) o valor da indenização.',
           'Prescrição contra a Fazenda Pública: 5 anos (Decreto 20.910/32 e Tema 553 STJ). Ação de regresso do Estado em improbidade/civil: prescritível, salvo ressarcimento decorrente de improbidade dolosa (Tema 897 STF).',
+          'Risco integral, sem excludentes: dano nuclear, dano ambiental (STJ) e atentado ou ato de guerra contra aeronave brasileira.',
+          'Morte de preso (RE 841.526, Tema 592 do STF): responsabilidade objetiva, salvo se o Estado provar que não podia evitar.',
         ],
       },
     ],
     exemploAplicado: {
-      titulo: 'Casos Policiais de Responsabilidade Civil — Preso Custodiado e Bala Perdida',
+      titulo: 'Casos Policiais de Responsabilidade Civil — Preso Custodiado e Perseguição',
       cenario:
         'Detento é morto dentro de cela superlotada de cadeia pública sem falha individual identificada de um carcereiro; em outra ocorrência, motorista em fuga atropela pedestre enquanto é perseguido à distância pela PRF sem disparo policial.',
       analisePassoAPasso: [
@@ -134,7 +137,7 @@ export const TEORIA_APROFUNDAMENTO_ADM: Record<string, ConteudoAprofundadoTopico
     ],
     pegadinhasComparadas: [
       {
-        certo: 'Pela teoria do risco administrativo, a culpa exclusiva da vítima rompe o nexo causal e exclui a responsabilidade estatal.',
+        certo: 'Pela teoria do risco administrativo, a culpa exclusiva da vítima rompe o nexo causal e exclui a responsabilidade do Estado; a culpa concorrente só reduz a indenização.',
         pegadinha: 'Afirmar que a culpa concorrente da vítima exclui integralmente o dever do Estado de indenizar (na verdade, apenas reduz o valor).',
       },
       {
@@ -252,8 +255,9 @@ export const TEORIA_APROFUNDAMENTO_ADM: Record<string, ConteudoAprofundadoTopico
         conteudo:
           'Pela Teoria do Órgão (ou da Imputação Volitiva, de Otto Gierke), a vontade do agente público é imputada diretamente à pessoa jurídica estatal, sem relação de mandato ou representação civil. Órgãos públicos não possuem personalidade jurídica própria, nem patrimônio autônomo — mas os órgãos independentes e autônomos possuem capacidade processual limitada (personalidade judiciária) para defender suas prerrogativas institucionais em juízo (ex: Mesas das Casas Legislativas, Ministério Público).',
         pontosChave: [
-          'Quanto à posição estatal: Independentes (Presidência, STF, Congressos), Autônomos (Ministérios, Secretarias Estaduais), Superiores (Delegacias-Gerais, Coordenadorias) e Subalternos (Seções, Almoxarifados).',
+          'Quanto à posição estatal: Independentes (Presidência, STF, Congresso), Autônomos (Ministérios, Secretarias Estaduais), Superiores (Delegacias-Gerais, Coordenadorias) e Subalternos (Seções, Almoxarifados).',
           'Súmula 525 STJ: A Câmara de Vereadores não possui personalidade jurídica, apenas personalidade judiciária, somente podendo demandar em juízo para defender os seus direitos institucionais.',
+          'Órgãos superiores têm poder de direção e decisão, mas não têm autonomia financeira.',
         ],
       },
       {
@@ -284,7 +288,7 @@ export const TEORIA_APROFUNDAMENTO_ADM: Record<string, ConteudoAprofundadoTopico
       {
         sigla: 'OUTORGA = LEI + TITULARIDADE · DELEGAÇÃO = CONTRATO + EXECUÇÃO',
         significado: 'Diferenciação essencial entre criar entidade estatal e conceder serviço a empresa privada',
-        aplicacao: 'Aplica-se diretamente nas questões do Cebraspe sobre descentralização.',
+        aplicacao: 'Aplica-se às questões sobre descentralização.',
       },
     ],
     dicasProva: [
@@ -309,7 +313,7 @@ export const TEORIA_APROFUNDAMENTO_ADM: Record<string, ConteudoAprofundadoTopico
         explicacao: 'A Teoria do Órgão supera as teorias civilistas do mandato e da representação, imputando diretamente a conduta ao ente estatal.',
       },
       {
-        pergunta: 'O prazo máximo da tutela/controle finalístico exercido pelo Ministério supervisor sobre uma autarquia caracteriza:',
+        pergunta: 'A tutela (controle finalístico) que o Ministério supervisor exerce sobre uma autarquia caracteriza:',
         opcoes: [
           'Vinculação administrativa (controle finalístico), sem subordinação hierárquica.',
           'Relação de hierarquia e poder disciplinar direto sobre o dirigente autárquico.',
@@ -328,8 +332,8 @@ export const TEORIA_APROFUNDAMENTO_ADM: Record<string, ConteudoAprofundadoTopico
         conteudo:
           'Nos concursos federais (Polícia Federal, PRF, Polícia Penal Federal), a Lei nº 8.112/90 regula o regime estatutário federal. Prazos clássicos: Posse = até 30 dias contados da publicação do ato de provimento (pode ser por procuração específica; se o nomeado não tomar posse, o ato é tornado SEM EFEITO — não é exoneração!). Exercício = até 15 dias contados da data da posse (ato personalíssimo, não admite procuração; se não entrar em exercício, o servidor será EXONERADO de ofício).',
         pontosChave: [
-          'Não tomou POSSE em 30 dias -> Ato de provimento tornado SEM EFEITO (nem chegou a ser servidor).',
-          'Tomou posse, mas não entrou em EXERCÍCIO em 15 dias -> EXONERAÇÃO de ofício.',
+          'Não tomou POSSE em 30 dias → Ato de provimento tornado SEM EFEITO (nem chegou a ser servidor).',
+          'Tomou posse, mas não entrou em EXERCÍCIO em 15 dias → EXONERAÇÃO de ofício.',
           'Estágio Probatório na 8.112/90 c/c CF/88: o STJ e o STF pacificaram que o prazo é de 36 MESES (3 anos), alinhado ao Art. 41 da Constituição (critérios de avaliação: Assiduidade, Disciplina, Capacidade de iniciativa, Produtividade e Responsabilidade — ASSI-DI-CA-PRO-RE).',
         ],
       },
@@ -339,8 +343,10 @@ export const TEORIA_APROFUNDAMENTO_ADM: Record<string, ConteudoAprofundadoTopico
           'Penalidades disciplinares (Art. 127): Advertência, Suspensão (até 90 dias, convertível em multa de 50% por dia se houver conveniência para o serviço), Demissão, Cassação de aposentadoria/disponibilidade, Destituição de cargo em comissão e Destituição de função comissionada. Prescrição da ação disciplinar (Art. 142): 5 ANOS (demissão/cassação/destituição); 2 ANOS (suspensão); 180 DIAS (advertência). O prazo corre da data em que o fato se tornou CONHECIDO pela Administração (Súmula 635 STJ).',
         pontosChave: [
           'Súmula 635 STJ: Os prazos prescricionais do art. 142 da Lei 8.112/90 iniciam-se na data em que a autoridade competente para a abertura do processo administrativo tomar conhecimento do fato.',
-          'Quando a infração disciplinar também constituir crime, aplicam-se os prazos de prescrição previstos na lei penal (Art. 142, § 2º) — inclusive se não houver processo criminal em curso (Jurisprudência STJ, salvo prescrição abstrata quando não há denúncia).',
+          'Quando a infração disciplinar também constituir crime, aplicam-se os prazos de prescrição previstos na lei penal (Art. 142, § 2º), mesmo que não haja processo criminal em curso (STJ).',
           'Abertura de sindicância contraditória ou instauração de PAD INTERROMPE a prescrição até a decisão final por autoridade competente (por no máximo 140 dias de prazo legal do PAD, retomando o curso inteiro depois — Súmula 635/STJ).',
+          'O PAD (60 + 60 dias) é obrigatório para suspensão acima de 30 dias, demissão, cassação e destituição.',
+          'Afastamento preventivo: até 60 dias, prorrogáveis por igual prazo, sem prejuízo da remuneração.',
         ],
       },
     ],
@@ -377,7 +383,7 @@ export const TEORIA_APROFUNDAMENTO_ADM: Record<string, ConteudoAprofundadoTopico
     pegadinhasComparadas: [
       {
         certo: 'A suspensão na Lei 8.112/90 não pode exceder 90 dias, podendo ser convertida em multa de 50% por dia de vencimento.',
-        pegadinha: 'Dizer que o servidor que não toma posse é "demitido" ou "exonerado" (quem não toma posse tem a nomeação tornada SEM EFEITO).',
+        pegadinha: 'Dizer que a suspensão pode chegar a 180 dias ou que a conversão em multa vai a 100% do vencimento.',
       },
       {
         certo: 'O prazo prescricional de 5 anos para demissão conta-se da data em que o fato se tornou conhecido pela Administração.',
@@ -413,6 +419,7 @@ export const TEORIA_APROFUNDAMENTO_ADM: Record<string, ConteudoAprofundadoTopico
         pontosChave: [
           'Atributos dos bens públicos: Inalienabilidade condicionada (uso comum e especial são inalienáveis enquanto afetados; dominicais podem ser alienados cumprindo lei + avaliação + licitação), Impenhorabilidade (execução via precatórios), Imprescritibilidade (Súmula 340 STF: não sofrem usucapião!) e Não Onerabilidade (não admitem penhor/hipoteca).',
           'Afetação e Desafetação: afetação pode ser expressa ou tácita (pelo simples uso público); desafetação de bens de uso comum/especial para dominicais exige lei ou ato administrativo conforme previsto em lei.',
+          'A venda de imóvel da Administração direta depende também de autorização legislativa.',
         ],
       },
       {
@@ -489,7 +496,7 @@ export const TEORIA_APROFUNDAMENTO_ADM: Record<string, ConteudoAprofundadoTopico
       {
         titulo: '1. Processo Administrativo Federal (Lei nº 9.784/1999): Prazos, Competência e Decadência',
         conteudo:
-          'A Lei nº 9.784/99 aplica-se de forma subsidiária aos processos administrativos federais sem rito próprio. Prazos-chave que despencam em provas: (1) Decadência para a Administração ANULAR atos favoráveis aos administrados: 5 ANOS contados da data em que foram praticados, SALVO comprovada MÁ-FÉ (Art. 54); (2) Prazo de recurso administrativo: 10 DIAS (salvo disposição específica) e decisão do recurso em até 30 dias; (3) Impedimento vs Suspeição: impedimento é vício objetivo grave (interesse direto/parentesco até 3º grau/atuou como perito ou testemunha) com dever de comunicação imediata; suspeição é amizade íntima ou inimizade notória.',
+          'A Lei nº 9.784/99 aplica-se de forma subsidiária aos processos administrativos federais sem rito próprio. Prazos-chave: (1) Decadência para a Administração ANULAR atos favoráveis aos administrados: 5 ANOS contados da data em que foram praticados, SALVO comprovada MÁ-FÉ (Art. 54); (2) Prazo de recurso administrativo: 10 DIAS (salvo disposição específica) e decisão do recurso em até 30 dias; (3) Impedimento vs Suspeição: impedimento é vício objetivo grave (interesse direto/parentesco até 3º grau/atuou como perito ou testemunha) com dever de comunicação imediata; suspeição é amizade íntima ou inimizade notória.',
         pontosChave: [
           'Proibição da delegação (CE-NO-RA — Art. 13): NÃO podem ser delegados: (a) Edição de atos de caráter NORMATIVO; (b) Decisão de RECURSOS administrativos; (c) Matérias de COMPETÊNCIA EXCLUSIVA do órgão ou autoridade.',
           'Motivação obrigatória (Art. 50): Atos que neguem/limitem direitos, imponham sanções, decidam recursos ou deixem de aplicar jurisprudência firmada. Admite motivação "aliunde" (per relationem — remissão a parecer anterior integrante do ato).',
@@ -498,15 +505,16 @@ export const TEORIA_APROFUNDAMENTO_ADM: Record<string, ConteudoAprofundadoTopico
       {
         titulo: '2. Controle da Administração (Tribunais de Contas) & Nova Improbidade (Lei 14.230/21)',
         conteudo:
-          'Controle interno integra cada Poder (Controladoria); Controle externo cabe ao Poder Legislativo com auxílio técnico do Tribunal de Contas (TCU / TCE — Art. 70 e 71 CF). Atenção à Súmula Vinculante 3 STF: nos processos perante o TCU assegura-se contraditório e ampla defesa quando da decisão puder resultar anulação ou revogação de ato administrativo que beneficie o interessado, EXCETUADA a apreciação da legalidade do ato de concessão INICIAL de aposentadoria, reforma e pensão (que é ato complexo e só precisa de contraditório se passar de 5 anos no TCU — Tema 445 STF).',
+          'Controle interno integra cada Poder (Controladoria); Controle externo cabe ao Poder Legislativo com auxílio técnico do Tribunal de Contas (TCU / TCE — Art. 70 e 71 CF). Atenção à Súmula Vinculante 3 STF: nos processos perante o TCU assegura-se contraditório e ampla defesa quando da decisão puder resultar anulação ou revogação de ato administrativo que beneficie o interessado, EXCETUADA a apreciação da legalidade do ato de concessão INICIAL de aposentadoria, reforma e pensão (que é ato complexo). Pelo Tema 445 do STF, o Tribunal de Contas tem 5 anos, contados da chegada do processo, para julgar a legalidade. Passado esse prazo, o ato se considera registrado.',
         pontosChave: [
           'Lei de Improbidade (14.230/21): Dolo específico obrigatório em TODOS os tipos; fim da improbidade culposa; prescrição geral de 8 ANOS da ocorrência do fato; legitimidade ativa compartilhada (STF ADI 7042 devolveu legitimidade à Fazenda Pública além do MP!).',
           'Sanções de Improbidade pós-2021: Art. 9º (Enriquecimento ilícito) = suspensão direitos políticos até 14 anos; Art. 10 (Lesão ao erário) = até 12 anos; Art. 11 (Princípios — rol taxativo) = SEM suspensão de direitos políticos (apenas multa civil até 24x remuneração e proibição de contratar até 4 anos!).',
+          'Os Tribunais de Contas auxiliam o Poder Legislativo no controle externo e não fazem parte do Judiciário. Sobre as contas do chefe do Executivo, emitem parecer prévio; as dos demais administradores, eles julgam.',
         ],
       },
     ],
     exemploAplicado: {
-      titulo: 'Casos Lei 9.784/99 e Improbidade Pós-STF (CEBRASPE)',
+      titulo: 'Casos Lei 9.784/99 e Improbidade Pós-STF',
       cenario:
         'Superintendente delega a um subordinado a decisão de recurso administrativo em processo de multa e, após 6 anos da concessão de vantagem pecuniária por erro da própria Administração sem má-fé do servidor, pretende anulá-la de ofício.',
       analisePassoAPasso: [
@@ -523,7 +531,7 @@ export const TEORIA_APROFUNDAMENTO_ADM: Record<string, ConteudoAprofundadoTopico
       {
         sigla: 'CE-NO-RA (Vedada Delegação Art. 13 Lei 9.784)',
         significado: 'Competência Exclusiva · atos NOrmativos · decisão de Recursos Administrativos',
-        aplicacao: 'Sempre cobrado em questões literais sobre delegação e avocação administrativa.',
+        aplicacao: 'Use em questões literais sobre delegação e avocação administrativa.',
       },
       {
         sigla: 'IMPROBIDADE 2021: 14 · 12 · 0 (Suspensão de Direitos Políticos)',

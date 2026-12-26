@@ -173,7 +173,7 @@ export const TABELAS_TAF_MILITARES: TabelaTAFCarreira[] = [
   {
     concursoId: 'pmpi-soldado',
     tituloEdital: 'TAF de referência — Polícia Militar do Piauí (PMPI)',
-    resumoBanca: 'Padrão NUCEPE / UESPI · Caráter eliminatório. Avalia força, resistência abdominal e capacidade aeróbica.',
+    resumoBanca: 'Caráter eliminatório. Avalia força, resistência abdominal e capacidade aeróbica.',
     exercicios: [
       {
         id: 'pmpi-barra',
@@ -185,7 +185,7 @@ export const TABELAS_TAF_MILITARES: TabelaTAFCarreira[] = [
         maximoMasculino: 12,
         minimoFeminino: 15,
         maximoFeminino: 30,
-        observacaoEdital: 'Pegada pronada padrão NUCEPE; queixo deve ultrapassar claramente a linha superior da barra.',
+        observacaoEdital: 'Pegada pronada; queixo deve ultrapassar claramente a linha superior da barra.',
       },
       {
         id: 'pmpi-abdominal',
@@ -216,7 +216,7 @@ export const TABELAS_TAF_MILITARES: TabelaTAFCarreira[] = [
   {
     concursoId: 'pmce-soldado',
     tituloEdital: 'TAF de referência — Polícia Militar do Ceará (PMCE)',
-    resumoBanca: 'Padrão IDECAN / PMCE · Eliminatório. Inclui Barra, Abdominal, Corrida de 50m (velocidade) e Corrida de 12 min.',
+    resumoBanca: 'Eliminatório. Inclui Barra, Abdominal, Corrida de 50m (velocidade) e Corrida de 12 min.',
     exercicios: [
       {
         id: 'pmce-barra',

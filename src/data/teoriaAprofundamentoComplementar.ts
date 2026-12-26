@@ -6,7 +6,7 @@ export const TEORIA_APROFUNDAMENTO_COMPLEMENTAR: Record<string, ConteudoAprofund
       {
         titulo: '1. Modalidades de Flagrante Delito (Art. 302 CPP) e Flagrante Esperado vs. Preparado',
         conteudo:
-          'O Art. 302 do CPP tipifica as hipóteses legais de prisão em flagrante: (I) Flagrante Próprio (Real ou Perfeito): o agente está cometendo a infração penal ou acaba de cometê-la sem ter se desligado da cena; (II) Flagrante Impróprio (Irreal ou Quase-Flagrante): o agente é perseguido, logo após o fato, pela autoridade, pelo ofendido ou por qualquer pessoa, em situação que faça presumir ser autor da infração; (III) Flagrante Presumido (Ficto ou Assimilado): o agente é encontrado, logo depois, com instrumentos, armas, objetos ou papéis que façam presumir ser ele autor da infração — NÃO exige perseguição contínua! Distinção clássica de prova: no Flagrante Preparado (ou Provocado — Súmula 145 STF), o agente policial induz/instiga a prática criminosa armando situação que torna impossível a consumação (crime impossível -> prisão ILEGAL). Já no Flagrante Esperado, a polícia recebe informação prévia e apenas monitora sem induzir o autor (prisão VÁLIDA). Na Ação Controlada (Art. 8º Lei 12.850/13 e Art. 53 II Lei 11.343/06), adia-se a prisão para momento mais eficaz da investigação (Flagrante Prorrogado/Retardado).',
+          'O Art. 302 do CPP tipifica as hipóteses legais de prisão em flagrante: (I) Flagrante Próprio (Real ou Perfeito): o agente está cometendo a infração penal ou acaba de cometê-la sem ter se desligado da cena; (II) Flagrante Impróprio (Irreal ou Quase-Flagrante): o agente é perseguido, logo após o fato, pela autoridade, pelo ofendido ou por qualquer pessoa, em situação que faça presumir ser autor da infração; (III) Flagrante Presumido (Ficto ou Assimilado): o agente é encontrado, logo depois, com instrumentos, armas, objetos ou papéis que façam presumir ser ele autor da infração — NÃO exige perseguição contínua! Distinção importante: no Flagrante Preparado (ou Provocado — Súmula 145 STF), o agente policial induz/instiga a prática criminosa armando situação que torna impossível a consumação (crime impossível → prisão ILEGAL). Já no Flagrante Esperado, a polícia recebe informação prévia e apenas monitora sem induzir o autor (prisão VÁLIDA). Na Ação Controlada (Art. 8º Lei 12.850/13 e Art. 53 II Lei 11.343/06), adia-se a prisão para momento mais eficaz da investigação (Flagrante Prorrogado/Retardado).',
         pontosChave: [
           'Flagrante Obrigatório (policiais — Art. 301 CPP): as autoridades policiais e seus agentes DEVEM prender quem quer que seja encontrado em flagrante.',
           'Flagrante Facultativo (qualquer do povo — Art. 301 CPP): qualquer cidadão PODE prender quem se encontre em flagrante delito.',
@@ -22,6 +22,8 @@ export const TEORIA_APROFUNDAMENTO_COMPLEMENTAR: Record<string, ConteudoAprofund
           'Periculosidade (art. 312, § 3º): modo de execução, participação em organização criminosa, natureza e quantidade de drogas ou armas e receio de reiteração. Gravidade ABSTRATA do crime não sustenta a preventiva (§ 4º).',
           'Revisão obrigatória da preventiva (Art. 316, parágrafo único CPP): o órgão emissor deve revisar a necessidade da manutenção a cada 90 dias (o STF decidiu que o excesso do prazo de 90 dias não gera soltura automática, exigindo reavaliação imediata).',
           'Prisão Temporária (Lei 7.960/89): cabível APENAS durante o inquérito policial e para crimes do rol taxativo! Prazo: 5 dias + 5 dias (regra) ou 30 dias + 30 dias (crimes hediondos e equiparados). Jamais pode ser decretada de ofício pelo juiz.',
+          'A audiência de custódia ocorre em até 24 horas e serve para verificar a legalidade da prisão e a integridade física do preso.',
+          'Passar das 24 horas não gera soltura automática, segundo o STF: a prisão precisa ser reavaliada.',
         ],
       },
     ],
@@ -39,7 +41,7 @@ export const TEORIA_APROFUNDAMENTO_COMPLEMENTAR: Record<string, ConteudoAprofund
     },
     jurisprudenciaVinculada: [
       'STF Súmula 145: Não há crime quando a preparação do flagrante pela polícia torna impossível a sua consumação.',
-      'STF ADI 6298/6305: Vedada a conversão ex officio da prisão em flagrante em prisão preventiva sem requerimento do MP ou representação do Delegado.',
+      'STF, HC 188.888, e Súmula 676 do STJ: vedada a conversão ex officio da prisão em flagrante em prisão preventiva sem requerimento do MP ou representação do Delegado.',
       'CPP, arts. 290 e 302, III: não há prazo fixo (nem 24 horas) para a perseguição no flagrante impróprio; o que se exige é que ela seja ininterrupta.',
     ],
     miniQuizFixacao: [
@@ -88,6 +90,9 @@ export const TEORIA_APROFUNDAMENTO_COMPLEMENTAR: Record<string, ConteudoAprofund
         pontosChave: [
           'Encontro fortuito de provas (Serendipidade): válido quando há conexão ou mesmo sem conexão (serendipidade de 2º grau serve como notitia criminis).',
           'Gravação ambiental feita por um dos interlocutores (sem ciência do outro): é lícita em legítima defesa ou defesa de direito próprio, salvo reserva de sigilo profissional.',
+          'Interceptação: um terceiro capta sem que nenhum interlocutor saiba, e exige ordem judicial. Escuta: um dos interlocutores sabe.',
+          'Gravação feita por um dos interlocutores é lícita (STF, RE 583.937), salvo causa legal de sigilo.',
+          'O prazo de 15 dias da interceptação pode ser renovado sucessivamente enquanto for indispensável (STF, Tema 661).',
         ],
       },
     ],
@@ -139,7 +144,7 @@ export const TEORIA_APROFUNDAMENTO_COMPLEMENTAR: Record<string, ConteudoAprofund
       {
         titulo: '1. Art. 28 (Porte para Consumo Pessoal) e a Decisão Histórica do STF no Tema 506 (RE 635.659)',
         conteudo:
-          'O Art. 28 da Lei nº 11.343/2006 não prevê pena privativa de liberdade, impondo apenas advertência, prestação de serviços à comunidade e medida educativa (não se lavra prisão em flagrante para usuário!). Em 2024, o STF julgou o Tema 506 (RE 635.659) e fixou tese de extrema cobrança em todas as bancas atuais: NÃO comete infração penal (ilícito estritamente administrativo!) quem adquirir, guardar, tiver em depósito, transportar ou trouxer consigo, para consumo pessoal, a substância CANNABIS SATIVA (maconha), estabelecendo como parâmetro objetivo relativo a quantia de até 40 gramas ou 6 plantas fêmeas — até que o Congresso Nacional legisle sobre o tema. Atenção: a presunção é RELATIVA (mesmo abaixo de 40g, havendo balança de precisão, contabilidade do tráfico e fracionamento típico, configura tráfico do Art. 33!). Para outras drogas (cocaína, crack, ecstasy), permanece vigente a tipicidade do Art. 28 como crime de menor potencial ofensivo sem prisão.',
+          'O Art. 28 da Lei nº 11.343/2006 não prevê pena privativa de liberdade, impondo apenas advertência, prestação de serviços à comunidade e medida educativa (não se lavra prisão em flagrante para usuário!). Em 2024, o STF julgou o Tema 506 (RE 635.659) e fixou tese: NÃO comete infração penal (ilícito estritamente administrativo!) quem adquirir, guardar, tiver em depósito, transportar ou trouxer consigo, para consumo pessoal, a substância CANNABIS SATIVA (maconha), estabelecendo como parâmetro objetivo relativo a quantia de até 40 gramas ou 6 plantas fêmeas — até que o Congresso Nacional legisle sobre o tema. Atenção: a presunção é RELATIVA (mesmo abaixo de 40g, havendo balança de precisão, contabilidade do tráfico e fracionamento típico, configura tráfico do Art. 33!). Para outras drogas (cocaína, crack, ecstasy), permanece vigente a tipicidade do Art. 28 como crime de menor potencial ofensivo sem prisão.',
         pontosChave: [
           'Prescrição do Art. 28 (Art. 30): 2 anos (única regra específica na Lei de Drogas!).',
           'Reincidência: condenação anterior pelo Art. 28 NÃO gera reincidência para agravar penas posteriores (jurisprudência pacificada STF/STJ).',
@@ -148,10 +153,11 @@ export const TEORIA_APROFUNDAMENTO_COMPLEMENTAR: Record<string, ConteudoAprofund
       {
         titulo: '2. Tráfico de Drogas (Art. 33), Tráfico Privilegiado (§ 4º) e Equiparação a Hediondo',
         conteudo:
-          'O Art. 33 traz um tipo misto alternativo com 18 núcleos ("importar, exportar, remeter, preparar, produzir, fabricar, adquirir, vender, expor à venda, oferecer, ter em depósito, transportar, trazer consigo, guardar..."). Praticar vários verbos no mesmo contexto fático constitui crime único! O Art. 33, § 4º prevê o Tráfico Privilegiado: redução de pena de 1/6 a 2/3 se o agente for (1) primário, (2) de bons antecedentes, (3) não se dedicar a atividades criminosas e (4) não integrar organização criminosa. ATENÇÃO MÁXIMA: pela Súmula Vinculante 59 e Lei 13.964/19 (Art. 112 § 5º LEP), o tráfico privilegiado NÃO tem natureza hedionda nem equiparada!',
+          'O Art. 33 traz um tipo misto alternativo com 18 núcleos ("importar, exportar, remeter, preparar, produzir, fabricar, adquirir, vender, expor à venda, oferecer, ter em depósito, transportar, trazer consigo, guardar..."). Praticar vários verbos no mesmo contexto fático constitui crime único! O Art. 33, § 4º prevê o Tráfico Privilegiado: redução de pena de 1/6 a 2/3 se o agente for (1) primário, (2) de bons antecedentes, (3) não se dedicar a atividades criminosas e (4) não integrar organização criminosa. ATENÇÃO MÁXIMA: pelo STF (HC 118.533) e pela Lei 13.964/19 (art. 112, § 5º, da LEP), o tráfico privilegiado NÃO tem natureza hedionda nem equiparada!',
         pontosChave: [
           'Associação para o Tráfico (Art. 35): exige duas ou mais pessoas + vínculo estável e permanente (diferente de simples coautoria eventual) — pena de 3 a 10 anos; NÃO é crime hediondo (STJ)!',
           'Súmulas 587 e 607 do STJ: a majorante do tráfico entre Estados da Federação ou com o exterior (Art. 40, I e V) exige apenas a demonstração da finalidade/destinação, dispensando a efetiva transposição da divisa/fronteira.',
+          'O tráfico privilegiado não é hediondo (STF, HC 118.533; LEP, art. 112, § 5º).',
         ],
       },
     ],
@@ -212,17 +218,19 @@ export const TEORIA_APROFUNDAMENTO_COMPLEMENTAR: Record<string, ConteudoAprofund
         ],
       },
       {
-        titulo: '2. Tipos Penais Policiais Mais Cobrados (Arts. 9º, 13, 15, 21, 22 e 24)',
+        titulo: '2. Principais Tipos Penais (Arts. 13, 15, 16, 18, 20, 21, 22 e 32)',
         conteudo:
-          'Concentre a leitura nos crimes diretamente ligados à rotina policial: (1) Art. 13: constranger o preso mediante violência, grave ameaça ou redução da capacidade de resistência a exibir-se à curiosidade pública ou produzir prova contra si; (2) Art. 15: constranger a depor sob ameaça de prisão quem tem dever de sigilo (advogado, médico, padre); (3) Art. 16: deixar de identificar-se ou identificar-se falsamente ao preso; (4) Art. 21: manter presos de ambos os sexos na mesma cela (também criança/adolescente com maior); (5) Art. 22: invadir/adentrar imóvel à revelia do morador fora das hipóteses legais, sendo crime agravado (§ 1º III) cumprir mandado de busca e apreensão domiciliar entre 21 horas e 5 horas!',
+          'Concentre a leitura nos crimes diretamente ligados à rotina policial: (1) Art. 13: constranger o preso mediante violência, grave ameaça ou redução da capacidade de resistência a exibir-se à curiosidade pública ou produzir prova contra si; (2) Art. 15: constranger a depor sob ameaça de prisão quem tem dever de sigilo (advogado, médico, padre); (3) Art. 16: deixar de identificar-se ou identificar-se falsamente ao preso; (4) Art. 21: manter presos de ambos os sexos na mesma cela (também criança/adolescente com maior); (5) Art. 22: invadir/adentrar imóvel à revelia do morador fora das hipóteses legais, e na mesma pena incorre quem cumpre mandado de busca e apreensão domiciliar depois das 21 horas ou antes das 5 horas (§ 1º, III)!',
         pontosChave: [
           'Art. 18: submeter o preso a interrogatório policial durante o período de repouso noturno, SALVO se capturado em flagrante delito ou se ele, devidamente assistido, consentir em prestar declarações.',
           'Art. 20: impedir, sem justa causa, a entrevista pessoal e reservada do preso com seu advogado.',
+          'Art. 15, parágrafo único: prosseguir no interrogatório de quem decidiu ficar em silêncio, ou de quem pediu advogado e ainda não tem um presente.',
+          'Art. 32: negar ao interessado ou ao advogado acesso aos autos da investigação, salvo as peças de diligências em curso ou futuras cujo sigilo seja imprescindível. Ver também a Súmula Vinculante 14.',
         ],
       },
     ],
     exemploAplicado: {
-      titulo: 'Caso Prático CEBRASPE/FGV — Interrogatório Noturno e Divergência Interpretativa',
+      titulo: 'Caso prático — Interrogatório Noturno e Divergência Interpretativa',
       cenario:
         'Preso em flagrante por tráfico às 23h30, o conduzido é interrogado na delegacia à 0h15 após ser cientificado de seus direitos e acompanhado de advogado. Em outro episódio, o delegado arbitrou fiança em caso em que o juiz entendeu posteriormente não ser cabível, mas sem intuito de beneficiar o preso.',
       analisePassoAPasso: [
@@ -272,6 +280,8 @@ export const TEORIA_APROFUNDAMENTO_COMPLEMENTAR: Record<string, ConteudoAprofund
         pontosChave: [
           'Art. 11 (Princípios): deixou de ser rol exemplificativo e passou a ser rol TAXATIVO!',
           'Nepotismo na Lei 14.230/21: incluído expressamente no Art. 11, XI (cônjuge, companheiro ou parente até 3º grau — salvo cargos políticos sem fraude, conforme SV 13 STF).',
+          'O acordo de não persecução cível pode ser feito antes ou durante o processo.',
+          'Erro grosseiro ou negligência, sem dolo, pode gerar outra responsabilidade, mas não improbidade.',
         ],
       },
       {
@@ -334,10 +344,11 @@ export const TEORIA_APROFUNDAMENTO_COMPLEMENTAR: Record<string, ConteudoAprofund
       {
         titulo: '1. Leis de De Morgan e Negações das Proposições Compostas',
         conteudo:
-          'As bancas gostam de transformar frases longas em estruturas lógicas para cobrar negação e equivalência. Domine a tabela fixa: (1) Negação de Conjunção ~(P ∧ Q) ≡ ~P ∨ ~Q ("nega tudo e troca E por OU"); (2) Negação de Disjunção Inclusiva ~(P ∨ Q) ≡ ~P ∧ ~Q ("nega tudo e troca OU por E"); (3) Negação da Condicional ~(P → Q) ≡ P ∧ ~Q (Regra do MANÉ: MAntém a primeira E NEga a segunda — jamais use "se... então" na negação da condicional!); (4) Negação de Bicondicional ~(P ↔ Q) ≡ P ⊻ Q (ou "não P se e somente se Q").',
+          'As bancas podem transformar frases longas em estruturas lógicas para cobrar negação e equivalência. Domine a tabela fixa: (1) Negação de Conjunção ~(P ∧ Q) ≡ ~P ∨ ~Q ("nega tudo e troca E por OU"); (2) Negação de Disjunção Inclusiva ~(P ∨ Q) ≡ ~P ∧ ~Q ("nega tudo e troca OU por E"); (3) Negação da Condicional ~(P → Q) ≡ P ∧ ~Q (Regra do MANÉ: MAntém a primeira E NEga a segunda — jamais use "se... então" na negação da condicional!); (4) Negação de Bicondicional ~(P ↔ Q) ≡ P ⊻ Q (ou "não P se e somente se Q").',
         pontosChave: [
           'Negação do "Todo A é B": NÃO é "Nenhum A é B"! A negação correta usa o quantificador existencial: "Algum A não é B" (ou "Pelo menos um A não é B" / "Existe A que não é B").',
           'Negação do "Algum A é B": "Nenhum A é B" (ou "Todo A não é B").',
+          'Exemplo: a negação de "O agente prendeu o suspeito e apreendeu a arma" é "O agente não prendeu o suspeito ou não apreendeu a arma".',
         ],
       },
       {
@@ -345,8 +356,10 @@ export const TEORIA_APROFUNDAMENTO_COMPLEMENTAR: Record<string, ConteudoAprofund
         conteudo:
           'A proposição condicional "Se P, então Q" possui duas equivalências clássicas: (1) Contrapositiva: ~Q → ~P ("Se não Q, então não P" — inverte as proposições e nega ambas!); (2) Regra do NEYMAR (~P ∨ Q): "NEga a primeira, troca por OU e MAntém a segunda"! Memorize também equivalências disfarçadas em português: "P somente se Q" = P → Q; "Q é condição necessária para P" = P → Q; "P é condição suficiente para Q" = P → Q.',
         pontosChave: [
-          'Cuidado letal: P → Q NÃO equivale a ~P → ~Q (inversão simples) nem a Q → P (recíproca)!',
+          'Cuidado: P → Q NÃO equivale a ~P → ~Q (inversão simples) nem a Q → P (recíproca)!',
           'Disjunção Exclusiva (P ⊻ Q = "Ou P, ou Q"): é verdadeira apenas quando os valores lógicos são DIFERENTES.',
+          'Contrapositiva: "Se chove, a pista molha" equivale a "Se a pista não molha, então não chove".',
+          'Troca por "ou": "Se chove, a pista molha" equivale a "Não chove ou a pista molha".',
         ],
       },
     ],
@@ -356,15 +369,15 @@ export const TEORIA_APROFUNDAMENTO_COMPLEMENTAR: Record<string, ConteudoAprofund
         'Considere a frase: "Se o agente patrulhou a avenida, então a ocorrência diminuiu e a multa foi anulada." Pede-se: (A) a negação lógica e (B) a equivalência contrapositiva.',
       analisePassoAPasso: [
         '1º — Estrutura: P → (Q ∧ R).',
-        '2º — Negação (MANÉ + De Morgan): mantém P, troca → por ∧ e nega (Q ∧ R) -> P ∧ (~Q ∨ ~R): "O agente patrulhou a avenida e a ocorrência não diminuiu ou a multa não foi anulada."',
+        '2º — Negação (MANÉ + De Morgan): mantém P, troca → por ∧ e nega (Q ∧ R) → P ∧ (~Q ∨ ~R): "O agente patrulhou a avenida e a ocorrência não diminuiu ou a multa não foi anulada."',
         '3º — Contrapositiva: inverte e nega o consequente completo ~(Q ∧ R) → ~P: "Se a ocorrência não diminuiu ou a multa não foi anulada, então o agente não patrulhou a avenida."',
       ],
       conclusaoBanca:
-        'Aplicar MANÉ no conectivo principal e De Morgan na proposição composta interna evita o erro clássico de trocar o "e" sem negar ou manter o "se... então" na negação.',
+        'Aplicar MANÉ no conectivo principal e De Morgan na proposição composta interna evita o erro de trocar o "e" sem negar ou manter o "se... então" na negação.',
     },
     jurisprudenciaVinculada: [
-      'O que mais aparece: negação de quantificadores ("Todo servidor...") e transformação de "A ou B" em condicional.',
-      'Padrão CEBRASPE: Usa paráfrases com "condição necessária", "condição suficiente" e "desde que".',
+      'Para treinar: negação de quantificadores ("Todo servidor...") e transformação de "A ou B" em condicional.',
+      'A condicional também pode ser escrita com "condição necessária", "condição suficiente" e "desde que".',
     ],
     miniQuizFixacao: [
       {
@@ -403,6 +416,8 @@ export const TEORIA_APROFUNDAMENTO_COMPLEMENTAR: Record<string, ConteudoAprofund
         pontosChave: [
           'Phishing: enganar o usuário via e-mail/site falso para roubar credenciais.',
           'Pharming: envenena o DNS/hosts redirecionando o usuário mesmo que digite a URL oficial correta!',
+          'Backdoor: porta escondida que o invasor deixa para voltar ao sistema.',
+          'Defesa principal contra ransomware: backup fora da rede, na regra 3-2-1. Cavalo de Troia não se replica sozinho.',
         ],
       },
       {
@@ -412,6 +427,8 @@ export const TEORIA_APROFUNDAMENTO_COMPLEMENTAR: Record<string, ConteudoAprofund
         pontosChave: [
           'Função Hash (SHA-256, MD5): via única (irreversível), tamanho fixo; garante INTEGRIDADE — não garante sigilo sozinha!',
           'Backup Diferencial x Incremental: Incremental copia apenas o alterado desde o ÚLTIMO backup de qualquer tipo (rápido para gravar, lento para restaurar); Diferencial copia tudo alterado desde o ÚLTIMO backup NORMAL/COMPLETO.',
+          'Phishing usa mensagem falsa; smishing, SMS; vishing, ligação de voz. Spear phishing mira uma pessoa escolhida, e whaling mira um alto dirigente.',
+          'Backup 3-2-1: três cópias, em duas mídias diferentes, uma delas fora do local.',
         ],
       },
     ],
@@ -427,7 +444,7 @@ export const TEORIA_APROFUNDAMENTO_COMPLEMENTAR: Record<string, ConteudoAprofund
         'Assinatura usa chave privada do remetente; confidencialidade assimétrica usa chave pública do destinatário.',
     },
     jurisprudenciaVinculada: [
-      'CERT.br (Cartilha de Segurança para Internet): Boa referência para os conceitos de malware e golpes cobrados em prova.',
+      'CERT.br (Cartilha de Segurança para Internet): Boa referência para os conceitos de malware e golpes.',
     ],
     miniQuizFixacao: [
       {
@@ -462,19 +479,25 @@ export const TEORIA_APROFUNDAMENTO_COMPLEMENTAR: Record<string, ConteudoAprofund
       {
         titulo: '1. Estatuto dos Policiais Militares do Maranhão (Lei Estadual nº 6.513/1995)',
         conteudo:
-          'A Polícia Militar do Maranhão, força auxiliar e reserva do Exército, organiza-se com base na hierarquia e na disciplina (Art. 42 e Art. 144, § 5º CF/88). Na Lei nº 6.513/95, hierarquia é a ordenação da autoridade em níveis diferentes dentro da estrutura policial-militar (por postos dos oficiais e graduações das praças), e disciplina é a rigorosa observância e acatamento integral às leis, regulamentos, normas e disposições. A precedência entre militares da ativa do mesmo grau hierárquico assegura-se pela antiguidade no posto ou graduação (data de promoção, data de inclusão, etc.).',
+          'A Polícia Militar do Maranhão, força auxiliar e reserva do Exército, organiza-se com base na hierarquia e na disciplina (Art. 42 e Art. 144, § 5º CF/88). Na Lei nº 6.513/95, hierarquia é a ordenação da autoridade em níveis diferentes dentro da estrutura policial-militar (por postos dos oficiais e graduações das praças), e disciplina é a rigorosa observância e acatamento integral às leis, regulamentos, normas e disposições. A precedência é regulada pelo posto ou graduação e, no mesmo grau, pela antiguidade, salvo precedência funcional prevista em lei (art. 20). A antiguidade segue esta ordem: data de promoção, graus anteriores, data de ingresso e data de nascimento (art. 21).',
         pontosChave: [
           'Posto: grau hierárquico do Oficial, conferido por ato do Governador do Estado (patente).',
           'Graduação: grau hierárquico da Praça (Soldado, Cabo, 3º/2º/1º Sargento, Subtenente), conferido pelo Comandante-Geral.',
-          'Agregação vs. Excedente: Agregado é o militar da ativa que deixa de ocupar vaga na escala hierárquica (ex.: afastamento superior a 6 meses ou exercício de cargo civil temporário); Excedente é situação transitória por superação de efetivo ou retorno sem vaga.',
+          'Agregado é o militar da ativa que deixa de ocupar vaga na escala do seu quadro (art. 106). Exemplos: mais de 1 ano de licença para a própria saúde, mais de 6 meses de licença por doença na família ou para interesse particular, cargo civil temporário. Excedente é situação transitória, como a de quem reverte ao quadro já completo ou é promovido por bravura sem vaga (art. 110).',
+          'Círculos: oficiais superiores (coronel, tenente-coronel e major), intermediários (capitão), subalternos (1º e 2º tenente), praças especiais (aspirante e aluno-oficial) e praças, de soldado a subtenente.',
+          'O Estatuto também se aplica ao Corpo de Bombeiros Militar (art. 167).',
+          'Militar estadual não pode fazer greve nem se sindicalizar e, na ativa, não pode se filiar a partido (CF, art. 142, § 3º, IV e V, com o art. 42, § 1º).',
         ],
       },
       {
         titulo: '2. Direitos, Férias, Licenças e Conselho de Justificação x Disciplina',
         conteudo:
-          'Férias anuais de 30 dias após cada período aquisitivo (podendo ser interrompidas por interesse da segurança nacional ou manutenção da ordem). Os Conselhos processantes distinguem-se pelo grau hierárquico: (a) Conselho de Justificação destina-se a julgar a incapacidade de OFICIAIS para permanecerem na ativa/reserva (julgamento final pelo Tribunal de Justiça do Estado!); (b) Conselho de Disciplina destina-se às PRAÇAS com estabilidade assegurada (julgamento pelo Comandante-Geral / Governador conforme exclusão).',
+          'As férias são de 30 dias consecutivos por ano, depois dos primeiros 12 meses de serviço. Só podem ser interrompidas ou adiadas em caso de guerra, estado de sítio, estado de defesa, grave perturbação da ordem e extrema necessidade do serviço (art. 80). A praça adquire estabilidade com 5 anos de efetivo exercício pelo estatuto (art. 62, III, a); a lei nacional fala em 3 anos (Lei nº 14.751/2023). Os Conselhos processantes distinguem-se pelo grau hierárquico: (a) Conselho de Justificação destina-se a julgar a incapacidade de OFICIAIS para permanecerem na ativa/reserva (julgamento final pelo Tribunal de Justiça do Estado!); (b) Conselho de Disciplina destina-se às PRAÇAS com estabilidade assegurada e ao Aspirante-a-Oficial. Quem julga em última instância é o Conselho Superior de Polícia (art. 61, § 2º), e o ato de exclusão é do Governador (art. 142).',
         pontosChave: [
           'Proibição constitucional absoluta (Art. 142, § 3º IV e V CF): ao militar da ativa são PROIBIDAS a sindicalização, a greve e, enquanto em serviço ativo, a filiação a partido político.',
+          'A prova da PMMA de 2026 cobrou os 3 anos de estabilidade citando a lei nacional. O prazo de 10 anos é de estatutos de outros Estados.',
+          'Reserva remunerada: o Governador pode convocar o militar, com aceitação voluntária e por até 6 meses (art. 122). A reforma é definitiva (art. 125), salvo para quem depois é julgado apto por junta superior (art. 131).',
+          'No Maranhão não há Tribunal de Justiça Militar: o TJMA decide sobre a perda do posto, da patente ou da graduação (CF, art. 125, § 4º).',
         ],
       },
     ],
@@ -487,7 +510,7 @@ export const TEORIA_APROFUNDAMENTO_COMPLEMENTAR: Record<string, ConteudoAprofund
         '2º — O Capitão (Oficial) responde a Conselho de Justificação, cuja decisão sobre perda do posto e patente cabe ao Tribunal de Justiça estadual (Art. 125 § 4º CF).',
       ],
       conclusaoBanca:
-        'Conselho de Justificação é exclusivo de Oficiais; Conselho de Disciplina é de Praças com estabilidade.',
+        'Conselho de Justificação é para oficiais; Conselho de Disciplina, para praças com estabilidade e Aspirante-a-Oficial. Os dois também alcançam quem está na reserva remunerada ou reformado.',
     },
     jurisprudenciaVinculada: [
       'CF/88 Art. 142, § 3º e Art. 42: Perda do posto e da patente dos oficiais depende de tribunal militar permanente ou Tribunal de Justiça estadual.',
@@ -524,18 +547,20 @@ export const TEORIA_APROFUNDAMENTO_COMPLEMENTAR: Record<string, ConteudoAprofund
   'cpm-crime-militar-art9': {
     secoesDoutrina: [
       {
-        titulo: '1. O Novo Art. 9º do Código Penal Militar Pós-Lei 13.491/2017 e Lei 14.688/2023',
+        titulo: '1. O Novo Art. 9º do Código Penal Militar Pós-Lei 13.491/2017',
         conteudo:
           'A reforma da Lei 13.491/2017 ampliou o conceito de crime militar por extensão (Art. 9º, II CPM): hoje também são crimes militares aqueles previstos na legislação penal comum e nas LEIS ESPECIAIS (ex.: Lei de Drogas, Abuso de Autoridade, Estatuto do Desarmamento, Tortura) quando praticados por militar da ativa nas condições do inciso II! Atenção às duas grandes mudanças: (1) Crime militar próprio (só previsto no CPM e praticado por militar, ex.: deserção, motim) vs. Crime militar impróprio (previsto no CPM e na lei comum/especial); (2) Competência da Justiça Militar Estadual: NÃO julga civis (Art. 125 § 4º CF) e NÃO julga crimes dolosos contra a vida praticados por PM contra civil (competência do Tribunal do Júri — Art. 9º § 1º CPM)!',
         pontosChave: [
           'Justiça Militar da União (Forças Armadas): pode julgar civis em hipóteses do Art. 9º III; já o crime doloso contra a vida de civil praticado por militar das Forças Armadas em GLO/operações militares vai à Justiça Militar da União (Art. 9º § 2º CPM)!',
           'Militar de folga usando arma da corporação contra civil fora de serviço: se NÃO houver nexo funcional nem atuação em razão da função, a competência é da Justiça COMUM!',
+          'Súmula 53 do STJ: civil acusado de crime contra instituição militar estadual responde na Justiça comum.',
+          'A Súmula 172 do STJ mandava à Justiça comum o abuso de autoridade praticado por militar em serviço. Ela perdeu a base com a Lei nº 13.491/2017: hoje o fato pode ser crime militar (art. 9º, II, do CPM).',
         ],
       },
       {
         titulo: '2. Penas Principais, Deserção (Art. 187 CPM) e Inquérito Policial Militar (IPM)',
         conteudo:
-          'Diferentemente do CP comum, o CPM prevê reclusão, detenção, prisão (quando a reclusão/detenção não ultrapassar 2 anos, podendo converter-se em prisão cumprida em recinto militar), impedimento, suspensão do exercício e reforma. Nos crimes propriamente militares, merece destaque a Deserção (Art. 187 CPM): ausentar-se o militar, sem licença, da unidade em que serve ou do lugar em que deve permanecer por mais de 8 dias (consuma-se no 9º dia! É crime de mera conduta/instantâneo de efeitos permanentes cuja punibilidade exige captura ou apresentação voluntária). Já o Inquérito Policial Militar (IPM — Arts. 9º a 28 CPPM) tem prazo ordinário de 20 dias se o indiciado estiver preso e 40 dias se solto (prorrogáveis por mais 20 dias pela autoridade judiciária militar).',
+          'Diferentemente do CP comum, o CPM prevê como penas principais morte (só em tempo de guerra), reclusão, detenção, prisão e impedimento (art. 55). A suspensão do exercício e a reforma saíram da lista com a Lei nº 14.688/2023. Nos crimes propriamente militares, merece destaque a Deserção (Art. 187 CPM): ausentar-se o militar, sem licença, da unidade em que serve ou do lugar em que deve permanecer por mais de 8 dias (consuma-se quando se completam os 8 dias e a ausência continua; a situação dura até a captura ou a apresentação voluntária). Já o Inquérito Policial Militar (IPM — Arts. 9º a 28 CPPM) tem prazo ordinário de 20 dias se o indiciado estiver preso e 40 dias se solto. Só o prazo de 40 dias admite prorrogação, por mais 20, dada pela autoridade militar superior (art. 20, § 1º, do CPPM).',
         pontosChave: [
           'Menagem (Art. 263 CPPM): benefício cautelar militar semelhante à prisão domiciliar ou permanência em quartel sem rigor prisional, não sujeito a detração na pena se cumprida em residência ou cidade livre!',
           'Súmula 172 STJ ("abuso de autoridade por militar é da Justiça Comum") foi superada pela Lei 13.491/17 quando praticado em serviço militar.',
@@ -547,7 +572,7 @@ export const TEORIA_APROFUNDAMENTO_COMPLEMENTAR: Record<string, ConteudoAprofund
       cenario:
         'Policial Militar estadual em serviço de policiamento ostensivo efetua disparos dolosos injustificados que matam um civil. Outro PM, também em serviço, furta o celular de uma testemunha na viatura.',
       analisePassoAPasso: [
-        '1º Caso — Homicídio doloso de civil por PM: embora praticado em serviço, a CF/88 Art. 125 § 4º e CPM Art. 9º § 1º atribuem o julgamento ao TRIBUNAL DO JÚRI (Justiça Comum). O IPM é instaurado pela PM e remetido ao Júri.',
+        '1º Caso — Homicídio doloso de civil por PM: embora praticado em serviço, a CF/88 Art. 125 § 4º e CPM Art. 9º § 1º atribuem o julgamento ao TRIBUNAL DO JÚRI (Justiça Comum). O inquérito policial militar é enviado à Justiça comum (CPPM, art. 82, § 2º).',
         '2º Caso — Furto em serviço / lugar sujeito à administração militar: é crime militar impróprio julgado pela Justiça Militar Estadual.',
       ],
       conclusaoBanca:
@@ -592,17 +617,20 @@ export const TEORIA_APROFUNDAMENTO_COMPLEMENTAR: Record<string, ConteudoAprofund
         conteudo:
           'O art. 112 da Lei nº 7.210/84 mudou duas vezes em 2026. A Lei nº 15.358 (publicada em 25/3/2026) aumentou os percentuais dos crimes hediondos e a Lei nº 15.402 (8/5/2026) refez a regra geral. Hoje: 1/6 da pena (regra geral, como o primário em crime sem violência); 20% (reincidente em crime sem violência); 25% (primário, com violência ou grave ameaça); 30% (reincidente, com violência ou grave ameaça); 70% (primário em crime hediondo ou equiparado); 75% (hediondo com morte, comando de organização criminosa ultraviolenta ou feminicídio, todos sem livramento condicional, e também milícia privada); 80% (reincidente em hediondo); 85% (reincidente em hediondo com morte, sem livramento condicional). Além do tempo, exigem-se boa conduta carcerária e exame criminológico (§ 1º). Direito intertemporal: os percentuais mais altos só valem para fatos a partir de 25/3/2026; para os anteriores aplicam-se 40%, 50%, 55%, 60% e 70%.',
         pontosChave: [
-          'Súmula 471 STJ / Art. 112 § 5º: Tráfico privilegiado NÃO é hediondo -> progride com 1/6 da pena (ou 20% se reincidente)!',
+          'Art. 112, § 5º, da LEP: o tráfico privilegiado não é hediondo nem equiparado. O condenado progride com 1/6 da pena, ou 20% se reincidente.',
           'Súmula 534 STJ: A prática de falta grave interrompe a contagem do prazo para progressão de regime, reiniciando a contagem sobre o restante da pena (mas NÃO interrompe o prazo para livramento condicional — Súmula 441 STJ, nem para comutação/indulto — Súmula 535 STJ!).',
+          'Súmula Vinculante 56 do STF: falta de vaga não autoriza manter o preso em regime mais gravoso.',
         ],
       },
       {
         titulo: '2. Remição da Pena (Art. 126 LEP) e Saída Temporária Pós-Lei 14.843/2024',
         conteudo:
-          'O condenado que cumpre pena em regime fechado ou semiaberto poderá remir parte do tempo por trabalho ou estudo: (a) Trabalho: 1 dia de pena a cada 3 dias trabalhados; (b) Estudo (inclusive no regime aberto e no livramento condicional!): 1 dia de pena a cada 12 horas de frequência escolar divididas em no mínimo 3 dias. Havendo conclusão do ensino fundamental, médio ou superior durante o cumprimento da pena, o tempo remido por estudo é acrescido de 1/3! Em caso de falta grave, o juiz pode revogar até 1/3 do tempo remido (Art. 127 LEP). ATUALIZAÇÃO LEGISLATIVA CRÍTICA (Lei 14.843/2024): restringiu severamente a Saída Temporária (regime semiaberto), mantendo-a estritamente para frequência a curso profissionalizante/médio/superior (Art. 122, II LEP) e proibindo a saída para visita à família e participação em atividades de convívio social, além de vedar saída temporária a condenados por crimes hediondos com violência ou grave ameaça.',
+          'O condenado que cumpre pena em regime fechado ou semiaberto poderá remir parte do tempo por trabalho ou estudo: (a) Trabalho: 1 dia de pena a cada 3 dias trabalhados; (b) Estudo (inclusive no regime aberto e no livramento condicional!): 1 dia de pena a cada 12 horas de frequência escolar divididas em no mínimo 3 dias. Havendo conclusão do ensino fundamental, médio ou superior durante o cumprimento da pena, o tempo remido por estudo é acrescido de 1/3! Em caso de falta grave, o juiz pode revogar até 1/3 do tempo remido (Art. 127 LEP). ATUALIZAÇÃO LEGISLATIVA CRÍTICA (Lei 14.843/2024): restringiu severamente a Saída Temporária (regime semiaberto), mantendo-a estritamente para frequência a curso profissionalizante/médio/superior (Art. 122, II LEP) e proibindo a saída para visita à família e participação em atividades de convívio social, além de vedar a saída temporária e o trabalho externo sem vigilância direta a quem cumpre pena por crime hediondo ou com violência ou grave ameaça contra pessoa (art. 122, § 2º).',
         pontosChave: [
           'Permissão de Saída (Art. 120 — diretor do presídio, COM escolta, fechado ou semiaberto): falecimento/doença grave de cônjuge, ascendente, descendente ou irmão, e tratamento médico.',
           'Saída Temporária (Art. 122 — JUIZ da execução, SEM escolta, somente semiaberto): exige 1/6 se primário ou 1/4 se reincidente.',
+          'Trabalho e estudo podem ser somados na remição, se os horários forem compatíveis.',
+          'Jornada normal de trabalho do preso: de 6 a 8 horas por dia (art. 33). O trabalho fora do presídio também dá direito à remição (Súmula 562 do STJ).',
         ],
       },
     ],
@@ -611,7 +639,7 @@ export const TEORIA_APROFUNDAMENTO_COMPLEMENTAR: Record<string, ConteudoAprofund
       cenario:
         'Preso primário no regime semiaberto trabalha 30 dias (6h/dia) e estuda 24 horas distribuídas em 6 dias, acumulando 18 dias remidos anteriores. Comete falta grave na unidade e pleiteia saída temporária para visitar a família no Natal.',
       analisePassoAPasso: [
-        '1º Passo — Cálculo da Remição: 30 dias trabalho / 3 = 10 dias; 24h estudo / 12 = 2 dias -> +12 dias remidos (total 30 dias — acumulação permitida!).',
+        '1º Passo — Cálculo da Remição: 30 dias trabalho / 3 = 10 dias; 24h estudo / 12 = 2 dias → +12 dias remidos (total 30 dias — acumulação permitida!).',
         '2º Passo — Efeito da Falta Grave (Art. 127): juiz pode revogar até 1/3 dos dias remidos (máximo 10 dias neste exemplo, nunca a totalidade!).',
         '3º Passo — Saída Temporária (Lei 14.843/2024): a hipótese de visita à família foi revogada da saída temporária (Art. 122 I e III), não sendo mais deferida.',
       ],
@@ -656,18 +684,20 @@ export const TEORIA_APROFUNDAMENTO_COMPLEMENTAR: Record<string, ConteudoAprofund
       {
         titulo: '1. Resolução CONTRAN nº 918/2022 e Notificações de Autuação e Penalidade',
         conteudo:
-          'A Resolução CONTRAN nº 918/2022 consolidou os procedimentos para expedição de notificações e aplicação de penalidades de trânsito em harmonia com os Arts. 280 a 290 do CTB (pós-Lei 14.071/20 e Lei 14.229/21). Prazos fatais decadenciais na ponta da língua: (1) Prazo para EXPEDIÇÃO da Notificação de Autuação (NA): no máximo 30 dias contados da data do cometimento da infração (sob pena de arquivamento e insubsistência do Auto de Infração — Art. 281, § 1º, II CTB); (2) Prazo mínimo concedido ao proprietário para Defesa Prévia e Indicação do Real Condutor Infrator (FICI): NÃO inferior a 30 dias (antes da Lei 14.071 eram 15 dias!); (3) Prazo máximo para EXPEDIÇÃO da Notificação de Penalidade (NP): 180 dias contados da data da infração (quando não há defesa ou for intempestiva) ou 360 dias contados da data da infração (quando há apresentação de defesa prévia em tempo hábil!), sob pena de DECADÊNCIA do direito de punir!',
+          'A Resolução CONTRAN nº 918/2022 consolidou os procedimentos para expedição de notificações e aplicação de penalidades de trânsito em harmonia com os Arts. 280 a 290 do CTB (pós-Lei 14.071/20 e Lei 14.229/21). Prazos decadenciais: (1) Prazo para EXPEDIÇÃO da Notificação de Autuação (NA): no máximo 30 dias contados da data do cometimento da infração (sob pena de arquivamento e insubsistência do Auto de Infração — Art. 281, § 1º, II CTB); (2) Prazo mínimo concedido ao proprietário para Defesa Prévia e Indicação do Real Condutor Infrator (FICI): NÃO inferior a 30 dias (antes da Lei 14.071 eram 15 dias!); (3) Prazo máximo para EXPEDIÇÃO da Notificação de Penalidade (NP): 180 dias contados da data da infração (quando não há defesa ou for intempestiva) ou 360 dias contados da data da infração (quando há defesa prévia), sob pena de DECADÊNCIA. Se a autuação não foi em flagrante, o prazo conta do dia em que o órgão conheceu a infração. Na suspensão e na cassação, conta do fim do processo que deu causa à penalidade.',
         pontosChave: [
           'Advertência por Escrito (Art. 267 CTB): passou a ser OBRIGATÓRIA ("deverá ser imposta") em infração de natureza leve ou média, passível de punição com multa, caso o infrator não tenha cometido nenhuma outra infração nos últimos 12 meses!',
-          'Indicação do Condutor: caso o proprietário seja Pessoa Jurídica e não indique o condutor no prazo legal, incide nova multa (NIC — Art. 257 § 8º CTB) multiplicada pelo número de infrações iguais nos últimos 12 meses.',
+          'Indicação do Condutor: caso o proprietário seja Pessoa Jurídica e não indique o condutor no prazo legal, incide nova multa (NIC, art. 257, § 8º, do CTB), no valor de 2 vezes a multa originária. A regra antiga, que multiplicava pelas infrações iguais em 12 meses, saiu com a Lei 14.229/2021.',
+          'O auto precisa ter tipificação, local, data e hora, placa e espécie do veículo, órgão autuador e agente ou equipamento.',
+          'A assinatura do infrator não é requisito de validade: a recusa não anula o auto.',
         ],
       },
       {
         titulo: '2. Instâncias Recursais Administrativas (JARI e CETRAN / CONTRANDIFE / Colegiado)',
         conteudo:
-          'Após receber a Notificação de Penalidade, o infrator pode interpor Recurso em 1ª instância à JARI no prazo mínimo de 30 dias (sem necessidade de pagamento prévio da multa!). Se o recurso à JARI não for julgado em até 24 meses (ou se mantida a penalidade), cabe recurso em 2ª instância ao CETRAN (ou CONTRANDIFE no DF; ou Colegiado Especial do órgão em infrações de competência da União — PRF/DNIT) em 30 dias contados da publicação/notificação da decisão da JARI.',
+          'Após receber a Notificação de Penalidade, o infrator pode interpor Recurso em 1ª instância à JARI no prazo mínimo de 30 dias (sem necessidade de pagamento prévio da multa!). A JARI tem 24 meses para julgar, contados do recebimento do recurso. Se não julgar nesse prazo, a pretensão punitiva prescreve (arts. 285, § 6º, e 289-A). Mantida a penalidade, cabe recurso em 2ª instância, em 30 dias da publicação ou da notificação da decisão: ao CETRAN; no DF, ao CONTRANDIFE; e, se a penalidade é de órgão da União, a um colegiado especial.',
         pontosChave: [
-          'Efeito Suspensivo automático (Art. 285 § 6º CTB — Lei 14.229/21): recursos à JARI e ao CETRAN interpostos dentro do prazo têm efeito suspensivo automático (não impede licenciamento nem pontua provisoriamente até o julgamento definitivo!).',
+          'Efeito suspensivo (art. 285 do CTB): o recurso no prazo suspende a penalidade. Enquanto a instância administrativa não termina, não pode haver restrição ao licenciamento ou à transferência (art. 284, § 3º). Recurso fora do prazo é arquivado.',
         ],
       },
     ],
@@ -676,7 +706,7 @@ export const TEORIA_APROFUNDAMENTO_COMPLEMENTAR: Record<string, ConteudoAprofund
       cenario:
         'Condutor sem qualquer multa nos últimos 3 anos comete infração média de estacionamento proibido em 01/03/2025. Recebe Notificação de Autuação em 20/03/2025 e apresenta Defesa Prévia em 10/04/2025 pedindo arquivamento ou advertência por escrito.',
       analisePassoAPasso: [
-        '1º Passo — Prazo da NA (30 dias): expedida em 19 dias -> tempestiva e válida.',
+        '1º Passo — Prazo da NA (30 dias): expedida em 19 dias → tempestiva e válida.',
         '2º Passo — Art. 267 CTB: sendo infração média e sem infrações nos últimos 12 meses, a imposição da penalidade de advertência por escrito é DEVER da autoridade.',
         '3º Passo — Prazo da NP: havendo apresentação de defesa prévia tempestiva, o órgão dispõe de até 360 dias da data da infração para expedir eventual notificação de penalidade.',
       ],
@@ -685,7 +715,7 @@ export const TEORIA_APROFUNDAMENTO_COMPLEMENTAR: Record<string, ConteudoAprofund
     },
     jurisprudenciaVinculada: [
       'STJ Súmula 312: No processo administrativo para imposição de multa de trânsito, são necessárias as notificações da autuação e da aplicação da pena decorrente da infração.',
-      'CTB Art. 289-A (Lei 14.229/21): Decadência expressa se ultrapassados 180 dias (sem defesa) ou 360 dias (com defesa prévia) para expedição da NP.',
+      'CTB, art. 282, § 7º: passar dos 180 dias (sem defesa) ou 360 dias (com defesa prévia) para expedir a NP gera decadência. CTB, art. 289-A: não julgar os recursos em 24 meses gera prescrição.',
     ],
     miniQuizFixacao: [
       {
@@ -710,7 +740,7 @@ export const TEORIA_APROFUNDAMENTO_COMPLEMENTAR: Record<string, ConteudoAprofund
         ],
         corretaIndex: 1,
         explicacao:
-          'A Lei 14.071/20 substituiu "poderá" por "deverá", tornando vinculada e obrigatória a advertência por escrito nas infrações leves ou médias sem reincidência em 12 meses.',
+          'A Lei 14.071/20 substituiu "poderá" por "deverá", tornando vinculada e obrigatória a advertência por escrito nas infrações leves ou médias quando não houve nenhuma outra infração em 12 meses.',
       },
     ],
   },
@@ -722,16 +752,20 @@ export const TEORIA_APROFUNDAMENTO_COMPLEMENTAR: Record<string, ConteudoAprofund
         conteudo:
           'Após a Emenda Constitucional nº 45/2004, o Brasil adota a tese da DUPLA HIERARQUIA dos tratados de direitos humanos (RE 466.343 STF): (1) Tratados de DH aprovados em cada Casa do Congresso, em 2 turnos, por 3/5 dos votos (Art. 5º, § 3º CF) possuem status equivalente ao de EMENDA CONSTITUCIONAL (hoje 4 documentos possuem esse status: Convenção de Nova York/Pessoa com Deficiência + Protocolo Facultativo; Tratado de Marraqueche; e Convenção Interamericana contra o Racismo); (2) Tratados de DH aprovados pelo rito comum ordinário (como o Pacto de San José da Costa Rica e o Pacto Internacional sobre Direitos Civis e Políticos) possuem status SUPRALEGAL — estão abaixo da Constituição, mas acima de todas as leis ordinárias e complementares!',
         pontosChave: [
-          'Declaração Universal dos Direitos Humanos (DUDH/1948): adotada como Resolução nº 217-A da Assembleia Geral da ONU em 10/12/1948 — formalmente soft law sem assinatura de tratado, mas dotada de força jurídica vinculante por consolidar o Direito Internacional Costumeiro.',
+          'Declaração Universal dos Direitos Humanos (DUDH/1948): adotada como Resolução nº 217-A da Assembleia Geral da ONU em 10/12/1948 — formalmente uma recomendação, e não um tratado. Boa parte da doutrina reconhece força vinculante a ela, por expressar costume internacional.',
+          'Tratados que não são de direitos humanos têm status de lei ordinária.',
+          'Efeito do status supralegal do Pacto de San José: é ilícita a prisão civil do depositário infiel (Súmula Vinculante 25).',
         ],
       },
       {
         titulo: '2. Pacto de San José da Costa Rica (CADH) e Controle de Convencionalidade',
         conteudo:
-          'Ratificado pelo Brasil em 1992 (Decreto 678/92), o Pacto de San José da Costa Rica estrutura o Sistema Interamericano com dois órgãos: a Comissão Interamericana de Direitos Humanos (Washington) e a Corte Interamericana de Direitos Humanos (San José — cuja jurisdição contenciosa foi reconhecida pelo Brasil em 1998). Atenção às regras mais cobradas: (a) Art. 4º: proíbe o restabelecimento da pena de morte nos países que a aboliram; (b) Art. 7º, 5: audiência de custódia ("toda pessoa detida deve ser conduzida, sem demora, à presença de um juiz"); (c) Art. 7º, 7: proíbe a prisão por dívida, com a ÚNICA exceção do inadimplemento de obrigação alimentar (fundamento da Súmula Vinculante 25!).',
+          'Ratificado pelo Brasil em 1992 (Decreto 678/92), o Pacto de San José da Costa Rica estrutura o Sistema Interamericano com dois órgãos: a Comissão Interamericana de Direitos Humanos (Washington) e a Corte Interamericana de Direitos Humanos (San José — cuja jurisdição contenciosa foi reconhecida pelo Brasil em 1998). Atenção às regras mais importantes: (a) Art. 4º: proíbe o restabelecimento da pena de morte nos países que a aboliram; (b) Art. 7º, 5: audiência de custódia ("toda pessoa detida deve ser conduzida, sem demora, à presença de um juiz"); (c) Art. 7º, 7: proíbe a prisão por dívida, com a ÚNICA exceção do inadimplemento de obrigação alimentar (fundamento da Súmula Vinculante 25!).',
         pontosChave: [
           'Jurisprudência da Corte IDH: sentenças da Corte Interamericana vinculam o Estado brasileiro (ex.: Caso Gomes Lund, Caso Favela Nova Brasília).',
           'Regras de Mandela (ONU): padrão mínimo para tratamento de pessoas presas — proibição absoluta de tortura e de isolamento prolongado (mais de 15 dias consecutivos).',
+          'Comissão Interamericana, em Washington: recebe petição de qualquer pessoa ou ONG e faz recomendações.',
+          'Corte Interamericana, em San José: julga, e só a Comissão ou um Estado-parte pode acioná-la. As sentenças são definitivas e obrigatórias.',
         ],
       },
     ],
@@ -741,7 +775,7 @@ export const TEORIA_APROFUNDAMENTO_COMPLEMENTAR: Record<string, ConteudoAprofund
         'Juiz decreta prisão civil de devedor fiduciário (depositário infiel) sob alegação de previsão em decreto-lei antigo. Em paralelo, prova pergunta qual é o status normativo da Convenção Interamericana contra o Racismo.',
       analisePassoAPasso: [
         '1º Passo — Depositário Infiel: o Pacto de San José (status supralegal) paralisou a eficácia infraconstitucional de qualquer prisão civil diversa de pensão alimentícia (SV 25 STF).',
-        '2º Passo — Convenção contra o Racismo (Decreto 10.932/2022): aprovada pelo quórum do Art. 5º § 3º CF -> status de Emenda Constitucional.',
+        '2º Passo — Convenção contra o Racismo (Decreto 10.932/2022): aprovada pelo quórum do Art. 5º § 3º CF → status de Emenda Constitucional.',
       ],
       conclusaoBanca:
         'A prisão do depositário infiel é ilícita (SV 25) e a Convenção contra o Racismo equivale a Emenda Constitucional.',
@@ -781,21 +815,24 @@ export const TEORIA_APROFUNDAMENTO_COMPLEMENTAR: Record<string, ConteudoAprofund
   'lei-maria-da-penha-desarmamento': {
     secoesDoutrina: [
       {
-        titulo: '1. Lei Maria da Penha (Lei nº 11.340/2006) e as Súmulas Inegociáveis do STJ',
+        titulo: '1. Lei Maria da Penha (Lei nº 11.340/2006) e as Súmulas do STJ',
         conteudo:
-          'A Lei nº 11.340/2006 protege a mulher (inclusive mulher transgênero — STJ) contra violência doméstica, familiar ou em relação íntima de afeto (independentemente de coabitação — Súmula 600 STJ). O Art. 7º elenca 5 formas de violência: Física, Psicológica, Sexual, Patrimonial e Moral. Decore o bloco protetivo das Súmulas do STJ: (a) Súmula 536: NÃO se aplicam suspensão condicional do processo nem transação penal (Lei 9.099/95); (b) Súmula 542: a ação penal na lesão corporal leve resultante de violência doméstica é PÚBLICA INCONDICIONADA; (c) Súmula 588: vedada substituição de pena privativa de liberdade por restritiva de direitos em crime com violência ou grave ameaça; (d) Súmula 589: é inaplicável o princípio da insignificância; (e) Art. 12-C: constatado risco atual ou iminente à vida/integridade física, o agressor será imediatamente afastado do lar pelo Juiz; pelo Delegado (quando município não for sede de comarca); ou pelo Policial (quando não for sede de comarca e não houver delegado disponível!), comunicando-se o juiz em até 24 horas.',
+          'A Lei nº 11.340/2006 protege a mulher (inclusive mulher transgênero — STJ) contra violência doméstica, familiar ou em relação íntima de afeto (independentemente de coabitação — Súmula 600 STJ). O Art. 7º elenca 6 formas de violência: Física, Psicológica, Sexual, Patrimonial, Moral e Vicária (esta incluída pela Lei nº 15.384/2026: atingir filho, parente ou pessoa próxima para ferir a mulher). Decore o bloco protetivo das Súmulas do STJ: (a) Súmula 536: NÃO se aplicam suspensão condicional do processo nem transação penal (Lei 9.099/95); (b) Súmula 542: a ação penal na lesão corporal leve resultante de violência doméstica é PÚBLICA INCONDICIONADA; (c) Súmula 588: vedada substituição de pena privativa de liberdade por restritiva de direitos em crime com violência ou grave ameaça; (d) Súmula 589: é inaplicável o princípio da insignificância; (e) Art. 12-C: havendo risco atual ou iminente à vida ou à integridade física, sexual, psicológica, moral ou patrimonial da mulher (redação de 2026), o agressor será imediatamente afastado do lar pelo Juiz; pelo Delegado (quando município não for sede de comarca); ou pelo Policial (quando não for sede de comarca e não houver delegado disponível!), comunicando-se o juiz em até 24 horas; (f) Art. 12-D, de 2026: havendo risco à vida ou à integridade física ou psicológica, o agressor é submetido de imediato a monitoração eletrônica, por ordem do juiz ou, se o município não for sede de comarca, do delegado, com comunicação ao juiz em 24 horas. O policial não pode determinar essa medida.',
         pontosChave: [
           'Descumprimento de Medida Protetiva de Urgência (Art. 24-A): crime próprio com pena de reclusão de 2 a 5 anos (atualizado pela Lei 14.994/2024!), admitindo prisão em flagrante e vedada fiança pela autoridade policial — só o juiz pode conceder fiança!',
-          'Retratação da representação (nos crimes condicionados, como ameaça): só perante o JUIZ, em audiência especialmente designada antes do recebimento da denúncia!',
+          'Retratação da representação (nos crimes condicionados, como a perseguição; a ameaça contra a mulher por razões do sexo feminino é incondicionada desde a Lei 14.994/2024): só perante o JUIZ, em audiência especialmente designada antes do recebimento da denúncia!',
+          'As medidas protetivas não dependem de boletim de ocorrência, inquérito ou ação e duram enquanto houver risco (art. 19, §§ 5º e 6º).',
+          'A Lei nº 15.383/2026 aumenta a pena do descumprimento de um terço até a metade se houver violação da área de exclusão ou da tornozeleira (art. 24-A, § 4º).',
         ],
       },
       {
         titulo: '2. Estatuto do Desarmamento (Lei nº 10.826/2003): Posse vs. Porte vs. Uso Restrito',
         conteudo:
-          'Domine a tripartição espacial dos crimes com arma de fogo de uso permitido: (1) Posse Irregular de arma de fogo de uso permitido (Art. 12 — detenção 1 a 3 anos): manter sob sua guarda arma/munição de uso permitido NO INTERIOR da residência (ou dependência desta) ou no local de trabalho (desde que seja o titular ou responsável legal do estabelecimento); (2) Porte Ilegal de arma de fogo de uso permitido (Art. 14 — reclusão 2 a 4 anos): portar, deter, adquirir, fornecer, transportar, manter sob guarda FORA das dependências residenciais ou de trabalho; (3) Posse ou Porte de arma de uso RESTRITO ou PROIBIDO (Art. 16 — reclusão 3 a 6 anos), equiparando-se quem suprime ou altera marca/numeração de arma de uso permitido (Art. 16 § 1º IV — CRIME HEDIONDO se arma de uso proibido no § 2º, além de hediondo no Art. 16 pela Lei 13.497/17 e Pacote Anticrime -> atenção: Pacote Anticrime limitou a hediondez no Estatuto do Desarmamento especificamente ao Art. 16 caput/§ 2º apenas quando for arma de uso PROIBIDO!).',
+          'Domine a tripartição espacial dos crimes com arma de fogo de uso permitido: (1) Posse Irregular de arma de fogo de uso permitido (Art. 12 — detenção 1 a 3 anos): manter sob sua guarda arma/munição de uso permitido NO INTERIOR da residência (ou dependência desta) ou no local de trabalho (desde que seja o titular ou responsável legal do estabelecimento); (2) Porte Ilegal de arma de fogo de uso permitido (Art. 14 — reclusão 2 a 4 anos): portar, deter, adquirir, fornecer, transportar, manter sob guarda FORA das dependências residenciais ou de trabalho; (3) Posse ou Porte de arma de uso RESTRITO ou PROIBIDO (Art. 16 — reclusão 3 a 6 anos), equiparando-se quem suprime ou altera marca ou numeração (Art. 16, § 1º, I) e quem porta arma com numeração raspada (§ 1º, IV). Com arma de uso PROIBIDO, a pena sobe para 4 a 12 anos (§ 2º). Só essa forma do art. 16 é hedionda desde o Pacote Anticrime.',
         pontosChave: [
           'STF ADI 3112: declarou inconstitucional a vedação absoluta à fiança no Art. 14 e Art. 15 e a vedação à liberdade provisória do Art. 21.',
           'Jurisprudência do STF e do STJ: arma desmuniciada NÃO afasta a tipicidade dos crimes de porte/posse (crimes de perigo abstrato); porém, arma absolutamente inapta comprovada por laudo pericial torna o fato atípico!',
+          'Posse com registro vencido, em casa: mera irregularidade administrativa, segundo o STJ. Porte fora de casa com registro vencido é crime.',
         ],
       },
     ],
@@ -804,7 +841,7 @@ export const TEORIA_APROFUNDAMENTO_COMPLEMENTAR: Record<string, ConteudoAprofund
       cenario:
         'Em município sem sede de comarca e sem delegado no plantão noturno, uma PM atende ocorrência de ameaça doméstica contra mulher, com risco iminente, apreendendo uma pistola calibre .380 com numeração raspada que o agressor trazia no carro estacionado na rua.',
       analisePassoAPasso: [
-        '1º Passo — Art. 12-C LMP: ausentes juiz e delegado na comarca/plantão, o próprio policial determina o afastamento imediato do agressor do lar e comunica o juiz em 24h.',
+        '1º Passo — Art. 12-C LMP: o Município não é sede de comarca e não há delegado disponível, então o próprio policial determina o afastamento imediato do agressor do lar e comunica o juiz em 24h.',
         '2º Passo — Arma no carro com numeração raspada: fora da residência configura porte (mas a raspagem de numeração atrai a figura equiparada mais grave do Art. 16, § 1º, IV da Lei 10.826/03).',
       ],
       conclusaoBanca:
@@ -870,10 +907,10 @@ export const TEORIA_APROFUNDAMENTO_COMPLEMENTAR: Record<string, ConteudoAprofund
         pergunta: 'Qual é a melhor estratégia inicial para resolver questão de Direito digital e prova eletrônica?',
         opcoes: ['Identificar o instituto e seus requisitos antes de escolher a alternativa', 'Escolher sempre a alternativa mais ampla', 'Presumir que todo vício produz automaticamente o mesmo efeito'],
         corretaIndex: 0,
-        explicacao: 'A banca explora a aplicação precisa da regra ao caso concreto, não apenas a memorização de conceitos.',
+        explicacao: 'O que resolve é aplicar a regra ao caso concreto, e não só memorizar o conceito.',
       },
       {
-        pergunta: 'Qual erro é mais frequente nesse tema?',
+        pergunta: 'Qual erro evitar nesse tema?',
         opcoes: ['Confundir regra geral com exceção ou tratá-las como equivalentes', 'Ler o enunciado completo', 'Comparar os requisitos antes de responder'],
         corretaIndex: 0,
         explicacao: 'A pegadinha típica altera um requisito ou transforma exceção em regra automática.',
@@ -908,10 +945,10 @@ export const TEORIA_APROFUNDAMENTO_COMPLEMENTAR: Record<string, ConteudoAprofund
         pergunta: 'Qual é a melhor estratégia inicial para resolver questão de Responsabilidade civil e negócios jurídicos?',
         opcoes: ['Identificar o instituto e seus requisitos antes de escolher a alternativa', 'Escolher sempre a alternativa mais ampla', 'Presumir que todo vício produz automaticamente o mesmo efeito'],
         corretaIndex: 0,
-        explicacao: 'A banca explora a aplicação precisa da regra ao caso concreto, não apenas a memorização de conceitos.',
+        explicacao: 'O que resolve é aplicar a regra ao caso concreto, e não só memorizar o conceito.',
       },
       {
-        pergunta: 'Qual erro é mais frequente nesse tema?',
+        pergunta: 'Qual erro evitar nesse tema?',
         opcoes: ['Confundir regra geral com exceção ou tratá-las como equivalentes', 'Ler o enunciado completo', 'Comparar os requisitos antes de responder'],
         corretaIndex: 0,
         explicacao: 'A pegadinha típica altera um requisito ou transforma exceção em regra automática.',
@@ -946,10 +983,10 @@ export const TEORIA_APROFUNDAMENTO_COMPLEMENTAR: Record<string, ConteudoAprofund
         pergunta: 'Qual é a melhor estratégia inicial para resolver questão de Processo civil e jurisdição?',
         opcoes: ['Identificar o instituto e seus requisitos antes de escolher a alternativa', 'Escolher sempre a alternativa mais ampla', 'Presumir que todo vício produz automaticamente o mesmo efeito'],
         corretaIndex: 0,
-        explicacao: 'A banca explora a aplicação precisa da regra ao caso concreto, não apenas a memorização de conceitos.',
+        explicacao: 'O que resolve é aplicar a regra ao caso concreto, e não só memorizar o conceito.',
       },
       {
-        pergunta: 'Qual erro é mais frequente nesse tema?',
+        pergunta: 'Qual erro evitar nesse tema?',
         opcoes: ['Confundir regra geral com exceção ou tratá-las como equivalentes', 'Ler o enunciado completo', 'Comparar os requisitos antes de responder'],
         corretaIndex: 0,
         explicacao: 'A pegadinha típica altera um requisito ou transforma exceção em regra automática.',
@@ -984,10 +1021,10 @@ export const TEORIA_APROFUNDAMENTO_COMPLEMENTAR: Record<string, ConteudoAprofund
         pergunta: 'Qual é a melhor estratégia inicial para resolver questão de Direito agrário e terras protegidas?',
         opcoes: ['Identificar o instituto e seus requisitos antes de escolher a alternativa', 'Escolher sempre a alternativa mais ampla', 'Presumir que todo vício produz automaticamente o mesmo efeito'],
         corretaIndex: 0,
-        explicacao: 'A banca explora a aplicação precisa da regra ao caso concreto, não apenas a memorização de conceitos.',
+        explicacao: 'O que resolve é aplicar a regra ao caso concreto, e não só memorizar o conceito.',
       },
       {
-        pergunta: 'Qual erro é mais frequente nesse tema?',
+        pergunta: 'Qual erro evitar nesse tema?',
         opcoes: ['Confundir regra geral com exceção ou tratá-las como equivalentes', 'Ler o enunciado completo', 'Comparar os requisitos antes de responder'],
         corretaIndex: 0,
         explicacao: 'A pegadinha típica altera um requisito ou transforma exceção em regra automática.',
@@ -1022,10 +1059,10 @@ export const TEORIA_APROFUNDAMENTO_COMPLEMENTAR: Record<string, ConteudoAprofund
         pergunta: 'Qual é a melhor estratégia inicial para resolver questão de Responsabilidade ambiental e sanções?',
         opcoes: ['Identificar o instituto e seus requisitos antes de escolher a alternativa', 'Escolher sempre a alternativa mais ampla', 'Presumir que todo vício produz automaticamente o mesmo efeito'],
         corretaIndex: 0,
-        explicacao: 'A banca explora a aplicação precisa da regra ao caso concreto, não apenas a memorização de conceitos.',
+        explicacao: 'O que resolve é aplicar a regra ao caso concreto, e não só memorizar o conceito.',
       },
       {
-        pergunta: 'Qual erro é mais frequente nesse tema?',
+        pergunta: 'Qual erro evitar nesse tema?',
         opcoes: ['Confundir regra geral com exceção ou tratá-las como equivalentes', 'Ler o enunciado completo', 'Comparar os requisitos antes de responder'],
         corretaIndex: 0,
         explicacao: 'A pegadinha típica altera um requisito ou transforma exceção em regra automática.',

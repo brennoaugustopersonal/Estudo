@@ -14,7 +14,7 @@ export const AULAS_CONSTITUCIONAL: TopicoTeoriaItem[] = [
       'Art. 103-A: súmula vinculante',
     ],
     resumo:
-      'A banca embaralha três listas: fundamentos (o que o Brasil é), objetivos (o que quer alcançar) e princípios internacionais (como se relaciona com outros países). Fundamento é substantivo; objetivo começa com verbo. No poder constituinte, decore o quórum da emenda e os quatro grupos de cláusula pétrea.',
+      'A banca pode embaralhar três listas: fundamentos (o que o Brasil é), objetivos (o que quer alcançar) e princípios internacionais (como se relaciona com outros países). Fundamento é substantivo; objetivo começa com verbo. No poder constituinte, decore o quórum da emenda e os quatro grupos de cláusula pétrea.',
     secoes: [
       [
         'Fundamentos, objetivos e relações internacionais',
@@ -43,7 +43,7 @@ export const AULAS_CONSTITUCIONAL: TopicoTeoriaItem[] = [
       ],
     ],
     tabela: {
-      titulo: 'Três listas que a banca mistura',
+      titulo: 'Três listas para não misturar',
       colunas: ['Lista', 'Pista', 'Exemplo'],
       linhas: [
         ['Fundamentos (art. 1º)', 'Substantivos', 'Soberania, cidadania'],
@@ -93,7 +93,7 @@ export const AULAS_CONSTITUCIONAL: TopicoTeoriaItem[] = [
       'Arts. 226 a 232: família, criança, adolescente, jovem, idoso e indígenas',
     ],
     resumo:
-      'Seguridade social é só saúde, previdência e assistência. Saúde é para todos, sem pagar; assistência, para quem precisar, sem pagar; previdência exige contribuição. Na educação, os percentuais mínimos e a faixa obrigatória dos 4 aos 17 anos são os pontos mais cobrados.',
+      'Seguridade social é só saúde, previdência e assistência. Saúde é para todos, sem pagar; assistência, para quem precisar, sem pagar; previdência exige contribuição. Na educação, os percentuais mínimos e a faixa obrigatória dos 4 aos 17 anos são os pontos mais importantes.',
     secoes: [
       [
         'Seguridade social',
@@ -215,7 +215,7 @@ export const AULAS_ADMINISTRATIVO: TopicoTeoriaItem[] = [
     mnemonicos: [
       ['DAC', 'Discricionariedade, Autoexecutoriedade e Coercibilidade', 'Atributos do poder de polícia.'],
       ['O-CO-FI-SA', 'Ordem, COnsentimento, FIscalização e SAnção', 'Ciclo de polícia. A ordem não se delega.'],
-      ['Encampação é por interesse; caducidade é por culpa', 'Duas extinções que a banca troca', 'Interesse público pede lei e indenização prévia; culpa da empresa pede processo.'],
+      ['Encampação é por interesse; caducidade é por culpa', 'Duas extinções para não trocar', 'Interesse público pede lei e indenização prévia; culpa da empresa pede processo.'],
     ],
     dicas: [
       'Vínculo especial com a administração: disciplinar. Particular qualquer: polícia.',

@@ -1,12 +1,12 @@
 import React, { useMemo, useState } from 'react';
 import { ExternalLink, Search } from 'lucide-react';
 import { JURISPRUDENCIA_DATA } from '../data/jurisprudencia';
+import { criarBusca } from '../utils/buscaTexto';
 
 const RAMOS = [...new Set(JURISPRUDENCIA_DATA.map((t) => t.ramoDireito))].sort((a, b) => a.localeCompare(b));
 const PORTAL = { STF: 'https://portal.stf.jus.br/jurisprudencia/', STJ: 'https://scon.stj.jus.br/SCON/' };
 const CAMPO =
   'w-full min-h-11 px-3 text-sm text-slate-900 bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-600';
-const semAcento = (texto: string) => texto.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 
 export const JurisprudenciaView: React.FC = () => {
   const [busca, setBusca] = useState('');
@@ -14,14 +14,13 @@ export const JurisprudenciaView: React.FC = () => {
   const [tribunal, setTribunal] = useState('TODOS');
 
   const teses = useMemo(() => {
-    const termos = semAcento(busca).split(/\s+/).filter(Boolean);
+    const encontra = criarBusca(busca);
     return JURISPRUDENCIA_DATA.filter((t) => {
       if (ramo !== 'TODOS' && t.ramoDireito !== ramo) return false;
       if (tribunal !== 'TODOS' && t.tribunal !== tribunal) return false;
-      const texto = semAcento(
+      return encontra(
         [t.identificador, t.enunciadoResumido, t.textoIntegral, t.aplicacaoPraticaPolicial, t.pegadinhaBanca, ...t.artigosCorrelacionados].join(' ')
       );
-      return termos.every((termo) => texto.includes(termo));
     });
   }, [busca, ramo, tribunal]);
 

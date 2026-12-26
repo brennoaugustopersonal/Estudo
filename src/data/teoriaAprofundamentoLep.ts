@@ -11,8 +11,9 @@ export const TEORIA_APROFUNDAMENTO_LEP: Record<string, ConteudoAprofundadoTopico
         conteudo:
           'A LEP tem dupla finalidade (Art. 1º): efetivar as disposições de sentença ou decisão criminal e proporcionar condições para a harmônica integração social do condenado e do internado. Aplica-se igualmente ao PRESO PROVISÓRIO e ao submetido a medida de segurança! Classificação (Art. 5º): os condenados serão classificados segundo seus antecedentes e personalidade para orientar a INDIVIDUALIZAÇÃO da execução pela Comissão Técnica de Classificação (CTC — presidida pelo diretor e composta por no mínimo 2 chefes de serviço, 1 psiquiatra, 1 psicólogo e 1 assistente social para pena privativa de liberdade).',
         pontosChave: [
-          'NOVIDADE LEI Nº 14.843/2024 (MUITO COBRADA!): O EXAME CRIMINOLÓGICO voltou a ser OBRIGATÓRIO para progressão de regime (Art. 112, § 1º LEP)! Atenção: atenção máxima se a banca cobrar a redação nova de 2024 (exame criminológico obrigatório para progressão) vs Súmula 439 STJ antiga (que dizia facultativo mediante decisão motivada)!',
+          'NOVIDADE LEI Nº 14.843/2024: O EXAME CRIMINOLÓGICO voltou a ser OBRIGATÓRIO para progressão de regime (Art. 112, § 1º LEP)! Atenção se a banca opuser a redação nova de 2024 (exame criminológico obrigatório para progressão) vs Súmula 439 STJ antiga (que dizia facultativo mediante decisão motivada)!',
           'Identificação do perfil genético (Art. 9º-A LEP, redação da Lei nº 15.295/2025): OBRIGATÓRIA para todo condenado a reclusão em regime inicial fechado, no ingresso no presídio, por extração de DNA indolor. A redação antiga listava crimes, e a banca pode usá-la como erro. A recusa configura FALTA GRAVE (§ 8º).',
+          'A amostra de DNA só serve para identificação. É proibida a fenotipagem (art. 9º-A, § 5º).',
         ],
       },
       {
@@ -84,12 +85,14 @@ export const TEORIA_APROFUNDAMENTO_LEP: Record<string, ConteudoAprofundadoTopico
   'policia-penal-ma-federal-mandela': {
     secoesDoutrina: [
       {
-        titulo: '1. Constitucionalização da Polícia Penal (EC nº 104/2019) e Carreira no Maranhão / União',
-        conteudo:
-          'A Emenda Constitucional nº 104/2019 inseriu o inciso VI no Art. 144 da CF/88 e o § 5º-A: às polícias penais (federal, estaduais e distrital), vinculadas ao órgão administrador do sistema penal da unidade federativa a que pertencem, cabem, na redação da EC nº 142/2026, a CUSTÓDIA, a ORDEM E DISCIPLINA e a SEGURANÇA DOS ESTABELECIMENTOS PENAIS! A EC nº 104 transformou os antigos agentes penitenciários em policiais penais integrados aos órgãos constitucionais de segurança pública, com preenchimento EXCLUSIVAMENTE por concurso público e transformação dos cargos isolados/carreira equivalentes.',
+        titulo: 'EC nº 104/2019 e Regime Constitucional das Polícias Penais',
+        conteudo: 'A Emenda Constitucional nº 104/2019 acrescentou o inciso VI ao caput e o §5º-A ao art. 144 da CF/88, criando as Polícias Penais federal, estaduais e distrital, vinculadas ao órgão administrador do sistema penal da respectiva unidade federativa. Cabem a elas a custódia, a ordem e disciplina e a segurança dos estabelecimentos penais, na redação da EC nº 142/2026. O preenchimento dos quadros dá-se exclusivamente por concurso público ou pela transformação dos cargos isolados/carreiras dos atuais agentes penitenciários equivalentes — sendo inconstitucional a absorção de cargos meramente administrativos ou terceirizados. As polícias penais são órgãos de segurança pública de natureza civil, com direito à aposentadoria especial (EC 103/2019) e porte de arma institucional.',
         pontosChave: [
-          'Polícia Penal integra o Art. 144, VI da CF e possui poder de polícia administrativo penitenciário, escolta armada, inteligência penitenciária, prevenção de motins/fugas e porte de arma funcional (Art. 6º Lei 10.826/03)!',
-          'Regra de pessoal da LEP (Art. 77): A escolha do pessoal administrativo, técnico e especializado da execução penal atenderá à vocação, preparação profissional e antecedentes; o diretor de estabelecimento penal deve possuir diploma de nível superior em Direito, Psicologia, Ciências Sociais, Pedagogia ou Serviços Sociais, experiência administrativa, idoneidade moral e aptidão para o desempenho da função!',
+          'EC 104/2019: incluiu a Polícia Penal no art. 144, VI, CF/88 (§5º-A).',
+          'Vinculação: órgão administrador do sistema penal (ex.: SEAP no Maranhão, SENAPPEN na União).',
+          'Ingresso: concurso público OU transformação dos cargos equivalentes de agentes penitenciários.',
+          'Diretor de estabelecimento penal (LEP, art. 75): diploma superior em Direito, Psicologia, Ciências Sociais, Pedagogia ou Serviços Sociais, experiência administrativa na área, idoneidade moral e aptidão para a função.',
+          'Atividades do cargo: custódia, escolta, inteligência penitenciária e prevenção de motins e fugas.',
         ],
       },
       {
@@ -97,30 +100,31 @@ export const TEORIA_APROFUNDAMENTO_LEP: Record<string, ConteudoAprofundadoTopico
         conteudo:
           'Art. 41 da LEP (Direitos do Preso): alimentação suficiente e vestuário; atribuição de trabalho e remuneração; previdência social; constituição de pecúlio; proporcionalidade na distribuição do tempo para trabalho, descanso e recreação; exercício de atividades profissionais, intelectuais, artísticas e desportivas; assistência material, à saúde, jurídica, educacional, social e religiosa; proteção contra qualquer forma de sensacionalismo; entrevista pessoal e reservada com advogado; visita do cônjuge/companheiro/parentes/amigos; chamamento nominal (jamais por número ou apelido humilhante!); igualdade de tratamento salvo exigências da individualização; representação e petição a qualquer autoridade!',
         pontosChave: [
-          'Direitos SUSPENDÍVEIS ou RESTRINGÍVEIS pelo diretor do presídio (Art. 41, parágrafo único LEP): APENAS três incisos — V (proporcionalidade do tempo), X (visita) e XV (contato com o mundo exterior por correspondência/leitura), mediante ato motivado!',
+          'Direitos que podem ser suspensos ou restringidos (art. 41, § 1º, da LEP): apenas os dos incisos V (proporcionalidade do tempo), X (visita) e XV (contato com o mundo exterior). Desde a Lei nº 14.994/2024, a decisão é do JUIZ da execução penal, por ato motivado. Antes, cabia ao diretor do estabelecimento.',
+          'O condenado por crime contra a mulher por razões da condição do sexo feminino não tem direito à visita íntima ou conjugal (art. 41, § 2º).',
           'Deveres do Preso (Art. 39 LEP): comportamento disciplinado, obediência ao servidor e respeito, urbanidade, conduta oposta a movimentos de fuga ou subversão, execução do trabalho/tarefas e higiene pessoal/conservação da cela.',
         ],
       },
     ],
     exemploAplicado: {
-      titulo: 'Casos Polícia Penal — Direitos Restringíveis (Art. 41 § Único) & Requisitos do Diretor',
+      titulo: 'Quem pode suspender visitas e correspondência (art. 41, § 1º, da LEP)',
       cenario:
-        'Após rebelião controlada, o diretor do presídio suspende por ato motivado as visitas sociais por 15 dias e restringe a correspondência escrita, além de impedir o preso de entrevistar-se reservadamente com seu advogado.',
+        'Depois de uma rebelião controlada, o diretor de um presídio estadual suspende, por conta própria, as visitas por 15 dias e a correspondência escrita. Também impede um preso de conversar reservadamente com seu advogado.',
       analisePassoAPasso: [
-        '1º — Art. 41, parágrafo único da LEP: visita (inciso X) e contato epistolar/leitura (inciso XV) PODEM ser suspensos ou restringidos motivadamente pelo diretor.',
-        '2º — Já a entrevista pessoal e reservada com advogado (inciso IX) NÃO pode ser suspensa pelo diretor!',
+        '1º — Visita (inciso X) e correspondência (inciso XV) podem ser suspensas ou restringidas, mas a decisão motivada é do juiz da execução penal (art. 41, § 1º, na redação da Lei nº 14.994/2024). O diretor deve pedir ao juiz.',
+        '2º — A entrevista pessoal e reservada com o advogado (inciso IX) não está entre os direitos que podem ser suspensos. Nem o diretor nem o juiz podem retirá-la com base no § 1º.',
       ],
-      conclusaoBanca: 'Apenas incisos V, X e XV do Art. 41 podem ser suspensos pelo diretor; acesso ao advogado é intangível.',
+      conclusaoBanca: 'Só os direitos dos incisos V, X e XV podem ser suspensos ou restringidos, e quem decide é o juiz da execução penal. O acesso ao advogado fica fora dessa regra.',
     },
     jurisprudenciaVinculada: [
       'CF/88 Art. 144 § 5º-A (EC 104/19): Polícia Penal cuida da custódia, da ordem e disciplina e da segurança dos estabelecimentos penais (redação da EC 142/2026) e é vinculada ao órgão administrador do sistema penal.',
-      'LEP Art. 41, parágrafo único: Somente os direitos dos incisos V, X e XV admitem suspensão motivada pelo diretor do estabelecimento.',
+      'LEP, art. 41, § 1º (redação da Lei nº 14.994/2024): os direitos dos incisos V, X e XV podem ser suspensos ou restringidos por ato motivado do juiz da execução penal.',
     ],
     mnemonicos: [
       {
-        sigla: 'SUSPENSÃO PELO DIRETOR = V · X · XV (Tempo · Visita · Mundo Exterior)',
-        significado: 'Únicos direitos do Art. 41 que o diretor pode restringir motivadamente',
-        aplicacao: 'Alimentação, saúde, chamada nominal, petição e entrevista com advogado NUNCA podem ser suspensos!',
+        sigla: 'O JUIZ SUSPENDE = V · X · XV (Tempo · Visita · Mundo exterior)',
+        significado: 'Únicos direitos do art. 41 da LEP que podem ser suspensos ou restringidos, por ato motivado do juiz da execução',
+        aplicacao: 'Alimentação, saúde, chamamento nominal, petição e entrevista com advogado ficam fora da lista. Prova antiga pode trazer "diretor": era a redação anterior à Lei nº 14.994/2024.',
       },
     ],
     dicasProva: [
@@ -133,20 +137,20 @@ export const TEORIA_APROFUNDAMENTO_LEP: Record<string, ConteudoAprofundadoTopico
         pegadinha: 'Afirmar que policiais militares da reserva podem ingressar automaticamente na carreira efetiva da Polícia Penal sem concurso.',
       },
       {
-        certo: 'O diretor do presídio não pode suspender a assistência médica ou a entrevista reservada do preso com seu advogado mesmo durante crise disciplinar.',
-        pegadinha: 'Incluir a assistência jurídica ou alimentação entre os direitos passíveis de suspensão no parágrafo único do Art. 41 da LEP.',
+        certo: 'A suspensão de visitas e de correspondência cabe ao juiz da execução penal, por ato motivado (art. 41, § 1º, da LEP).',
+        pegadinha: 'Dizer que o diretor do presídio pode suspender as visitas por ato próprio. Essa era a regra antes da Lei nº 14.994/2024.',
       },
     ],
     miniQuizFixacao: [
       {
-        pergunta: 'Conforme o Art. 41, parágrafo único da LEP, quais direitos do preso PODEM ser suspensos ou restringidos mediante ato motivado do diretor do estabelecimento?',
+        pergunta: 'Pelo art. 41, § 1º, da LEP, quais direitos do preso podem ser suspensos ou restringidos por ato motivado do juiz da execução penal?',
         opcoes: [
           'Proporcionalidade na distribuição do tempo, visita de familiares/amigos e contato com o mundo exterior.',
           'Entrevista reservada com advogado e alimentação suficiente.',
           'Assistência à saúde, religiosa e chamamento nominal.',
         ],
         corretaIndex: 0,
-        explicacao: 'Apenas os incisos V, X e XV (distribuição de tempo, visitas e contato externo) podem ser suspensos motivadamente.',
+        explicacao: 'A lei cita só os incisos V, X e XV: distribuição do tempo, visitas e contato com o mundo exterior. Desde a Lei nº 14.994/2024, a decisão é do juiz da execução, e não do diretor.',
       },
       {
         pergunta: 'Segundo a Emenda Constitucional nº 104/2019, a Polícia Penal vincula-se:',
@@ -164,9 +168,9 @@ export const TEORIA_APROFUNDAMENTO_LEP: Record<string, ConteudoAprofundadoTopico
   'lep-assistencias-trabalho-remicao': {
     secoesDoutrina: [
       {
-        titulo: '1. As 7 Assistências da LEP, Trabalho Interno/Externo e Remuneração',
+        titulo: '1. As assistências da LEP, trabalho interno e externo e remuneração',
         conteudo:
-          'São 7 assistências asseguradas ao preso e ao internado (Arts. 10 a 27 LEP) — além da assistência ao EGRESSO (quem foi liberado definitivamente, pelo prazo de 1 ano a contar da saída, e o liberado condicional durante o período de prova!): Material, à Saúde, Jurídica, Educacional, Social, Religiosa e ao Egresso. Sobre o TRABALHO DO PRESO (Arts. 28 a 37): é DEVER social e condição de dignidade humana; NÃO está sujeito ao regime da CLT! Jornada de trabalho: mínima de 6 horas e máxima de 8 horas diárias, com descanso nos domingos e feriados. Remuneração: NÃO pode ser inferior a 3/4 (75%) do salário mínimo!',
+          'A assistência ao preso e ao internado é de seis tipos: material, à saúde, jurídica, educacional, social e religiosa (art. 11 da LEP). Ela se estende ao EGRESSO: quem foi liberado definitivamente, por 1 ano a contar da saída, e o liberado condicional, durante o período de prova (art. 26). Sobre o TRABALHO DO PRESO (Arts. 28 a 37): é DEVER social e condição de dignidade humana; NÃO está sujeito ao regime da CLT! Jornada de trabalho: mínima de 6 horas e máxima de 8 horas diárias, com descanso nos domingos e feriados. Remuneração: NÃO pode ser inferior a 3/4 (75%) do salário mínimo!',
         pontosChave: [
           'Obrigatoriedade do trabalho: É OBRIGATÓRIO para o condenado definitivo à pena privativa de liberdade (a recusa injustificada ao trabalho imposto é FALTA GRAVE — Art. 50, VI LEP!), mas é FACULTATIVO para o preso PROVISÓRIO e para o condenado por crime POLÍTICO!',
           'Trabalho EXTERNO (Art. 36–37): admitido para regime FECHADO somente em serviço/obra pública (limitado a 10% do total de empregados na obra!) após cumprimento mínimo de 1/6 DA PENA, aptidão e disciplina!',
@@ -175,11 +179,14 @@ export const TEORIA_APROFUNDAMENTO_LEP: Record<string, ConteudoAprofundadoTopico
       {
         titulo: '2. Remição da Pena pelo Trabalho, Estudo e Leitura (Art. 126 LEP & Súmulas STJ)',
         conteudo:
-          'Cálculo clássico (DESPENCA NA PROVA!): (1) Pelo TRABALHO (exclusivo de regimes FECHADO e SEMIABERTO): 3 DIAS de trabalho = 1 DIA de pena remido! (2) Pelo ESTUDO (todos os regimes — fechado, semiaberto, aberto e livramento condicional!): 12 HORAS de frequência escolar (divididas no mínimo em 3 dias!) = 1 DIA de pena remido! (3) Bônus de Conclusão (Art. 126 § 5º): o tempo remido por estudo será ACRESCIDO DE 1/3 no caso de conclusão do ensino fundamental, médio ou superior durante o cumprimento da pena (certificada pelo órgão educacional competente)!',
+          'Cálculo: (1) Pelo TRABALHO (exclusivo de regimes FECHADO e SEMIABERTO): 3 DIAS de trabalho = 1 DIA de pena remido! (2) Pelo ESTUDO (todos os regimes — fechado, semiaberto, aberto e livramento condicional!): 12 HORAS de frequência escolar (divididas no mínimo em 3 dias!) = 1 DIA de pena remido! (3) Bônus de Conclusão (Art. 126 § 5º): o tempo remido por estudo será ACRESCIDO DE 1/3 no caso de conclusão do ensino fundamental, médio ou superior durante o cumprimento da pena (certificada pelo órgão educacional competente)!',
         pontosChave: [
           'Acidente de trabalho ou impossibilidade médica: se o preso que vinha trabalhando ou estudando ficar impossibilitado por ACIDENTE, CONTINUARÁ a se beneficiar da remição (Art. 126, § 4º LEP)!',
-          'Perda de dias remidos por falta grave (Art. 127 LEP): em caso de FALTA GRAVE, o juiz PODERÁ revogar ATÉ 1/3 (um terço!) do tempo remido (NÃO perde mais tudo — a SV 9 foi superada pela Lei 12.433/11!), recomeçando a contagem a partir da data da infração!',
-          'Remição pela LEITURA (Resolução CNJ 391/2021): cada obra literária lida com resenha aprovada permite remir 4 dias de pena (máximo de 12 obras/48 dias por ano)! Súmula 562 STJ: é possível a remição de parte do tempo de execução da pena quando o condenado, em regime fechado ou semiaberto, desempenha atividade laborativa, ainda que extramuros (ou artesanal/estudo em casa/EAD autorizado!).',
+          'Perda de dias remidos por falta grave (Art. 127 LEP): em caso de FALTA GRAVE, o juiz PODERÁ revogar ATÉ 1/3 (um terço!) do tempo remido (a perda já não é total: a Lei nº 12.433/2011 fixou o limite de 1/3), recomeçando a contagem a partir da data da infração!',
+          'Prisão domiciliar: cumprir a pena em casa não impede a remição (Art. 126, § 9º, incluído pela Lei nº 15.402/2026).',
+          'Remição pela LEITURA (Resolução CNJ 391/2021): cada obra literária lida com resenha aprovada permite remir 4 dias de pena (máximo de 12 obras/48 dias por ano)! Súmula 562 STJ: é possível a remição de parte do tempo de execução da pena quando o condenado, em regime fechado ou semiaberto, desempenha atividade laborativa, ainda que extramuros.',
+          'Não há remição ficta só porque o Estado deixou de oferecer trabalho.',
+          'No regime fechado, o trabalho para entidade privada depende do consentimento expresso do preso (art. 36, § 3º).',
         ],
       },
     ],
@@ -199,7 +206,7 @@ export const TEORIA_APROFUNDAMENTO_LEP: Record<string, ConteudoAprofundadoTopico
     ],
     mnemonicos: [
       {
-        sigla: 'TRABALHO = 3 dias -> 1 dia (só Fechado/Semiaberto) · ESTUDO = 12h (mín. 3d) -> 1 dia (Todos)',
+        sigla: 'TRABALHO = 3 dias → 1 dia (só Fechado/Semiaberto) · ESTUDO = 12h (mín. 3d) → 1 dia (Todos)',
         significado: 'Regras aritméticas exatas do Art. 126 da LEP',
         aplicacao: 'Trabalho e estudo no mesmo dia somam juntos se houver compatibilidade de horários!',
       },
@@ -252,7 +259,7 @@ export const TEORIA_APROFUNDAMENTO_LEP: Record<string, ConteudoAprofundadoTopico
       {
         titulo: '1. Faltas Graves (Art. 50 e 52 LEP) — Rol Taxativo e Reserva Legal',
         conteudo:
-          'Pelo princípio da legalidade disciplinar (Art. 45 LEP), NÃO há falta nem sanção disciplinar sem expressa e anterior previsão em lei ou regulamento! As faltas LEVES e MÉDIAS são definidas pela legislação local (estadual); já as FALTAS GRAVES são definidas TAXATIVAMENTE na Lei Federal (Art. 50 da LEP)! Comete falta grave o condenado à pena privativa de liberdade que: (I) incitar ou participar de movimento para subverter a ordem ou a disciplina; (II) fugir; (III) possuir, indevidamente, instrumento capaz de ofender a integridade física de outrem; (IV) provocar acidente de trabalho; (V) descumprir, no regime aberto, as condições impostas; (VI) inobservar deveres previstos nos incisos II e V do art. 39 (obediência e trabalho); (VII) TIVER EM SUA POSSE, UTILIZAR OU FORNECER APARELHO TELEFÔNICO, DE RÁDIO OU SIMILAR que permita comunicação com outros presos ou ambiente externo! (VIII) recusar submeter-se ao procedimento de identificação do perfil genético!',
+          'Pelo princípio da legalidade disciplinar (Art. 45 LEP), NÃO há falta nem sanção disciplinar sem expressa e anterior previsão em lei ou regulamento! As faltas LEVES e MÉDIAS são definidas pela legislação local (estadual); já as FALTAS GRAVES são definidas TAXATIVAMENTE na Lei Federal (Art. 50 da LEP)! Comete falta grave o condenado à pena privativa de liberdade que: (I) incitar ou participar de movimento para subverter a ordem ou a disciplina; (II) fugir; (III) possuir, indevidamente, instrumento capaz de ofender a integridade física de outrem; (IV) provocar acidente de trabalho; (V) descumprir, no regime aberto, as condições impostas; (VI) inobservar deveres previstos nos incisos II e V do art. 39 (obediência e trabalho); (VII) TIVER EM SUA POSSE, UTILIZAR OU FORNECER APARELHO TELEFÔNICO, DE RÁDIO OU SIMILAR que permita comunicação com outros presos ou ambiente externo! (VIII) recusar submeter-se ao procedimento de identificação do perfil genético; (IX) aproximar-se da casa ou do trabalho da vítima de violência doméstica, havendo medida protetiva (incluído pela Lei nº 15.410/2026). O art. 52 completa a lista: praticar fato previsto como crime doloso também é falta grave.',
         pontosChave: [
           'Súmula 533 STJ (ESSENCIAL!): Para o reconhecimento da prática de falta disciplinar no âmbito da execução penal, é IMPRESCINDÍVEL a instauração de PROCEDIMENTO ADMINISTRATIVO DISCIPLINAR (PAD) pelo diretor do estabelecimento prisional, assegurado o direito de defesa a ser realizado por advogado constituído ou defensor público nomeado!',
           'Súmula 534 STJ e Súmula 441 STJ: A falta grave INTERROMPE a contagem do prazo para concessão de progressão de regime (Art. 112 § 6º LEP — reinicia a contagem sobre a PENA RESTANTE!), MAS a falta grave NÃO interrompe o prazo para LIVRAMENTO CONDICIONAL (Súmula 441 STJ), nem para comutação/indulto (Súmula 535 STJ)!',
@@ -261,11 +268,12 @@ export const TEORIA_APROFUNDAMENTO_LEP: Record<string, ConteudoAprofundadoTopico
       {
         titulo: '2. Regime Disciplinar Diferenciado — RDD (Art. 52 LEP pós-Pacote Anticrime) & Sanções',
         conteudo:
-          'Sanções disciplinares (Art. 53 LEP): Advertência verbal; Repreensão; Suspensão ou restrição de direitos (máximo 30 dias — Art. 58); Isolamento na própria cela ou local adequado (máximo 30 dias!); Inclusão no Regime Disciplinar Diferenciado (RDD). O RDD (Art. 52, reformado pela Lei 13.964/19) tem regras duríssimas cobradas literalmente: (1) Duração máxima de ATÉ 2 ANOS, sem prejuízo de repetição por nova falta grave; (2) Cela INDIVIDUAL; (3) Visitas QUINZENAIS de 2 pessoas por vez por 2 horas (sem contato físico, por vidro/parlatório, inclusive crianças!); (4) Banho de sol diário de 2 HORAS em grupos de até 4 presos sem ligação com a mesma ORCRIM; (5) Monitoramento de áudio/vídeo das entrevistas (salvo com advogado) e fiscalização do conteúdo da correspondência!',
+          'Sanções disciplinares (Art. 53 LEP): Advertência verbal; Repreensão; Suspensão ou restrição de direitos (máximo 30 dias — Art. 58); Isolamento na própria cela ou local adequado (máximo 30 dias!); Inclusão no Regime Disciplinar Diferenciado (RDD). O RDD (Art. 52, reformado pela Lei 13.964/19) tem regras próprias: (1) Duração máxima de ATÉ 2 ANOS, sem prejuízo de repetição por nova falta grave da mesma espécie; (2) Cela INDIVIDUAL; (3) Visitas QUINZENAIS de 2 pessoas por vez por 2 horas (sem contato físico, em instalação que impeça a passagem de objetos); (4) Banho de sol diário de 2 HORAS em grupos de até 4 presos sem ligação com a mesma ORCRIM; (5) Monitoramento de áudio/vídeo das entrevistas (salvo com advogado) e fiscalização do conteúdo da correspondência!',
         pontosChave: [
           'Quem decreta o RDD? EXCLUSIVAMENTE O JUIZ DA EXECUÇÃO PENAL (nunca o diretor do presídio!), mediante requerimento circunstanciado do diretor ou outra autoridade administrativa, com oitiva prévia do MP e defesa!',
           'Isolamento preventivo pelo diretor do estabelecimento: o diretor pode determinar o isolamento preventivo do faltoso por no MÁXIMO 10 DIAS (computado no período de isolamento eventual); inclusão preventiva no RDD cabe somente à autoridade judicial!',
           'Tentativa de falta disciplinar pune-se com a sanção correspondente à falta consumada (Art. 49, parágrafo único LEP)!',
+          'São proibidas a sanção coletiva e a que coloque em perigo a integridade do condenado (art. 45).',
         ],
       },
     ],
@@ -275,12 +283,12 @@ export const TEORIA_APROFUNDAMENTO_LEP: Record<string, ConteudoAprofundadoTopico
         'Policial penal encontra chip e bateria de celular escondidos no colchão de um preso; diretor pune o preso sem instaurar PAD e pede a inclusão no RDD por 3 anos.',
       analisePassoAPasso: [
         '1º — Possuir celular OU seus componentes essenciais (chip/placa/bateria, segundo o STJ!) configura falta grave do Art. 50, VII — e a tentativa pune-se com a mesma pena da consumada!',
-        '2º — Pela Súmula 533 STJ, é NULA a punição de falta grave sem prévio PAD com advogado ou Defensor Público; ademais, a duração do RDD pós-Pacote Anticrime é de até 2 ANOS (renovável apenas por novas faltas ou perigo contínuo em ORCRIM).',
+        '2º — Pela Súmula 533 do STJ, a falta grave exige PAD com advogado ou defensor público. O STF (Tema 941) admite que a audiência de justificação, com defensor e Ministério Público, supra a falta do PAD. A duração do RDD é de até 2 ANOS, com prorrogação por períodos de 1 ano se o risco ou o vínculo com o grupo criminoso persistir.',
       ],
       conclusaoBanca: 'Chip/bateria = falta grave; PAD com defesa técnica é obrigatório (Súmula 533 STJ); RDD = até 2 anos por decisão judicial.',
     },
     jurisprudenciaVinculada: [
-      'STJ Súmula 533: Obrigatoriedade de PAD prévio com advogado ou Defensor Público para reconhecer falta grave na execução.',
+      'STJ, Súmula 533: PAD com advogado ou defensor público para reconhecer falta grave. STF, Tema 941: a audiência de justificação, com defensor e Ministério Público, supre a falta do PAD.',
       'STJ Súmula 441 e Súmula 535: Falta grave NÃO interrompe o prazo para livramento condicional nem para indulto/comutação.',
       'STJ Jurisprudência: Posse de componente essencial de celular (como chip ou bateria) caracteriza a falta grave do Art. 50, VII.',
     ],
@@ -339,6 +347,9 @@ export const TEORIA_APROFUNDAMENTO_LEP: Record<string, ConteudoAprofundadoTopico
         pontosChave: [
           'Súmula 192 STJ: Compete ao Juízo das Execuções Penais do ESTADO a execução das penas impostas a sentenciados pela Justiça Federal, Militar ou Eleitoral, quando recolhidos a estabelecimentos sujeitos à administração ESTADUAL!',
           'Competência privativa do Juiz da Execução (Art. 66 LEP): aplicar lei posterior mais benigna (Súmula 611 STF), somar ou unificar penas, declarar extinta a punibilidade, autorizar saídas temporárias, progressão/regressão de regime, remição, detração e conversão de penas!',
+          'A Polícia Penal não está na lista do art. 61: é órgão de segurança pública (CF, art. 144, VI).',
+          'Súmula 716 do STF: cabe progressão de regime antes do trânsito em julgado. Súmula 717: a prisão especial não impede a progressão.',
+          'Recurso contra decisão do juiz da execução: agravo (LEP, art. 197), em 5 dias (Súmula 700 do STF), sem efeito suspensivo.',
         ],
       },
       {
@@ -379,7 +390,7 @@ export const TEORIA_APROFUNDAMENTO_LEP: Record<string, ConteudoAprofundadoTopico
     ],
     pegadinhasComparadas: [
       {
-        certo: 'A Permissão de Saída em caso de morte de familiar próximo aplica-se também ao preso provisório e ao condenado em regime fechado, mediante escolta.',
+        certo: 'A permissão de saída do art. 120 continua em vigor: em caso de morte ou doença grave de familiar próximo, alcança também o preso provisório e o condenado em regime fechado, com escolta.',
         pegadinha: 'Afirmar que a Permissão de Saída do Art. 120 foi revogada em 2024 (a Lei 14.843/24 alterou a Saída Temporária do Art. 122, mantendo intacta a Permissão de Saída por doença/óbito familiar!).',
       },
       {

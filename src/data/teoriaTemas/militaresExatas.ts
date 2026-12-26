@@ -4,7 +4,7 @@ import { aula } from './construtor';
 export const AULA_MAT_BASICA = aula({
   id: 'mat-basica-numeros-equacoes',
   titulo: 'Matemática Básica: Números, Frações, MMC, MDC, Potências e Equações',
-  subtitulo: 'A base que aparece em quase todo edital militar, com método curto para cada tipo de conta',
+  subtitulo: 'A base dos editais militares, com método curto para cada tipo de conta',
   disciplina: 'matematica-militar',
   base: ['Conjuntos numéricos e operações', 'Divisibilidade, MMC e MDC', 'Potenciação, radiciação e equações do 1º e do 2º grau', 'Sistema métrico decimal'],
   resumo:
@@ -76,7 +76,7 @@ export const AULA_MAT_POLINOMIOS = aula({
   disciplina: 'matematica-militar',
   base: ['Polinômios e equações algébricas', 'Números complexos na forma algébrica e trigonométrica', 'Ponto, reta, circunferência e cônicas'],
   resumo:
-    'São três assuntos de ensino médio com alto retorno em prova de oficial, porque se apoiam em poucas fórmulas. Saiba o teorema do resto, as relações de Girard, o ciclo das potências de i e a leitura de centro e raio de uma circunferência.',
+    'São três assuntos de ensino médio que se apoiam em poucas fórmulas. Saiba o teorema do resto, as relações de Girard, o ciclo das potências de i e a leitura de centro e raio de uma circunferência.',
   secoes: [
     [
       'Polinômios',
@@ -343,7 +343,7 @@ export const AULA_QUI_TERMOQUIMICA = aula({
   disciplina: 'quimica-militar',
   base: ['Entalpia e lei de Hess', 'Velocidade das reações e catalisadores', 'Constante de equilíbrio e princípio de Le Chatelier', 'Pilhas e eletrólise'],
   resumo:
-    'O assunto explica o fogo: reação exotérmica, que precisa de energia de ativação para começar e acelera com temperatura e superfície de contato. Nas provas, o ponto sensível é não confundir o que muda a velocidade com o que muda o equilíbrio.',
+    'O assunto explica o fogo: reação exotérmica, que precisa de energia de ativação para começar e acelera com temperatura e superfície de contato. Não confunda o que muda a velocidade com o que muda o equilíbrio.',
   secoes: [
     [
       'Termoquímica',

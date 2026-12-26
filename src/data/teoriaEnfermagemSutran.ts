@@ -23,7 +23,7 @@ export const TEORIA_ENFERMAGEM_SUTRAN: ModuloDisciplinaTeoria[] = [
           'CF/88 Art. 199: iniciativa privada em caráter complementar (preferência para filantrópicas/sem fins lucrativos)',
         ],
         resumoDoutrinario:
-          'O Sistema Único de Saúde (SUS) estrutura-se a partir dos artigos 196 a 200 da Constituição Federal de 1988, regulamentado pela Lei Orgânica da Saúde (Lei nº 8.080/1990) e pela Lei nº 8.142/1990, que disciplina a participação comunitária e as transferências intergovernamentais. Os princípios doutrinários ou finalísticos orientam a concepção de justiça sanitária (Universalidade, Integralidade e Equidade), enquanto as diretrizes organizativas definem a forma de gestão (Descentralização com direção única em cada esfera, Regionalização, Hierarquização, Resolubilidade e Participação Social). Na Lei nº 8.142/90, a Conferência de Saúde avalia a situação e propõe diretrizes a cada quatro anos, enquanto o Conselho de Saúde possui caráter permanente e deliberativo com composição paritária: 50% de usuários, 25% de trabalhadores da saúde e 25% de gestores/prestadores de serviço.',
+          'O Sistema Único de Saúde (SUS) estrutura-se a partir dos artigos 196 a 200 da Constituição Federal de 1988, regulamentado pela Lei Orgânica da Saúde (Lei nº 8.080/1990) e pela Lei nº 8.142/1990, que disciplina a participação comunitária e as transferências intergovernamentais. Os princípios doutrinários ou finalísticos orientam a concepção de justiça sanitária (Universalidade, Integralidade e Equidade), enquanto as diretrizes organizativas definem a forma de gestão (Descentralização com direção única em cada esfera, Regionalização, Hierarquização, Resolubilidade e Participação Social). Na Lei nº 8.142/90, a Conferência de Saúde avalia a situação e propõe diretrizes a cada quatro anos, enquanto o Conselho de Saúde possui caráter permanente e deliberativo com composição paritária: metade das vagas é dos usuários. A divisão da outra metade em 25% de trabalhadores e 25% de gestores e prestadores vem da Resolução CNS nº 453/2012.',
         secoesDoutrina: [
           {
             titulo: '1. Base Constitucional (Arts. 196 a 200 da CF/88) e Iniciativa Privada',
@@ -38,7 +38,7 @@ export const TEORIA_ENFERMAGEM_SUTRAN: ModuloDisciplinaTeoria[] = [
           {
             titulo: '2. Lei nº 8.080/90 — Princípios Doutrinários vs Diretrizes Organizativas',
             conteudo:
-              'A Lei nº 8.080/1990 (LOS) define que os níveis de saúde expressam a organização social e econômica do País, listando como fatores determinantes e condicionantes: alimentação, moradia, saneamento básico, meio ambiente, trabalho, renda, educação, atividade física, transporte, lazer e o acesso aos bens e serviços essenciais. No artigo 7º, a banca explora insistentemente a diferença entre princípios doutrinários e organizativos. Universalidade significa acesso garantido a todas as pessoas sem discriminação ou contribuição prévia. Integralidade abrange prevenção, promoção, cura e reabilitação, atendendo o indivíduo como um todo em todos os níveis de complexidade. Equidade (princípio doutrinário extraído da igualdade material) significa tratar desigualmente os desiguais, priorizando quem tem maior necessidade ou vulnerabilidade. Já as diretrizes organizativas incluem descentralização político-administrativa com direção única em cada esfera (MS na União, SES nos Estados e SEMUS nos Municípios), regionalização, hierarquização da rede e direito à informação às pessoas assistidas.',
+              'A Lei nº 8.080/1990 (LOS) define que os níveis de saúde expressam a organização social e econômica do País, listando como fatores determinantes e condicionantes: alimentação, moradia, saneamento básico, meio ambiente, trabalho, renda, educação, atividade física, transporte, lazer e o acesso aos bens e serviços essenciais. No artigo 7º, a prova pode explorar a diferença entre princípios doutrinários e organizativos. Universalidade significa acesso garantido a todas as pessoas sem discriminação ou contribuição prévia. Integralidade abrange prevenção, promoção, cura e reabilitação, atendendo o indivíduo como um todo em todos os níveis de complexidade. Equidade (princípio doutrinário extraído da igualdade material) significa tratar desigualmente os desiguais, priorizando quem tem maior necessidade ou vulnerabilidade. Já as diretrizes organizativas incluem descentralização político-administrativa com direção única em cada esfera (MS na União, SES nos Estados e SEMUS nos Municípios), regionalização, hierarquização da rede e direito à informação às pessoas assistidas.',
             pontosChave: [
               'Doutrinários (U-I-E): Universalidade, Integralidade e Equidade.',
               'Nota de prova: a palavra "equidade" não aparece literalmente no texto original do Art. 7º da Lei 8.080/90 — o texto usa "igualdade da assistência à saúde, sem preconceitos ou privilégios".',
@@ -58,22 +58,22 @@ export const TEORIA_ENFERMAGEM_SUTRAN: ModuloDisciplinaTeoria[] = [
           {
             titulo: '4. Lei nº 8.142/90 — Controle Social, Paridade e Repasses Fundo a Fundo',
             conteudo:
-              'A Lei nº 8.142/1990 nasceu após os vetos presidenciais aos artigos de participação popular da Lei 8.080/90 e consagrou duas instâncias colegiadas obrigatórias em cada esfera de governo: a Conferência de Saúde e o Conselho de Saúde. A Conferência reúne-se a cada 4 anos com representação dos vários segmentos sociais para avaliar a situação de saúde e propor diretrizes. O Conselho de Saúde atua em caráter permanente e deliberativo, formulando estratégias e controlando a execução da política de saúde, inclusive nos aspectos econômicos e financeiros, com decisões homologadas pelo chefe do poder legalmente constituído. A representação dos usuários é paritária em relação ao conjunto dos demais segmentos: 50% usuários, 25% profissionais/trabalhadores de saúde e 25% governo + prestadores de serviço. Para receber recursos federais fundo a fundo, o município precisa comprovar seis requisitos: Fundo de Saúde, Conselho de Saúde, Plano de Saúde, Relatórios de Gestão, contrapartida no orçamento e comissão de elaboração do PCCS (Plano de Carreira, Cargos e Salários).',
+              'A Lei nº 8.142/1990 nasceu após os vetos presidenciais aos artigos de participação popular da Lei 8.080/90 e consagrou duas instâncias colegiadas obrigatórias em cada esfera de governo: a Conferência de Saúde e o Conselho de Saúde. A Conferência reúne-se a cada 4 anos com representação dos vários segmentos sociais para avaliar a situação de saúde e propor diretrizes. O Conselho de Saúde atua em caráter permanente e deliberativo, formulando estratégias e controlando a execução da política de saúde, inclusive nos aspectos econômicos e financeiros, com decisões homologadas pelo chefe do poder legalmente constituído. A representação dos usuários é paritária em relação ao conjunto dos demais segmentos: 50% das vagas são dos usuários. A divisão da outra metade em 25% de trabalhadores e 25% de gestores e prestadores vem da Resolução CNS nº 453/2012. Para receber recursos federais fundo a fundo, o município precisa comprovar seis requisitos: Fundo de Saúde, Conselho de Saúde, Plano de Saúde, Relatórios de Gestão, contrapartida no orçamento e comissão de elaboração do PCCS (Plano de Carreira, Cargos e Salários).',
             pontosChave: [
               'Conferência = 4 em 4 anos (avaliar e propor diretrizes).',
-              'Conselho = permanente, deliberativo e paritário (50% usuários / 25% trabalhadores / 25% gestores e prestadores).',
+              'Conselho = permanente, deliberativo e paritário: 50% usuários (lei); 25% trabalhadores e 25% gestores e prestadores (Resolução CNS nº 453/2012).',
               'Requisitos para repasse (Art. 4º): Fundo, Conselho, Plano, Relatório de Gestão, Contrapartida e PCCS.',
             ],
           },
         ],
         tabelaComparativa: {
-          titulo: 'Comparativo Obrigatório: Conferência vs Conselho de Saúde (Lei nº 8.142/90)',
+          titulo: 'Conferência x Conselho de Saúde (Lei nº 8.142/90)',
           colunas: ['Característica', 'Conferência de Saúde', 'Conselho de Saúde'],
           linhas: [
             ['Periodicidade', 'A cada 4 anos (ordinariamente)', 'Caráter permanente (reuniões periódicas mensais)'],
             ['Natureza / Função', 'Avaliar a situação e propor diretrizes', 'Formular estratégias e fiscalizar (deliberativo)'],
             ['Convocação', 'Poder Executivo ou extraordinariamente pelo Conselho', 'Regimento interno próprio do colegiado'],
-            ['Composição Paritária', '50% usuários / 25% trabalhadores / 25% gestores e prestadores', '50% usuários / 25% trabalhadores / 25% gestores e prestadores'],
+            ['Composição Paritária', '50% usuários / 50% demais segmentos', '50% usuários / 50% demais segmentos (25% + 25% pela Resolução CNS nº 453/2012)'],
           ],
         },
         mnemonicos: [
@@ -89,7 +89,7 @@ export const TEORIA_ENFERMAGEM_SUTRAN: ModuloDisciplinaTeoria[] = [
           },
         ],
         exemploAplicado: {
-          titulo: 'Análise de Caso FSADU — Composição e Caráter do Conselho Municipal de Saúde',
+          titulo: 'Análise de caso — Composição e Caráter do Conselho Municipal de Saúde',
           cenario:
             'Durante auditoria na SEMUS de Imperatriz, o gestor determinou que o Conselho Municipal de Saúde teria apenas caráter consultivo, com 40% de usuários e 60% de representantes da prefeitura e hospitais conveniados, reunindo-se apenas a cada quatro anos.',
           analisePassoAPasso: [
@@ -102,14 +102,14 @@ export const TEORIA_ENFERMAGEM_SUTRAN: ModuloDisciplinaTeoria[] = [
         },
         jurisprudenciaVinculada: [
           'STF RE 855.178 (Tema 793): responsabilidade solidária dos entes federados no dever de prestar assistência à saúde.',
-          'Lei nº 14.307/2022 e atualizações sobre incorporação de tecnologias e medicamentos no SUS.',
+          'Lei nº 14.313/2022 (altera a Lei nº 8.080/90): processo de incorporação de tecnologias e medicamentos no SUS.',
         ],
         miniQuizFixacao: [
           {
             pergunta: 'Segundo a Lei nº 8.142/1990, qual é o percentual de vagas destinado aos usuários nos Conselhos de Saúde?',
             opcoes: ['25% das vagas totais', '50% das vagas totais (paritário ao conjunto dos demais segmentos)', '75% das vagas totais'],
             corretaIndex: 1,
-            explicacao: 'A paridade legal garante 50% aos usuários, 25% aos trabalhadores de saúde e 25% a gestores e prestadores de serviços.',
+            explicacao: 'A Lei nº 8.142/1990 garante a paridade: metade das vagas é dos usuários. A divisão da outra metade (25% trabalhadores, 25% gestores e prestadores) vem da Resolução CNS nº 453/2012.',
           },
           {
             pergunta: 'Na participação da iniciativa privada no SUS (CF/88, Art. 199 §1º), têm preferência as entidades:',
@@ -121,7 +121,7 @@ export const TEORIA_ENFERMAGEM_SUTRAN: ModuloDisciplinaTeoria[] = [
         dicasProva: [
           'Desconfie quando a alternativa atribuir "exclusividade" ao setor público ou vedar totalmente a iniciativa privada na saúde.',
           'Memorize: o texto literal da Lei 8.080/90 diz "igualdade da assistência", enquanto a doutrina sintetiza como "equidade".',
-          'Decore a tabela dos 4 anos (Conferência) vs permanente/deliberativo (Conselho) — a banca troca um pelo outro.',
+          'Decore a tabela dos 4 anos (Conferência) vs permanente/deliberativo (Conselho); não troque um pelo outro.',
         ],
         pegadinhasComparadas: [
           {
@@ -187,7 +187,7 @@ export const TEORIA_ENFERMAGEM_SUTRAN: ModuloDisciplinaTeoria[] = [
           {
             titulo: '4. Sistemas de Informação em Saúde e Notificação Compulsória',
             conteudo:
-              'A notificação compulsória pode ter periodicidade IMEDIATA (em até 24 horas à autoridade sanitária — ex.: sarampo, raiva humana, dengue óbito, botulismo, violência sexual/tentativa de suicídio, acidente de trabalho grave, febre amarela) ou SEMANAL (ex.: dengue caso suspeito, tuberculose, hanseníase, sífilis adquirida, HIV/aids). Qualquer profissional de saúde (incluindo o Técnico de Enfermagem) e responsáveis por estabelecimentos públicos ou privados são obrigados a notificar. Os principais sistemas cobrados pela FSADU são: SINAN (Sistema de Informação de Agravos de Notificação), SIM (Sistema de Informações sobre Mortalidade — alimentado pela Declaração de Óbito), SINASC (Nascidos Vivos — alimentado pela Declaração de Nascido Vivo), SI-PNI (imunizações) e e-SUS APS (prontuário e produção da atenção básica).',
+              'A notificação compulsória pode ter periodicidade IMEDIATA (em até 24 horas à autoridade sanitária — ex.: sarampo, raiva humana, dengue óbito, botulismo, violência sexual/tentativa de suicídio, acidente de trabalho grave, febre amarela) ou SEMANAL (ex.: dengue caso suspeito, tuberculose, hanseníase, sífilis adquirida, HIV/aids). Qualquer profissional de saúde (incluindo o Técnico de Enfermagem) e responsáveis por estabelecimentos públicos ou privados são obrigados a notificar. Os principais sistemas são: SINAN (Sistema de Informação de Agravos de Notificação), SIM (Sistema de Informações sobre Mortalidade — alimentado pela Declaração de Óbito), SINASC (Nascidos Vivos — alimentado pela Declaração de Nascido Vivo), SI-PNI (imunizações) e e-SUS APS (prontuário e produção da atenção básica).',
             pontosChave: [
               'Notificação imediata = até 24 horas; semanal = em até 7 dias.',
               'Notificação é obrigatória mesmo na SUSPEITA clínica (não espere confirmação laboratorial!).',
@@ -196,7 +196,7 @@ export const TEORIA_ENFERMAGEM_SUTRAN: ModuloDisciplinaTeoria[] = [
           },
         ],
         tabelaComparativa: {
-          titulo: 'Sistemas Nacionais de Informação em Saúde (Mais Cobrados)',
+          titulo: 'Principais Sistemas Nacionais de Informação em Saúde',
           colunas: ['Sigla', 'Nome / Finalidade', 'Documento-Base Principal'],
           linhas: [
             ['SINAN', 'Agravos de Notificação Compulsória', 'Ficha Individual de Notificação / Investigação'],
@@ -304,17 +304,17 @@ export const TEORIA_ENFERMAGEM_SUTRAN: ModuloDisciplinaTeoria[] = [
           {
             titulo: '3. Código de Ética (COFEN 564/2017): Direitos, Deveres e Sigilo',
             conteudo:
-              'O Código de Ética protege o paciente e o profissional. Entre os DIREITOS, destacam-se recusar-se a executar prescrição medicamentosa ou terapêutica onde não conste assinatura e número de registro do profissional (exceto urgência/emergência com risco iminente de morte) e recusar-se a praticar atividades que não sejam de sua competência técnica, científica, ética e legal. Entre os DEVERES, incluem-se registrar informações completas e fidedignas no prontuário (Anotação de Enfermagem), prestar assistência livre de danos por imperícia, imprudência ou negligência e manter sigilo sobre fato de que tenha conhecimento em razão da atividade profissional (mesmo após a morte do paciente!), ressalvadas situações de dever legal (ex.: notificação compulsória, ordem judicial) ou consentimento escrito.',
+              'O Código de Ética protege o paciente e o profissional. Entre os DIREITOS, destaca-se recusar-se a executar atividades que não sejam de sua competência técnica, científica, ética e legal ou que não ofereçam segurança (art. 22). Entre os DEVERES, incluem-se recusar-se a executar prescrição sem assinatura e número de registro do prescritor, exceto em situação de urgência e emergência (art. 46), registrar informações completas e fidedignas no prontuário (Anotação de Enfermagem), prestar assistência livre de danos por imperícia, imprudência ou negligência e manter sigilo sobre fato de que tenha conhecimento em razão da atividade profissional (mesmo após a morte do paciente!), ressalvadas situações de dever legal (ex.: notificação compulsória, ordem judicial) ou consentimento escrito.',
             pontosChave: [
               'Imperícia = falta de técnica/conhecimento; Imprudência = ação precipitada/sem cautela; Negligência = omissão/descuido.',
               'Sigilo permanece mesmo após falecimento do paciente e em redes sociais (é proibido postar fotos de pacientes!).',
-              'Recusa de prescrição ilegal/ilegível é DIREITO, exceto urgência com risco iminente de morte.',
+              'Recusar prescrição sem assinatura e registro é DEVER (art. 46), exceto em urgência e emergência. Recusar atividade fora da sua competência é DIREITO (art. 22).',
             ],
           },
           {
             titulo: '4. Penalidades Éticas, Competência COREN vs COFEN e Piso (Lei 14.434/22)',
             conteudo:
-              'As penalidades previstas no Art. 108 da Resolução COFEN nº 564/2017 são cinco: (1) Advertência verbal (admoestação reservada registrada no prontuário do inscrito); (2) Multa (1 a 10 vezes o valor da anuidade); (3) Censura (repreensão divulgada em publicações oficiais); (4) Suspensão do exercício profissional (até 90 dias); e (5) Cassação do direito ao exercício profissional (perda do registro, por até 30 anos). Pegadinha clássica: o COREN aplica advertência verbal, multa, censura e suspensão; já a CASSAÇÃO é competência exclusiva do COFEN! Quanto à Lei nº 14.434/2022, o Piso Nacional da Enfermagem fixou R$ 4.750 (Enfermeiro), 70% para Técnico (R$ 3.325) e 50% para Auxiliar/Parteira (R$ 2.375).',
+              'As penalidades previstas no Art. 108 da Resolução COFEN nº 564/2017 são cinco: (1) Advertência verbal (admoestação reservada registrada no prontuário do inscrito); (2) Multa (1 a 10 vezes o valor da anuidade); (3) Censura (repreensão divulgada em publicações oficiais); (4) Suspensão do exercício profissional (até 90 dias); e (5) Cassação do direito ao exercício profissional (perda do registro, por até 30 anos). Pegadinha: o COREN aplica advertência verbal, multa, censura e suspensão; já a CASSAÇÃO é competência exclusiva do COFEN! Quanto à Lei nº 14.434/2022, o Piso Nacional da Enfermagem fixou R$ 4.750 (Enfermeiro), 70% para Técnico (R$ 3.325) e 50% para Auxiliar/Parteira (R$ 2.375).',
             pontosChave: [
               '5 penalidades: Advertência verbal, Multa (1–10 anuidades), Censura, Suspensão (até 90 dias) e Cassação (até 30 anos).',
               'Cassação = exclusiva do COFEN; demais penalidades = COREN.',
@@ -346,16 +346,16 @@ export const TEORIA_ENFERMAGEM_SUTRAN: ModuloDisciplinaTeoria[] = [
           },
         ],
         exemploAplicado: {
-          titulo: 'Caso Ético FSADU — Prescrição Sem Assinatura e Foto em Rede Social',
+          titulo: 'Caso ético — Prescrição Sem Assinatura e Foto em Rede Social',
           cenario:
             'Em plantão hospitalar de rotina (sem risco iminente de morte), o técnico recebeu prescrição verbal ilegível sem carimbo/assinatura e, paralelamente, outro servidor fotografou a ferida de um paciente para postar em grupo público de WhatsApp.',
           analisePassoAPasso: [
-            '1º Prescrição sem identificação fora de urgência/emergência: o técnico tem o DIREITO de recusar a execução (COFEN 564/2017).',
+            '1º Prescrição sem identificação fora de urgência/emergência: o técnico tem o DEVER de recusar a execução (COFEN 564/2017, art. 46).',
             '2º Publicar imagem de paciente sem autorização expressa viola o sigilo e a dignidade profissional, configurando infração ética grave.',
             '3º Caso resulte em processo disciplinar com pena de cassação, somente o COFEN pode aplicá-la.',
           ],
           conclusaoBanca:
-            'É lícita a recusa de prescrição não identificada fora de urgência, e a divulgação de imagem do paciente em aplicativo público constitui infração ética sujeita a processo no COREN.',
+            'A recusa de prescrição não identificada é obrigatória fora de urgência e emergência, e a divulgação de imagem do paciente em aplicativo público constitui infração ética sujeita a processo no COREN.',
         },
         jurisprudenciaVinculada: [
           'STF ADI 7222: constitucionalidade do Piso Nacional da Enfermagem (Lei nº 14.434/2022) vinculado à assistência financeira complementar da União para entes públicos.',
@@ -376,7 +376,7 @@ export const TEORIA_ENFERMAGEM_SUTRAN: ModuloDisciplinaTeoria[] = [
         ],
         dicasProva: [
           'Na dúvida sobre culpa: deixou de fazer = negligência; fez precipitado/com risco = imprudência; fez sem saber a técnica = imperícia.',
-          'Verbalize "C-O-F-E-N" para cassação: só o Federal cassa!',
+          'A cassação é a única das cinco sanções reservada ao Conselho Federal.',
           'Cheque se o enunciado diz "exceto em urgência e emergência" ao falar de recusa de prescrição sem assinatura.',
         ],
         pegadinhasComparadas: [
@@ -422,7 +422,7 @@ export const TEORIA_ENFERMAGEM_SUTRAN: ModuloDisciplinaTeoria[] = [
           'Mudança de decúbito: a cada 2 horas em pacientes acamados/restritos ao leito',
         ],
         resumoDoutrinario:
-          'O controle fidedigno dos sinais vitais (Temperatura, Pulso/Frequência Cardíaca, Frequência Respiratória, Pressão Arterial, Saturação de O₂ e Dor — o 5º sinal vital) permite detectar precocemente deterioração clínica. As bancas cobram terminologia exata (taquipneia, bradicardia, normotensão, febre/hiperpirexia, afebril, dispneia, ortopneia). Nos cuidados com a pele, a prevenção de Lesão por Pressão (LPP) utiliza a Escala de Braden (pontuação 6 a 23: quanto menor o escore, maior o risco!) e mudança de decúbito a cada 2 horas. Já nos curativos, a regra de limpeza é sempre da área menos contaminada para a mais contaminada (ex.: ferida cirúrgica limpa -> de dentro para fora; ferida aberta contaminada -> de fora para dentro).',
+          'O controle fidedigno dos sinais vitais (Temperatura, Pulso/Frequência Cardíaca, Frequência Respiratória, Pressão Arterial, Saturação de O₂ e Dor — o 5º sinal vital) permite detectar precocemente deterioração clínica. Use a terminologia exata (taquipneia, bradicardia, normotensão, febre/hiperpirexia, afebril, dispneia, ortopneia). Nos cuidados com a pele, a prevenção de Lesão por Pressão (LPP) utiliza a Escala de Braden (pontuação 6 a 23: quanto menor o escore, maior o risco!) e mudança de decúbito a cada 2 horas. Já nos curativos, a regra de limpeza é sempre da área menos contaminada para a mais contaminada (ex.: ferida cirúrgica limpa → de dentro para fora; ferida aberta contaminada → de fora para dentro).',
         secoesDoutrina: [
           {
             titulo: '1. Valores de Referência e Terminologia dos Sinais Vitais no Adulto',
@@ -437,7 +437,7 @@ export const TEORIA_ENFERMAGEM_SUTRAN: ModuloDisciplinaTeoria[] = [
           {
             titulo: '2. Técnica de Verificação da Pressão Arterial e Posições Clínicas',
             conteudo:
-              'A aferição correta da PA exige repouso de 5 minutos, bexiga vazia, não ter fumado/tomado café/praticado exercício nos últimos 30–60 minutos, pernas descruzadas, pés apoiados, braço na altura do coração e manguito proporcional à circunferência braquial (manguito estreito demais superestima a PA!). Na clínica e no centro cirúrgico, cobram-se as posições: Fowler (semi-sentado 45° — indicada em dispneia/alimentação), Trendelenburg (cabeça mais baixa que os pés), Sims (decúbito lateral esquerdo com perna direita fletida — usada para clister/enema/exame retal), Litotomia/Ginecológica (pernas flexionadas em perneiras) e Decúbito Ventral (prona — usada em SDRA grave).',
+              'A aferição correta da PA exige repouso de 5 minutos, bexiga vazia, não ter fumado/tomado café/praticado exercício nos últimos 30–60 minutos, pernas descruzadas, pés apoiados, braço na altura do coração e manguito proporcional à circunferência braquial (manguito estreito demais superestima a PA!). Na clínica e no centro cirúrgico, usam-se estas posições: Fowler (semi-sentado 45° — indicada em dispneia/alimentação), Trendelenburg (cabeça mais baixa que os pés), Sims (decúbito lateral esquerdo com perna direita fletida — usada para clister/enema/exame retal), Litotomia/Ginecológica (pernas flexionadas em perneiras) e Decúbito Ventral (prona — usada em SDRA grave).',
             pontosChave: [
               'Manguito apertado/estreito = leitura FALSA ALTA; manguito largo demais = leitura FALSA BAIXA.',
               'Fowler = dispneia; Sims = lavagem intestinal/enema; Litotomia = parto/ginecológico.',
@@ -456,7 +456,7 @@ export const TEORIA_ENFERMAGEM_SUTRAN: ModuloDisciplinaTeoria[] = [
           {
             titulo: '4. Curativos: Sentido da Limpeza e Principais Coberturas',
             conteudo:
-              'Em curativos assépticos, limpa-se sempre do local MENOS contaminado para o MAIS contaminado utilizando soro fisiológico 0,9% em jato (temperatura morna preserva a mitose celular). Na incisão cirúrgica limpa, inicia-se sobre a linha de sutura para as bordas. Principais coberturas cobradas em prova: Hidrocoloide (feridas secas/baixa exsudação, promove meio úmido e autólise; vedado em ferida infectada), Hidrogel (hidrata tecido seco/necrose seca/esfacelo), Alginato de cálcio (feridas exsudativas e sangrantes — hemostático), Carvão ativado com prata (feridas fétidas e infectadas) e Sulfadiazina de prata 1% (queimaduras de 2º e 3º graus).',
+              'Em curativos assépticos, limpa-se sempre do local MENOS contaminado para o MAIS contaminado utilizando soro fisiológico 0,9% em jato (temperatura morna preserva a mitose celular). Na incisão cirúrgica limpa, inicia-se sobre a linha de sutura para as bordas. Principais coberturas: Hidrocoloide (feridas secas/baixa exsudação, promove meio úmido e autólise; vedado em ferida infectada), Hidrogel (hidrata tecido seco/necrose seca/esfacelo), Alginato de cálcio (feridas exsudativas e sangrantes — hemostático), Carvão ativado com prata (feridas fétidas e infectadas) e Sulfadiazina de prata 1% (queimaduras de 2º e 3º graus).',
             pontosChave: [
               'Hidrocoloide = meio úmido (não usar em ferida infectada!).',
               'Alginato de cálcio = alto exsudato + efeito hemostático (sangramento).',
@@ -482,8 +482,8 @@ export const TEORIA_ENFERMAGEM_SUTRAN: ModuloDisciplinaTeoria[] = [
           },
           {
             sigla: 'M-E-A (Limpeza)',
-            significado: 'MENOS contaminado -> MAIS contaminado (e jato de SF 0,9%)',
-            aplicacao: 'Regra de ouro em qualquer questão de técnica de curativo.',
+            significado: 'MENOS contaminado → MAIS contaminado (e jato de SF 0,9%)',
+            aplicacao: 'Regra geral da técnica de curativo.',
           },
         ],
         exemploAplicado: {
@@ -491,7 +491,7 @@ export const TEORIA_ENFERMAGEM_SUTRAN: ModuloDisciplinaTeoria[] = [
           cenario:
             'Paciente idoso restrito ao leito apresentou pontuação 11 na Escala de Braden e área avermelhada na região sacral que não embranquece ao toque. Em outro paciente, uma úlcera apresenta exsudato moderado/alto e pequeno sangramento.',
           analisePassoAPasso: [
-            '1º Braden 11 = ALTO risco de LPP -> reforçar mudança de decúbito 2/2h e proteção com filme/hidrocoloide preventivo.',
+            '1º Braden 11 = ALTO risco de LPP → reforçar mudança de decúbito 2/2h e proteção com filme/hidrocoloide preventivo.',
             '2º Eritema que não embranquece com pele íntegra = Estágio 1 (jamais massagear a região!).',
             '3º Úlcera exsudativa e sangrante = indicação clássica de Alginato de cálcio.',
           ],
@@ -555,20 +555,20 @@ export const TEORIA_ENFERMAGEM_SUTRAN: ModuloDisciplinaTeoria[] = [
           {
             titulo: '1. Os 5 Momentos da Higienização das Mãos (OMS) e NR-32',
             conteudo:
-              'A higienização das mãos é a medida isolada mais eficaz contra infecções hospitalares. Os 5 momentos oficiais da OMS são: (1) Antes de tocar o paciente; (2) Antes de realizar procedimento limpo/asséptico; (3) Após risco de exposição a fluidos corporais; (4) Após tocar o paciente; e (5) Após tocar superfícies próximas ao paciente. Água e sabão são obrigatórios quando houver sujidade visível, contato com fluidos ou suspeita de Clostridium difficile (álcool não mata esporos!). Já a NR-32 exige descarte imediato de perfurocortantes em recipiente rígido (Descarpack — preencher no máximo até 2/3 ou linha pontilhada), vedando expressamente reencapar agulhas, usar unhas postiças/adornos e guardar alimentos em geladeira de medicamentos/vacinas.',
+              'A higienização das mãos é a medida isolada mais eficaz contra infecções hospitalares. Os 5 momentos oficiais da OMS são: (1) Antes de tocar o paciente; (2) Antes de realizar procedimento limpo/asséptico; (3) Após risco de exposição a fluidos corporais; (4) Após tocar o paciente; e (5) Após tocar superfícies próximas ao paciente. Água e sabão são obrigatórios quando houver sujidade visível, contato com fluidos ou suspeita de Clostridium difficile (álcool não mata esporos!). Já a NR-32 exige descarte imediato de perfurocortantes em recipiente rígido (Descarpack — trocar com 3/4 da capacidade ou na linha marcada pelo fabricante, conforme o art. 87 da RDC 222/2018), vedando expressamente reencapar agulhas, usar unhas postiças/adornos e guardar alimentos em geladeira de medicamentos/vacinas.',
             pontosChave: [
               'Mãos visivelmente sujas ou esporos (C. difficile) = ÁGUA + SABÃO (álcool gel não substitui!).',
-              'Caixa de perfurocortante (Descarpack) = fechar e descartar ao atingir 2/3 da capacidade.',
+              'Caixa de perfurocortante (Descarpack) = trocar quando chegar a 3/4 da capacidade (RDC 222/2018, art. 87) ou à marca do fabricante.',
               'NR-32: ZERO reencape de agulha, ZERO adornos, ZERO sapato aberto.',
             ],
           },
           {
             titulo: '2. Precauções Baseadas na Transmissão (Contato, Gotículas e Aerossóis)',
             conteudo:
-              'Esta é a tabela mais cobrada em concursos de Enfermagem. Precaução de CONTATO (MRSA, escabiose, pediculose, diarreia por C. difficile, KPC): luva de procedimento e avental ao entrar em contato com o paciente/leito. Precaução para GOTÍCULAS (> 5 micrômetros, atingem até 1–1,5 metro): máscara cirúrgica (no profissional e no paciente durante transporte) — clássicos: meningite meningocócica, coqueluche, difteria, influenza, caxumba e rubéola. Precaução para AEROSSÓIS (≤ 5 micrômetros, ficam suspensos no ar por horas e alcançam longas distâncias): máscara N95/PFF2 para o profissional, máscara cirúrgica para o paciente durante transporte e quarto privativo com porta fechada e pressão negativa — clássicos: tuberculose pulmonar/laríngea, sarampo, varicela (catapora) e herpes-zóster disseminado.',
+              'Precaução de CONTATO (MRSA, escabiose, pediculose, diarreia por C. difficile, KPC): luva de procedimento e avental ao entrar em contato com o paciente/leito. Precaução para GOTÍCULAS (> 5 micrômetros, atingem até 1–1,5 metro): máscara cirúrgica (no profissional e no paciente durante transporte) — clássicos: meningite meningocócica, coqueluche, difteria, influenza, caxumba e rubéola. Precaução para AEROSSÓIS (≤ 5 micrômetros, ficam suspensos no ar por horas e alcançam longas distâncias): máscara N95/PFF2 para o profissional, máscara cirúrgica para o paciente durante transporte e quarto privativo com porta fechada e pressão negativa — clássicos: tuberculose pulmonar/laríngea, sarampo, varicela (catapora) e herpes-zóster disseminado.',
             pontosChave: [
-              'AEROSSÓIS (T-S-V): Tuberculose, Sarampo e Varicela -> máscara N95/PFF2 + pressão negativa.',
-              'GOTÍCULAS: Meningite, Influenza, Coqueluche, Caxumba, Rubéola -> máscara cirúrgica.',
+              'AEROSSÓIS (T-S-V): Tuberculose, Sarampo e Varicela → máscara N95/PFF2 + pressão negativa.',
+              'GOTÍCULAS: Meningite, Influenza, Coqueluche, Caxumba, Rubéola → máscara cirúrgica.',
               'No transporte do paciente com tuberculose/sarampo, QUEM usa máscara cirúrgica é o PACIENTE (N95 fica com o profissional).',
             ],
           },
@@ -593,7 +593,7 @@ export const TEORIA_ENFERMAGEM_SUTRAN: ModuloDisciplinaTeoria[] = [
         ],
         tabelaComparativa: {
           titulo: 'Quadro Mestre de Precauções (Isolamento Hospitalar)',
-          colunas: ['Tipo de Precaução', 'EPI Obrigatório (Profissional)', 'Doenças Clássicas de Prova'],
+          colunas: ['Tipo de Precaução', 'EPI Obrigatório (Profissional)', 'Exemplos de Doenças'],
           linhas: [
             ['Contato', 'Luvas + Avental (quarto privativo/coorte)', 'KPC, MRSA, escabiose, C. difficile'],
             ['Gotículas (> 5 µm)', 'Máscara cirúrgica (até 1 m)', 'Meningite meningocócica, influenza, coqueluche, rubéola, caxumba'],
@@ -603,7 +603,7 @@ export const TEORIA_ENFERMAGEM_SUTRAN: ModuloDisciplinaTeoria[] = [
         mnemonicos: [
           {
             sigla: 'T-S-V = N95',
-            significado: 'Tuberculose, Sarampo e Varicela -> Aerossóis (máscara N95/PFF2)',
+            significado: 'Tuberculose, Sarampo e Varicela → Aerossóis (máscara N95/PFF2)',
             aplicacao: 'Se a doença é uma das três, a máscara é N95/PFF2; se não, confira se é gotícula.',
           },
           {
@@ -619,7 +619,7 @@ export const TEORIA_ENFERMAGEM_SUTRAN: ModuloDisciplinaTeoria[] = [
           analisePassoAPasso: [
             '1º Tuberculose pulmonar exige precaução para AEROSSÓIS: técnico usa máscara N95/PFF2.',
             '2º Durante o transporte fora do quarto, coloca-se máscara CIRÚRGICA no paciente.',
-            '3º A agulha NÃO deve ser reencapada (NR-32) e é descartada no Grupo E (caixa rígida até 2/3).',
+            '3º A agulha NÃO deve ser reencapada (NR-32) e é descartada no Grupo E (caixa rígida, trocada com até 3/4 da capacidade).',
           ],
           conclusaoBanca:
             'Técnico com N95, paciente com máscara cirúrgica no transporte e descarte imediato sem reencape em caixa rígida (Grupo E).',
@@ -639,7 +639,7 @@ export const TEORIA_ENFERMAGEM_SUTRAN: ModuloDisciplinaTeoria[] = [
             pergunta: 'Na classificação de resíduos (RDC 222/2018), agulhas e lâminas de bisturi pertencem ao:',
             opcoes: ['Grupo A (biológico)', 'Grupo D (comum)', 'Grupo E (perfurocortantes)'],
             corretaIndex: 2,
-            explicacao: 'Materiais perfurocortantes integram o Grupo E e vão para caixa rígida (até 2/3 da capacidade).',
+            explicacao: 'Materiais perfurocortantes integram o Grupo E e vão para caixa rígida, trocada com até 3/4 da capacidade.',
           },
         ],
         dicasProva: [
@@ -650,10 +650,10 @@ export const TEORIA_ENFERMAGEM_SUTRAN: ModuloDisciplinaTeoria[] = [
         pegadinhasComparadas: [
           {
             certo: 'Tuberculose, sarampo e varicela exigem precaução para aerossóis (máscara N95/PFF2).',
-            pegadinha: 'Indicar apenas máscara cirúrgica simples para paciente com tuberculose bacilífera.',
+            pegadinha: 'Dizer que ao profissional basta a máscara cirúrgica para atender paciente com tuberculose bacilífera.',
           },
           {
-            certo: 'É proibido reencapar agulhas e preencher a caixa rígida além de 2/3 da capacidade.',
+            certo: 'É proibido reencapar agulhas e encher a caixa rígida além de 3/4 da capacidade.',
             pegadinha: 'Orientar o reencape cuidadoso da agulha usada antes de jogá-la no saco branco infectante.',
           },
           {
@@ -676,12 +676,12 @@ export const TEORIA_ENFERMAGEM_SUTRAN: ModuloDisciplinaTeoria[] = [
           'Regra de ouro: NÃO se perde oportunidade de vacinação; vacinas atrasadas não reiniciam esquema (apenas completam)',
         ],
         resumoDoutrinario:
-          'O Programa Nacional de Imunizações (PNI) do SUS exige domínio absoluto de três pilares: (1) Rede de Frio na sala local (+2 °C a +8 °C, com termômetro digital de máxima, mínima e momento registrado diariamente); (2) Vias e locais corretos de aplicação (Intradérmica: BCG; Subcutânea: Tríplice Viral, Febre Amarela, Varicela; Intramuscular: Hepatite B, Pentavalente, VIP, Pneumo 10, Meningo C, DTP, dTpa, Influenza; Oral: Rotavírus); e (3) Diferença entre vacinas vivas atenuadas (maior imunogenicidade, contraindicadas para gestantes e imunossuprimidos graves) e vacinas inativadas (seguras para gestantes e imunossuprimidos).',
+          'O Programa Nacional de Imunizações (PNI) do SUS exige domínio absoluto de três pilares: (1) Rede de Frio na sala local (+2 °C a +8 °C, com termômetro digital de máxima, mínima e momento registrado diariamente); (2) Vias e locais corretos de aplicação (Intradérmica: BCG; Subcutânea: Tríplice Viral, Febre Amarela, Varicela; Intramuscular: Hepatite B, Pentavalente, VIP, Pneumo 10 e 20, Meningo C e ACWY, DTP, dTpa, VSR, Influenza; Oral: Rotavírus); e (3) Diferença entre vacinas vivas atenuadas (maior imunogenicidade, contraindicadas para gestantes e imunossuprimidos graves) e vacinas inativadas (seguras para gestantes e imunossuprimidos).',
         secoesDoutrina: [
           {
             titulo: '1. Rede de Frio (+2 °C a +8 °C) e Organização da Câmara Fria',
             conteudo:
-              'Na instância local (sala de vacinação da UBS), todas as vacinas do calendário ficam armazenadas em câmara refrigerada científica entre +2 °C e +8 °C (ponto ideal +5 °C). A temperatura (momento, máxima e mínima) deve ser verificada e registrada no mínimo duas vezes ao dia (início e fim da jornada). Em refrigeradores domésticos (ainda cobrados em provas antigas), o congelador leva bobinas de gelo, a 1ª prateleira armazena vacinas virais (suportam temperaturas mais baixas), a 2ª prateleira recebe vacinas bacterianas e toxoides (ex.: DTP, dT, TT, Hib, Pentavalente — NUNCA congelar!), e a 3ª prateleira guarda diluentes e soros. Em caso de queda de energia, mantenha a porta fechada e siga o plano de contingência local.',
+              'Na instância local (sala de vacinação da UBS), todas as vacinas do calendário ficam armazenadas em câmara refrigerada científica entre +2 °C e +8 °C (ponto ideal +5 °C). A temperatura (momento, máxima e mínima) deve ser verificada e registrada no mínimo duas vezes ao dia (início e fim da jornada). Em refrigeradores domésticos (presentes em provas antigas), o congelador leva bobinas de gelo, a 1ª prateleira armazena vacinas virais (suportam temperaturas mais baixas), a 2ª prateleira recebe vacinas bacterianas e toxoides (ex.: DTP, dT, TT, Hib, Pentavalente — NUNCA congelar!), e a 3ª prateleira guarda diluentes e soros. Em caso de queda de energia, mantenha a porta fechada e siga o plano de contingência local.',
             pontosChave: [
               'Faixa obrigatória da sala local: +2 °C a +8 °C (ideal +5 °C).',
               'Vacinas com adjuvante de alumínio (Hepatite B, DTP, dT, Pentavalente) JAMAIS podem congelar!',
@@ -691,7 +691,7 @@ export const TEORIA_ENFERMAGEM_SUTRAN: ModuloDisciplinaTeoria[] = [
           {
             titulo: '2. Vias de Administração, Doses e Ângulos de Agulha',
             conteudo:
-              'Dominar a via de cada vacina resolve múltiplas questões da FSADU: (a) Intradérmica (ID — 15°, bisel para cima, músculo deltoide direito): BCG ao nascer (dose única, protege contra tuberculose miliar e meníngea). (b) Subcutânea (SC — 45° ou 90° conforme tamanho da agulha): Tríplice Viral (sarampo, caxumba, rubéola), Tetra Viral, Varicela e Febre Amarela. (c) Intramuscular (IM — 90°, vasto lateral da coxa em < 2 anos e deltoide em maiores/adultos): Hepatite B, Pentavalente (DTP+Hib+HepB), VIP (pólio inativada), Pneumo 10, Meningo C, DTP, dT/dTpa, HPV e Influenza. (d) Oral (VO): Rotavírus humano (atenção aos limites rígidos de idade!) é a única vacina oral do calendário da criança. A gotinha contra a pólio (VOP) saiu em novembro de 2024: hoje as doses e o reforço são só com VIP, injetável.',
+              'Saiba a via de cada vacina: (a) Intradérmica (ID — 15°, bisel para cima, músculo deltoide direito): BCG ao nascer (dose única, protege contra tuberculose miliar e meníngea). (b) Subcutânea (SC — 45° ou 90° conforme tamanho da agulha): Tríplice Viral (sarampo, caxumba, rubéola), Tetra Viral, Varicela, Febre Amarela e Dengue. (c) Intramuscular (IM — 90°, vasto lateral da coxa em < 2 anos e deltoide em maiores/adultos): Hepatite B, Pentavalente (DTP+Hib+HepB), VIP (pólio inativada), Pneumo 10 e 20, Meningo C e ACWY, DTP, dT/dTpa, VSR, HPV e Influenza. (d) Oral (VO): Rotavírus humano (atenção aos limites rígidos de idade!) é a única vacina oral do calendário da criança. A gotinha contra a pólio (VOP) saiu em novembro de 2024: hoje as doses e os reforços são só com VIP, injetável.',
             pontosChave: [
               'BCG = ID no deltoide DIREITO (não fazer massagem nem colocar álcool antes se já higienizado).',
               'Menores de 2 anos: IM preferencialmente no VASTO LATERAL da coxa (não no glúteo!).',
@@ -701,17 +701,17 @@ export const TEORIA_ENFERMAGEM_SUTRAN: ModuloDisciplinaTeoria[] = [
           {
             titulo: '3. Calendário Infantil e da Gestante (Destaques de Prova)',
             conteudo:
-              'Ao nascer: BCG + Hepatite B. 2 meses: Penta + VIP + Pneumo 10 + Rotavírus. 3 meses: Meningo C. 4 meses: 2ª dose de Penta/VIP/Pneumo/Rotavírus. 5 meses: Meningo C. 6 meses: 3ª dose de Penta + VIP. 9 meses: Febre Amarela. 12 meses: Tríplice Viral + reforço Pneumo 10 + reforço com Meningo ACWY (era Meningo C até junho de 2025). 15 meses: reforço DTP + reforço VIP + Tetra Viral + Hepatite A. Gestantes recebem: dTpa (a partir da 20ª semana em TODA gestação — protege o RN contra coqueluche!), Hepatite B (se esquema incompleto), dT (se necessário) e Influenza (qualquer fase gestacional).',
+              'Calendário de 2026 (Instrução Normativa do Ministério da Saúde). Ao nascer: BCG + Hepatite B. 2 meses: Penta + VIP + Pneumo 20 + Rotavírus. 3 meses: Meningo C. 4 meses: 2ª dose de Penta, VIP, Pneumo (com a Pneumo 10, durante a transição) e Rotavírus. 5 meses: Meningo C. 6 meses: 3ª dose de Penta e VIP + início de Influenza e Covid-19. 9 meses: Febre Amarela. 12 meses: Tríplice Viral + reforço com Pneumo 20 + reforço com Meningo ACWY. 15 meses: 1º reforço de DTP e de VIP + 2ª dose da Tríplice Viral + Varicela + Hepatite A. 4 anos: 2º reforço de DTP e de VIP + reforço da Febre Amarela + 2ª dose da Varicela. 9 anos: HPV em dose única. 10 anos: Dengue, em 2 doses. Gestantes recebem: dTpa a partir da 20ª semana e VSR a partir da 28ª semana, as duas em TODA gestação, Influenza e Covid-19 em qualquer fase, e Hepatite B e dT se o esquema estiver incompleto. O que mudou: até 2025, a pneumocócica da criança era só a Pneumo 10 e não havia o reforço da VIP aos 4 anos.',
             pontosChave: [
-              'Ao nascer: BCG + Hepatite B (até 24h idealmente).',
-              'dTpa na gestante: a partir da 20ª semana em TODA gestação (mesmo já vacinada antes!).',
+              'Ao nascer: BCG + Hepatite B (de preferência nas primeiras 12 horas de vida).',
+              'Gestante: dTpa a partir da 20ª semana e VSR a partir da 28ª, em TODA gestação (mesmo já vacinada antes!).',
               'Tríplice Viral: NÃO aplicar em gestante (vacina viva atenuada)!',
             ],
           },
           {
             titulo: '4. Intervalos, Vacinas Vivas vs Inativadas e Contraindicações Reais',
             conteudo:
-              'Vacinas inativadas (Hepatite B, DTP, Penta, VIP, Influenza, HPV, dTpa) podem ser aplicadas simultaneamente ou em qualquer intervalo com outras vacinas. Vacinas vivas atenuadas parenterais (Tríplice Viral, Febre Amarela, Varicela) podem ser administradas no mesmo dia; porém, se NÃO aplicadas no mesmo dia, em regra deve-se aguardar intervalo mínimo de 30 dias (entre Tríplice Viral e Febre Amarela em crianças menores de 2 anos). Não são contraindicações reais: febre baixa, resfriado comum, diarreia leve, desnutrição, uso de antibiótico comum ou prematuridade clinicamente estável.',
+              'Vacinas inativadas (Hepatite B, DTP, Penta, VIP, Influenza, HPV, dTpa) podem ser aplicadas simultaneamente ou em qualquer intervalo com outras vacinas. Entre as vivas atenuadas injetáveis, a regra é aplicar no mesmo dia ou esperar 30 dias. A exceção é a mais importante: em menores de 2 anos, Tríplice Viral (ou Tetra Viral) e Febre Amarela NÃO são aplicadas no mesmo dia. Espera-se 30 dias entre elas, salvo emergência epidemiológica. Não são contraindicações reais: febre baixa, resfriado comum, diarreia leve, desnutrição, uso de antibiótico comum ou prematuridade clinicamente estável.',
             pontosChave: [
               'Esquema vacinal atrasado: NUNCA reiniciar do zero — apenas completar doses faltantes.',
               'Febre baixa / resfriado / antibiótico comum NÃO contraindicam vacinação!',
@@ -719,13 +719,13 @@ export const TEORIA_ENFERMAGEM_SUTRAN: ModuloDisciplinaTeoria[] = [
           },
         ],
         tabelaComparativa: {
-          titulo: 'Mapa Rápido das Vacinas Mais Cobradas (PNI)',
+          titulo: 'Mapa Rápido das Principais Vacinas (PNI)',
           colunas: ['Vacina', 'Via / Local', 'Tipo', 'Idade / Destaque'],
           linhas: [
             ['BCG', 'ID (deltoide direito)', 'Viva atenuada', 'Ao nascer (dose única)'],
             ['Hepatite B', 'IM (vasto lateral RN)', 'Inativada', 'Ao nascer (+ Penta 2/4/6 meses)'],
             ['Pentavalente', 'IM (vasto lateral)', 'Inativada', '2, 4 e 6 meses (DTP+Hib+HepB)'],
-            ['Tríplice Viral', 'SC', 'Viva atenuada', '12 meses (contraindicada na gestação)'],
+            ['Tríplice Viral', 'SC', 'Viva atenuada', '12 e 15 meses (contraindicada na gestação)'],
             ['dTpa', 'IM (deltoide)', 'Inativada (toxoide)', 'Gestantes a partir da 20ª semana'],
           ],
         },
@@ -733,7 +733,7 @@ export const TEORIA_ENFERMAGEM_SUTRAN: ModuloDisciplinaTeoria[] = [
           {
             sigla: '2 a 8 (ideal 5)',
             significado: '+2 °C a +8 °C na sala local da Rede de Frio',
-            aplicacao: 'Valor mais cobrado em concursos municipais de saúde.',
+            aplicacao: 'Fixa os limites de temperatura da sala de vacina.',
           },
           {
             sigla: 'B-D-I (BCG)',
@@ -772,7 +772,7 @@ export const TEORIA_ENFERMAGEM_SUTRAN: ModuloDisciplinaTeoria[] = [
           },
         ],
         dicasProva: [
-          'A maioria das vacinas é IM; decore as exceções: BCG (ID), Tríplice/FA/Varicela (SC) e Rotavírus (VO). A VOP, da gotinha, foi trocada pela VIP em 2024.',
+          'A maioria das vacinas é IM; decore as exceções: BCG (ID), Tríplice/FA/Varicela/Dengue (SC) e Rotavírus (VO). A VOP, da gotinha, foi trocada pela VIP em 2024.',
           'Jamais congele vacinas com adjuvante de alumínio (HepB, DTP, Pentavalente, dTpa).',
           'Criança atrasada NÃO recomeça esquema — aproveite sempre a visita para colocar em dia.',
         ],
@@ -824,7 +824,7 @@ export const TEORIA_ENFERMAGEM_SUTRAN: ModuloDisciplinaTeoria[] = [
           {
             titulo: '1. Os Certos da Administração Segura e Ângulos das Vias Parenterais',
             conteudo:
-              'A administração segura previne eventos adversos graves (protocolo ANVISA/Ministério da Saúde). Os 9 certos clássicos são: (1) Paciente certo (2 identificadores: nome completo + data de nascimento!); (2) Medicamento certo; (3) Via certa; (4) Hora certa; (5) Dose certa; (6) Registro certo; (7) Orientação certa; (8) Forma farmacêutica certa; e (9) Resposta certa. Quanto às vias parenterais: Intradérmica (ID) = 15°, pequeno volume (até 0,5 mL), face interna do antebraço ou deltoide direito (BCG). Subcutânea (SC) = 45° (agulha 13×4,5), volume até 1,5 mL, abdome/coxa/braço (insulina, heparina). Endovenosa (IV) = 25°–30° bisel para cima, absorção imediata. Intramuscular (IM) = 90° (até 4–5 mL no adulto; ventroglútea é considerada a mais segura!).',
+              'A administração segura previne eventos adversos graves (protocolo ANVISA/Ministério da Saúde). Os 9 certos clássicos são: (1) Paciente certo (2 identificadores: nome completo + data de nascimento!); (2) Medicamento certo; (3) Via certa; (4) Hora certa; (5) Dose certa; (6) Registro certo; (7) Orientação certa; (8) Forma farmacêutica certa; e (9) Resposta certa. Quanto às vias parenterais: Intradérmica (ID) = 15°, pequeno volume (até 0,5 mL), face interna do antebraço ou deltoide direito (BCG). Subcutânea (SC) = 90° com agulha curta (13×4,5) ou 45° com agulha mais longa, volume até 1,5 mL, abdome/coxa/braço (insulina, heparina). Endovenosa (IV) = 25°–30° bisel para cima, absorção imediata. Intramuscular (IM) = 90° (até 4–5 mL no adulto; ventroglútea é considerada a mais segura!).',
             pontosChave: [
               'Identificação segura = no mínimo 2 identificadores (JAMAIS usar número do leito!).',
               'Via ventroglútea (Hochstetter) = local IM mais seguro (longe do nervo ciático e grandes vasos).',
@@ -834,26 +834,26 @@ export const TEORIA_ENFERMAGEM_SUTRAN: ModuloDisciplinaTeoria[] = [
           {
             titulo: '2. Fórmulas de Gotejamento (Macrogotas e Microgotas)',
             conteudo:
-              'Memorize a equivalência fundamental: 1 mL = 20 macrogotas = 60 microgotas. Para infusão em HORAS: Macrogotas/min = V ÷ (T × 3) e Microgotas/min = V ÷ T. Exemplo clássico: 500 mL de SF 0,9% em 8 horas -> Macro = 500 ÷ (8 × 3) = 500 ÷ 24 = 20,83 ≈ 21 gotas/min. Micro = 500 ÷ 8 = 62,5 ≈ 63 microgotas/min. Para infusão em MINUTOS (ex.: 100 mL em 30 min): Macro = (100 × 20) ÷ 30 = 66,67 ≈ 67 gotas/min; Micro = (100 × 60) ÷ 30 = 200 microgotas/min. Dica de arredondamento: fração ≥ 0,5 arredonda para cima; < 0,5 mantém para baixo.',
+              'Memorize a equivalência fundamental: 1 mL = 20 macrogotas = 60 microgotas. Para infusão em HORAS: Macrogotas/min = V ÷ (T × 3) e Microgotas/min = V ÷ T. Exemplo clássico: 500 mL de SF 0,9% em 8 horas → Macro = 500 ÷ (8 × 3) = 500 ÷ 24 = 20,83 ≈ 21 gotas/min. Micro = 500 ÷ 8 = 62,5 ≈ 63 microgotas/min. Para infusão em MINUTOS (ex.: 100 mL em 30 min): Macro = (100 × 20) ÷ 30 = 66,67 ≈ 67 gotas/min; Micro = (100 × 60) ÷ 30 = 200 microgotas/min. Dica de arredondamento: fração ≥ 0,5 arredonda para cima; < 0,5 mantém para baixo.',
             pontosChave: [
-              'Horas -> Macro: V/(T×3) | Micro: V/T.',
-              'Minutos -> Macro: (V×20)/min | Micro: (V×60)/min.',
+              'Horas → Macro: V/(T×3) | Micro: V/T.',
+              'Minutos → Macro: (V×20)/min | Micro: (V×60)/min.',
               'Sempre 1 microgota/min = 1 mL/h (útil em bomba de infusão contínua!).',
             ],
           },
           {
             titulo: '3. Regra de Três em Comprimidos, Frascos e Penicilina/Insulina',
             conteudo:
-              'Antes de montar a regra de três, converta unidades diferentes! Se a prescrição pede 500 mg e o frasco tem 1 g em 4 mL, converta 1 g = 1.000 mg: 1.000 mg está para 4 mL, assim como 500 mg está para X -> X = (500 × 4) ÷ 1.000 = 2 mL. Na insulina (quando se usa frasco de 100 UI/mL e seringa comum de mL ou seringa graduada): em seringa de insulina (100 UI), aspira-se direto a dose em UI; se usar seringa graduada de mL para 20 UI de insulina 100 UI/mL: 100 UI — 1 mL; 20 UI — X -> X = 0,2 mL. Na transformação de soro (ex.: transformar SG 5% 500 mL em SG 10%), calcula-se primeiro quantos gramas de glicose já existem (5% = 5 g por 100 mL -> 25 g) e quantos faltam (50 g - 25 g = 25 g) para completar com ampolas de glicose hipertônica (25% ou 50%).',
+              'Antes de montar a regra de três, converta unidades diferentes! Se a prescrição pede 500 mg e o frasco tem 1 g em 4 mL, converta 1 g = 1.000 mg: 1.000 mg está para 4 mL, assim como 500 mg está para X → X = (500 × 4) ÷ 1.000 = 2 mL. Na insulina (quando se usa frasco de 100 UI/mL e seringa comum de mL ou seringa graduada): em seringa de insulina (100 UI), aspira-se direto a dose em UI; se usar seringa graduada de mL para 20 UI de insulina 100 UI/mL: 100 UI — 1 mL; 20 UI — X → X = 0,2 mL. Na transformação de soro (ex.: transformar SG 5% 500 mL em SG 10%), calcula-se primeiro quantos gramas de glicose já existem (5% = 5 g por 100 mL → 25 g) e quantos faltam (50 g - 25 g = 25 g) para completar com ampolas de glicose hipertônica (25% ou 50%).',
             pontosChave: [
               '1 g = 1.000 mg | 1 mg = 1.000 mcg | 5% = 5 g em 100 mL.',
               'Sempre iguale as unidades antes de multiplicar cruzado!',
             ],
           },
           {
-            titulo: '4. Armadilhas frequentes em Provas da FSADU',
+            titulo: '4. Armadilhas nos cálculos de gotejamento',
             conteudo:
-              'As bancas frequentemente fornecem "1 Litro" esperando que você esqueça de multiplicar por 1.000 mL; trocam "gotas" por "microgotas" no enunciado (fator de erro 3×!); pedem tempo em minutos (ex.: 40 min) usando a fórmula de horas; ou dão a concentração em "%" (ex.: SF 0,9% = 0,9 g em 100 mL = 4,5 g em 500 mL). Confira o volume final, a unidade do comando ("gotas/min" ou "microgotas/min") e o arredondamento antes de marcar o gabarito.',
+              'Quatro descuidos mudam o resultado: esquecer que "1 Litro" são 1.000 mL; confundir "gotas" com "microgotas" (fator de erro 3×!); usar a fórmula de horas com o tempo em minutos (ex.: 40 min); e não converter a concentração em "%" (ex.: SF 0,9% = 0,9 g em 100 mL = 4,5 g em 500 mL). Confira o volume final, a unidade do comando ("gotas/min" ou "microgotas/min") e o arredondamento antes de marcar o gabarito.',
             pontosChave: [
               'Sublinhe a pergunta final: GOTAS ou MICROGOTAS?',
               'Transforme litros em mL e gramas em mg no primeiro segundo.',
@@ -864,10 +864,10 @@ export const TEORIA_ENFERMAGEM_SUTRAN: ModuloDisciplinaTeoria[] = [
           titulo: 'Formulário de Bolso — Cálculo de Medicação',
           colunas: ['Situação', 'Fórmula Direta', 'Exemplo Rápido'],
           linhas: [
-            ['Macrogotas em horas', 'V (mL) ÷ (T × 3)', '600 mL / 4h -> 600 / 12 = 50 gts/min'],
-            ['Microgotas em horas', 'V (mL) ÷ T (h)', '600 mL / 4h -> 600 / 4 = 150 mcgts/min'],
-            ['Macrogotas em minutos', '(V × 20) ÷ T (min)', '150 mL / 30 min -> 3000 / 30 = 100 gts/min'],
-            ['Microgotas em minutos', '(V × 60) ÷ T (min)', '150 mL / 30 min -> 9000 / 30 = 300 mcgts/min'],
+            ['Macrogotas em horas', 'V (mL) ÷ (T × 3)', '600 mL / 4h → 600 / 12 = 50 gts/min'],
+            ['Microgotas em horas', 'V (mL) ÷ T (h)', '600 mL / 4h → 600 / 4 = 150 mcgts/min'],
+            ['Macrogotas em minutos', '(V × 20) ÷ T (min)', '150 mL / 30 min → 3000 / 30 = 100 gts/min'],
+            ['Microgotas em minutos', '(V × 60) ÷ T (min)', '150 mL / 30 min → 9000 / 30 = 300 mcgts/min'],
           ],
         },
         mnemonicos: [
@@ -879,15 +879,15 @@ export const TEORIA_ENFERMAGEM_SUTRAN: ModuloDisciplinaTeoria[] = [
           {
             sigla: 'MICRO = 3× MACRO',
             significado: '1 macrogota = 3 microgotas (e mL/h = microgotas/min)',
-            aplicacao: 'Conferência rápida para nunca errar a unidade pedida.',
+            aplicacao: 'Conferência rápida para não trocar a unidade pedida.',
           },
         ],
         exemploAplicado: {
-          titulo: 'Questão Clássica — Gotejamento em Macrogotas e Dose de Antibiótico',
+          titulo: 'Questão — Gotejamento em Macrogotas e Dose de Antibiótico',
           cenario:
             'Prescrição médica: 1.000 mL de SF 0,9% para correr em 8 horas (macrogotas/min) e Ceftriaxona 500 mg EV (disponível frasco de 1 g diluído em 10 mL).',
           analisePassoAPasso: [
-            '1º Gotejamento: 1.000 ÷ (8 × 3) = 1.000 ÷ 24 = 41,67 -> arredonda para 42 macrogotas/min.',
+            '1º Gotejamento: 1.000 ÷ (8 × 3) = 1.000 ÷ 24 = 41,67 → arredonda para 42 macrogotas/min.',
             '2º Conversão: 1 g = 1.000 mg. Montar regra de três: 1.000 mg está para 10 mL, assim como 500 mg está para X.',
             '3º Resolver: X = (500 × 10) ÷ 1.000 = 5 mL.',
           ],
@@ -960,7 +960,7 @@ export const TEORIA_ENFERMAGEM_SUTRAN: ModuloDisciplinaTeoria[] = [
           {
             titulo: '2. XABCDE, Engasgo (OVACE), Convulsão e Queimaduras',
             conteudo:
-              'No trauma, X = controle de hemorragia grave externa (compressão direta/torniquete). Em engasgo grave (OVACE) em adulto consciente: ciclos de 5 golpes nas costas e 5 compressões abdominais (diretriz AHA 2025; antes, só a manobra de Heimlich); em gestantes/obesos: compressões torácicas; em lactentes (< 1 ano): 5 tapas interescapulares alternados com 5 compressões torácicas com dois dedos. Na convulsão: proteger a cabeça, afastar objetos, lateralizar após o término (posição de recuperação), marcar a duração e JAMAIS introduzir dedos/objetos na boca nem conter os movimentos à força! Nas queimaduras: resfriar com água corrente em temperatura ambiente (nunca gelo, pasta de dente ou manteiga!).',
+              'No trauma, X = controle de hemorragia grave externa (compressão direta/torniquete). Em engasgo grave (OVACE) em adulto consciente: ciclos de 5 golpes nas costas e 5 compressões abdominais (diretriz AHA 2025; antes, só a manobra de Heimlich); em gestantes/obesos: compressões torácicas; em lactentes (< 1 ano): 5 tapas interescapulares alternados com 5 compressões torácicas com a base de uma das mãos (AHA 2025; antes, com dois dedos). Na convulsão: proteger a cabeça, afastar objetos, lateralizar após o término (posição de recuperação), marcar a duração e JAMAIS introduzir dedos/objetos na boca nem conter os movimentos à força! Nas queimaduras: resfriar com água corrente em temperatura ambiente (nunca gelo, pasta de dente ou manteiga!).',
             pontosChave: [
               'Lactente engasgado = 5 tapas nas costas + 5 compressões torácicas (NUNCA Heimlich abdominal!).',
               'Convulsão = NÃO colocar objeto na boca e NÃO conter à força.',
@@ -970,7 +970,7 @@ export const TEORIA_ENFERMAGEM_SUTRAN: ModuloDisciplinaTeoria[] = [
           {
             titulo: '3. Tipos de Choque e Reconhecimento Precoce',
             conteudo:
-              'Choque é a falência da perfusão tecidual com hipóxia celular. Tipos principais: Hipovolêmico (perda de sangue/fluidos — taquicardia, hipotensão, pele fria e pálida), Cardiogênico (falha da bomba cardíaca, ex.: IAM), Distributivo — inclui Séptico (infecção grave), Anafilático (reação alérgica grave -> adrenalina IM!) e Neurogênico (lesão medular -> bradicardia + hipotensão com pele quente!) — e Obstrutivo (tamponamento cardíaco, pneumotórax hipertensivo, TEP).',
+              'Choque é a falência da perfusão tecidual com hipóxia celular. Tipos principais: Hipovolêmico (perda de sangue/fluidos — taquicardia, hipotensão, pele fria e pálida), Cardiogênico (falha da bomba cardíaca, ex.: IAM), Distributivo — inclui Séptico (infecção grave), Anafilático (reação alérgica grave → adrenalina IM!) e Neurogênico (lesão medular → bradicardia + hipotensão com pele quente!) — e Obstrutivo (tamponamento cardíaco, pneumotórax hipertensivo, TEP).',
             pontosChave: [
               'Choque anafilático = tratamento imediato com ADRENALINA (epinefrina) IM no vasto lateral.',
               'Choque neurogênico = hipotensão + BRADICARDIA + pele quente (exceção clássica!).',
@@ -1064,21 +1064,21 @@ export const TEORIA_ENFERMAGEM_SUTRAN: ModuloDisciplinaTeoria[] = [
         titulo: 'Saúde da Mulher, Criança, Idoso, HAS/DM & Vigilância de Dengue',
         subtitulo: 'Pré-natal de baixo risco, aleitamento exclusivo, teste do pezinho, doenças crônicas e sinais de alarme',
         artigosOuFundamentos: [
-          'Pré-natal de baixo risco (MS): mínimo de 6 consultas (1 no 1º tri, 2 no 2º tri, 3 no 3º tri)',
+          'Pré-natal (Rede Alyne, 2024): início até a 12ª semana e mínimo de 7 consultas (antes, eram 6: 1 + 2 + 3)',
           'Aleitamento materno exclusivo (AME): até os 6 meses (sem água, chá ou outro leite!)',
           'Teste do pezinho: ideal entre o 3º e o 5º dia de vida',
-          'Dengue: sinais de alarme (dor abdominal intensa, vômitos persistentes, sangramento de mucosas, letargia, queda de plaquetas)',
+          'Dengue: sinais de alarme (dor abdominal intensa, vômitos persistentes, sangramento de mucosas, letargia, aumento progressivo do hematócrito)',
         ],
         resumoDoutrinario:
-          'Na Atenção Básica municipal (ESF/SEMUS Imperatriz), o Técnico de Enfermagem atua diretamente nas linhas de cuidado prioritárias. Na Saúde da Mulher, destaca-se o mínimo de 6 consultas no pré-natal de baixo risco, rastreamento do câncer do colo do útero (25 a 64 anos, após o início da vida sexual: teste de DNA-HPV, em implantação no SUS desde agosto de 2025, com repetição a cada 5 anos quando negativo; onde ainda não chegou, segue o Papanicolau, com dois exames anuais normais e depois a cada 3 anos) e suplementação de ácido fólico/sulfato ferroso. Na Saúde da Criança, o aleitamento materno exclusivo (AME) vai até os 6 meses de vida (complementado até 2 anos ou mais) e o teste do pezinho deve ser colhido entre o 3º e o 5º dia. Nas condições crônicas e epidemiológicas do Maranhão, dominam-se os sinais de hipoglicemia/hiperglicemia, controle da HAS, tratamento da tuberculose/hanseníase e os grupos A–D da Dengue.',
+          'Na Atenção Básica municipal (ESF/SEMUS Imperatriz), o Técnico de Enfermagem atua diretamente nas linhas de cuidado prioritárias. Na Saúde da Mulher, destaca-se o mínimo de 7 consultas no pré-natal (eram 6 até a Rede Alyne, de 2024), rastreamento do câncer do colo do útero (25 a 64 anos, após o início da vida sexual: teste de DNA-HPV, em implantação no SUS desde agosto de 2025, com repetição a cada 5 anos quando negativo; onde ainda não chegou, segue o Papanicolau, com dois exames anuais normais e depois a cada 3 anos) e suplementação de ácido fólico/sulfato ferroso. Na Saúde da Criança, o aleitamento materno exclusivo (AME) vai até os 6 meses de vida (complementado até 2 anos ou mais) e o teste do pezinho deve ser colhido entre o 3º e o 5º dia. Nas condições crônicas e epidemiológicas do Maranhão, dominam-se os sinais de hipoglicemia/hiperglicemia, controle da HAS, tratamento da tuberculose/hanseníase e os grupos A–D da Dengue.',
         secoesDoutrina: [
           {
             titulo: '1. Saúde da Mulher: Pré-Natal e Rastreamento do Câncer',
             conteudo:
-              'Segundo o Ministério da Saúde, o pré-natal de baixo risco exige no mínimo 6 consultas (preferencialmente 1 no 1º trimestre, 2 no 2º e 3 no 3º), intercaladas entre médico e enfermeiro, com captação precoce até a 12ª semana e solicitação de testes rápidos (HIV, sífilis, hepatites B e C). O rastreamento do câncer do colo do útero alcança mulheres de 25 a 64 anos que já tiveram atividade sexual. Desde agosto de 2025, o SUS vem trocando o Papanicolau pelo teste molecular de DNA-HPV como primeiro exame, que, se negativo, só se repete em até 5 anos. Onde o teste novo ainda não foi implantado, vale a regra clássica do citopatológico: após 2 exames anuais consecutivos normais, um a cada 3 anos. A mamografia de rastreamento também mudou: desde setembro de 2025 é bienal dos 50 aos 74 anos (antes, até 69), e mulheres de 40 a 49 anos têm acesso ao exame mesmo sem sintomas.',
+              'Segundo o Ministério da Saúde, o pré-natal exige no mínimo 7 consultas, intercaladas entre médico e enfermeiro, com captação precoce até a 12ª semana (Rede Alyne, Portaria GM/MS nº 5.350/2024). Prova anterior usa o mínimo de 6 consultas (1 no 1º trimestre, 2 no 2º e 3 no 3º). O acompanhamento inclui testes rápidos (HIV, sífilis, hepatites B e C). O rastreamento do câncer do colo do útero alcança mulheres de 25 a 64 anos que já tiveram atividade sexual. Desde agosto de 2025, o SUS vem trocando o Papanicolau pelo teste molecular de DNA-HPV como primeiro exame, que, se negativo, só se repete em até 5 anos. Onde o teste novo ainda não foi implantado, vale a regra clássica do citopatológico: após 2 exames anuais consecutivos normais, um a cada 3 anos. A mamografia de rastreamento também mudou: desde setembro de 2025 é bienal dos 50 aos 74 anos (antes, até 69), e mulheres de 40 a 49 anos têm acesso ao exame mesmo sem sintomas.',
             pontosChave: [
-              'Pré-natal mínimo = 6 consultas (1 + 2 + 3).',
-              'Colo do útero = 25–64 anos: DNA-HPV a cada 5 anos se negativo; Papanicolau (anual 2x -> depois 3/3 anos) onde o teste novo não chegou.',
+              'Pré-natal mínimo = 7 consultas desde a Rede Alyne (2024). Prova anterior usa 6 (1 + 2 + 3).',
+              'Colo do útero = 25–64 anos: DNA-HPV a cada 5 anos se negativo; Papanicolau (anual 2x → depois 3/3 anos) onde o teste novo não chegou.',
               'Mamografia de rastreamento = 50–74 anos a cada 2 anos (até setembro de 2025, 50–69). Prova antiga usa 69.',
             ],
           },
@@ -1108,7 +1108,7 @@ export const TEORIA_ENFERMAGEM_SUTRAN: ModuloDisciplinaTeoria[] = [
               'Na dengue (Aedes aegypti), o tratamento base é hidratação vigorosa e antitérmico seguro (paracetamol/dipirona). SÃO CONTRAINDICADOS o ácido acetilsalicílico (AAS) e anti-inflamatórios não esteroides (AINEs como ibuprofeno/nimesulida) pelo risco aumentado de sangramento! Os principais sinais de alarme (Grupo C — surgem geralmente na defervescência da febre!) incluem: dor abdominal intensa e contínua, vômitos persistentes, acúmulo de líquidos, hipotensão postural, letargia/irritabilidade, hepatomegalia dolorosa (> 2 cm), sangramento de mucosas e aumento progressivo do hematócrito.',
             pontosChave: [
               'Dengue: PROIBIDO AAS e AINEs (ibuprofeno/diclofenaco/nimesulida)!',
-              'Sinais de alarme surgem quando a febre cede (3º–5º dia) -> exigem hidratação venosa imediata!',
+              'Sinais de alarme surgem quando a febre cede (3º–5º dia) → exigem hidratação venosa imediata!',
             ],
           },
         ],
@@ -1116,7 +1116,7 @@ export const TEORIA_ENFERMAGEM_SUTRAN: ModuloDisciplinaTeoria[] = [
           titulo: 'Linhas de Cuidado na Atenção Básica (Números de Ouro)',
           colunas: ['Programa / Linha', 'Parâmetro Oficial MS', 'Alerta de Prova'],
           linhas: [
-            ['Pré-natal baixo risco', 'Mínimo de 6 consultas (1+2+3)', 'Captação precoce até a 12ª semana'],
+            ['Pré-natal baixo risco', 'Mínimo de 7 consultas (era 6 até 2024)', 'Captação precoce até a 12ª semana'],
             ['Aleitamento exclusivo', 'Até 6 meses', 'Proibido oferecer água ou chá nesse período'],
             ['Teste do pezinho', '3º ao 5º dia de vida', 'Colher preferencialmente após 48h de amamentação'],
             ['Dengue (medicamento)', 'Dipirona / Paracetamol + Hidratação', 'NUNCA usar AAS ou ibuprofeno (AINEs)'],
@@ -1124,14 +1124,14 @@ export const TEORIA_ENFERMAGEM_SUTRAN: ModuloDisciplinaTeoria[] = [
         },
         mnemonicos: [
           {
-            sigla: '1 - 2 - 3 = 6',
-            significado: '1 consulta no 1º tri, 2 no 2º tri, 3 no 3º tri = 6 mínimas no pré-natal',
-            aplicacao: 'Frequência mínima oficial cobrada pela FSADU.',
+            sigla: '12 e 7',
+            significado: 'Pré-natal: começar até a 12ª semana e ter no mínimo 7 consultas',
+            aplicacao: 'Regra da Rede Alyne (2024). Em prova anterior, a conta era 1 + 2 + 3 = 6 consultas.',
           },
           {
             sigla: 'SEM AAS/AINE',
             significado: 'Na suspeita de dengue, vedado AAS e anti-inflamatórios não esteroides',
-            aplicacao: 'Pegadinha clássica em prescrições de arboviroses.',
+            aplicacao: 'Pegadinha em prescrições de arboviroses.',
           },
         ],
         exemploAplicado: {
@@ -1141,7 +1141,7 @@ export const TEORIA_ENFERMAGEM_SUTRAN: ModuloDisciplinaTeoria[] = [
           analisePassoAPasso: [
             '1º Bebê de 2 meses em AME: NÃO dar chá nem água até completar 6 meses.',
             '2º Jovem com dengue: SUSPENDER ibuprofeno (AINE proibido pelo risco hemorrágico).',
-            '3º Dor abdominal intensa + vômitos persistentes = SINAIS DE ALARME (Grupo C) -> encaminhamento imediato para hidratação venosa e avaliação médica.',
+            '3º Dor abdominal intensa + vômitos persistentes = SINAIS DE ALARME (Grupo C) → encaminhamento imediato para hidratação venosa e avaliação médica.',
           ],
           conclusaoBanca:
             'AME exclui água/chá até os 6 meses; e a suspeita de dengue com sinais de alarme exige hidratação imediata e suspensão absoluta de AINEs/AAS.',
@@ -1178,7 +1178,7 @@ export const TEORIA_ENFERMAGEM_SUTRAN: ModuloDisciplinaTeoria[] = [
             pegadinha: 'Prescrever ibuprofeno ou AAS para aliviar a febre e dor articular na dengue.',
           },
           {
-            certo: 'O pré-natal de baixo risco preconiza no mínimo 6 consultas.',
+            certo: 'O pré-natal tem mínimo de 7 consultas desde a Rede Alyne, de 2024 (antes, 6).',
             pegadinha: 'Afirmar que 3 consultas totais bastam segundo as diretrizes do Ministério da Saúde.',
           },
         ],
@@ -1207,11 +1207,11 @@ export const TEORIA_ENFERMAGEM_SUTRAN: ModuloDisciplinaTeoria[] = [
         artigosOuFundamentos: [
           'CTB Art. 5º–24: órgãos normativos (CONTRAN, CETRAN, CONTRANDIFE) vs executivos (SENATRAN, DETRAN, SUTRAN/SMTT)',
           'Art. 22 (DETRAN): registro, emplacamento, licenciamento, vistoria, formação de condutores e CNH',
-          'Art. 24 (Município/SUTRAN): circulação, estacionamento, parada, engenharia/sinalização urbana e educação',
-          'Lei nº 14.599/2023: ampliou competências concorrentes de fiscalização entre Estado e Município integrado',
+          'Art. 24 (Município/SUTRAN): engenharia, sinalização, educação e fiscalização das infrações do CTB, salvo as reservadas ao Estado (art. 22, § 2º)',
+          'Lei nº 14.599/2023: tornou concorrente a fiscalização, com listas privativas do Estado (art. 22, § 2º) e do Município (art. 24, § 4º)',
         ],
         resumoDoutrinario:
-          'O Sistema Nacional de Trânsito (SNT) divide-se em órgãos normativos/consultivos (CONTRAN no nível federal; CETRAN nos estados; CONTRANDIFE no DF), órgãos executivos de trânsito (SENATRAN, DETRAN nos estados e SUTRAN/SETRAN/SMTT nos municípios integrados), órgãos executivos rodoviários (DNIT, DERs), órgãos de fiscalização (PRF, PM mediante convênio) e órgãos julgadores de recursos (JARI). Para gabaritar provas de DETRAN e SUTRAN, memorize a regra de ouro atualizada pela Lei nº 14.599/2023: questões de REGISTRO, LICENCIAMENTO, HABILITAÇÃO (CNH) e FORMAÇÃO pertencem ao DETRAN (Art. 22); questões de CIRCULACÃO, ESTACIONAMENTO, PARADA, SINALIZAÇÃO URBANA e ENGENHARIA VIÁRIA pertencem ao Município/SUTRAN (Art. 24) — com fiscalização ampliada e concorrente nas infrações de conduta!',
+          'O Sistema Nacional de Trânsito (SNT) divide-se em órgãos normativos/consultivos (CONTRAN no nível federal; CETRAN nos estados; CONTRANDIFE no DF), órgãos executivos de trânsito (SENATRAN, DETRAN nos estados e SUTRAN/SETRAN/SMTT nos municípios integrados), órgãos executivos rodoviários (DNIT, DERs), órgãos de fiscalização (PRF, PM mediante convênio) e órgãos julgadores de recursos (JARI). Memorize a regra de ouro atualizada pela Lei nº 14.599/2023: questões de REGISTRO, LICENCIAMENTO, HABILITAÇÃO (CNH) e FORMAÇÃO pertencem ao DETRAN (Art. 22); questões de SINALIZAÇÃO URBANA e ENGENHARIA VIÁRIA pertencem ao Município/SUTRAN (Art. 24). Na fiscalização, ESTACIONAMENTO, PARADA e VELOCIDADE são só do Município, e a maior parte das outras infrações é concorrente!',
         secoesDoutrina: [
           {
             titulo: '1. Arquitetura do SNT: Normativos, Executivos, Rodoviários e Julgadores',
@@ -1235,16 +1235,16 @@ export const TEORIA_ENFERMAGEM_SUTRAN: ModuloDisciplinaTeoria[] = [
           {
             titulo: '3. Competências do Município / SUTRAN (Art. 24 CTB)',
             conteudo:
-              'Ao órgão executivo de trânsito municipal (SUTRAN/SETRAN/SMTT), desde que integrado ao SNT, compete: planejar, projetar, regulamentar e operar o trânsito de veículos, pedestres e animais; implantar, manter e operar o sistema de sinalização e dispositivos de controle viário; fiscalizar e autuar infrações de circulação, estacionamento e parada, excesso de peso/dimensões em vias urbanas; conceder autorização para conduzir veículos de propulsão humana/tração animal; implantar áreas de estacionamento rotativo (Zona Azul); e promover educação para o trânsito no município.',
+              'Ao órgão executivo de trânsito municipal (SUTRAN/SETRAN/SMTT), desde que integrado ao SNT, compete: planejar, projetar, regulamentar e operar o trânsito de veículos, pedestres e animais; implantar, manter e operar o sistema de sinalização e dispositivos de controle viário; fiscalizar e autuar as infrações do CTB, salvo as reservadas ao Estado no art. 22, § 2º; conceder autorização para conduzir veículos de propulsão humana/tração animal; implantar áreas de estacionamento rotativo (Zona Azul); e promover educação para o trânsito no município.',
             pontosChave: [
-              'Circulação + Estacionamento + Parada + Engenharia/Sinalização urbana = Município/SUTRAN (Art. 24).',
+              'Estacionamento + Parada + Velocidade + Engenharia/Sinalização urbana = Município/SUTRAN (Art. 24).',
               'Sem integração ao SNT, o Município NÃO pode aplicar penalidades de trânsito.',
             ],
           },
           {
             titulo: '4. Reforma da Lei nº 14.599/2023 (Competências Concorrentes)',
             conteudo:
-              'A Lei nº 14.599/2023 redesenhou o Art. 24 e o Art. 24-A do CTB para acabar com lacunas de fiscalização! Hoje, órgãos estaduais (DETRAN) e municipais integrados (SUTRAN) possuem competência CONCORRENTE em diversas infrações de trânsito (inclusive embriaguez ao volante Art. 165/165-A, licenciamento vencido, falta de CNH, equipamento obrigatório e descarga livre), sem necessidade de convênio exclusivo para autuar condutas que afetam diretamente a segurança viária urbana.',
+              'A Lei nº 14.599/2023 redesenhou os Arts. 22 e 24 do CTB para acabar com lacunas de fiscalização! Hoje, órgãos estaduais (DETRAN) e municipais integrados (SUTRAN) possuem competência CONCORRENTE em diversas infrações de trânsito (inclusive embriaguez ao volante Art. 165/165-A, licenciamento vencido, falta de CNH, equipamento obrigatório e descarga livre), sem necessidade de convênio exclusivo para autuar condutas que afetam diretamente a segurança viária urbana.',
             pontosChave: [
               'Lei 14.599/23: ampliou fiscalização concorrente — agente municipal/SUTRAN e estadual/DETRAN atuam em infrações críticas.',
               'Competência privativa do DETRAN continua quanto a expedir/cassar CNH e registrar/licenciar veículos.',
@@ -1258,7 +1258,7 @@ export const TEORIA_ENFERMAGEM_SUTRAN: ModuloDisciplinaTeoria[] = [
             ['CNH / Formação / CFC', 'Competência principal (por delegação)', 'Não expede nem cassa CNH'],
             ['Registro / Licenciamento / Vistoria', 'Competência principal', 'Não registra nem licencia veículos'],
             ['Sinalização / Engenharia Urbana', 'Apenas apoio/educação', 'Competência principal nas vias urbanas'],
-            ['Circulação / Parada / Estacionamento', 'Concorrente (Lei 14.599/23)', 'Competência principal nas vias urbanas'],
+            ['Parada / Estacionamento / Velocidade', 'Não autua (art. 24, § 4º)', 'Competência privativa nas vias urbanas'],
           ],
         },
         mnemonicos: [
@@ -1274,12 +1274,12 @@ export const TEORIA_ENFERMAGEM_SUTRAN: ModuloDisciplinaTeoria[] = [
           },
         ],
         exemploAplicado: {
-          titulo: 'Caso Prático FSADU — Emissão de CNH vs Pintura de Faixa de Pedestre',
+          titulo: 'Caso prático — Emissão de CNH vs Pintura de Faixa de Pedestre',
           cenario:
             'Um município integrado ao SNT (com SUTRAN ativa) pretende suspender diretamente a CNH de um motorista e credenciar uma clínica para exame psicotécnico, além de pintar faixas de pedestres em avenida municipal.',
           analisePassoAPasso: [
             '1º Pintar faixas de pedestre / sinalização urbana: LÍCITO (Art. 24 CTB — competência municipal).',
-            '2º Credenciar clínicas e gerir expedição/suspensão de CNH: PRIVATIVO do DETRAN (Art. 22 CTB).',
+            '2º Credenciar clínicas, expedir e cassar CNH e suspender por pontos: DETRAN (Art. 22 CTB). O Município só suspende quando a própria infração prevê a suspensão, como a do art. 165 (Art. 24, XXII).',
             '3º Autuar o condutor por avanço de sinal vermelho ou falta de CNH: LÍCITO pela competência concorrente (Lei 14.599/23).',
           ],
           conclusaoBanca:
@@ -1304,7 +1304,7 @@ export const TEORIA_ENFERMAGEM_SUTRAN: ModuloDisciplinaTeoria[] = [
           },
         ],
         dicasProva: [
-          'Atenção à pegadinha histórica: o antigo DENATRAN agora chama-se SENATRAN!',
+          'Nome atual: o antigo DENATRAN chama-se SENATRAN.',
           'JARI julga recurso em 1ª instância; CETRAN julga em 2ª instância (esferas estadual e municipal).',
           'Município só multa se estiver formalmente integrado ao SNT.',
         ],
@@ -1351,7 +1351,7 @@ export const TEORIA_ENFERMAGEM_SUTRAN: ModuloDisciplinaTeoria[] = [
           {
             titulo: '2. Sinalização Vertical e Horizontal (Resolução CONTRAN nº 973/2022)',
             conteudo:
-              'Placas de REGULAMENTAÇÃO: formato circular, fundo branco e borda vermelha (exceções clássicas: R-1 PARE octogonal e R-2 Dê a Preferência triangular invertida) — o desrespeito constitui infração! Placas de ADVERTÊNCIA: formato quadrado rotacionado (losango), fundo amarelo e símbolos pretos — têm caráter preventivo/alerta (exceções: Cruz de Santo André e placa de sentido único/duplo). Sinalização HORIZONTAL: cor AMARELA regula fluxos de sentidos opostos (e proibição de estacionar/parar); cor BRANCA separa fluxos de mesmo sentido, faixas de pedestres e legendas; cor VERMELHA identifica ciclovias; cor AZUL indica vagas especiais (deficiência/gestante).',
+              'Placas de REGULAMENTAÇÃO: formato circular, fundo branco e borda vermelha (exceções clássicas: R-1 PARE octogonal e R-2 Dê a Preferência triangular invertida) — o desrespeito constitui infração! Placas de ADVERTÊNCIA: formato quadrado rotacionado (losango), fundo amarelo e símbolos pretos — têm caráter preventivo/alerta (exceções: Cruz de Santo André e placa de sentido único/duplo). Sinalização HORIZONTAL: cor AMARELA regula fluxos de sentidos opostos (e proibição de estacionar/parar); cor BRANCA separa fluxos de mesmo sentido, faixas de pedestres e legendas; cor VERMELHA identifica ciclovias; cor AZUL pinta o símbolo de pessoa com deficiência nas vagas reservadas.',
             pontosChave: [
               'Regulamentação = obrigatória (desrespeitar gera multa); exceções R-1 octogonal e R-2 triangular.',
               'Horizontal AMARELA = sentidos opostos; BRANCA = mesmo sentido.',
@@ -1407,7 +1407,7 @@ export const TEORIA_ENFERMAGEM_SUTRAN: ModuloDisciplinaTeoria[] = [
         exemploAplicado: {
           titulo: 'Caso Prático — Semáforo Vermelho vs Gesto do Agente e Prazos da NA',
           cenario:
-            'Durante congestionamento em avenida arterial de Imperatriz, o agente da SUTRAN faz gesto ordenando avançar mesmo com o semáforo vermelho. Em outro fato, o motorista se recusa a assinar o AIT e recebe a notificação de autuação após 45 dias.',
+            'Durante congestionamento em avenida arterial de Imperatriz, o agente da SUTRAN faz gesto ordenando avançar mesmo com o semáforo vermelho. Em outro fato, o motorista se recusa a assinar o AIT e a notificação de autuação só é expedida 45 dias depois da infração.',
           analisePassoAPasso: [
             '1º Avançar sob ordem do agente: NÃO há infração — ordens do agente prevalecem sobre o semáforo (Art. 89).',
             '2º Recusa em assinar o AIT: não invalida o auto (o agente apenas anota a recusa).',
@@ -1462,7 +1462,7 @@ export const TEORIA_ENFERMAGEM_SUTRAN: ModuloDisciplinaTeoria[] = [
         titulo: 'Direção Defensiva, Primeiros Socorros, Res. 996/23 & Crimes de Trânsito',
         subtitulo: 'Art. 306 embriaguez, homicídio/lesão culposa, racha, mobilidade elétrica e atendimento inicial no sinistro',
         artigosOuFundamentos: [
-          'CTB Art. 306 (embriaguez ao volante): crime de perigo abstrato (0,3 mg/L no etilômetro ou sinais notórios)',
+          'CTB Art. 306 (embriaguez ao volante): crime de perigo abstrato (0,3 mg/L de ar alveolar, leitura de 0,34 mg/L no etilômetro, ou sinais de alteração)',
           'CTB Art. 301: proibido prender em flagrante/exigir fiança se o condutor prestar pronto e integral socorro',
           'Resolução CONTRAN nº 996/2023: diferença entre bicicleta elétrica, autopropelido e ciclomotor',
           'Direção defensiva: 5 elementos (conhecimento, atenção, previsão, decisão, habilidade)',
@@ -1477,7 +1477,7 @@ export const TEORIA_ENFERMAGEM_SUTRAN: ModuloDisciplinaTeoria[] = [
             pontosChave: [
               'Art. 165-A (recusa ao etilômetro) = infração administrativa gravíssima ×10 (STF Tema 1079 — constitucional!).',
               'Art. 306 (crime) = ≥ 0,30 mg/L (valor medido ≥ 0,34 mg/L com margem) OU sinais notórios.',
-              'Art. 301 = prestou pronto e integral socorro -> SEM flagrante e SEM fiança.',
+              'Art. 301 = prestou pronto e integral socorro → SEM flagrante e SEM fiança.',
             ],
           },
           {

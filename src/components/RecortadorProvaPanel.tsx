@@ -702,7 +702,7 @@ export const RecortadorProvaPanel: React.FC<RecortadorProvaPanelProps> = ({
                 Meus Recortes Salvos ({questoesRecortadas.length})
               </h3>
               <p className="text-[11px] text-slate-500 dark:text-[#9898a6]">
-                Questões recortadas ou pesquisadas por você — salvas neste navegador.
+                Questões recortadas ou pesquisadas por você — salvas na sua conta.
               </p>
             </div>
             <button

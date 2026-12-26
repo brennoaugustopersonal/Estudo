@@ -21,37 +21,40 @@ export const TEORIA_MODULOS_TOCANTINS: ModuloDisciplinaTeoria[] = [
         artigosOuFundamentos: [
           'Século XVIII: ciclo do ouro no antigo Norte de Goiás (Natividade, Arraias, Porto Imperial/Nacional, Cavalcante e Pilar)',
           '1809: criação da Comarca do Norte (São João das Duas Barras), primeiro marco autônomo — Joaquim Theotônio Segurado',
-          '1956: movimento estudantil e criação da CONORTE (Comissão de Estudos dos Problemas do Norte Goiano) com Lysâneas Rodrigues e Feliciano Machado Braga',
+          '1956: movimento estudantil e manifesto pela criação do Estado em Porto Nacional, com o juiz Feliciano Machado Braga',
           '1985–1988: mobilização na Constituinte liderada por José Wilson Siqueira Campos até o Art. 13 do ADCT da CF/88',
         ],
         resumoDoutrinario:
-          'A história política do Tocantins nasce da secular assimetria entre o Sul/Centro de Goiás (mais desenvolvido e próximo da capital) e o antigo Norte Goiano (marcado pelo isolamento fluvial e rodoviário). Desde o ciclo da mineração do século XVIII e a criação da Comarca do Norte em 1809 por Joaquim Theotônio Segurado, surgiram movimentos emancipacionistas que atravessaram o Império e a República — culminando na criação da CONORTE (1956) e na articulação constituinte de 1988.',
+          'A história política do Tocantins nasce da secular assimetria entre o Sul/Centro de Goiás (mais desenvolvido e próximo da capital) e o antigo Norte Goiano (marcado pelo isolamento fluvial e rodoviário). Desde o ciclo da mineração do século XVIII e a criação da Comarca do Norte em 1809, que teve Joaquim Theotônio Segurado como ouvidor, surgiram movimentos emancipacionistas que atravessaram o Império e a República — passando pelo manifesto de Porto Nacional (1956), pela CENOG e pela CONORTE, até a articulação constituinte de 1988.',
         secoesDoutrina: [
           {
             titulo: '1. Povos Originários, Mineração Aurífera e Isolamento do Norte Goiano',
             conteudo:
-              'Antes da penetração colonial, o território que hoje forma o Estado do Tocantins era amplamente habitado por povos indígenas do tronco Macro-Jê e Karajá (entre eles Xerente, Krahô, Apinajé, Javaé e Karajá, além dos Avá-Canoeiro). No início do século XVIII, bandeirantes provenientes de São Paulo e sertanistas baianos/maranhenses adentraram a região em busca de ouro de aluvião, dando origem a arraiais históricos como Natividade (1734), Arraias, Dianópolis e Porto Real (depois Porto Nacional). Com o declínio da mineração aurífera na segunda metade do século XVIII, a população se dispersou para a pecuária extensiva e agricultura de subsistência ao longo dos rios Tocantins e Araguaia, aprofundando o isolamento em relação ao sul da Capitania de Goiás.',
+              'Antes da penetração colonial, o território que hoje forma o Estado do Tocantins era amplamente habitado por povos indígenas do tronco Macro-Jê (entre eles Xerente, Krahô, Apinajé, Javaé e Karajá) e pelos Avá-Canoeiro, de língua tupi-guarani. No início do século XVIII, bandeirantes provenientes de São Paulo e sertanistas baianos/maranhenses adentraram a região em busca de ouro de aluvião, dando origem a arraiais históricos como Natividade (1734), Arraias, Dianópolis e Porto Real (depois Porto Nacional). Com o declínio da mineração aurífera na segunda metade do século XVIII, a população se dispersou para a pecuária extensiva e agricultura de subsistência ao longo dos rios Tocantins e Araguaia, aprofundando o isolamento em relação ao sul da Capitania de Goiás.',
             pontosChave: [
               'Natividade é berço da história tocantinense e patrimônio cultural preservado.',
               'Com a decadência do ouro, a pecuária extensiva e a navegação fluvial sustentaram a economia regional.',
+              'A Belém–Brasília (BR-153), aberta entre 1958 e 1960, deslocou a economia do rio para a estrada e fez crescer Araguaína, Gurupi, Paraíso do Tocantins e Guaraí.',
+              'O Tocantins nasceu da divisão de Goiás, e não do Maranhão.',
             ],
           },
           {
             titulo: '2. A Comarca do Norte (1809) e o Primeiro Sonho Autonomista',
             conteudo:
-              'O primeiro grande marco institucional da separação ocorreu em 1809, durante o período joanino, quando a Coroa Portuguesa dividiu a Capitania de Goiás em duas comarcas e criou a Comarca do Norte (com sede provisória em São João das Duas Barras, depois transferida para Natividade e Palma), tendo como ouvidor Joaquim Theotônio Segurado. Em 1821, diante do descontentamento com a arrecadação tributária enviada ao sul sem retorno em obras, lideranças proclamaram um governo autônomo provisório em Cavalcante — posteriormente sufocado após a consolidação da Independência do Brasil (1822) e a reincorporação do Norte à Província de Goiás.',
+              'O primeiro grande marco institucional da separação ocorreu em 1809, durante o período joanino, quando a Coroa Portuguesa dividiu a Capitania de Goiás em duas comarcas e criou a Comarca do Norte (sede prevista em São João das Duas Barras; funcionou em Natividade até passar à Vila de São João da Palma, hoje Paranã), tendo como ouvidor Joaquim Theotônio Segurado. Em 1821, diante do descontentamento com a arrecadação tributária enviada ao sul sem retorno em obras, lideranças proclamaram um governo autônomo provisório em Cavalcante — posteriormente sufocado após a consolidação da Independência do Brasil (1822) e a reincorporação do Norte à Província de Goiás.',
             pontosChave: [
               'Joaquim Theotônio Segurado é considerado o precursor histórico da luta emancipacionista do Tocantins.',
-              'A bandeira do Tocantins traz o lema "CO YVY ORE RETAMA" (Em língua tupi: "Esta terra é nossa").',
+              'O brasão de armas do Tocantins traz o lema "CO YVY ORE RETAMA" (Em língua tupi: "Esta terra é nossa").',
             ],
           },
           {
-            titulo: '3. Século XX: Brigadeiro Lysâneas, CONORTE (1956) e Constituinte de 1988',
+            titulo: '3. Século XX: Manifesto de 1956, CENOG, CONORTE e Constituinte de 1988',
             conteudo:
-              'Na metade do século XX, o sentimento separatista ganhou organização moderna. Em 1956, o juiz Feliciano Machado Braga lançou em Porto Nacional o célebre manifesto pela criação do Estado do Tocantins, seguido pela fundação da Comissão de Estudos dos Problemas do Norte Goiano (CONORTE) e da Casa do Estudante do Norte Goiano (Cenog), que levaram o debate para Brasília. A abertura da Rodovia Belém-Brasília (BR-010/BR-153) a partir de 1958–1960 reduziu o isolamento físico e acelerou o crescimento populacional. Após duas aprovações no Congresso vetadas pelo Presidente José Sarney em 1985 (sob o argumento de inviabilidade orçamentária), a questão foi resolvida diretamente pelo Poder Constituinte Originário em 1988, graças à articulação de José Wilson Siqueira Campos.',
+              'Na metade do século XX, o sentimento separatista ganhou organização moderna. Em 1956, o juiz Feliciano Machado Braga lançou em Porto Nacional o célebre manifesto pela criação do Estado do Tocantins, seguido pela Casa do Estudante do Norte Goiano (CENOG), do movimento estudantil, e, mais tarde, pela Comissão de Estudos dos Problemas do Norte Goiano (CONORTE). A abertura da Rodovia Belém-Brasília (BR-010/BR-153) a partir de 1958–1960 reduziu o isolamento físico e acelerou o crescimento populacional. Após duas aprovações no Congresso vetadas pelo Presidente José Sarney em 1985 (sob o argumento de inviabilidade orçamentária), a questão foi resolvida diretamente pelo Poder Constituinte Originário em 1988, graças à articulação de José Wilson Siqueira Campos.',
             pontosChave: [
               'Sarney vetou duas vezes projetos de lei em 1985; em 1988, a criação veio no próprio ADCT da Constituição Federal, imune a veto presidencial!',
               'O Tocantins é o estado mais jovem da Federação brasileira.',
+              'Criação em 05/10/1988 (ADCT, art. 13) e instalação em 01/01/1989.',
             ],
           },
         ],
@@ -61,14 +64,14 @@ export const TEORIA_MODULOS_TOCANTINS: ModuloDisciplinaTeoria[] = [
           linhas: [
             ['1809', 'Criação da Comarca do Norte', 'Joaquim Theotônio Segurado (Norte separado administrativamente).'],
             ['1821–22', 'Governo Provisório Autônomo', 'Tentativa de separação na crise da Independência (reintegrado em 1823).'],
-            ['1956', 'Manifesto de Porto Nacional & CONORTE', 'Juiz Feliciano Machado Braga e movimento estudantil (Cenog).'],
+            ['1956', 'Manifesto de Porto Nacional', 'Juiz Feliciano Machado Braga e movimento estudantil (CENOG, logo depois).'],
             ['1958–60', 'Rodovia Belém-Brasília (BR-153)', 'Integração terrestre com o Centro-Sul e explosão demográfica.'],
             ['1985', 'Dois vetos presidenciais', 'Projetos de criação aprovados no Congresso, mas vetados por José Sarney.'],
             ['1988', 'Art. 13 do ADCT (CF/88)', 'Criação definitiva do Estado do Tocantins em 05/10/1988 (Siqueira Campos).'],
           ],
         },
         exemploAplicado: {
-          titulo: 'Análise CEBRASPE — Vetos de 1985 vs. Criação pelo ADCT em 1988',
+          titulo: 'Análise — Vetos de 1985 vs. Criação pelo ADCT em 1988',
           cenario:
             'Questão afirma que o Estado do Tocantins foi criado por lei complementar federal sancionada pelo Presidente da República em 1988 após plebiscito popular realizado no mesmo ano.',
           analisePassoAPasso: [
@@ -78,17 +81,17 @@ export const TEORIA_MODULOS_TOCANTINS: ModuloDisciplinaTeoria[] = [
           conclusaoBanca: 'Assertiva ERRADA! O Tocantins nasceu diretamente do texto constitucional transitório (Art. 13 do ADCT).',
         },
         jurisprudenciaVinculada: [
-          'Art. 13 do ADCT da CF/88: criou o Estado do Tocantins pelo desmembramento da área descrita na emenda de criação.',
+          'Art. 13 do ADCT da CF/88: criou o Estado do Tocantins pelo desmembramento da área descrita no próprio artigo.',
         ],
         mnemonicos: [
           {
             sigla: '1809 · 1956 · 1988',
-            significado: 'Comarca do Norte · CONORTE · Art. 13 ADCT',
+            significado: 'Comarca do Norte · Manifesto de Porto Nacional · Art. 13 ADCT',
             aplicacao: 'As três datas que organizam a história política do Tocantins.',
           },
         ],
         dicasProva: [
-          'Memorize a grafia e o significado do lema da bandeira: "Co Yvy Ore Retama" (Esta terra é nossa).',
+          'Memorize a grafia e o significado do lema do brasão: "Co Yvy Ore Retama" (Esta terra é nossa).',
           'Não confunda a criação do Estado (05/10/1988) com a instalação efetiva (01/01/1989) nem com a fundação de Palmas (20/05/1989).',
         ],
         pegadinhasComparadas: [
@@ -111,14 +114,14 @@ export const TEORIA_MODULOS_TOCANTINS: ModuloDisciplinaTeoria[] = [
             explicacao: 'O Estado do Tocantins foi criado diretamente pelo Poder Constituinte Originário no Art. 13 do ADCT da CF/88 (promulgada em 05/10/1988).',
           },
           {
-            pergunta: 'Quem liderou o primeiro movimento separatista institucional na Comarca do Norte (1809)?',
+            pergunta: 'Quem foi o ouvidor da Comarca do Norte, criada em 1809, e liderou o governo autônomo de 1821?',
             opcoes: [
               'Joaquim Theotônio Segurado.',
               'Frei Manoel Procópio do Coração de Maria.',
               'Marechal Cândido Rondon.',
             ],
             corretaIndex: 0,
-            explicacao: 'Joaquim Theotônio Segurado foi o ouvidor da Comarca do Norte (1809) e precursor histórico da autonomia tocantinense.',
+            explicacao: 'Joaquim Theotônio Segurado foi o ouvidor da Comarca do Norte, chefiou o governo autônomo de 1821 e é visto como precursor histórico da autonomia tocantinense.',
           },
         ],
         questoesRelacionadasIds: ['pcto-to-01', 'pcto-to-02'],
@@ -140,7 +143,7 @@ export const TEORIA_MODULOS_TOCANTINS: ModuloDisciplinaTeoria[] = [
           {
             titulo: '1. Da Instalação em Miracema à Constituição Estadual (1989)',
             conteudo:
-              'Criado formalmente pelo art. 13 do Ato das Disposições Constitucionais Transitórias (ADCT) da Constituição Federal de 5 de outubro de 1988 — que desmembrou a porção norte do Estado de Goiás acima do paralelo 13º sul sem necessidade de novo plebiscito estadual —, o Tocantins realizou em 15 de novembro de 1988 suas primeiras eleições diretas, elegendo José Wilson Siqueira Campos como o primeiro governador (posse em 1º de janeiro de 1989 em Miracema do Tocantins, capital provisória situada às margens do Rio Tocantins). Na mesma data foram instalados o Tribunal de Justiça do Tocantins e a Assembleia Legislativa Constituinte, responsável por promulgar a Constituição Estadual em 5 de outubro de 1989, exatamente um ano após a Carta Federal.',
+              'Criado formalmente pelo art. 13 do Ato das Disposições Constitucionais Transitórias (ADCT) da Constituição Federal de 5 de outubro de 1988 — que desmembrou a porção norte do Estado de Goiás sem necessidade de novo plebiscito estadual —, o Tocantins realizou em 15 de novembro de 1988 suas primeiras eleições diretas, elegendo José Wilson Siqueira Campos como o primeiro governador (posse em 1º de janeiro de 1989 em Miracema do Tocantins, capital provisória situada às margens do Rio Tocantins). No início de 1989 foram instalados o Tribunal de Justiça do Tocantins e a Assembleia Legislativa Constituinte, responsável por promulgar a Constituição Estadual em 5 de outubro de 1989, exatamente um ano após a Carta Federal.',
             pontosChave: [
               'Miracema do Tocantins foi a capital provisória durante o ano de 1989.',
               'O Tocantins integra a Região Norte do Brasil (IBGE), apesar de sua forte ligação histórica com o Centro-Oeste (Goiás) e de compor a Amazônia Legal.',
@@ -152,7 +155,8 @@ export const TEORIA_MODULOS_TOCANTINS: ModuloDisciplinaTeoria[] = [
               'Fundada oficialmente em 20 de maio de 1989 em área desmembrada do município de Porto Nacional (junto à Serra do Lajeado e à margem direita do Rio Tocantins), Palmas teve seu projeto urbanístico concebido pelos arquitetos Luiz Fernando Cruvinel Teixeira e Walfredo Antunes de Oliveira Filho (Grupo Quatro). O traçado adota quadras planejadas (ARNO/ARSE — Norte e Sul, Oeste e Leste) organizadas em torno da Praça dos Girassóis, uma das maiores praças públicas do mundo, que abriga o Palácio Araguaia (sede do Executivo), a Assembleia Legislativa e o Tribunal de Justiça.',
             pontosChave: [
               'Data de fundação de Palmas: 20 de maio de 1989; instalação efetiva como capital: 1º de janeiro de 1990.',
-              'Siglas das quadras: A = Avenida/Área; R = Residencial; N/S = Norte/Sul; E/O = Leste/Oeste em relação à Praça dos Girassóis e à Avenida JK/Teotônio Segurado.',
+              'Siglas das quadras: AR = Área Residencial; NO, NE, SO e SE = o setor da cidade (ARNO = Área Residencial Noroeste; ARSE = Área Residencial Sudeste).',
+              'O lago em frente a Palmas foi formado pela Usina Hidrelétrica de Lajeado.',
             ],
           },
           {
@@ -172,12 +176,12 @@ export const TEORIA_MODULOS_TOCANTINS: ModuloDisciplinaTeoria[] = [
             ['Palmas (Centro)', 'Capital planejada (1989), serviços públicos, Praça dos Girassóis', 'Área desmembrada de Porto Nacional; Lago de Lajeado.'],
             ['Araguaína (Norte)', 'Pecuária bovina, frigoríficos, comércio e eixo BR-153', 'Maior polo econômico do norte tocantinense.'],
             ['Gurupi (Sul)', 'Agroindústria, educação e entroncamento BR-153 / BR-242', 'Principal polo urbano da região sul.'],
-            ['Porto Nacional', 'Patrimônio histórico colonial, sede da antiga CONORTE', 'Cedeu parte de seu território para criação de Palmas.'],
+            ['Porto Nacional', 'Patrimônio histórico colonial e berço do manifesto de 1956', 'Cedeu parte de seu território para criação de Palmas.'],
             ['Bico do Papagaio (Extremo Norte)', 'Fronteira TO–PA–MA (Araguatins, Tocantinópolis, Augustinópolis)', 'Histórico de conflitos agrários (déc. 1970–80).'],
           ],
         },
         exemploAplicado: {
-          titulo: 'Caso CEBRASPE — Capital Provisória e Região Geográfica do IBGE',
+          titulo: 'Caso — Capital Provisória e Região Geográfica do IBGE',
           cenario:
             'Item afirma que o Tocantins, por ter sido desmembrado de Goiás, pertence à Região Centro-Oeste do IBGE e teve Porto Nacional como capital provisória em 1989.',
           analisePassoAPasso: [
@@ -193,7 +197,7 @@ export const TEORIA_MODULOS_TOCANTINS: ModuloDisciplinaTeoria[] = [
           {
             sigla: 'MA-PI-BA-GO-MT-PA (6 DIVISAS)',
             significado: 'Os 6 estados vizinhos do Tocantins em sentido horário',
-            aplicacao: 'Lembre-se: o Tocantins é o estado com mais divisas entre os da Região Norte!',
+            aplicacao: 'Na Região Norte, só o Pará também faz divisa com 6 estados.',
           },
         ],
         dicasProva: [
@@ -241,10 +245,11 @@ export const TEORIA_MODULOS_TOCANTINS: ModuloDisciplinaTeoria[] = [
           {
             titulo: '1. Relevo, Clima e Biomas (Cerrado e Transição Amazônica)',
             conteudo:
-              'Com altitude predominante entre 200 e 500 metros (atingindo cotas mais altas nas Serras Gerais, como o Pico do Papagaio/Serra do Lajeado), o relevo do Tocantins combina depressões interplanálticas e planaltos residuais propícios à mecanização agrícola. O clima é tropical semiúmido (Aw na classificação de Köppen), caracterizado por elevadas temperaturas durante todo o ano e duas estações nítidas: verão chuvoso (outubro–abril) e inverno seco (maio–setembro, com queda drástica de umidade relativa do ar). Cerca de 87% do estado está coberto pelo Bioma Cerrado (com fitofisionomias de cerrado sentido restrito, cerradão, veredas e matas de galeria), enquanto o norte e extremo oeste (ex.: Bico do Papagaio) apresentam transição para a Floresta Amazônica.',
+              'Com altitude predominante entre 200 e 500 metros (com cotas mais altas nas serras do sul e do sudeste), o relevo do Tocantins combina depressões interplanálticas e planaltos residuais propícios à mecanização agrícola. O clima é tropical semiúmido (Aw na classificação de Köppen), caracterizado por elevadas temperaturas durante todo o ano e duas estações nítidas: verão chuvoso (outubro–abril) e inverno seco (maio–setembro, com queda drástica de umidade relativa do ar). Cerca de 87% do estado está coberto pelo Bioma Cerrado (com fitofisionomias de cerrado sentido restrito, cerradão, veredas e matas de galeria), enquanto o norte e extremo oeste (ex.: Bico do Papagaio) apresentam transição para a Floresta Amazônica.',
             pontosChave: [
-              'Clima Aw (tropical com estação seca de inverno): favoreceu queimadas no período crítico entre julho e setembro.',
+              'Clima Aw (tropical com estação seca de inverno): favorece queimadas no período crítico entre julho e setembro.',
               'Todo o Tocantins faz parte da Amazônia Legal, mas seu bioma predominante é o CERRADO (e não a floresta densa).',
+              'O extremo norte (Bico do Papagaio) fica na divisa com o Pará e o Maranhão e tem mata de cocais, com babaçu.',
             ],
           },
           {
@@ -259,10 +264,11 @@ export const TEORIA_MODULOS_TOCANTINS: ModuloDisciplinaTeoria[] = [
           {
             titulo: '3. Patrimônios Naturais: Ilha do Bananal, Jalapão e Cantão',
             conteudo:
-              'No sudoeste do estado encontra-se a Ilha do Bananal, reconhecida como a maior ilha fluvial do mundo (~20 mil km²), formada pelos rios Araguaia e Javaés; ela abriga o Parque Nacional do Araguaia e terras indígenas (Karajá e Javaé). A leste, na fronteira com Bahia, Piauí e Maranhão, situa-se o Parque Estadual do Jalapão (Mateiros, São Félix do Tocantins, Ponte Alta), famoso pelos fervedouros (ressurgência de águas subterrâneas do Aquífero Urucuia), dunas alaranjadas, cachoeiras e o artesanato sustentável de capim-dourado. No oeste, o Parque Estadual do Cantão destaca-se pelo encontro de três ecossistemas (Cerrado, Amazônia e várzeas semelhantes ao Pantanal).',
+              'No sudoeste do estado encontra-se a Ilha do Bananal, reconhecida como a maior ilha fluvial do mundo (~20 mil km²), formada pelos rios Araguaia e Javaés; ela abriga o Parque Nacional do Araguaia e terras indígenas (Karajá e Javaé). A leste, na divisa com Bahia, Piauí e Maranhão, situa-se o Parque Estadual do Jalapão (Mateiros, São Félix do Tocantins, Ponte Alta), famoso pelos fervedouros (ressurgência de águas subterrâneas do Aquífero Urucuia), dunas alaranjadas, cachoeiras e o artesanato sustentável de capim-dourado. No oeste, o Parque Estadual do Cantão destaca-se pelo encontro de três ecossistemas (Cerrado, Amazônia e várzeas semelhantes ao Pantanal).',
             pontosChave: [
               'Ilha do Bananal = rios Araguaia e Javaés (NÃO fica no Rio Tocantins!).',
               'Parque do Cantão = área de transição Amazônia–Cerrado–Pantanal (ecótono raro).',
+              'A Bacia Tocantins–Araguaia é a maior situada inteiramente em território brasileiro. Tem as usinas de Lajeado, Estreito, Peixe Angical e São Salvador.',
             ],
           },
         ],
@@ -277,14 +283,14 @@ export const TEORIA_MODULOS_TOCANTINS: ModuloDisciplinaTeoria[] = [
           ],
         },
         exemploAplicado: {
-          titulo: 'Pegadinha CEBRASPE — Localização da Ilha do Bananal',
+          titulo: 'Caso de treino — Localização da Ilha do Bananal',
           cenario:
             'Questão afirma que a Ilha do Bananal é a maior ilha fluvial do mundo e está situada no leito principal do Rio Tocantins, próximo a Palmas.',
           analisePassoAPasso: [
             '1º — "Maior ilha fluvial do mundo": verdadeiro.',
             '2º — "Leito principal do Rio Tocantins, próximo a Palmas": FALSO! Ela é formada pelo Rio Araguaia e seu braço menor, o Rio Javaés, no sudoeste do Tocantins.',
           ],
-          conclusaoBanca: 'ERRADO. A banca troca deliberadamente Araguaia/Javaés por Tocantins.',
+          conclusaoBanca: 'ERRADO. O enunciado troca Araguaia/Javaés por Tocantins.',
         },
         jurisprudenciaVinculada: [
           'Política Estadual de Recursos Hídricos e Áreas de Preservação no Jalapão e Parque Nacional do Araguaia (ICMBio/Naturatins).',
@@ -293,7 +299,7 @@ export const TEORIA_MODULOS_TOCANTINS: ModuloDisciplinaTeoria[] = [
           {
             sigla: 'BANANAL = ARAGUAIA + JAVAÉS',
             significado: 'Rios formadores da maior ilha fluvial do mundo',
-            aplicacao: 'Elimina na hora a pegadinha clássica de atribuir a Ilha do Bananal ao Rio Tocantins.',
+            aplicacao: 'Elimina na hora a pegadinha de atribuir a Ilha do Bananal ao Rio Tocantins.',
           },
         ],
         dicasProva: [
@@ -354,6 +360,7 @@ export const TEORIA_MODULOS_TOCANTINS: ModuloDisciplinaTeoria[] = [
             pontosChave: [
               'Pátio multimodal da Ferrovia Norte-Sul em Porto Nacional integra o escoamento de grãos do Tocantins.',
               'Ligação ferroviária para exportação no norte desemboca no Porto do Itaqui (Maranhão).',
+              'MATOPIBA reúne Maranhão, Tocantins, Piauí e Bahia. Mato Grosso e Pará ficam de fora.',
             ],
           },
           {
@@ -377,7 +384,7 @@ export const TEORIA_MODULOS_TOCANTINS: ModuloDisciplinaTeoria[] = [
           ],
         },
         exemploAplicado: {
-          titulo: 'Análise CEBRASPE — MATOPIBA e Escoamento Ferroviário',
+          titulo: 'Análise — MATOPIBA e Escoamento Ferroviário',
           cenario:
             'Questão afirma que o Tocantins não integra o MATOPIBA por pertencer à Região Norte, e que sua produção de soja é escoada exclusivamente por hidrovias até o Porto de Manaus.',
           analisePassoAPasso: [
@@ -387,7 +394,7 @@ export const TEORIA_MODULOS_TOCANTINS: ModuloDisciplinaTeoria[] = [
           conclusaoBanca: 'ERRADO. O TO é eixo central do MATOPIBA e da Ferrovia Norte-Sul.',
         },
         jurisprudenciaVinculada: [
-          'Padrão CEBRASPE: cobra conexão entre geografia econômica (MATOPIBA/FNS) e infraestrutura estratégica nacional.',
+          'Para treinar: relacione a produção do MATOPIBA à Ferrovia Norte-Sul e às demais obras de escoamento.',
         ],
         mnemonicos: [
           {
@@ -432,7 +439,7 @@ export const TEORIA_MODULOS_TOCANTINS: ModuloDisciplinaTeoria[] = [
           'Etnias indígenas no TO: Karajá, Javaé, Xambioá, Xerente, Krahô, Apinajé, Krahô-Kanela e Avá-Canoeiro',
           'Comunidades quilombolas: destaque para a região de Kalunga (divisa GO/TO), Mumbuca (Jalapão) e Barra da Aroeira',
           'Conflitos agrários: tensão histórica no Bico do Papagaio (luta pela terra e Padre Josimo Tavares, 1986)',
-          'Cultura e patrimônio: artesanato de capim-dourado (Jalapão), Cavalhadas de Taguatinga, Congos de Natividade e Romaria do Bonfim',
+          'Cultura e patrimônio: artesanato de capim-dourado (Jalapão), Cavalhadas de Taguatinga, Congos e Taieiras de Monte do Carmo e Romaria do Bonfim',
         ],
         resumoDoutrinario:
           'A formação sociocultural do Tocantins é profundamente diversa, resultado do encontro entre povos indígenas tradicionais, comunidades quilombolas sertanejas, migrantes nordestinos/goianos/sulistas chegados após a BR-153 e a criação do estado em 1988. A região do Bico do Papagaio marcou a história recente brasileira pelas lutas agrárias e pela Guerrilha do Araguaia (1972–1975).',
@@ -440,10 +447,11 @@ export const TEORIA_MODULOS_TOCANTINS: ModuloDisciplinaTeoria[] = [
           {
             titulo: '1. Povos Indígenas e Comunidades Quilombolas no Tocantins',
             conteudo:
-              'O Tocantins abriga importante população indígena distribuída em terras demarcadas como a Terra Indígena Xerente (Tocantínia), Kraolândia (Itacajá/Goiatins), Apinajé (Tocantinópolis) e a Ilha do Bananal/Parque do Araguaia (povos Karajá, Javaé e Xambioá). Os Karajá destacam-se pelas famosas bonecas de cerâmica (Ritxòkò), reconhecidas como patrimônio cultural imaterial brasileiro. No campo quilombola, o estado preserva comunidades tradicionais centenárias como Mumbuca (pioneira no artesanato sustentável de capim-dourado no Jalapão), Barra da Aroeira e Lagoa da Pedra, além da forte presença de religiosidades populares e festas coloniais herdadas de Natividade, Monte do Carmo e Taguatinga.',
+              'O Tocantins abriga importante população indígena distribuída em terras demarcadas como a Terra Indígena Xerente (Tocantínia), Kraolândia (Itacajá/Goiatins), Apinajé (Tocantinópolis) e a Ilha do Bananal/Parque do Araguaia (povos Karajá e Javaé). O povo Xambioá, ou Karajá do Norte, vive em Santa Fé do Araguaia. Os Karajá destacam-se pelas famosas bonecas de cerâmica (Ritxòkò), reconhecidas como patrimônio cultural imaterial brasileiro. No campo quilombola, o estado preserva comunidades tradicionais centenárias como Mumbuca (pioneira no artesanato sustentável de capim-dourado no Jalapão), Barra da Aroeira e Lagoa da Pedra, além da forte presença de religiosidades populares e festas coloniais herdadas de Natividade, Monte do Carmo e Taguatinga.',
             pontosChave: [
               'Mumbuca (Mateiros/Jalapão) é comunidade quilombola emblemática do artesanato em capim-dourado.',
               'Bonecas de cerâmica Ritxòkò (povo Karajá) são patrimônio imaterial do Brasil.',
+              'Crime comum com indígena como autor ou vítima: Justiça Estadual (Súmula 140 do STJ). Se houver disputa sobre direitos indígenas, Justiça Federal (CF, art. 109, XI).',
             ],
           },
           {
@@ -476,7 +484,7 @@ export const TEORIA_MODULOS_TOCANTINS: ModuloDisciplinaTeoria[] = [
           ],
         },
         exemploAplicado: {
-          titulo: 'Análise CEBRASPE — Patrimônio Cultural e Capim-Dourado',
+          titulo: 'Análise — Patrimônio Cultural e Capim-Dourado',
           cenario:
             'Questão afirma que o artesanato de capim-dourado é oriundo da região do Bico do Papagaio e que o Tocantins não reconhece comunidades quilombolas tituladas.',
           analisePassoAPasso: [
@@ -505,7 +513,7 @@ export const TEORIA_MODULOS_TOCANTINS: ModuloDisciplinaTeoria[] = [
           },
         ],
         armadilhaBanca:
-          'Misturar tradições regionais de estados vizinhos (Bumba Meu Boi do MA) com patrimônios típicos do TO (Sússia, Congos de Natividade, Romaria do Bonfim, Ritxòkò e Capim-Dourado).',
+          'Misturar tradições regionais de estados vizinhos (Bumba Meu Boi do MA) com patrimônios típicos do TO (Sússia, Congos e Taieiras de Monte do Carmo, Romaria do Bonfim, Ritxòkò e Capim-Dourado).',
         miniQuizFixacao: [
           {
             pergunta: 'Qual comunidade quilombola do Jalapão é mundialmente associada ao artesanato de capim-dourado?',
@@ -573,6 +581,8 @@ export const TEORIA_MODULOS_TOCANTINS: ModuloDisciplinaTeoria[] = [
             pontosChave: [
               'Controle INTERNO: Corregedoria-Geral de Polícia Civil (e Ouvidoria).',
               'Controle EXTERNO: Ministério Público (art. 129, VII CF).',
+              'O controle externo pelo MP não é subordinação hierárquica: a Polícia Civil continua ligada ao Executivo.',
+              'Tema 184 do STF: o MP pode investigar infrações penais por procedimento próprio, em prazo razoável e com respeito às garantias.',
             ],
           },
         ],
@@ -587,7 +597,7 @@ export const TEORIA_MODULOS_TOCANTINS: ModuloDisciplinaTeoria[] = [
           ],
         },
         exemploAplicado: {
-          titulo: 'Análise CEBRASPE — Controle Externo e Crimes Militares',
+          titulo: 'Análise — Controle Externo e Crimes Militares',
           cenario:
             'Item afirma que a Polícia Civil do Tocantins submete-se ao controle externo do Poder Judiciário e tem atribuição para presidir inquérito sobre crime propriamente militar.',
           analisePassoAPasso: [
@@ -673,7 +683,7 @@ export const TEORIA_MODULOS_TOCANTINS: ModuloDisciplinaTeoria[] = [
           {
             titulo: '3. Maria da Penha (incl. Lei nº 14.994/2024) & Desarmamento',
             conteudo:
-              'Com a Lei nº 14.994/2024 (Pacote Antifeminicídio), o feminicídio tornou-se crime autônomo (art. 121-A CP, pena de 20 a 40 anos de reclusão!), o descumprimento de medida protetiva (art. 24-A da Lei 11.340/06) teve a pena elevada para reclusão de 2 a 5 anos (deixando de caber fiança pelo Delegado na primeira hipótese!), e os crimes de lesão corporal leve (Súmula 542 STJ) e ameaça contra mulher em razão da condição do sexo feminino passaram a ser de ação penal pública incondicionada. Na Lei de Desarmamento (10.826/03), diferencie Posse Irregular (no interior da residência ou local de trabalho, se titular/responsável) de Porte Ilegal (fora desses locais, crime mais grave).',
+              'Com a Lei nº 14.994/2024 (Pacote Antifeminicídio), o feminicídio tornou-se crime autônomo (art. 121-A CP, pena de 20 a 40 anos de reclusão!), o descumprimento de medida protetiva (art. 24-A da Lei 11.340/06) teve a pena elevada para reclusão de 2 a 5 anos (deixando de caber fiança pelo Delegado na primeira hipótese!), e a ameaça contra mulher por razões da condição do sexo feminino passou a ser de ação penal pública incondicionada (a lesão corporal na violência doméstica já era: Súmula 542 do STJ). Na Lei de Desarmamento (10.826/03), diferencie Posse Irregular (no interior da residência ou local de trabalho, se titular/responsável) de Porte Ilegal (fora desses locais, crime mais grave).',
             pontosChave: [
               'Descumprimento de medida protetiva (art. 24-A): pena agora é 2 a 5 anos de RECLUSÃO (Lei 14.994/24) — inafiançável pelo Delegado!',
               'Súmula 588 STJ: proíbe substituição por pena restritiva de direitos em violência doméstica contra mulher.',
@@ -682,7 +692,7 @@ export const TEORIA_MODULOS_TOCANTINS: ModuloDisciplinaTeoria[] = [
         ],
         tabelaComparativa: {
           titulo: 'Quadro Resumo — 4 Leis Penais Especiais na PC-TO',
-          colunas: ['Lei Especial', 'Regra de Ouro', 'Pegadinha Clássica'],
+          colunas: ['Lei Especial', 'Regra de Ouro', 'Pegadinha'],
           linhas: [
             ['Abuso (13.869/19)', 'Dolo específico obrigatório; busca 21h–5h', 'Admitir modalidade culposa (não existe!).'],
             ['Drogas (11.343/06)', 'Tráfico privilegiado não é hediondo', 'Dizer que art. 28 gera prisão em flagrante.'],
@@ -691,7 +701,7 @@ export const TEORIA_MODULOS_TOCANTINS: ModuloDisciplinaTeoria[] = [
           ],
         },
         exemploAplicado: {
-          titulo: 'Análise CEBRASPE — Art. 24-A da Lei Maria da Penha Após 2024',
+          titulo: 'Análise — Art. 24-A da Lei Maria da Penha Após 2024',
           cenario:
             'Homem descumpre medida protetiva de urgência deferida pelo juiz em Palmas/TO e é preso em flagrante; o enunciado diz que o Delegado de Polícia pode arbitrar fiança na delegacia por se tratar de pena máxima de 2 anos.',
           analisePassoAPasso: [
@@ -712,7 +722,7 @@ export const TEORIA_MODULOS_TOCANTINS: ModuloDisciplinaTeoria[] = [
           },
         ],
         dicasProva: [
-          'Atualizações de 2024 (Lei 14.994) são as mais cobradas em 2026/2027 — revise especialmente art. 121-A CP e art. 24-A LMP.',
+          'Atualizações de 2024 (Lei 14.994) mudam a resposta de prova antiga — revise especialmente art. 121-A CP e art. 24-A LMP.',
         ],
         pegadinhasComparadas: [
           {

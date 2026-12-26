@@ -27,7 +27,7 @@ export const AULAS_DIREITO_PENAL: TopicoTeoriaItem[] = [
         ['Não se desclassifica para importunação sexual quando a vítima é menor de 14 anos (Tema 1.121 do STJ).', 'O erro sobre a idade, se real e inevitável, pode afastar o dolo: é erro de tipo.'],
       ],
       [
-        'Outros crimes sexuais que mais caem',
+        'Outros crimes sexuais',
         'Violação sexual mediante fraude (art. 215): 2 a 6 anos, quando a fraude impede ou dificulta a manifestação de vontade. Importunação sexual (art. 215-A): ato libidinoso contra alguém, sem anuência, para satisfazer lascívia, sem violência ou grave ameaça. Assédio sexual (art. 216-A): exige superioridade hierárquica ou ascendência ligada a emprego, cargo ou função, 1 a 2 anos. Registro não autorizado da intimidade sexual (art. 216-B): 6 meses a 1 ano. Divulgação de cena de estupro ou de sexo sem consentimento (art. 218-C): 4 a 10 anos na redação atual.',
         ['Importunação é subsidiária: se houver violência, é estupro.', 'Assédio exige relação de trabalho com ascendência; colega do mesmo nível não comete.'],
       ],
@@ -69,7 +69,7 @@ export const AULAS_DIREITO_PENAL: TopicoTeoriaItem[] = [
       ['Importunação sexual não exige relação de trabalho.', 'Confundir importunação com assédio sexual.'],
       ['Quem não pode oferecer resistência também é vulnerável.', 'Limitar o art. 217-A à idade.'],
     ],
-    armadilha: 'A banca narra ato libidinoso em ônibus, sem violência, contra vítima de 13 anos. Pela descrição parece importunação, mas a idade leva ao estupro de vulnerável.',
+    armadilha: 'A banca pode narrar ato libidinoso em ônibus, sem violência, contra vítima de 13 anos. Pela descrição parece importunação, mas a idade leva ao estupro de vulnerável.',
     exemplo: {
       titulo: 'Festa e vítima desacordada',
       cenario: 'Em uma festa, um adulto pratica ato libidinoso com uma pessoa de 22 anos desacordada por excesso de álcool. Não houve ameaça nem força.',
@@ -101,7 +101,7 @@ export const AULAS_DIREITO_PENAL: TopicoTeoriaItem[] = [
       'Art. 154-A do CP: invasão de dispositivo informático (1 a 4 anos)',
     ],
     resumo:
-      'Honra objetiva é a reputação (calúnia e difamação); honra subjetiva é o que a pessoa pensa de si (injúria). Só a calúnia exige imputar fato definido como crime e falso. Nos crimes contra a liberdade, a atenção da banca está na ação penal: perseguição e invasão de dispositivo dependem de representação; a ameaça contra a mulher por razões da condição do sexo feminino não depende mais.',
+      'Honra objetiva é a reputação (calúnia e difamação); honra subjetiva é o que a pessoa pensa de si (injúria). Só a calúnia exige imputar fato definido como crime e falso. Nos crimes contra a liberdade, atenção à ação penal: perseguição e invasão de dispositivo dependem de representação; a ameaça contra a mulher por razões da condição do sexo feminino não depende mais.',
     secoes: [
       [
         'Calúnia, difamação e injúria',
@@ -187,7 +187,7 @@ export const AULAS_DIREITO_PENAL: TopicoTeoriaItem[] = [
       'Arts. 338 a 359 do CP: crimes contra a administração da justiça',
     ],
     resumo:
-      'Na falsidade material, o documento em si é falso ou foi alterado; na ideológica, o papel é verdadeiro, mas o que está escrito é mentira. Quem falsifica e depois usa responde, em regra, só pela falsificação. Quando a falsidade é meio para o estelionato e se esgota nele, é absorvida. Contra a justiça, a dupla mais cobrada é denunciação caluniosa e comunicação falsa de crime.',
+      'Na falsidade material, o documento em si é falso ou foi alterado; na ideológica, o papel é verdadeiro, mas o que está escrito é mentira. Quem falsifica e depois usa responde, em regra, só pela falsificação. Quando a falsidade é meio para o estelionato e se esgota nele, é absorvida. Contra a justiça, a dupla mais importante é denunciação caluniosa e comunicação falsa de crime.',
     secoes: [
       [
         'Moeda falsa (art. 289)',
@@ -240,7 +240,7 @@ export const AULAS_DIREITO_PENAL: TopicoTeoriaItem[] = [
       ['Moeda falsa não admite insignificância.', 'Absolver por ser uma única nota de baixo valor.'],
       ['A isenção do parente vale no favorecimento pessoal.', 'Estendê-la ao favorecimento real.'],
     ],
-    armadilha: 'A banca usa a Súmula 17 do STJ ao contrário. O estelionato absorve o falso quando este se exaure nele, sem mais potencialidade lesiva; se o documento continua servindo para outros golpes, há concurso.',
+    armadilha: 'Ler a Súmula 17 do STJ ao contrário. O estelionato absorve o falso quando este se exaure nele, sem mais potencialidade lesiva; se o documento continua servindo para outros golpes, há concurso.',
     exemplo: {
       titulo: 'Abordagem com placa trocada',
       cenario: 'Em abordagem, o condutor diz o nome do irmão para esconder um mandado de prisão. O carro tem placa de outro veículo, colocada pelo próprio condutor.',
@@ -316,7 +316,7 @@ export const AULAS_DIREITO_PENAL: TopicoTeoriaItem[] = [
       ['8-4, FE-SE-A', 'Mais de 8, fechado; mais de 4 até 8, semiaberto; até 4, aberto', 'Regime inicial do não reincidente.'],
     ],
     dicas: [
-      'Faça as contas em ordem; a banca coloca a atenuante depois da causa de diminuição para confundir.',
+      'Faça as contas em ordem; a banca pode colocar a atenuante depois da causa de diminuição para confundir.',
       'Crime culposo admite restritiva de direitos com qualquer quantidade de pena.',
     ],
     pegadinhas: [
@@ -353,7 +353,7 @@ export const AULAS_DIREITO_PENAL: TopicoTeoriaItem[] = [
     disciplina: 'dir-penal',
     base: ['CP, arts. 235 a 239 (casamento)', 'CP, arts. 241 a 243 (filiação)', 'CP, arts. 244 a 247 (assistência familiar)', 'CP, arts. 248 e 249 (poder familiar, tutela e curatela)'],
     resumo:
-      'O Título VII do Código Penal protege quatro coisas: o casamento, o registro da filiação, o dever de sustento e a guarda do incapaz. A prova quase sempre descreve uma conduta e pede o nome do crime. Aprenda o verbo de cada um e as duas situações em que o juiz pode deixar de aplicar a pena.',
+      'O Título VII do Código Penal protege quatro coisas: o casamento, o registro da filiação, o dever de sustento e a guarda do incapaz. Aprenda o verbo de cada um e as duas situações em que o juiz pode deixar de aplicar a pena.',
     secoes: [
       ['Bigamia e casamento com impedimento', 'Bigamia é casar já sendo casado: reclusão de 2 a 6 anos (art. 235). O solteiro que casa com pessoa casada, sabendo disso, também responde, com pena menor: reclusão ou detenção de 1 a 3 anos. Se o primeiro casamento for anulado, o crime deixa de existir. Já quem esconde outro impedimento ou induz o noivo a erro essencial responde pelo art. 236, que depende de queixa do contraente enganado, e só depois do trânsito em julgado da sentença que anulou o casamento.', ['Adultério deixou de ser crime em 2005.', 'União estável não gera bigamia: o tipo fala em contrair casamento.']],
       ['Simulações', 'Fingir ser autoridade para celebrar casamento é o art. 238. Simular o próprio casamento, enganando a outra pessoa, é o art. 239. Os dois têm detenção de 1 a 3 anos e são subsidiários: se o fato fizer parte de crime mais grave, vale o mais grave.', ['Art. 238: falso celebrante.', 'Art. 239: falso noivo.']],
@@ -365,7 +365,7 @@ export const AULAS_DIREITO_PENAL: TopicoTeoriaItem[] = [
     ],
     tabela: { titulo: 'Conduta e crime', colunas: ['O que a pessoa fez', 'Crime', 'Artigo'], linhas: [['Casou sem desfazer o casamento anterior', 'Bigamia', '235'], ['Registrou bebê que nunca nasceu', 'Registro de nascimento inexistente', '241'], ['Registrou como seu o filho da vizinha', 'Parto suposto e alteração de estado civil', '242'], ['Pediu demissão para não pagar pensão', 'Abandono material', '244, parágrafo único'], ['Não matriculou o filho, sem motivo', 'Abandono intelectual', '246'], ['Levou o filho sem ter a guarda e não devolveu', 'Subtração de incapazes', '249']] },
     mnemonicos: [['NOBRE E DEVOLVEU', 'Motivo NOBRE (art. 242) e menor DEVOLVIDO sem maus-tratos (art. 249, § 2º)', 'As duas situações em que o juiz pode deixar de aplicar a pena.'], ['MATERIAL paga, INTELECTUAL estuda', 'Abandono material é falta de sustento; intelectual é falta de escola', 'Não troque os dois.']],
-    dicas: ['Leia o verbo antes do nome do crime. Registrar, ocultar, entregar, deixar de prover e subtrair resolvem a maioria das questões.', 'Quando aparecer pensão, procure a expressão “sem justa causa” ou “sendo solvente”.'],
+    dicas: ['Leia o verbo antes do nome do crime. Registrar, ocultar, entregar, deixar de prover e subtrair apontam o crime.', 'Quando aparecer pensão, procure a expressão “sem justa causa” ou “sendo solvente”.'],
     pegadinhas: [['Quem registra filho alheio como seu por motivo nobre pode ficar sem pena.', 'Quem registra filho alheio como seu por motivo nobre não comete crime.'], ['O pai privado da guarda pode responder por subtração de incapazes.', 'O pai nunca responde por subtração do próprio filho.'], ['O solteiro que casa com pessoa casada, sabendo, também é punido.', 'Só a pessoa casada responde por bigamia.']],
     armadilha: 'Perdão judicial não apaga a tipicidade. No motivo nobre e na devolução do menor, o fato continua sendo crime; o juiz é que pode deixar de aplicar a pena.',
     exemplo: { titulo: 'Adoção à brasileira', cenario: 'Um casal recebe da mãe biológica um recém-nascido em situação de miséria e o registra em cartório como filho próprio, para cuidar dele.', passos: ['A criança existe: afaste o art. 241.', 'Registraram como seu o filho de outra pessoa: é o art. 242.', 'O motivo é de reconhecida nobreza: aplica-se o parágrafo único.'], conclusao: 'Há crime do art. 242, com pena menor, e o juiz pode deixar de aplicá-la.' },
@@ -437,12 +437,12 @@ export const AULAS_PROCESSO_PENAL: TopicoTeoriaItem[] = [
       'Rito depende da pena máxima, contando aumentos e diminuições.',
     ],
     pegadinhas: [
-      ['No art. 366, suspendem-se o processo e a prescrição.', 'Dizer que só o processo se suspende.'],
+      ['No art. 366, suspendem-se o processo e a prescrição.', 'Dizer que, no art. 366, só o processo se suspende.'],
       ['Citado por hora certa, o réu ausente tem defensor nomeado e o processo segue.', 'Aplicar a suspensão do art. 366 à hora certa.'],
       ['Impronúncia desafia apelação.', 'Indicar recurso em sentido estrito contra impronúncia.'],
       ['Latrocínio é julgado por juiz singular.', 'Levar o latrocínio ao júri por haver morte.'],
     ],
-    armadilha: 'A banca diz que o réu inimputável pode ser absolvido sumariamente pelo art. 397. Não pode no rito comum, porque precisa de instrução para aplicar medida de segurança; no júri, só se a inimputabilidade for a única tese da defesa.',
+    armadilha: 'A banca pode dizer que o réu inimputável pode ser absolvido sumariamente pelo art. 397. Não pode no rito comum, porque precisa de instrução para aplicar medida de segurança; no júri, só se a inimputabilidade for a única tese da defesa.',
     exemplo: {
       titulo: 'Réu citado por edital por roubo',
       cenario: 'O réu não é encontrado, é citado por edital, não comparece nem constitui advogado. O Ministério Público pede a oitiva antecipada das testemunhas "porque o tempo passa".',
@@ -512,7 +512,7 @@ export const AULAS_PROCESSO_PENAL: TopicoTeoriaItem[] = [
         ['Investigar por meio próprio', 'Sim', 'Sim, com limites (STF, Tema 184)', 'Não'],
         ['Indiciar', 'Sim, privativo', 'Não', 'Não'],
         ['Requisitar diligências à polícia', 'Representa quando precisa de ordem', 'Sim', 'Só nos limites do sistema acusatório'],
-        ['Arquivar inquérito', 'Nunca', 'Ordena, com revisão interna', 'Provoca a revisão se houver ilegalidade patente'],
+        ['Arquivar inquérito', 'Nunca', 'Decide, submete ao juiz e comunica a vítima, o investigado e a polícia', 'Recebe a manifestação e provoca a revisão do MP se houver patente ilegalidade ou teratologia'],
       ],
     },
     mnemonicos: [

@@ -14,7 +14,7 @@ export const DIPLOMAS_LEI_SECA_NOVOS: DiplomaLegal[] = [
     esfera: 'ESTADUAL_TO',
     ultimaAtualizacao: 'Texto conferido na Assembleia Legislativa do Tocantins e na Câmara dos Deputados',
     resumoEstrategico:
-      'Os artigos que mais rendem questão nas três leis do edital da PC-TO e o artigo que criou o Estado. O estatuto completo, com os 263 artigos, está na lista de leis como “Estatuto da PC-TO”.',
+      'Artigos selecionados das três leis do edital da PC-TO e o artigo que criou o Estado. O estatuto completo, com os 263 artigos, está na lista de leis como “Estatuto da PC-TO”.',
     concursosAlvo: ['pcto-investigador'],
     artigos: [
       {
@@ -95,7 +95,7 @@ export const DIPLOMAS_LEI_SECA_NOVOS: DiplomaLegal[] = [
         texto: 'São sanções disciplinares: a) advertência; b) suspensão; c) demissão; d) cassação de aposentadoria ou disponibilidade; e) destituição de cargo de provimento em comissão; f) destituição de função de confiança.',
         grifos: [
           {
-            trecho: 'a) advertência; b) suspensão',
+            trecho: 'a) advertência; b) suspensão; c) demissão; d) cassação de aposentadoria ou disponibilidade; e) destituição de cargo de provimento em comissão; f) destituição de função de confiança',
             tipo: 'PEGADINHA',
             nota: 'Não existe repreensão no estatuto. A multa também não está na lista: ela só substitui a suspensão, por conveniência do serviço (art. 107, § 1º).',
           },
@@ -326,7 +326,7 @@ export const DIPLOMAS_LEI_SECA_NOVOS: DiplomaLegal[] = [
           'É inexigível a licitação quando inviável a competição (rol exemplificativo: fornecedor exclusivo, artista consagrado, serviços técnicos especializados de notória especialização, credenciamento e aquisição/locação de imóvel singular). É dispensável a licitação nos casos taxativos do art. 75 (valor, emergência ou calamidade, licitação deserta ou fracassada).',
         grifos: [
           {
-            trecho: 'inviável a competição (rol exemplificativo',
+            trecho: 'inviável a competição',
             tipo: 'EXCECAO',
             nota: 'Regra clássica: Inexigibilidade = inviabilidade de competição (exemplificativo); Dispensa = competição viável (taxativo).',
           },
@@ -430,7 +430,7 @@ export const ARTIGOS_EXPANSAO_POR_DIPLOMA: Record<string, ArtigoLeiSeca[]> = {
       texto:
         'Considera-se praticado o crime no momento da ação ou omissão, ainda que outro seja o momento do resultado. Considera-se praticado o crime no lugar em que ocorreu a ação ou omissão, no todo ou em parte, bem como onde se produziu ou deveria produzir-se o resultado.',
       grifos: [
-        { trecho: 'momento da ação ou omissão', tipo: 'PEGADINHA', nota: 'Mnemônico LUTA: Lugar = Ubiquidade (art. 6º); Tempo = Atividade (art. 4º). Bancas adoram inverter!' },
+        { trecho: 'momento da ação ou omissão', tipo: 'PEGADINHA', nota: 'Mnemônico LUTA: Lugar = Ubiquidade (art. 6º); Tempo = Atividade (art. 4º). Bancas podem inverter!' },
       ],
       lacunas: ['momento da ação ou omissão', 'no todo ou em parte', 'deveria produzir-se o resultado'],
       disciplinaId: 'dir-penal',
@@ -596,7 +596,7 @@ export const ARTIGOS_EXPANSAO_POR_DIPLOMA: Record<string, ArtigoLeiSeca[]> = {
       texto:
         'A inabilitação para o exercício de cargo, mandato ou função pública (de 1 a 5 anos) e a perda do cargo, do mandato ou da função pública são efeitos condicionados à ocorrência de reincidência em crime de abuso de autoridade e não são automáticos, devendo ser declarados motivadamente na sentença.',
       grifos: [
-        { trecho: 'reincidência em crime de abuso de autoridade', tipo: 'PEGADINHA', nota: 'Diferença mortal: Tortura (Lei 9.455/97) gera perda AUTOMÁTICA na 1ª condenação; Abuso de Autoridade exige REINCIDÊNCIA ESPECÍFICA e motivação!' },
+        { trecho: 'reincidência em crime de abuso de autoridade', tipo: 'PEGADINHA', nota: 'Diferença: a tortura (Lei 9.455/97) gera perda AUTOMÁTICA na 1ª condenação; Abuso de Autoridade exige REINCIDÊNCIA ESPECÍFICA e motivação!' },
       ],
       lacunas: ['1 a 5 anos', 'reincidência em crime de abuso', 'não são automáticos'],
       disciplinaId: 'legislacao-especial',
@@ -621,14 +621,14 @@ export const ARTIGOS_EXPANSAO_POR_DIPLOMA: Record<string, ArtigoLeiSeca[]> = {
   'ctb-lei-9503': [
     {
       id: 'ctb-art24-14599',
-      numero: 'CTB, Art. 24 (Lei nº 14.599/2023)',
-      epigrafe: 'Competências Municipais de Trânsito Ampliadas',
+      numero: 'CTB, Art. 24, VI (Lei nº 14.599/2023)',
+      epigrafe: 'Fiscalização de Trânsito pelo Município',
       texto:
-        'Compete aos órgãos e entidades executivos de trânsito dos Municípios, no âmbito de sua circunscrição, planejar, projetar, regulamentar e operar o trânsito, fiscalizar autuar e aplicar medidas administrativas e penalidades por infrações de circulação, estacionamento, parada, excesso de peso/dimensões e fiscalização concorrente de alcoolemia e habilitação.',
+        'Compete aos órgãos e entidades executivos de trânsito dos Municípios, no âmbito de sua circunscrição: executar a fiscalização de trânsito em vias terrestres, edificações de uso público e edificações privadas de uso coletivo, autuar e aplicar as penalidades de advertência por escrito e multa e as medidas administrativas cabíveis pelas infrações previstas neste Código, excetuadas aquelas de competência privativa dos órgãos ou entidades executivos de trânsito dos Estados e do Distrito Federal previstas no § 2º do art. 22 deste Código.',
       grifos: [
-        { trecho: 'fiscalização concorrente de alcoolemia e habilitação', tipo: 'EXCECAO', nota: 'A Lei nº 14.599/2023 consolidou a atuação municipal concorrente em infrações de alcoolemia (165/165-A) e segurança veicular.' },
+        { trecho: 'excetuadas aquelas de competência privativa dos órgãos ou entidades executivos de trânsito dos Estados e do Distrito Federal', tipo: 'EXCECAO', nota: 'Privativas do Estado: arts. 165-D, 233, 240, 241, 242, 243 e 330, § 5º. Privativas do Município (art. 24, § 4º): arts. 95, 181 a 183, 218, 219, 231, V e X, 245, 246 e 279-A. As demais são concorrentes.' },
       ],
-      lacunas: ['Municípios', 'circulação, estacionamento, parada', 'alcoolemia'],
+      lacunas: ['Municípios', 'advertência por escrito e multa', '§ 2º do art. 22'],
       disciplinaId: 'legislacao-transito',
       topicoRelacionado: 'SNT e Competências Municipais',
       incidencia: 'ALTISSIMA',
@@ -655,7 +655,7 @@ export const ARTIGOS_EXPANSAO_POR_DIPLOMA: Record<string, ArtigoLeiSeca[]> = {
       texto:
         'Em 12 meses: 20 pontos se constarem 2 ou mais infrações gravíssimas; 30 pontos se constar 1 infração gravíssima; 40 pontos se não constar nenhuma infração gravíssima. Para condutor que exerce atividade remunerada (EAR), o limite é sempre de 40 pontos, independentemente da natureza das infrações.',
       grifos: [
-        { trecho: 'EAR), o limite é sempre de 40 pontos', tipo: 'PRAZO', nota: 'Regra 20/30/40 em 12 meses é uma das campeãs de cobrança em DETRANs, SETRAN e PRF!' },
+        { trecho: 'o limite é sempre de 40 pontos', tipo: 'PRAZO', nota: 'Regra 20/30/40 em 12 meses.' },
       ],
       lacunas: ['20 pontos', '30 pontos', '40 pontos', 'atividade remunerada'],
       disciplinaId: 'legislacao-transito',
@@ -753,18 +753,18 @@ export const ARTIGOS_EXPANSAO_POR_DIPLOMA: Record<string, ArtigoLeiSeca[]> = {
       ],
       lacunas: ['14.843/2024', 'exame criminológico', '75%'],
       disciplinaId: 'execucao-penal',
-      topicoRelacionado: 'LEP Atualizada (2024)',
+      topicoRelacionado: 'LEP Atualizada (2026)',
       incidencia: 'ALTISSIMA',
-      atualizacao: 'Leis nº 14.843 e 14.994/2024',
+      atualizacao: 'Leis nº 14.843/2024, 15.358/2026 e 15.402/2026',
     },
     {
       id: 'lep-art52-rdd',
       numero: 'LEP, Art. 52 (Pacote Anticrime)',
       epigrafe: 'Regime Disciplinar Diferenciado (RDD) — Até 2 Anos',
       texto:
-        'O RDD possui duração máxima de até 2 (dois) anos, sem prejuízo de repetição da sanção por nova falta grave de mesma espécie. Prevê recolhimento em cela individual, visitas quinzenais de 2 pessoas em instalações que impeçam contato físico, banho de sol diário de 2 horas em grupos de até 4 presos e fiscalização de correspondências e entrevistas.',
+        'O RDD possui duração máxima de até 2 (dois) anos, sem prejuízo de repetição da sanção por nova falta grave de mesma espécie. Prevê recolhimento em cela individual, visitas quinzenais de 2 pessoas em instalações que impeçam contato físico, banho de sol diário de 2 horas em grupos de até 4 presos, fiscalização da correspondência e entrevistas monitoradas, exceto as do defensor.',
       grifos: [
-        { trecho: 'duração máxima de até 2 (dois) anos', tipo: 'PRAZO', nota: 'Antes do Pacote Anticrime era 360 dias! Agora é até 2 anos, prorrogável.' },
+        { trecho: 'duração máxima de até 2 (dois) anos', tipo: 'PRAZO', nota: 'Antes do Pacote Anticrime eram 360 dias. Nova falta grave permite repetir a sanção. A prorrogação de 1 em 1 ano vale quando persistem o alto risco ou o vínculo com o grupo criminoso (§ 4º).' },
       ],
       lacunas: ['2 (dois) anos', 'cela individual', 'quinzenais', '2 horas'],
       disciplinaId: 'execucao-penal',
@@ -775,12 +775,12 @@ export const ARTIGOS_EXPANSAO_POR_DIPLOMA: Record<string, ArtigoLeiSeca[]> = {
   'cpm-cppm': [
     {
       id: 'cpm-art149-187',
-      numero: 'CPM, Arts. 149, 150 e 187',
+      numero: 'CPM, Arts. 149 e 187',
       epigrafe: 'Motim, Revolta e Deserção',
       texto:
-        'Reunirem-se militares agindo contra ordem recebida de superior ou praticando violência: Motim (art. 149). Se os agentes estavam armados: Revolta (art. 150). Ausentar-se o militar, sem licença, da unidade em que serve, por mais de 8 (oito) dias: Deserção (art. 187).',
+        'Reunirem-se militares agindo contra a ordem recebida de superior, ou negando-se a cumpri-la: Motim (art. 149, I, com outras três condutas nos incisos II a IV). Se os agentes estavam armados: Revolta (art. 149, parágrafo único). Ausentar-se o militar, sem licença, da unidade em que serve, por mais de 8 (oito) dias: Deserção (art. 187).',
       grifos: [
-        { trecho: 'agentes estavam armados: Revolta', tipo: 'PEGADINHA', nota: 'Motim = desarmados; Revolta = ARMADOS. Deserção = MAIS de 8 dias (consuma-se no 9º dia).' },
+        { trecho: 'agentes estavam armados: Revolta', tipo: 'PEGADINHA', nota: 'Motim = desarmados; Revolta = ARMADOS, no mesmo artigo 149. O art. 150 é outro crime: organização de grupo para a prática de violência. Deserção = MAIS de 8 dias (consuma-se no 9º dia).' },
       ],
       lacunas: ['Motim', 'armados', 'Revolta', 'mais de 8 (oito) dias'],
       disciplinaId: 'direito-penal-militar',

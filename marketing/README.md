@@ -31,7 +31,7 @@ Hoje estão como "Link na bio" ou "Link na descrição". Troque pelo domínio ou
 ## Observações
 
 - **Dados de demonstração.** As telas vieram de uma conta de demonstração criada num ambiente local de testes. O histórico do painel (questões, acerto, tempo) foi gerado para a captura e não representa resultado de aluno. As cenas do painel trazem a nota "Números de uma conta de demonstração".
-- **Números citados** (6.609 questões de 88 provas oficiais, 9.623 questões de treino, 680 aulas, 119 discursivas, 4.141 flashcards, 231 carreiras, 130 leis) vêm de `src/config/numeros.ts`, que um teste compara com a base do app. `video/src/tema.ts` lê o mesmo arquivo.
+- **Números citados** (6.609 questões de 88 provas oficiais, 9.623 questões de treino, 680 aulas, 119 discursivas, 4.106 flashcards, 231 carreiras, 130 leis) vêm de `src/config/numeros.ts`, que um teste compara com a base do app. `video/src/tema.ts` lê o mesmo arquivo.
 - **Sem áudio.** Adicione música com licença comercial (biblioteca do Reels/TikTok ou banco pago) na hora de publicar.
 - **Licença do Remotion.** Uso gratuito para pessoa física e empresas com até 3 funcionários. Acima disso é preciso a licença de empresa (remotion.dev/license).
 - **Fonte.** Plus Jakarta Sans, licença SIL Open Font License, incluída em `video/public/fontes/`.

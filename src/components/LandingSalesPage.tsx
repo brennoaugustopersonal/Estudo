@@ -33,7 +33,7 @@ const PERGUNTAS_FAQ = [
   },
   {
     q: 'O que posso recuperar em outro aparelho?',
-    a: 'Entre com a mesma conta e, com internet, voltam suas respostas, o caderno de erros com as anotações, as revisões, os flashcards e o resumo do progresso. Discursivas, anotações de aula e de lei, cronograma, edital marcado, recortes e TAF ficam no navegador de origem: baixe o backup antes de limpar os dados ou trocar de aparelho.',
+    a: 'Entre com a mesma conta e, com internet, voltam suas respostas, o caderno de erros, as revisões, os flashcards, as discursivas, as anotações, o edital marcado, o cronograma, os recortes, o TAF e o resumo do progresso. Só o simulado em andamento continua no aparelho em que começou.',
   },
   {
     q: 'Como funciona o pagamento?',
@@ -311,7 +311,7 @@ export const LandingSalesPage: React.FC<LandingSalesPageProps> = ({
                 {
                   icon: MoonStar,
                   titulo: 'Leitura no celular e no computador',
-                  desc: 'Escolha o tema claro ou escuro. Respostas, caderno de erros e flashcards acompanham sua conta de um aparelho para o outro.',
+                  desc: 'Escolha o tema claro ou escuro. Respostas, caderno de erros, discursivas e anotações acompanham sua conta de um aparelho para o outro.',
                 },
               ].map((item) => {
                 const Icon = item.icon;
@@ -504,7 +504,7 @@ export const LandingSalesPage: React.FC<LandingSalesPageProps> = ({
             ) : (
               <div className="space-y-3 text-xs text-slate-600 dark:text-[#9898a6] leading-relaxed">
                 <p>
-                  O MetaConcursos usa seu nome, e-mail e status de assinatura para identificar sua conta e gerenciar o acesso. A sincronização guarda na nuvem suas respostas às questões, o caderno de erros com as anotações que você escrever nele, as revisões, os flashcards, o XP, as medalhas e um resumo do progresso (tópicos, favoritas e artigos lidos). Discursivas, anotações de aula e de lei, cronograma e TAF ficam no navegador de origem.
+                  O MetaConcursos usa seu nome, e-mail e status de assinatura para identificar sua conta e gerenciar o acesso. A sincronização guarda na nuvem o que você estuda e escreve: respostas, caderno de erros, revisões, flashcards, XP e medalhas, edital marcado, artigos lidos, favoritas, discursivas e rascunhos, anotações de aula e de lei, cronograma, questões recortadas e resultados do TAF. Outros alunos não veem esses dados; só a administração do app tem acesso, para suporte. O navegador guarda uma cópia para o estudo sem internet.
                 </p>
                 <p>
                   A Stripe processa os dados de pagamento por cartão ou Pix.

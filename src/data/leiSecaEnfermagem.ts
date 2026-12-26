@@ -100,7 +100,7 @@ export const DIPLOMA_SUS_ENFERMAGEM: DiplomaLegal = {
         {
           trecho: 'paritária em relação ao conjunto dos demais segmentos',
           tipo: 'EXCECAO',
-          nota: '50% usuários | 25% trabalhadores da saúde | 25% governo e prestadores de serviços.',
+          nota: 'Usuários = 50%. A divisão 25% trabalhadores | 25% governo e prestadores vem da Resolução CNS nº 453/2012.',
         },
       ],
       lacunas: ['quatro anos', 'permanente e deliberativo', 'paritária'],

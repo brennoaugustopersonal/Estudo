@@ -17,9 +17,11 @@ import { QUESTOES_MILITARES_POR_AULA } from './questoesMilitares/index';
 import { QUESTOES_MARANHAO } from './questoesMaranhao/index';
 import { QUESTOES_POR_AULA } from './questoesPorAula';
 import { apelidosDosCadernosAntigos } from './cadernosNacionaisAntigos';
+import { apelidosDosFormatosRetirados, apelidosDosNucleosAntigos } from './nucleosAntigos';
 import { CONCURSOS_DATA } from './concursos';
 import { ALVOS_EXPLICITOS, QUESTOES_NACIONAIS, aplicarVinculoMatrizNacional } from './questoesNacionais';
 import { gerarBancoTreino } from '../utils/questionBankEngine';
+import { distribuirQuestao } from '../utils/ordemEstavel';
 
 function padronizarBancaExibicao(banca: string): string {
   const upper = banca.toUpperCase();
@@ -57,6 +59,14 @@ const APELIDOS_DISCIPLINA: Record<string, string> = {
   'historia-imperatriz': 'geohistoria-imperatriz',
   'historia-maranhao': 'geohistoria-imperatriz',
 };
+
+// Lei orgânica e estatuto das corporações são legislação institucional, não direito penal militar.
+const TOPICOS_LEGISLACAO_MILITAR = new Set([
+  'estatuto-pmma-6513',
+  'mil-estatuto-pmma-rdpm',
+  'pmma-lei-organica-14751',
+  'pmma-organizacao-12896',
+]);
 
 // Preserva os vínculos de estudo até conferir caderno completo, versão, página,
 // número, gabarito definitivo e anulações de cada item com a banca.
@@ -105,8 +115,8 @@ const QUESTOES_BASE_DATA: Questao[] = [
     conceitoChave: 'Regência com preposição "a" cumulada com artigo definido feminino determinado singular e plural.',
     padraoCobranca: 'Preenchimento em cadeia avaliando paralelamente regência verbal e regência nominal no contexto de polícia judiciária.',
     padraoErroExplorado: 'Confundir o complemento nominal introduzido por adjetivo com objeto direto desprovido de preposição.',
-    armadilhaIdentificada: 'O candidato desatento costuma achar que "dar cumprimento" rege "de" ou "com", esquecendo que o padrão formal é dar cumprimento A.',
-    estrategiaResolucao: 'Isole cada termo regente: 1) compareceu [A onde?] -> à diligência; 2) dar cumprimento [A que?] -> às ordens; 3) relativas [A que?] -> às investigações.',
+    armadilhaIdentificada: 'O candidato desatento pode achar que "dar cumprimento" rege "de" ou "com", esquecendo que o padrão formal é dar cumprimento A.',
+    estrategiaResolucao: 'Isole cada termo regente: 1) compareceu [A onde?] → à diligência; 2) dar cumprimento [A que?] → às ordens; 3) relativas [A que?] → às investigações.',
     nivelDificuldade: 'Médio',
     statusLegislacao: 'VIGENTE',
     fonteOficialUrl: 'https://www.cebraspe.org.br/concursos/pc_ma_17',
@@ -164,7 +174,7 @@ const QUESTOES_BASE_DATA: Questao[] = [
     historicoAlteracao: 'Registro legado sem verificação: Confirmado no gabarito definitivo do Cebraspe.',
     foiAnulada: false,
     explicacao:
-      'A opção correta é a D.\n\nFundamentação:\n- Súmula Vinculante nº 14 do STF: "É direito do defensor, no interesse do representado, ter amplo acesso aos elementos de prova que, já documentados em procedimento investigatório realizado por órgão com competência de polícia judiciária, digam respeito ao exercício do direito de defesa." O sigilo pode recair sobre diligências em andamento (ex: interceptação em curso, mandado pendente de cumprimento), mas jamais sobre atos já findos e formalizados.\n- Art. 17 do CPP: "A autoridade policial não poderá mandar arquivar autos de inquérito" (invalida a A).\n- Art. 5º, § 2º do CPP: Do despacho que indeferir a abertura de IP cabe recurso ao Chefe de Polícia / Delegado-Geral (invalida a C).\n- Em crimes de ação condicionada, a representação é condição de procedibilidade inderrogável, mesmo com clamor público (invalida a E).',
+      'A opção correta é a letra D.\n\nFundamentação:\n- Súmula Vinculante nº 14 do STF: "É direito do defensor, no interesse do representado, ter amplo acesso aos elementos de prova que, já documentados em procedimento investigatório realizado por órgão com competência de polícia judiciária, digam respeito ao exercício do direito de defesa." O sigilo pode recair sobre diligências em andamento (ex: interceptação em curso, mandado pendente de cumprimento), mas jamais sobre atos já findos e formalizados.\n- Art. 17 do CPP: "A autoridade policial não poderá mandar arquivar autos de inquérito" (invalida a letra A).\n- Art. 5º, § 2º do CPP: Do despacho que indeferir a abertura de IP cabe recurso ao Chefe de Polícia / Delegado-Geral (invalida a letra C).\n- Em crimes de ação condicionada, a representação é condição de procedibilidade inderrogável, mesmo com clamor público (invalida a letra E).',
     justificativaAlternativas: {
       A: 'INCORRETA. Art. 17 do CPP veda categoricamente o arquivamento de inquérito pela autoridade policial (princípio da indisponibilidade do IP).',
       B: 'INCORRETA. O defensor tem direito ao acesso aos elementos já documentados (Súmula Vinculante 14 do STF e Lei 8.906/94 art. 7º, XIV).',
@@ -265,7 +275,7 @@ const QUESTOES_BASE_DATA: Questao[] = [
     historicoAlteracao: 'Registro legado sem verificação: Gabarito oficial ratificado sem retificações.',
     foiAnulada: false,
     explicacao:
-      'A opção correta é a letra B.\n\nFundamentação legal:\nArt. 167 do CTB: "Deixar o condutor ou passageiro de usar o cinto de segurança, conforme previsto no art. 65:\nInfração - grave;\nPenalidade - multa;\nMedida administrativa - retenção do veículo até colocação do cinto pelo infrator."\n\nDistinção dogmática fundamental:\n- Penalidade de multa: aplicada pela autoridade de trânsito (dirigente do órgão de trânsito), após o devido processo administrativo com notificação da autuação e prazo de defesa, e não no ato da blitz pelo agente de campo (invalida a A).\n- Retenção: o veículo fica parado no local até sanar a irregularidade (colocar o cinto). Sanada, é liberado. Não cabe remoção para depósito (invalida a C).\n- A penalidade de apreensão do veículo foi revogada da legislação de trânsito (Lei 13.281/16).',
+      'A opção correta é a letra B.\n\nFundamentação legal:\nArt. 167 do CTB: "Deixar o condutor ou passageiro de usar o cinto de segurança, conforme previsto no art. 65:\nInfração - grave;\nPenalidade - multa;\nMedida administrativa - retenção do veículo até colocação do cinto pelo infrator."\n\nDistinção dogmática fundamental:\n- Penalidade de multa: aplicada pela autoridade de trânsito (dirigente do órgão de trânsito), após o devido processo administrativo com notificação da autuação e prazo de defesa, e não no ato da blitz pelo agente de campo (invalida a letra A).\n- Retenção: o veículo fica parado no local até sanar a irregularidade (colocar o cinto). Sanada, é liberado. Não cabe remoção para depósito (invalida a letra C).\n- A penalidade de apreensão do veículo foi revogada da legislação de trânsito (Lei 13.281/16).',
     justificativaAlternativas: {
       A: 'INCORRETA. O agente de trânsito lavra o Auto de Infração de Trânsito (AIT); quem aplica a penalidade de multa é a autoridade de trânsito após o contraditório.',
       B: 'CORRETA. A medida administrativa expressa no art. 167 é a retenção do veículo até a colocação do cinto pelo infrator.',
@@ -322,7 +332,7 @@ const QUESTOES_BASE_DATA: Questao[] = [
     conceitoChave: 'Estabilidade do servidor estatutário: 3 anos de efetivo exercício e avaliação especial de desempenho (Art. 41 CF/88 e Lei Municipal nº 1.593/2015).',
     padraoCobranca: 'Aplicação da regra constitucional de eficácia plena sobre o regime estatutário municipal.',
     padraoErroExplorado: 'Fazer o candidato marcar "2 anos" por confundir com redações antigas anteriores à EC 19/98.',
-    armadilhaIdentificada: 'Textos desatualizados anteriores à EC 19/98. A banca cobra a regra constitucional vigente dos 3 anos.',
+    armadilhaIdentificada: 'Textos desatualizados anteriores à EC 19/98. Vale a regra constitucional de 3 anos.',
     estrategiaResolucao: 'Para qualquer concurso público no Brasil: estabilidade exige sempre 3 anos de efetivo exercício + avaliação de desempenho.',
     nivelDificuldade: 'Fácil',
     statusLegislacao: 'ADAPTADA_LEGISLACAO_VIGENTE',
@@ -361,7 +371,7 @@ const QUESTOES_BASE_DATA: Questao[] = [
     historicoAlteracao: 'Registro legado sem verificação: Gabarito oficial mantido.',
     foiAnulada: false,
     explicacao:
-      'A opção correta é a letra A.\n\nFundamentação histórica:\nO povoamento de Imperatriz teve início oficial em 16 de julho de 1852 com a expedição colonizadora chefiada por Frei Manoel Procópio do Coração de Maria, capelão da expedição enviada pelo presidente da província do Maranhão. O núcleo inicial denominou-se Colônia Militar de Santa Teresa do Tocantins, posteriormente elevada a vila e depois à cidade de Imperatriz, em homenagem à Imperatriz Teresa Cristina Maria de Bourbon, esposa de Dom Pedro II.',
+      'A opção correta é a letra A.\n\nFundamentação histórica:\nO povoamento de Imperatriz teve início oficial em 16 de julho de 1852 com a expedição colonizadora chefiada por Frei Manoel Procópio do Coração de Maria, capelão da expedição enviada pelo presidente da província do Pará. Ela partiu de Belém e subiu o rio Tocantins. O núcleo inicial chamou-se Povoação de Santa Teresa do Tocantins, elevada depois a vila e a cidade, já com o nome de Imperatriz, em homenagem à Imperatriz Teresa Cristina Maria de Bourbon, esposa de Dom Pedro II.',
     justificativaAlternativas: {
       A: 'CORRETA. Frei Manoel Procópio do Coração de Maria é reconhecido oficialmente pela historiografia maranhense como o fundador de Imperatriz.',
       B: 'INCORRETA. Bernardo Sayão foi o engenheiro pioneiro responsável pela abertura da rodovia Belém-Brasília (BR-010) no final dos anos 1950.',
@@ -412,7 +422,7 @@ const QUESTOES_BASE_DATA: Questao[] = [
     conceitoChave: 'Proibição categórica da crase antes de palavras masculinas e antes de termos plurais com "a" singular.',
     padraoCobranca: 'Modelo CEBRASPE de Certo/Errado: assertiva propõe reescrita e falseia a classificação normativa da regra (chamando de facultativo o que é proibido).',
     padraoErroExplorado: 'Confundir caso facultativo ("Até a sua Maria") com caso vedado.',
-    armadilhaIdentificada: 'A banca usa a palavra "facultativo" para fazer o candidato achar que tanto faz colocar ou tirar o acento em qualquer palavra.',
+    armadilhaIdentificada: 'A palavra "facultativo" pode levar a achar que tanto faz colocar ou tirar o acento em qualquer palavra.',
     estrategiaResolucao: 'Veja o termo seguinte à preposição: "peritos". É masculino? Sim. Então crase é PROIBIDA. Logo, classificar como facultativa torna o item ERRADO.',
     nivelDificuldade: 'Fácil',
     statusLegislacao: 'VIGENTE',
@@ -521,7 +531,7 @@ const QUESTOES_BASE_DATA: Questao[] = [
     ],
     gabaritoOficial: 'A',
     explicacao:
-      'A opção correta é a letra A.\n\nImperatriz foi fundada oficialmente em 16 de julho de 1852 pela expedição militar e catequizadora liderada pelo capelão Frei Manoel Procópio do Coração de Maria, na margem direita do Rio Tocantins. A primeira denominação foi "Povoação de Santa Teresa do Tocantins", em honra à Imperatriz Teresa Cristina Maria de Bourbon, esposa do Imperador Dom Pedro II. A cidade foi posteriormente elevada à categoria de vila em 1882 e cidade em 1924.',
+      'A opção correta é a letra A.\n\nImperatriz foi fundada oficialmente em 16 de julho de 1852 pela expedição militar e catequizadora liderada pelo capelão Frei Manoel Procópio do Coração de Maria, na margem direita do Rio Tocantins. A primeira denominação foi "Povoação de Santa Teresa do Tocantins", em honra à Imperatriz Teresa Cristina Maria de Bourbon, esposa do Imperador Dom Pedro II. A cidade foi posteriormente elevada à categoria de vila em 1856 (Lei Provincial nº 398) e a cidade em 1924 (Lei Estadual nº 1.179).',
     justificativaAlternativas: {
       A: 'CORRETA. Data exata (16 de julho de 1852), fundador histórico (Frei Manoel Procópio) e denominação inicial (Santa Teresa do Tocantins).',
       B: 'INCORRETA. A ferrovia Carajás é do final do século XX e não fundou a cidade.',
@@ -581,15 +591,15 @@ const QUESTOES_BASE_DATA: Questao[] = [
     ],
     gabaritoOficial: 'B',
     explicacao:
-      'A opção correta é a letra B.\n\nA proposição apresentada tem a estrutura de uma condicional: P -> Q, onde:\nP = "o guarda municipal cumpre a escala de plantão"\nQ = "a segurança no terminal rodoviário de Imperatriz é reforçada"\n\nA regra lógica para negar uma condicional (regra do MANÉ) estabelece:\n~(P -> Q) <-> P ^ ~Q\n(Mantém a primeira E Nega a segunda).\n\nAplicação:\n- Mantém P: "O guarda municipal cumpre a escala de plantão"\n- Conectivo: "e"\n- Nega Q: "a segurança no terminal rodoviário de Imperatriz NÃO é reforçada".\n\nResultado: "O guarda municipal cumpre a escala de plantão e a segurança no terminal rodoviário de Imperatriz não é reforçada."',
+      'A opção correta é a letra B.\n\nA proposição apresentada tem a estrutura de uma condicional: P → Q, onde:\nP = "o guarda municipal cumpre a escala de plantão"\nQ = "a segurança no terminal rodoviário de Imperatriz é reforçada"\n\nA regra lógica para negar uma condicional (regra do MANÉ) estabelece:\n~(P → Q) <→ P ^ ~Q\n(Mantém a primeira E Nega a segunda).\n\nAplicação:\n- Mantém P: "O guarda municipal cumpre a escala de plantão"\n- Conectivo: "e"\n- Nega Q: "a segurança no terminal rodoviário de Imperatriz NÃO é reforçada".\n\nResultado: "O guarda municipal cumpre a escala de plantão e a segurança no terminal rodoviário de Imperatriz não é reforçada."',
     justificativaAlternativas: {
       A: 'INCORRETA. Negar uma condicional nunca gera outra condicional. A opção A apenas negou os antecedentes e consequentes (falácia da negação do antecedente).',
       B: 'CORRETA. Aplicação perfeita da regra do MANÉ: P ^ ~Q.',
       C: 'INCORRETA. Esta é uma forma equivalente (~P v Q), não a sua negação.',
-      D: 'INCORRETA. Esta é a equivalência contrapositiva (~Q -> ~P), que preserva o mesmo valor lógico, não negando a sentença.',
+      D: 'INCORRETA. Esta é a equivalência contrapositiva (~Q → ~P), que preserva o mesmo valor lógico, não negando a sentença.',
     },
-    conceitoChave: 'Negação da condicional: ~(P -> Q) = P ^ ~Q (Regra do MANÉ: Mantém a primeira E nega a segunda).',
-    padraoCobranca: 'Cobrança tradicional de lógica sentencial da banca FSADU em concursos municipais.',
+    conceitoChave: 'Negação da condicional: ~(P → Q) = P ^ ~Q (Regra do MANÉ: Mantém a primeira E nega a segunda).',
+    padraoCobranca: 'Lógica sentencial no estilo FSADU.',
     padraoErroExplorado: 'O candidato desavisado tenta negar a condicional colocando "Se... não... então não...".',
     armadilhaIdentificada: 'Confundir negação lógica com equivalência contrapositiva.',
     estrategiaResolucao: 'Para negar o "Se... então", tire o "Se" da frase, coloque o "E" no meio, e negue apenas a segunda parte.',
@@ -615,7 +625,7 @@ const QUESTOES_BASE_DATA: Questao[] = [
     topicoId: 'estatuto-imperatriz-prazos',
     topicoNome: 'Estatuto dos Servidores de Imperatriz (Lei Municipal nº 1.593/2015)',
     enunciado:
-      'De acordo com o Estatuto do Servidor Público Municipal Efetivo de Imperatriz (Lei Municipal nº 1.593/2015), após tomar posse formal no cargo público de provimento efetivo, o servidor tem que prazo máximo para entrar em exercício?',
+      'De acordo com o Estatuto do Servidor Público Municipal Efetivo de Imperatriz (Lei Municipal nº 1.593/2015), após tomar posse formal no cargo público de provimento efetivo, o servidor tem qual prazo máximo para entrar em exercício?',
     alternativas: [
       { letra: 'A', texto: '5 (cinco) dias úteis.' },
       { letra: 'B', texto: '15 (quinze) dias.' },
@@ -791,7 +801,7 @@ const QUESTOES_BASE_DATA: Questao[] = [
       {
         letra: 'A',
         texto:
-          'A revolta reuniu camadas populares oprimidas, como sertanejos, vaqueiros e negros escravizados sob as lideranças de Manuel dos Anjos Ferreira ("o Balaio"), Raimundo Gomes ("o Cara Preta") e Cosme Bento das Chagas, tendo sido reprimida militarmente pelas forças governamentais lideradas pelo então Coronel Luís Alves de Lima e Silva (posterior Duque de Caxias).',
+          'Reuniu sertanejos, vaqueiros e escravizados, sob líderes como Manuel Balaio, Raimundo Gomes e Cosme Bento das Chagas, e foi reprimida por Luís Alves de Lima e Silva, futuro Duque de Caxias.',
       },
       {
         letra: 'B',
@@ -873,7 +883,7 @@ const QUESTOES_BASE_DATA: Questao[] = [
     ],
     gabaritoOficial: 'A',
     explicacao:
-      'A opção correta é a letra A.\n\nFundamentação lógica:\n- Uma proposição lógica deve ser uma oração declarativa com sujeito e predicado, que afirme ou negue algo, admitindo exclusivamente um dos dois valores verdade: Verdadeiro ou Falso (Princípios da Não-Contradição e do Terceiro Excluído).\n- Análise das alternativas:\n  * A: Sentença declarativa afirmativa ("A frota... possui viaturas blindadas"). É passível de verificação factual como V ou F -> É PROPOSIÇÃO LÓGICA.\n  * B: Frase imperativa (ordem). Não admite julgamento em V ou F -> NÃO é proposição.\n  * C: Frase interrogativa (pergunta). Não pode ser V nem F -> NÃO é proposição.\n  * D: Frase exclamativa. Exprime emoção, não tendo valor lógico -> NÃO é proposição.',
+      'A opção correta é a letra A.\n\nFundamentação lógica:\n- Uma proposição lógica deve ser uma oração declarativa com sujeito e predicado, que afirme ou negue algo, admitindo exclusivamente um dos dois valores verdade: Verdadeiro ou Falso (Princípios da Não-Contradição e do Terceiro Excluído).\n- Análise das alternativas:\n  * "A frota... possui viaturas blindadas": sentença declarativa afirmativa. É passível de verificação factual como V ou F → É PROPOSIÇÃO LÓGICA.\n  * "Apresente imediatamente...": frase imperativa (ordem). Não admite julgamento em V ou F → NÃO é proposição.\n  * "Quantos agentes...": frase interrogativa (pergunta). Não pode ser V nem F → NÃO é proposição.\n  * "Que excelente atuação...": frase exclamativa. Exprime emoção, não tendo valor lógico → NÃO é proposição.',
     justificativaAlternativas: {
       A: 'CORRETA. Trata-se de oração declarativa com valor de verdade atribuível (V ou F).',
       B: 'INCORRETA. Frase imperativa (comando operacional).',
@@ -1004,7 +1014,7 @@ const QUESTOES_BASE_DATA: Questao[] = [
     ],
     gabaritoOficial: 'A',
     explicacao:
-      'A opção correta é a letra A.\n\nFundamentação dogmática penal:\n1. Teoria Tripartite do Crime: Crime = Fato Típico + Ilicitude (Antijuridicidade) + Culpabilidade.\n2. Subsunção:\n   - O disparo com ferimento/morte preenche os elementos do Fato Típico (conduta, resultado, nexo causal e tipicidade legal).\n   - Todavia, o agente repeliu agressão injusta, atual e iminente a direito próprio e alheio, com uso moderado dos meios necessários (Art. 25 do Código Penal - Legítima Defesa).\n   - A legítima defesa opera no 2º substrato do crime: EXCLUI A ILICITUDE (Art. 23, II do CP).\n   - Logo, o fato é típico, mas NÃO é ilícito, restando afastada a existência de crime.',
+      'A opção correta é a letra A.\n\nFundamentação dogmática penal:\n1. Teoria Tripartite do Crime: Crime = Fato Típico + Ilicitude (Antijuridicidade) + Culpabilidade.\n2. Subsunção:\n   - O disparo com ferimento/morte preenche os elementos do Fato Típico (conduta, resultado, nexo causal e tipicidade legal).\n   - Todavia, o agente repeliu agressão injusta e atual a direito próprio e alheio (a lei admite também a iminente), com uso moderado dos meios necessários (Art. 25 do Código Penal - Legítima Defesa).\n   - A legítima defesa opera no 2º substrato do crime: EXCLUI A ILICITUDE (Art. 23, II do CP).\n   - Logo, o fato é típico, mas NÃO é ilícito, restando afastada a existência de crime.',
     justificativaAlternativas: {
       A: 'CORRETA. O fato continua típico (houve disparo e subsunção formal), mas a ilicitude é afastada pela legítima defesa.',
       B: 'INCORRETA. A legítima defesa exclui a ilicitude/antijuridicidade, jamais a tipicidade.',
@@ -1062,7 +1072,7 @@ const QUESTOES_BASE_DATA: Questao[] = [
     padraoCobranca: 'Cebraspe: identificação do crime funcional pela elementar do verbo nuclear da conduta.',
     padraoErroExplorado: 'Confundir concussão com corrupção passiva quando há pedido pecuniário ilícito.',
     armadilhaIdentificada: 'O candidato lê "dinheiro indevido" e marca corrupção passiva automaticamente, sem atentar para o verbo EXIGIR.',
-    estrategiaResolucao: 'Macete infalível: EXIGIU? É Concussão. PEDIU/SOLICITOU? É Corrupção Passiva. AMIGO/SENTIMENTO PESSOAL? É Prevaricação.',
+    estrategiaResolucao: 'Macete: EXIGIU? É Concussão. PEDIU/SOLICITOU? É Corrupção Passiva. AMIGO/SENTIMENTO PESSOAL? É Prevaricação.',
     nivelDificuldade: 'Fácil',
     statusLegislacao: 'VIGENTE',
     fonteOficialUrl: 'https://www.cebraspe.org.br',
@@ -1162,7 +1172,7 @@ const QUESTOES_BASE_DATA: Questao[] = [
     ],
     gabaritoOficial: 'B',
     explicacao:
-      'A opção correta é a letra B.\n\nFundamentação sintática:\n1. Na oração "Apurou-se (...) várias irregularidades", a partícula "se" atua como PARTÍCULA APASSIVADORA (ou pronome apassivador), uma vez que o verbo "apurar" é transitivo direto (VTD). O termo "várias irregularidades" funciona como SUJEITO PACIENTE (voz passiva sintética: "várias irregularidades foram apuradas"). Por conseguinte, o verbo DEVE concordar no plural com o seu sujeito paciente: "Apuraram-se várias irregularidades". Portanto, a assertiva B está correta ao afirmar que deveria estar no plural.\n2. Análise dos erros:\n- A: O verbo "haver" no sentido de existir ou ocorrer é IMPESSOAL, ficando restrito à 3ª pessoa do singular: "havia muitos indícios".\n- C: O verbo "fazer" indicando tempo decorrido é impessoal, mantendo-se no singular: "Faz três anos".\n- D: "Tratar-se de" é verbo transitivo indireto (VTI), tornando a partícula "se" índice de indeterminação do sujeito (IIS). O verbo fica invariável no singular: "Trata-se de ocorrências".\n- E: Expressões partitivas admitem concordância atrativa facultativa tanto no singular quanto no plural.',
+      'A opção correta é a letra B.\n\nFundamentação sintática:\n1. Na oração "Apurou-se (...) várias irregularidades", a partícula "se" atua como PARTÍCULA APASSIVADORA (ou pronome apassivador), uma vez que o verbo "apurar" é transitivo direto (VTD). O termo "várias irregularidades" funciona como SUJEITO PACIENTE (voz passiva sintética: "várias irregularidades foram apuradas"). Por conseguinte, o verbo DEVE concordar no plural com o seu sujeito paciente: "Apuraram-se várias irregularidades". Portanto, está correta a afirmação de que deveria estar no plural.\n2. Análise dos erros:\n- "Haviam muitos indícios": o verbo "haver" no sentido de existir ou ocorrer é IMPESSOAL, ficando restrito à 3ª pessoa do singular: "havia muitos indícios".\n- "Fazem três anos": o verbo "fazer" indicando tempo decorrido é impessoal, mantendo-se no singular: "Faz três anos".\n- "Tratam-se de ocorrências": "tratar-se de" é verbo transitivo indireto (VTI), tornando a partícula "se" índice de indeterminação do sujeito (IIS). O verbo fica invariável no singular: "Trata-se de ocorrências".\n- "A maioria dos investigadores": expressões partitivas admitem concordância atrativa facultativa tanto no singular quanto no plural.',
     justificativaAlternativas: {
       A: 'INCORRETA. Haver no sentido de existir é impessoal: o correto é "havia muitos indícios".',
       B: 'CORRETA. VTD + se apassivador exige concordância no plural com o sujeito paciente plural ("apuraram-se várias irregularidades").',
@@ -1234,7 +1244,7 @@ const QUESTOES_BASE_DATA: Questao[] = [
       B: 'INCORRETA. O art. 48, § 2º veda expressamente a imposição de prisão em flagrante para o usuário do art. 28.',
       C: 'INCORRETA. Não há previsão de pena de detenção no art. 28.',
       D: 'INCORRETA. A reincidência apenas aumenta o prazo das medidas comunitárias de 5 para 10 meses (§ 4º), jamais cominando reclusão.',
-      E: 'INCORRETA. O STF e o STJ reiteram que o princípio da insignificância é inaplicável aos crimes de posse de drogas, por tutelarem a saúde pública abstrata.',
+      E: 'INCORRETA. Não existe atipicidade "para qualquer tipo ou quantidade". No Tema 506, o STF afastou a natureza penal só do porte de maconha para uso pessoal (presunção relativa até 40 g ou 6 plantas fêmeas); para as demais drogas o art. 28 segue como crime sem prisão.',
     },
     conceitoChave: 'Artigo 28 da Lei 11.343/06: despenalização (sem pena de prisão) e vedação à prisão em flagrante (Art. 48, § 2º).',
     padraoCobranca: 'Cebraspe: cobrança das penas taxativas do Art. 28 e do procedimento sumaríssimo na delegacia de polícia.',
@@ -1294,7 +1304,7 @@ const QUESTOES_BASE_DATA: Questao[] = [
     ],
     gabaritoOficial: 'A',
     explicacao:
-      'A opção correta é a letra A.\n\nFundamentação legal na Lei nº 13.869/2019:\n1. Art. 1º, § 1º: "As condutas descritas nesta Lei constituem crime de abuso de autoridade quando praticadas pelo agente com a finalidade específica de prejudicar outrem ou beneficiar a si mesmo ou a terceiro, ou, ainda, por mero capricho ou satisfação pessoal."\n2. Não existe modalidade culposa em nenhum dos crimes da Lei de Abuso de Autoridade (invalida a B).\n3. Art. 1º, § 2º (Vedação ao Crime de Hermenêutica): "A divergência na interpretação de lei ou na avaliação de fatos e provas não configura abuso de autoridade" (invalida a C).\n4. A lei não exige prejuízo financeiro nem prévia sanção disciplinar na corregedoria.',
+      'A opção correta é a letra A.\n\nFundamentação legal na Lei nº 13.869/2019:\n1. Art. 1º, § 1º: "As condutas descritas nesta Lei constituem crime de abuso de autoridade quando praticadas pelo agente com a finalidade específica de prejudicar outrem ou beneficiar a si mesmo ou a terceiro, ou, ainda, por mero capricho ou satisfação pessoal."\n2. Não existe modalidade culposa em nenhum dos crimes da Lei de Abuso de Autoridade (invalida a letra B).\n3. Art. 1º, § 2º (Vedação ao Crime de Hermenêutica): "A divergência na interpretação de lei ou na avaliação de fatos e provas não configura abuso de autoridade" (invalida a letra C).\n4. A lei não exige prejuízo financeiro nem prévia sanção disciplinar na corregedoria.',
     justificativaAlternativas: {
       A: 'CORRETA. Transcrição expressa do Art. 1º, § 1º: exige dolo com finalidade específica.',
       B: 'INCORRETA. A Lei 13.869/19 não admite forma culposa em nenhum dispositivo.',
@@ -1540,7 +1550,7 @@ const QUESTOES_BASE_DATA: Questao[] = [
     explicacao:
       'A opção correta é a letra A.\n\nFundamentação constitucional e jurisprudencial (STF - RE 466.343 e Súmula Vinculante 25):\n1. Rito do Art. 5º, § 3º da CF/88 (2 turnos, 2 Casas, 3/5 dos votos): status de EMENDA CONSTITUCIONAL (ex.: Convenção sobre Direitos das Pessoas com Deficiência; Tratado de Marraqueche; Convenção Interamericana contra o Racismo).\n2. Sem o rito qualificado do § 3º (ex.: Pacto de San José da Costa Rica): status SUPRALEGAL (acima das leis ordinárias/complementares, abaixo da Constituição).\n3. Súmula Vinculante 25 STF: É ilícita a prisão civil de depositário infiel (Pacto de San José admite apenas inadimplemento de pensão alimentícia).\n4. DUDH (1948): É uma Resolução da Assembleia Geral da ONU (não é tratado formal, embora integre o costume internacional imperativo).',
     justificativaAlternativas: {
-      A: 'CORRETA. Tese da dupla estatutura constitucional/supralegal pacificada pelo STF.',
+      A: 'CORRETA. O STF reconhece dois níveis: status constitucional para o tratado de direitos humanos aprovado pelo rito do art. 5º, § 3º, e supralegal para os demais.',
       B: 'INCORRETA. A DUDH foi aprovada como Resolução da Assembleia Geral da ONU em 1948, não sendo tratado submetido ao rito do § 3º.',
       C: 'INCORRETA. O Pacto de San José admite prisão civil APENAS por obrigação alimentar (SV 25 STF).',
       D: 'INCORRETA. Possuem status SUPRALEGAL (acima das leis ordinárias), não de lei ordinária comum.',
@@ -1670,7 +1680,7 @@ const QUESTOES_BASE_DATA: Questao[] = [
     ],
     gabaritoOficial: 'A',
     explicacao:
-      'A opção correta é a letra A.\n\nFundamentação (Lei 11.340/06 + Súmulas do STJ):\n- Súmula 588 STJ: A prática de crime ou contravenção penal contra a mulher com violência ou grave ameaça no ambiente doméstico impossibilita a substituição da pena privativa de liberdade por restritiva de direitos.\n- Súmula 589 STJ: É inaplicável o princípio da insignificância nos crimes ou contravenções penais praticados contra a mulher no âmbito das relações domésticas.\n- Súmula 542 STJ: A ação penal relativa ao crime de lesão corporal resultante de violência doméstica contra a mulher é PÚBLICA INCONDICIONADA (invalida B).\n- Art. 41 e Súmula 536 STJ: Veda-se a Lei 9.099/95 (invalida C).\n- Art. 12-C (Lei 13.827/19): Em risco atual ou iminente, o afastamento do lar pode ser determinado pelo Delegado (se não for sede de comarca) ou pelo Policial (se não houver delegado disponível no momento), comunicando-se o juiz em 24h (invalida D).\n- Art. 17: É vedada a pena de cesta básica ou pagamento isolado de multa (invalida E).',
+      'A opção correta é a letra A.\n\nFundamentação (Lei 11.340/06 + Súmulas do STJ):\n- Súmula 588 STJ: A prática de crime ou contravenção penal contra a mulher com violência ou grave ameaça no ambiente doméstico impossibilita a substituição da pena privativa de liberdade por restritiva de direitos.\n- Súmula 589 STJ: É inaplicável o princípio da insignificância nos crimes ou contravenções penais praticados contra a mulher no âmbito das relações domésticas.\n- Súmula 542 STJ: A ação penal relativa ao crime de lesão corporal resultante de violência doméstica contra a mulher é PÚBLICA INCONDICIONADA (invalida a letra B).\n- Art. 41 e Súmula 536 STJ: Veda-se a Lei 9.099/95 (invalida a letra C).\n- Art. 12-C (Lei 13.827/19): Em risco atual ou iminente, o afastamento do lar pode ser determinado pelo Delegado (se não for sede de comarca) ou pelo Policial (se não houver delegado disponível no momento), comunicando-se o juiz em 24h (invalida a letra D).\n- Art. 17: É vedada a pena de cesta básica ou pagamento isolado de multa (invalida a letra E).',
     justificativaAlternativas: {
       A: 'CORRETA. Consolida literalmente as Súmulas 588 e 589 do STJ.',
       B: 'INCORRETA. A ação penal na lesão corporal contra mulher em violência doméstica é pública INCONDICIONADA (Súmula 542 STJ).',
@@ -1706,7 +1716,7 @@ const QUESTOES_BASE_DATA: Questao[] = [
     topicoId: 'estatuto-desarmamento-10826',
     topicoNome: 'Estatuto do Desarmamento (Lei nº 10.826/2003): Posse vs Porte e Uso Restrito/Proibido',
     enunciado:
-      'Um cidadão sem registro ou autorização legal mantém guardada no interior de sua residência uma pistola calibre 9mm de uso permitido com numeração íntegra. Em outro caso, um indivíduo é abordado em via pública portando na cintura um revólver calibre .38 sem autorização. De acordo com o Estatuto do Desarmamento (Lei nº 10.826/2003), as condutas configuram, respectivamente:',
+      'Um cidadão sem registro ou autorização legal mantém guardada no interior de sua residência uma pistola calibre .380, de uso permitido, com numeração íntegra. Em outro caso, um indivíduo é abordado em via pública portando na cintura um revólver calibre .38 sem autorização. De acordo com o Estatuto do Desarmamento (Lei nº 10.826/2003), as condutas configuram, respectivamente:',
     alternativas: [
       {
         letra: 'A',
@@ -1870,7 +1880,7 @@ const QUESTOES_BASE_DATA: Questao[] = [
     padraoCobranca: 'Cebraspe PRF e FSADU Trânsito: atualização legislativa da Lei 14.071/2020 no CTB.',
     padraoErroExplorado: 'Achar que o teto continua sendo fixo em 20 pontos para todos os motoristas.',
     armadilhaIdentificada: 'Inverter os limites (20 para zero gravíssimas e 40 para duas gravíssimas).',
-    estrategiaResolucao: 'Quanto MAIS infrações gravíssimas, MENOR o teto de pontos (0->40, 1->30, 2+->20). EAR sempre 40.',
+    estrategiaResolucao: 'Quanto MAIS infrações gravíssimas, MENOR o teto de pontos (0→40, 1→30, 2+→20). EAR sempre 40.',
     nivelDificuldade: 'Fácil',
     statusLegislacao: 'VIGENTE',
     fonteOficialUrl: 'https://www.cebraspe.org.br/concursos/prf_21',
@@ -1910,7 +1920,7 @@ const QUESTOES_BASE_DATA: Questao[] = [
     padraoCobranca: 'Cebraspe e FSADU: troca entre as três alíneas do Art. 29, III do CTB.',
     padraoErroExplorado: 'Aplicar a "regra da direita" em rotatórias ou fluxos oriundos de rodovia.',
     armadilhaIdentificada: 'Misturar alínea "b" (rotatória) com alínea "c" (direita).',
-    estrategiaResolucao: 'Memorize a ordem Ro-Ro-Di: ROdovia (quem está nela) -> ROtatória (quem já circula) -> DIreita (nos demais casos).',
+    estrategiaResolucao: 'Memorize a ordem Ro-Ro-Di: ROdovia (quem está nela) → ROtatória (quem já circula) → DIreita (nos demais casos).',
     nivelDificuldade: 'Fácil',
     statusLegislacao: 'VIGENTE',
     fonteOficialUrl: 'https://www.cebraspe.org.br/concursos/prf_21',
@@ -2032,7 +2042,7 @@ const QUESTOES_BASE_DATA: Questao[] = [
     ],
     gabaritoOficial: 'A',
     explicacao:
-      'A opção correta é a letra A (Conquanto).\n\nClassificação das conjunções (clássico da FGV e CEBRASPE):\n- Conquanto = CONCESSIVA (equivalente exato de "embora", "ainda que", "posto que", "malgrado", "não obstante"). Mantém o verbo no subjuntivo ("tenha sido concluído").\n- Porquanto = CAUSAL ou EXPLICATIVA (equivale a "porque", "visto que").\n- Contudo = ADVERSATIVA (equivale a "mas", "porém"; não cabe no início do período subordinado com subjuntivo).\n- Portanto = CONCLUSIVA (equivale a "logo", "assim").\n- Consoante = CONFORMATIVA (equivale a "conforme", "segundo").',
+      'A opção correta é a letra A (Conquanto).\n\nClassificação das conjunções:\n- Conquanto = CONCESSIVA (equivalente exato de "embora", "ainda que", "posto que", "malgrado", "não obstante"). Mantém o verbo no subjuntivo ("tenha sido concluído").\n- Porquanto = CAUSAL ou EXPLICATIVA (equivale a "porque", "visto que").\n- Contudo = ADVERSATIVA (equivale a "mas", "porém"; não cabe no início do período subordinado com subjuntivo).\n- Portanto = CONCLUSIVA (equivale a "logo", "assim").\n- Consoante = CONFORMATIVA (equivale a "conforme", "segundo").',
     justificativaAlternativas: {
       A: 'CORRETA. "Conquanto" é conjunção subordinativa concessiva, sinônima exata de "embora".',
       B: 'INCORRETA. "Porquanto" indica causa/explicação (= porque).',
@@ -2044,7 +2054,7 @@ const QUESTOES_BASE_DATA: Questao[] = [
     padraoCobranca: 'FGV e CEBRASPE: substituição de conectivos raros testando o par clássico conquanto x porquanto.',
     padraoErroExplorado: 'Confundir "conquanto" (concessão) com "porquanto" (causa) pela semelhança gráfica.',
     armadilhaIdentificada: 'Colocar "Porquanto" e "Contudo" logo nas letras B e C.',
-    estrategiaResolucao: 'Macete definitivo: PORquanto começa com POR (= PORque -> causa). CONquanto começa com CON (= CONcessão -> embora).',
+    estrategiaResolucao: 'Macete definitivo: PORquanto começa com POR (= PORque → causa). CONquanto começa com CON (= CONcessão → embora).',
     nivelDificuldade: 'Médio',
     statusLegislacao: 'VIGENTE',
     fonteOficialUrl: 'https://conhecimento.fgv.br/concursos/pcma12',
@@ -2167,8 +2177,28 @@ const TOPICOS_PENAIS_TRANSITO = new Set([
   'crimes-adm-publica',
 ]);
 
+/** Nos comentários, "<=" vira "≤" e "->" vira "→". Critérios do Excel, como ">=25", ficam como estão. */
+const comSinais = (texto: string) => texto.replace(/<=>/g, '⇔').replace(/(?<!")<=/g, '≤').replace(/(?<!")>=/g, '≥').replace(/->/g, '→');
+
+function comentariosComSinais(q: Questao): Questao {
+  return {
+    ...q,
+    topicoNome: comSinais(q.topicoNome),
+    ...(q.padraoErroExplorado && { padraoErroExplorado: comSinais(q.padraoErroExplorado) }),
+    explicacao: comSinais(q.explicacao),
+    conceitoChave: comSinais(q.conceitoChave),
+    armadilhaIdentificada: comSinais(q.armadilhaIdentificada),
+    estrategiaResolucao: comSinais(q.estrategiaResolucao),
+    ...(q.justificativaAlternativas && {
+      justificativaAlternativas: Object.fromEntries(Object.entries(q.justificativaAlternativas).map(([l, j]) => [l, comSinais(j)])),
+    }),
+  };
+}
+
 function enriquecerQuestao(q: Questao): Questao {
-  const disciplinaId = APELIDOS_DISCIPLINA[q.disciplinaId] ?? q.disciplinaId;
+  const disciplinaId = TOPICOS_LEGISLACAO_MILITAR.has(q.topicoId)
+    ? 'direito-militar-estadual'
+    : APELIDOS_DISCIPLINA[q.disciplinaId] ?? q.disciplinaId;
   const disciplinaNome = DISCIPLINAS_CANONICAS_MAP[disciplinaId] ?? q.disciplinaNome;
 
   const alvoSet = new Set(q.concursoAlvo);
@@ -2205,7 +2235,7 @@ function enriquecerQuestao(q: Questao): Questao {
   const concursoAlvo = Array.from(alvoSet);
 
   return {
-    ...q,
+    ...comentariosComSinais(distribuirQuestao(q)),
     banca: padronizarBancaExibicao(q.banca),
     fonteNome: q.fonteOficialUrl.includes('academia.org.br/nossa-lingua/busca-no-vocabulario')
       ? 'Consulta ortográfica complementar · Vocabulário da Academia Brasileira de Letras'
@@ -2219,7 +2249,12 @@ function enriquecerQuestao(q: Questao): Questao {
 const { questoes: QUESTOES_GERADAS, repetidas } = gerarBancoTreino(QUESTOES_CURADAS_BRUTAS);
 
 /** Questões repetidas que saíram do banco → a equivalente que ficou. Preserva o histórico de quem já as resolveu. */
-export const QUESTOES_REPETIDAS = new Map([...repetidas, ...apelidosDosCadernosAntigos(CONCURSOS_DATA)]);
+export const QUESTOES_REPETIDAS = new Map([
+  ...apelidosDosFormatosRetirados(new Map([...repetidas, ...QUESTOES_GERADAS.map((q): [string, string] => [q.id, q.id])])),
+  ...repetidas,
+  ...apelidosDosCadernosAntigos(CONCURSOS_DATA),
+  ...apelidosDosNucleosAntigos(QUESTOES_GERADAS.filter((q) => q.id.startsWith('fato-'))),
+]);
 
 export const QUESTOES_DATA: Questao[] = aplicarVinculoMatrizNacional(
   [...QUESTOES_CURADAS_BRUTAS, ...QUESTOES_NACIONAIS, ...QUESTOES_GERADAS].map(enriquecerQuestao)

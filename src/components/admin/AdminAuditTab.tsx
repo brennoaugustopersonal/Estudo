@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { Search, History, AlertCircle } from 'lucide-react';
+import { criarBusca } from '../../utils/buscaTexto';
 import { normalizarData } from '../../utils/subscription';
 import {
   ACOES_AUDITORIA_ADMIN,
@@ -49,16 +50,10 @@ export const AdminAuditTab: React.FC<AdminAuditTabProps> = ({ logs, carregando, 
   const [filtroAcao, setFiltroAcao] = useState<'todas' | AcaoAuditoriaAdmin>('todas');
 
   const filtrados = useMemo(() => {
-    const termo = busca.trim().toLowerCase();
+    const encontra = criarBusca(busca);
     return logs.filter((item) => {
       if (filtroAcao !== 'todas' && item.acao !== filtroAcao) return false;
-      if (!termo) return true;
-      return (
-        item.targetEmail.toLowerCase().includes(termo) ||
-        item.adminEmail.toLowerCase().includes(termo) ||
-        item.resumo.toLowerCase().includes(termo) ||
-        ROTULOS_ACAO_AUDITORIA[item.acao].toLowerCase().includes(termo)
-      );
+      return encontra(`${item.targetEmail} ${item.adminEmail} ${item.resumo} ${ROTULOS_ACAO_AUDITORIA[item.acao]}`);
     });
   }, [logs, busca, filtroAcao]);
 

@@ -302,10 +302,10 @@ const BATERIAS: Bateria[] = [
     titulo: 'Uso Diferenciado da Força',
     disciplina: 'direitos-humanos',
     carreiras: TODAS_POLICIAS,
-    fonte: ['Lei nº 13.060/2014 e Portaria Interministerial nº 4.226/2010', `${PLANALTO}_ato2011-2014/2014/lei/l13060.htm`],
+    fonte: ['Lei nº 13.060/2014 e Portaria MJSP nº 855/2025', `${PLANALTO}_ato2011-2014/2014/lei/l13060.htm`],
     itens: [
       ['É legítimo o uso de arma de fogo contra veículo que desrespeite bloqueio policial, ainda que não haja risco de morte ou de lesão.', 'E', 'O art. 2º, parágrafo único, II, da Lei nº 13.060/2014 só admite o disparo se houver risco de morte ou lesão aos agentes ou a terceiros.'],
-      ['Os chamados disparos de advertência não são considerados prática aceitável pela Portaria Interministerial nº 4.226/2010.', 'C', 'A portaria os rejeita porque seus efeitos são imprevisíveis e não atendem aos princípios do uso da força.'],
+      ['Pela Portaria MJSP nº 855/2025, os profissionais de segurança pública não devem disparar a título de advertência.', 'C', 'Está no art. 10, III. A portaria revogou a nº 4.226/2010, que já rejeitava o disparo de advertência.'],
       ['Se do uso da força resultarem ferimentos, deve ser assegurada a imediata prestação de socorro e a comunicação à família ou à pessoa indicada pelo ferido.', 'C', 'É dever expresso do art. 6º da Lei nº 13.060/2014.'],
       ['Contra pessoa em fuga e desarmada, o uso de arma de fogo é permitido se ela tiver cometido crime grave.', 'E', 'Não importa o crime: não é legítimo atirar em quem foge desarmado ou não representa risco imediato (art. 2º, parágrafo único, I).'],
     ],
@@ -315,7 +315,7 @@ const BATERIAS: Bateria[] = [
     titulo: 'Código Disciplinar dos Militares do Ceará',
     disciplina: 'direito-militar-estadual',
     carreiras: ['pmce-soldado'],
-    fonte: ['Lei Estadual CE nº 13.407/2003', 'https://belt.al.ce.gov.br/'],
+    fonte: ['Lei Estadual CE nº 13.407/2003', 'https://www2.al.ce.gov.br/legislativo/legislacao5/leis2003/13407.htm'],
     itens: [
       ['O Conselho de Disciplina destina-se a apurar a permanência de praças, e o Conselho de Justificação, a de oficiais.', 'C', 'A divisão é por destinatário: praça vai ao Conselho de Disciplina; oficial, ao de Justificação.'],
       ['O Judiciário não pode examinar punição disciplinar militar, nem para verificar se ela é legal.', 'E', 'O controle judicial alcança a legalidade do ato: competência, forma, devido processo e proporcionalidade. O que o juiz não faz é substituir o mérito da decisão.'],
@@ -454,7 +454,7 @@ const BATERIAS: Bateria[] = [
     itens: [
       ['A incerteza quanto ao risco de desastre não impede a adoção de medidas preventivas e mitigadoras.', 'C', 'É o art. 2º, § 2º, da Lei nº 12.608/2012.'],
       ['Compete exclusivamente à União identificar e mapear as áreas de risco de desastre nos municípios.', 'E', 'O art. 8º da Lei nº 12.608/2012 atribui ao município identificar e mapear as áreas de risco e fiscalizá-las.'],
-      ['A Política Nacional de Proteção e Defesa Civil abrange as ações de prevenção, mitigação, preparação, resposta e recuperação.', 'C', 'As cinco ações estão no art. 3º da lei. A banca costuma tirar a mitigação ou a preparação da lista.'],
+      ['A Política Nacional de Proteção e Defesa Civil abrange as ações de prevenção, mitigação, preparação, resposta e recuperação.', 'C', 'As cinco ações estão no art. 3º da lei. A banca pode tirar a mitigação ou a preparação da lista.'],
       ['Na abordagem de vítima de afogamento, entrar na água deve ser a primeira opção do socorrista.', 'E', 'Primeiro tenta-se alcançar ou lançar um flutuador. Entrar na água é o último recurso, com material de apoio.'],
       ['A Lei nº 13.425/2017, sobre prevenção de incêndio em locais de reunião de público, foi motivada pela tragédia da Boate Kiss, em Santa Maria.', 'C', 'O incêndio ocorreu em 27 de janeiro de 2013.'],
     ],
@@ -505,7 +505,7 @@ const BATERIAS: Bateria[] = [
     itens: [
       ['A longitudinalidade é o acompanhamento do usuário pela mesma equipe ao longo do tempo, com vínculo.', 'C', 'É um dos quatro atributos essenciais da atenção primária, ao lado do primeiro contato, da integralidade e da coordenação do cuidado.'],
       ['A notificação compulsória só deve ser feita depois da confirmação laboratorial do caso.', 'E', 'A suspeita já obriga a notificar. Nos casos de notificação imediata, o prazo é de até 24 horas.'],
-      ['O SINASC é alimentado pela Declaração de Nascido Vivo, e o SIM, pela Declaração de Óbito.', 'C', 'Os dois sistemas têm documentos-base próprios; a banca costuma inverter.'],
+      ['O SINASC é alimentado pela Declaração de Nascido Vivo, e o SIM, pela Declaração de Óbito.', 'C', 'Os dois sistemas têm documentos-base próprios; a banca pode inverter.'],
     ],
     multiplas: [
       {

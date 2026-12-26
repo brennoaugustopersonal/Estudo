@@ -11,18 +11,20 @@ export const TEORIA_APROFUNDAMENTO_CONTAB: Record<string, ConteudoAprofundadoTop
         conteudo:
           'Equação Patrimonial Básica: ATIVO = PASSIVO EXIGÍVEL + PATRIMÔNIO LÍQUIDO (PL = Ativo - Passivo Exigível; situação líquida pode ser Positiva/Superavitária quando A > PE, Nula quando A = PE ou Negativa / Passivo a Descoberto quando A < PE — atenção: o Passivo Exigível NUNCA pode ser negativo, quem fica negativo é o PL!). Método das Partidas Dobradas (Frei Luca Pacioli): não há devedor sem credor correspondente — a soma dos DÉBITOS é SEMPRE igual à soma dos CRÉDITOS!',
         pontosChave: [
-          'NATUREZA DAS CONTAS (REGRA INFALÍVEL!): ATIVO e DESPESAS possuem natureza DEVEDORA (Aumentam a DÉBITO e Diminuem a CRÉDITO!); PASSIVO EXIGÍVEL, PATRIMÔNIO LÍQUIDO e RECEITAS possuem natureza CREDORA (Aumentam a CRÉDITO e Diminuem a DÉBITO!).',
-          'CONTAS RETIFICADORAS (Redutoras): funcionam ao CONTRÁRIO do grupo em que estão! Ex: Depreciação Acumulada, Provisão para Créditos de Liquidação Duvidosa (PECLD) e Ajustes a Valor Presente do Ativo têm natureza CREDORA (reduzem o Ativo)! Capital a Integralizar e Ações em Tesouraria têm natureza DEVEDORA (reduzem o PL)!',
+          'NATUREZA DAS CONTAS (REGRA): ATIVO e DESPESAS possuem natureza DEVEDORA (Aumentam a DÉBITO e Diminuem a CRÉDITO!); PASSIVO EXIGÍVEL, PATRIMÔNIO LÍQUIDO e RECEITAS possuem natureza CREDORA (Aumentam a CRÉDITO e Diminuem a DÉBITO!).',
+          'CONTAS RETIFICADORAS (Redutoras): funcionam ao CONTRÁRIO do grupo em que estão! Ex: Depreciação Acumulada, Perdas Estimadas em Créditos de Liquidação Duvidosa (PECLD, antiga “provisão para devedores duvidosos”) e Ajustes a Valor Presente do Ativo têm natureza CREDORA (reduzem o Ativo)! Capital a Integralizar e Ações em Tesouraria têm natureza DEVEDORA (reduzem o PL)!',
           'Regime de Competência (Regra Geral CPC 00 / Lei 6.404/76): Receitas e Despesas são contabilizadas no período em que OCORREM (fato gerador), INDEPENDENTEMENTE do recebimento ou pagamento em dinheiro (caixa)!',
         ],
       },
       {
         titulo: '2. Classificação dos Fatos Contábeis: Permutativos, Modificativos e Mistos',
         conteudo:
-          'Os Fatos Contábeis alteram o patrimônio e dividem-se em 3 espécies obrigatórias na PF: (1) FATOS PERMUTATIVOS (Qualitativos): alteram apenas a composição qualitativa entre Ativo e Passivo, SEM alterar o valor do Patrimônio Líquido (ex: compra de mercadoria à vista ou a prazo, pagamento de fornecedor com caixa, transferência entre contas bancárias, capitalização de lucros dentro do PL!); (2) FATOS MODIFICATIVOS (Quantitativos): alteram o montante do Patrimônio Líquido para mais (Modificativo Aumentativo — ex: receita ganha, integralização de capital em dinheiro) ou para menos (Modificativo Diminutivo — ex: despesa incorrida, pagamento de salários do mês); (3) FATOS MISTOS (Compostos): combinam permuta patrimonial + alteração simultânea do PL (ex: pagamento de duplicata COM desconto obtido -> Misto Aumentativo! Recebimento de cliente COM desconto concedido ou pagamento de dívida COM juros -> Misto Diminutivo!).',
+          'Os Fatos Contábeis alteram o patrimônio e dividem-se em 3 espécies: (1) FATOS PERMUTATIVOS (Qualitativos): alteram apenas a composição qualitativa entre Ativo e Passivo, SEM alterar o valor do Patrimônio Líquido (ex: compra de mercadoria à vista ou a prazo, pagamento de fornecedor com caixa, transferência entre contas bancárias, capitalização de lucros dentro do PL!); (2) FATOS MODIFICATIVOS (Quantitativos): alteram o montante do Patrimônio Líquido para mais (Modificativo Aumentativo — ex: receita ganha, integralização de capital em dinheiro) ou para menos (Modificativo Diminutivo — ex: despesa incorrida, pagamento de salários do mês); (3) FATOS MISTOS (Compostos): combinam permuta patrimonial + alteração simultânea do PL (ex: pagamento de duplicata COM desconto obtido → Misto Aumentativo! Recebimento de cliente COM desconto concedido ou pagamento de dívida COM juros → Misto Diminutivo!).',
         pontosChave: [
-          'Pegadinha Clássica de Compra à Vista vs Despesa: Compra de mercadoria para revenda à vista ou máquina à vista NÃO é despesa — é Fato PERMUTATIVO (sai Caixa/Ativo, entra Estoque ou Imobilizado/Ativo)! Já o pagamento de aluguel do mês ou conta de luz é Fato Modificativo Diminutivo (Despesa!).',
-          'A integralização (ou aumento) de capital social pelos sócios com entrega de dinheiro ou imóveis é Fato Modificativo Aumentativo (pois o PL aumenta!). Já a mera SUBSCRIÇÃO de capital cria Capital Social (+) e Capital a Integralizar (-) no mesmo PL -> debate doutrinário clássico: na prática contábil com integralização imediata é Modificativo Aumentativo; subscrição sem integralização ainda mantém PL líquido inalterado!',
+          'Pegadinha de Compra à Vista vs Despesa: Compra de mercadoria para revenda à vista ou máquina à vista NÃO é despesa — é Fato PERMUTATIVO (sai Caixa/Ativo, entra Estoque ou Imobilizado/Ativo)! Já o pagamento de aluguel do mês ou conta de luz é Fato Modificativo Diminutivo (Despesa!).',
+          'A integralização (ou aumento) de capital social pelos sócios com entrega de dinheiro ou imóveis é Fato Modificativo Aumentativo (pois o PL aumenta!). Já a mera SUBSCRIÇÃO de capital cria Capital Social (+) e Capital a Integralizar (-) no mesmo PL → debate doutrinário clássico: na prática contábil com integralização imediata é Modificativo Aumentativo; subscrição sem integralização ainda mantém PL líquido inalterado!',
+          'Aumento de capital com reservas é fato permutativo: o total do PL não muda.',
+          'Venda de mercadoria com lucro ou com prejuízo é fato misto.',
         ],
       },
     ],
@@ -31,7 +33,7 @@ export const TEORIA_APROFUNDAMENTO_CONTAB: Record<string, ConteudoAprofundadoTop
       cenario:
         'Empresa quita duplicata no valor nominal de R$ 10.000,00 com atraso, pagando R$ 10.800,00 em transferência bancária (R$ 800,00 de juros passivos); além disso, registra Depreciação Acumulada de R$ 2.000,00.',
       analisePassoAPasso: [
-        '1º — Na quitação com juros: diminui Passivo (-10.000 Fornecedores), diminui Ativo (-10.800 Bancos) e reconhece Despesa de Juros (-800 no PL) -> altera composição e REDUZ o PL -> Fato MISTO DIMINUTIVO!',
+        '1º — Na quitação com juros: diminui Passivo (-10.000 Fornecedores), diminui Ativo (-10.800 Bancos) e reconhece Despesa de Juros (-800 no PL) → altera composição e REDUZ o PL → Fato MISTO DIMINUTIVO!',
         '2º — A conta Depreciação Acumulada é retificadora do Ativo Imobilizado, portanto tem saldo de natureza CREDORA (embora exibida dentro do Ativo com sinal negativo).',
       ],
       conclusaoBanca: 'Pagar dívida com juros = Fato Misto Diminutivo; pagar dívida com desconto = Fato Misto Aumentativo.',
@@ -95,15 +97,18 @@ export const TEORIA_APROFUNDAMENTO_CONTAB: Record<string, ConteudoAprofundadoTop
           'ATENÇÃO À REVOGAÇÃO HISTÓRICA (Lei 11.941/09): NÃO existem mais os grupos "Ativo Permanente", "Ativo Diferido" e "Resultados de Exercícios Futuros"! Tudo foi absorvido pelo Ativo Não Circulante (Intangível/Imobilizado) e Passivo Não Circulante (Receitas Diferidas)!',
           'Ordem das contas no Ativo: ordem DECRESCENTE de grau de LIQUIDEZ (do Caixa/Bancos até o Intangível)! Ordem no Passivo: ordem DECRESCENTE de EXIGIBILIDADE (vencimentos mais curtos primeiro até o PL menos exigível)!',
           'Empréstimos e adiantamentos concedidos a diretores, sócios, acionistas ou empresas coligadas/controladas que NÃO constituam negócios usuais da companhia (Art. 179, II Lei 6.404): classificam-se SEMPRE no ATIVO NÃO CIRCULANTE REALIZÁVEL A LONGO PRAZO, ainda que tenham vencimento inferior a 90 dias!',
+          'Ajustes de Avaliação Patrimonial podem ter saldo devedor ou credor dentro do Patrimônio Líquido.',
         ],
       },
       {
         titulo: '2. Demonstração do Resultado do Exercício — DRE (Art. 187 Lei 6.404/76)',
         conteudo:
-          'Estrutura sequencial da DRE (DEDUTIVA, começando da Receita Bruta — atenção: na publicação societária pode iniciar na Receita Líquida conforme CPC 26, mas o Art. 187 e provas fiscais/PF cobram a escada completa!): Receita Bruta de Vendas -> (-) Deduções da Receita Bruta (Vendas Canceladas/Devoluções, Descontos Incondicionais CONCEDIDOS, Tributos sobre Vendas como ICMS/PIS/COFINS/ISS!) = RECEITA LÍQUIDA -> (-) CMV / CPV / CSP = LUCRO BRUTO -> (+/-) Despesas e Receitas Operacionais (Vendas, Administrativas, Resultado de Equivalência Patrimonial, Outras) = Resultado Antes das Financeiras (LAJIR / EBIT) -> (+/-) Receitas/Despesas Financeiras (Descontos CONDICIONAIS entram aqui!) = LAIR -> (-) Provisão p/ IR e CSLL -> (-) Participações estatutárias (D-E-A-P-B: Debêntures, Empregados, Administradores, Partes Beneficiárias e Contribuições a Fundos de Empregados!) = LUCRO LÍQUIDO DO EXERCÍCIO!',
+          'Estrutura sequencial da DRE (DEDUTIVA, começando da Receita Bruta — atenção: na publicação societária pode iniciar na Receita Líquida conforme CPC 26, mas o Art. 187 e provas fiscais/PF cobram a escada completa!): Receita Bruta de Vendas → (-) Deduções da Receita Bruta (Vendas Canceladas/Devoluções, Descontos Incondicionais CONCEDIDOS, Tributos sobre Vendas como ICMS/PIS/COFINS/ISS!) = RECEITA LÍQUIDA → (-) CMV / CPV / CSP = LUCRO BRUTO → (+/-) Despesas e Receitas Operacionais (Vendas, Administrativas, Resultado de Equivalência Patrimonial, Outras) = Resultado Antes das Financeiras (LAJIR / EBIT) → (+/-) Receitas/Despesas Financeiras (Descontos CONDICIONAIS entram aqui!) = LAIR → (-) Provisão p/ IR e CSLL → (-) Participações estatutárias (D-E-A-P-B: Debêntures, Empregados, Administradores, Partes Beneficiárias e Contribuições a Fundos de Empregados!) = LUCRO LÍQUIDO DO EXERCÍCIO!',
         pontosChave: [
           'CUIDADO COM DESCONTOS NA DRE: Desconto INCONDICIONAL (comercial, dado direto na nota fiscal sem condição de prazo) é DEDUÇÃO DA RECEITA BRUTA (para o vendedor) ou redutor do custo de compra (para o comprador)! Já o Desconto CONDICIONAL (financeiro, obtido/concedido por pagamento antecipado de boleto) vai para RECEITA FINANCEIRA ou DESPESA FINANCEIRA!',
           'Reserva de Lucros: Reserva Legal = 5% do Lucro Líquido do exercício, até atingir 20% do Capital Social (ou facultativa se Reserva Legal + Reservas de Capital atingir 30% do Capital Social — Art. 193 Lei 6.404)!',
+          'As participações são calculadas nessa ordem, sobre o lucro que resta depois dos prejuízos acumulados e da provisão para o imposto de renda (Lei 6.404/76, arts. 189 e 190).',
+          'Ganho ou perda na venda de imobilizado entra em outras receitas e despesas, antes do LAIR.',
         ],
       },
     ],
@@ -113,7 +118,7 @@ export const TEORIA_APROFUNDAMENTO_CONTAB: Record<string, ConteudoAprofundadoTop
         'Companhia concede empréstimo com vencimento em 60 dias a seu Diretor Presidente (fora da atividade usual), concede desconto incondicional na nota fiscal de R$ 2.000 e apura Lucro Líquido positivo tendo saldo anterior de Prejuízos Acumulados.',
       analisePassoAPasso: [
         '1º — Empréstimo não usual a diretor/sócio classifica-se obrigatoriamente no Ativo Não Circulante — Realizável a Longo Prazo (Art. 179, II), mesmo vencendo em 60 dias!',
-        '2º — Desconto INCONDICIONAL na nota reduz a Receita Bruta (entra antes da Receita Líquida!); no final da DRE, eventual saldo de Prejuízos Acumulados e Provisão p/ IR/CSLL são abatidos ANTES do cálculo das Participações (Debêntures -> Empregados -> Administradores -> Partes Beneficiárias -> Fundos)!',
+        '2º — Desconto INCONDICIONAL na nota reduz a Receita Bruta (entra antes da Receita Líquida!); no final da DRE, eventual saldo de Prejuízos Acumulados e Provisão p/ IR/CSLL são abatidos ANTES do cálculo das Participações (Debêntures → Empregados → Administradores → Partes Beneficiárias → Fundos)!',
       ],
       conclusaoBanca: 'Empréstimo a sócio/diretor = sempre ANC-RLP; desconto incondicional deduz Receita Bruta.',
     },
@@ -128,7 +133,7 @@ export const TEORIA_APROFUNDAMENTO_CONTAB: Record<string, ConteudoAprofundadoTop
       },
       {
         sigla: 'D-E-A-P-B (Ordem das Participações no Lucro da DRE — Art. 190)',
-        significado: 'Debêntures -> Empregados -> Administradores -> Partes Beneficiárias -> Contrib. Assistência/Previdência',
+        significado: 'Debêntures → Empregados → Administradores → Partes Beneficiárias → Contrib. Assistência/Previdência',
         aplicacao: 'Cada participação incide em cascata sobre o saldo restante após a anterior e após absorver eventual prejuízo acumulado!',
       },
     ],
@@ -171,10 +176,11 @@ export const TEORIA_APROFUNDAMENTO_CONTAB: Record<string, ConteudoAprofundadoTop
       {
         titulo: '1. Avaliação de Estoques (CPC 16): PEPS, Média Ponderada, Proibição do UEPS & VRL',
         conteudo:
-          'Pelo CPC 16 (Estoques): Os estoques devem ser mensurados pelo CUSTO OU VALOR REALIZÁVEL LÍQUIDO (VRL), DOS DOIS O MENOR! (Se o custo foi 100 e só se consegue vender líquido por 80 -> baixa por perda de R$ 20!). Critérios de atribuição de custo: (1) PEPS (FIFO — Primeiro que Entra, Primeiro que Sai): numa economia INFLACIONÁRIA (preços subindo), o PEPS dá baixa pelas compras antigas mais baratas -> gera MENOR CMV, MAIOR Estoque Final e MAIOR Lucro! (2) MÉDIA PONDERADA MÓVEL (MPM): recalcula o custo unitário médio a cada nova entrada; (3) UEPS (LIFO — Último que Entra, Primeiro que Sai): PROIBIDO pela legislação fiscal brasileira e pelas normas internacionais (IFRS / CPC 16)!',
+          'Pelo CPC 16 (Estoques): Os estoques devem ser mensurados pelo CUSTO OU VALOR REALIZÁVEL LÍQUIDO (VRL), DOS DOIS O MENOR! (Se o custo foi 100 e só se consegue vender líquido por 80 → baixa por perda de R$ 20!). Critérios de atribuição de custo: (1) PEPS (FIFO — Primeiro que Entra, Primeiro que Sai): numa economia INFLACIONÁRIA (preços subindo), o PEPS dá baixa pelas compras antigas mais baratas → gera MENOR CMV, MAIOR Estoque Final e MAIOR Lucro! (2) MÉDIA PONDERADA MÓVEL (MPM): recalcula o custo unitário médio a cada nova entrada; (3) UEPS (LIFO — Último que Entra, Primeiro que Sai): PROIBIDO pela legislação fiscal brasileira e pelas normas internacionais (IFRS / CPC 16)!',
         pontosChave: [
           'Fórmula Mestra do CMV: `CMV = Estoque Inicial (EI) + Compras Líquidas (CL) - Estoque Final (EF)`! (Compras Líquidas = Compras Brutas + Fretes/Seguros s/ Compra - Tributos Recuperáveis - Devoluções/Abatimentos/Descontos Incondicionais obtidos!).',
           'Tributos RECUPERÁVEIS (ex: ICMS/IPI quando a empresa é contribuinte com crédito) NÃO integram o custo do estoque (vão para "Tributos a Recuperar" no Ativo); tributos NÃO recuperáveis (como IPI em revenda comercial comum) INTEGRAM o custo do estoque!',
+          'Frete sobre compras soma ao custo do estoque. Frete sobre vendas é despesa comercial.',
         ],
       },
       {
@@ -182,7 +188,7 @@ export const TEORIA_APROFUNDAMENTO_CONTAB: Record<string, ConteudoAprofundadoTop
         conteudo:
           'Depreciação (Imobilizado corpóreo — Art. 183 Lei 6.404): `Valor Depreciável = Custo de Aquisição - Valor Residual`! A depreciação começa quando o bem está DISPONÍVEL para uso (local/condições operacionais), e NÃO cessa se ficar ocioso temporariamente! Terrenos em regra NÃO se depreciam (exceto casos específicos de pedreiras/aterros = EXAUSTÃO de recursos minerais/florestais!). Ativos Intangíveis com vida útil definida sofrem AMORTIZAÇÃO (se vida útil indefinida, como marca/goodwill, NÃO amortiza — testa-se anualmente por IMPAIRMENT / Valor Recuperável!).',
         pontosChave: [
-          'CPC 25 — Provisão vs Passivo Contingente: PROVISÃO é passivo de prazo ou valor incerto, MAS com saída de recursos PROVÁVEL (> 50%) e estimativa confiável -> É RECONHECIDA NO BALANÇO E DRE! PASSIVO CONTINGENTE é obrigação POSSÍVEL (ou provável sem estimativa confiável) -> NÃO É CONTABILIZADO NO BALANÇO, apenas divulgado em NOTAS EXPLICATIVAS! Obrigação REMOTA -> nem contabiliza nem divulga!',
+          'CPC 25 — Provisão vs Passivo Contingente: PROVISÃO é passivo de prazo ou valor incerto, MAS com saída de recursos PROVÁVEL (> 50%) e estimativa confiável → É RECONHECIDA NO BALANÇO E DRE! PASSIVO CONTINGENTE é obrigação POSSÍVEL (ou provável sem estimativa confiável) → NÃO É CONTABILIZADO NO BALANÇO, apenas divulgado em NOTAS EXPLICATIVAS! Obrigação REMOTA → nem contabiliza nem divulga!',
           'Ativo Contingente: NUNCA é contabilizado no Balanço (só vira ativo quando o ganho é praticamente certo!); divulga-se em nota se provável!',
         ],
       },
@@ -193,7 +199,7 @@ export const TEORIA_APROFUNDAMENTO_CONTAB: Record<string, ConteudoAprofundadoTop
         'Máquina comprada por R$ 120.000,00 com valor residual estimado de R$ 20.000,00 e vida útil de 10 anos começa a operar em 1º de julho do exercício; além disso, ação trabalhista contra a empresa tem chance PROVÁVEL de perda estimada em R$ 50.000 e ação cível tem chance POSSÍVEL de R$ 30.000.',
       analisePassoAPasso: [
         '1º — Base depreciável = `120.000 - 20.000 = 100.000`. Taxa anual (10 anos) = 10.000/ano. Como ficou disponível em 1º de julho (6 meses no ano), a despesa de depreciação do 1º ano = `10.000 * 6/12 = R$ 5.000,00`!',
-        '2º — Ação trabalhista PROVÁVEL (`50.000`) -> contabiliza como PROVISÃO no Passivo e Despesa no Resultado; ação cível POSSÍVEL (`30.000`) -> Passivo Contingente (NÃO contabiliza no Passivo, apenas Nota Explicativa)!',
+        '2º — Ação trabalhista PROVÁVEL (`50.000`) → contabiliza como PROVISÃO no Passivo e Despesa no Resultado; ação cível POSSÍVEL (`30.000`) → Passivo Contingente (NÃO contabiliza no Passivo, apenas Nota Explicativa)!',
       ],
       conclusaoBanca: 'Sempre desconte o Valor Residual antes de dividir pela vida útil; Passivo Contingente possível fica só em nota explicativa.',
     },
@@ -213,7 +219,7 @@ export const TEORIA_APROFUNDAMENTO_CONTAB: Record<string, ConteudoAprofundadoTop
       },
     ],
     dicasProva: [
-      'Despesas de depreciação de máquinas da FÁBRICA vão para o Custo dos Produtos Fabricados (Estoque -> depois CPV), NÃO vão direto para despesa administrativa! Já a depreciação de computadores do escritório vai direto para Despesa Administrativa na DRE.',
+      'Despesas de depreciação de máquinas da FÁBRICA vão para o Custo dos Produtos Fabricados (Estoque → depois CPV), NÃO vão direto para despesa administrativa! Já a depreciação de computadores do escritório vai direto para Despesa Administrativa na DRE.',
       'Impairment (CPC 01 — Redução ao Valor Recuperável): Valor Recuperável = MAIOR entre o Valor Justo líquido de despesa de venda e o Valor em Uso!',
     ],
     pegadinhasComparadas: [
@@ -254,7 +260,8 @@ export const TEORIA_APROFUNDAMENTO_CONTAB: Record<string, ConteudoAprofundadoTop
           'Escrituração contábil: (1) LIVRO DIÁRIO: obrigatório (exigido pelo Código Civil e legislação comercial/fiscal), cronológico e com formalidades intrínsecas/extrínsecas (SPED ECD digital atualmente!); (2) LIVRO RAZÃO: facultativo pelo Código Civil antigo mas obrigatório pela legislação fiscal/RIR (permite controlar individualmente o saldo de cada conta via "razonetes em T"!); (3) BALANCETE DE VERIFICAÇÃO: demonstrativo não obrigatório de conferência onde a soma dos saldos devedores deve igualar a soma dos saldos credores — ATENÇÃO: se o balancete fechar (Débito = Crédito), isso NÃO garante ausência de erros (ex: se o contador inverteu contas, duplicou lançamento ou esqueceu o lançamento inteiro, o balancete continua batendo!).',
         pontosChave: [
           'As 4 Fórmulas de Lançamento no Diário: 1ª Fórmula (1D para 1C — "11"); 2ª Fórmula (1D para vários C — "12"); 3ª Fórmula (vários D para 1C — "21"); 4ª Fórmula (vários D para vários C — "22")!',
-          'Mecanismos de Correção de Erros de Escrituração: ESTORNO (lançamento inverso completo cancelando o errado), TRANSFERÊNCIA (corrige apenas a conta trocada) e COMPLEMENTAÇÃO (acrescenta a diferença faltante de valor!). É PROIBIDA rasura, emenda ou entrelinha!',
+          'Mecanismos de Correção de Erros de Escrituração: ESTORNO (lançamento inverso completo cancelando o errado), TRANSFERÊNCIA (corrige apenas a conta trocada) e COMPLEMENTAÇÃO (ajusta a diferença de valor, para mais ou para menos). É PROIBIDA rasura, emenda ou entrelinha!',
+          'O balancete também fecha quando o valor errado foi lançado igual nos dois lados.',
         ],
       },
       {
@@ -272,7 +279,7 @@ export const TEORIA_APROFUNDAMENTO_CONTAB: Record<string, ConteudoAprofundadoTop
       cenario:
         'Empresa compra computador de R$ 5.000 pagando R$ 2.000 via Pix e financiando R$ 3.000 em boleto para 60 dias; além disso, o contador registrou erroneamente uma compra de estoque a prazo debitando Despesa de Energia e creditando Fornecedores.',
       analisePassoAPasso: [
-        '1º — Lançamento: D - Equipamentos (5.000) / C - Bancos (2.000) + C - Contas a Pagar (3.000) = 1 conta debitada e 2 creditadas -> 2ª FÓRMULA (12)!',
+        '1º — Lançamento: D - Equipamentos (5.000) / C - Bancos (2.000) + C - Contas a Pagar (3.000) = 1 conta debitada e 2 creditadas → 2ª FÓRMULA (12)!',
         '2º — No erro do contador (`D - Energia / C - Fornecedores`), o Balancete de Verificação fechará perfeitamente (`D = C`), provando que balancete empatado não garante exatidão de classificação das contas!',
       ],
       conclusaoBanca: '1D para 2+C = 2ª Fórmula; balancete equilibrado não detecta inversão ou troca de contas.',
@@ -283,13 +290,13 @@ export const TEORIA_APROFUNDAMENTO_CONTAB: Record<string, ConteudoAprofundadoTop
     mnemonicos: [
       {
         sigla: 'FÓRMULAS: 1ª (1D:1C) · 2ª (1D:+C) · 3ª (+D:1C) · 4ª (+D:+C)',
-        significado: 'Numeração decrescente fácil: 11, 12, 21, 22 (D sempre vem primeiro!)',
+        significado: 'Numeração fácil: 11, 12, 21, 22 (D sempre vem primeiro!)',
         aplicacao: 'Ex: 12 = 1 Débito para 2+ Créditos; 21 = 2+ Débitos para 1 Crédito!',
       },
     ],
     dicasProva: [
-      'Na prova da PF, antes do encerramento do exercício, a igualdade matemática do Balancete é: `Ativo + Despesas = Passivo + PL + Receitas`! Memorize essa fórmula e você resolve qualquer conta faltante de balancete em 10 segundos!',
-      'A retificação de lançamento por COMPLEMENTAÇÃO serve exclusivamente para aumentar ou corrigir valor registrado a menor (para reduzir valor lançado a maior usa-se estorno parcial ou integral!).',
+      'Na prova da PF, antes do encerramento do exercício, a igualdade matemática do Balancete é: `Ativo + Despesas = Passivo + PL + Receitas`! Com ela você acha a conta que falta no balancete.',
+      'Pela ITG 2000, a COMPLEMENTAÇÃO corrige o valor registrado, para mais ou para menos. A transferência corrige a conta trocada, e o estorno anula o lançamento inteiro.',
     ],
     pegadinhasComparadas: [
       {
@@ -306,13 +313,13 @@ export const TEORIA_APROFUNDAMENTO_CONTAB: Record<string, ConteudoAprofundadoTop
         pergunta: 'Um lançamento contábil composto por UM débito e TRÊS créditos (ex: venda de ativo ou aquisição parcelada com entrada) pertence a qual fórmula de lançamento?',
         opcoes: ['2ª fórmula (1D para vários C).', '3ª fórmula (vários D para 1C).', '4ª fórmula (vários D para vários C).'],
         corretaIndex: 0,
-        explicacao: 'Ordem 11 -> 12 -> 21 -> 22 (Débito sempre primeiro): 1 Débito e vários Créditos = 2ª fórmula.',
+        explicacao: 'Ordem 11 → 12 → 21 → 22 (Débito sempre primeiro): 1 Débito e vários Créditos = 2ª fórmula.',
       },
       {
         pergunta: 'Em um Balancete de Verificação levantado ANTES do encerramento das contas de resultado, se Ativo = 500, Passivo = 300, PL = 150 e Receitas = 200, qual o valor total das Despesas?',
         opcoes: ['150.', '50.', '250.'],
         corretaIndex: 0,
-        explicacao: 'Ativo + Despesas = Passivo + PL + Receitas -> 500 + D = 300 + 150 + 200 -> 500 + D = 650 -> D = 150.',
+        explicacao: 'Ativo + Despesas = Passivo + PL + Receitas → 500 + D = 300 + 150 + 200 → 500 + D = 650 → D = 150.',
       },
     ],
   },
@@ -322,10 +329,12 @@ export const TEORIA_APROFUNDAMENTO_CONTAB: Record<string, ConteudoAprofundadoTop
       {
         titulo: '1. Operações com Mercadorias, Devoluções, Abatimentos e Tributos Recuperáveis (ICMS/PIS/COFINS)',
         conteudo:
-          'Contabilização de compras e vendas com ICMS (tributo não cumulativo recuperável por dentro!): (1) NA COMPRA: se mercadoria custou R$ 10.000 na nota com ICMS de 18% (`R$ 1.800`) e frete pago pelo comprador de R$ 500 (sem ICMS para simplificar): `Custo do Estoque = 10.000 - 1.800 + 500 = R$ 8.700`! Os `R$ 1.800` vão a débito de "ICMS a Recuperar" (Ativo Circulante)! Se houver IPI na nota de compra para EMPRESA COMERCIAL REVENDEDORA (não contribuinte de IPI): o IPI NÃO É RECUPERÁVEL -> soma-se integralmente ao custo do estoque! (2) NA VENDA: venda por R$ 15.000 com ICMS de 18% (`2.700`): Receita Bruta = 15.000; D - ICMS s/ Vendas (redutora na DRE = 2.700) / C - ICMS a Recolher (Passivo = 2.700)! Na apuração mensal: `ICMS a Recolher líquido = 2.700 (débito fiscal) - 1.800 (crédito a recuperar) = R$ 900`!',
+          'Contabilização de compras e vendas com ICMS (tributo não cumulativo recuperável por dentro!): (1) NA COMPRA: se mercadoria custou R$ 10.000 na nota com ICMS de 18% (`R$ 1.800`) e frete pago pelo comprador de R$ 500 (sem ICMS para simplificar): `Custo do Estoque = 10.000 - 1.800 + 500 = R$ 8.700`! Os `R$ 1.800` vão a débito de "ICMS a Recuperar" (Ativo Circulante)! Se houver IPI na nota de compra para EMPRESA COMERCIAL REVENDEDORA (não contribuinte de IPI): o IPI NÃO É RECUPERÁVEL → soma-se integralmente ao custo do estoque! (2) NA VENDA: venda por R$ 15.000 com ICMS de 18% (`2.700`): Receita Bruta = 15.000; D - ICMS s/ Vendas (redutora na DRE = 2.700) / C - ICMS a Recolher (Passivo = 2.700)! Na apuração mensal: `ICMS a Recolher líquido = 2.700 (débito fiscal) - 1.800 (crédito a recuperar) = R$ 900`!',
         pontosChave: [
-          'Cuidado com IPI na Venda vs ICMS na Venda (Faturamento Bruto vs Receita Bruta!): Na indústria contribuinte de IPI, o IPI é destacado "por fora" e compõe o Faturamento Bruto (não entra na Receita Bruta nem se abate dela segundo a contabilização clássica societária — é repassado direto a IPI a Recolher!). Já o ICMS é "por dentro" -> entra na Receita Bruta e sai nas Deduções!',
+          'Cuidado com IPI na Venda vs ICMS na Venda (Faturamento Bruto vs Receita Bruta!): Na indústria contribuinte de IPI, o IPI é destacado "por fora" e compõe o Faturamento Bruto (não entra na Receita Bruta nem se abate dela segundo a contabilização clássica societária — é repassado direto a IPI a Recolher!). Já o ICMS é "por dentro" → entra na Receita Bruta e sai nas Deduções!',
           'Abatimento s/ Compra (desconto concedido posteriormente por defeito/avaria sem devolver a mercadoria física) reduz diretamente o saldo de Estoques (ou soma como redutora das compras); Devolução de Venda anula receita e faz o custo retornar ao estoque!',
+          'Na indústria que compra insumo, ICMS e IPI são, em regra, recuperáveis e ficam fora do custo.',
+          'Só a devolução de compra exige estorno do imposto recuperável. O abatimento, não.',
         ],
       },
       {
@@ -335,6 +344,7 @@ export const TEORIA_APROFUNDAMENTO_CONTAB: Record<string, ConteudoAprofundadoTop
         pontosChave: [
           'Quando o frete s/ compra tiver ICMS destacado recuperável para a transportadora/empresa no regime não cumulativo, também se recupera o ICMS do frete; sem indicação na questão, some frete direto ao custo!',
           'Comissão paga aos vendedores na venda de mercadorias NÃO compõe o CMV — é Despesa de Vendas (Comercial) na DRE!',
+          'Com preços em alta: lucro pelo PEPS > MPM > UEPS. Com preços em queda, a ordem se inverte.',
         ],
       },
     ],
@@ -383,7 +393,7 @@ export const TEORIA_APROFUNDAMENTO_CONTAB: Record<string, ConteudoAprofundadoTop
         pergunta: 'Em regime de economia com preços persistentemente crescentes (inflação), qual método de avaliação de estoques resulta no MAIOR Lucro Bruto e MAIOR valor de Estoque Final?',
         opcoes: ['PEPS (Primeiro que Entra, Primeiro que Sai).', 'UEPS (Último que Entra, Primeiro que Sai).', 'Média Ponderada Móvel (MPM).'],
         corretaIndex: 0,
-        explicacao: 'PEPS dá baixa pelos itens antigos mais baratos (menor CMV -> maior Lucro) e deixa no estoque final as compras recentes mais caras!',
+        explicacao: 'PEPS dá baixa pelos itens antigos mais baratos (menor CMV → maior Lucro) e deixa no estoque final as compras recentes mais caras!',
       },
     ],
   },
@@ -393,10 +403,12 @@ export const TEORIA_APROFUNDAMENTO_CONTAB: Record<string, ConteudoAprofundadoTop
       {
         titulo: '1. Ativo Imobilizado (CPC 27), Intangível (CPC 04) & Teste de Recuperabilidade (CPC 01 — Impairment)',
         conteudo:
-          'IMOBILIZADO (CPC 27): bens corpóreos mantidos para uso na produção/fornecimento de bens ou serviços, aluguel a terceiros ou fins administrativos, esperados para utilização por MAIS DE UM PERÍODO (incluindo custos iniciais de entrega, instalação, montagem e desmontagem futura estimada — e descontando descontos comerciais!). INTANGÍVEL (CPC 04): ativo NÃO monetário IDENTIFICÁVEL SEM substância física (identificável = separável OU resultante de direitos contratuais/legais)! ATENÇÃO AO PESQUISA vs DESENVOLVIMENTO (CAI MUITO NA PF!): (a) Fase de PESQUISA -> NUNCA pode ser ativada como Intangível — reconhece-se SEMPRE como DESPESA DO PERÍODO!; (b) Fase de DESENVOLVIMENTO -> PODE ser ativada no Intangível SOMENTE se comprovar os 6 critérios rigorosos de viabilidade técnica, intenção, capacidade de uso/venda e geração de benefícios futuros!',
+          'IMOBILIZADO (CPC 27): bens corpóreos mantidos para uso na produção/fornecimento de bens ou serviços, aluguel a terceiros ou fins administrativos, esperados para utilização por MAIS DE UM PERÍODO (incluindo custos iniciais de entrega, instalação, montagem e desmontagem futura estimada — e descontando descontos comerciais!). INTANGÍVEL (CPC 04): ativo NÃO monetário IDENTIFICÁVEL SEM substância física (identificável = separável OU resultante de direitos contratuais/legais)! ATENÇÃO AO PESQUISA vs DESENVOLVIMENTO: (a) Fase de PESQUISA → NUNCA pode ser ativada como Intangível — reconhece-se SEMPRE como DESPESA DO PERÍODO!; (b) Fase de DESENVOLVIMENTO → PODE ser ativada no Intangível SOMENTE se comprovar os 6 critérios rigorosos de viabilidade técnica, intenção, capacidade de uso/venda e geração de benefícios futuros!',
         pontosChave: [
-          'TESTE DE IMPAIRMENT (CPC 01 — Fórmula Clássica da PF!): Compara-se o Valor Contábil Líquido (`Custo - Depreciação Acumulada - Perda Acumulada`) com o VALOR RECUPERÁVEL! `Valor Recuperável = MAIOR entre: (1) Valor Justo líquido de despesas de venda e (2) Valor em Uso (fluxo de caixa descontado)`! Se `Valor Contábil > Valor Recuperável`, registra-se PERDA POR DESVALORIZAÇÃO (Impairment) imediatamente no Resultado!',
+          'TESTE DE IMPAIRMENT (CPC 01): Compara-se o Valor Contábil Líquido (`Custo - Depreciação Acumulada - Perda Acumulada`) com o VALOR RECUPERÁVEL! `Valor Recuperável = MAIOR entre: (1) Valor Justo líquido de despesas de venda e (2) Valor em Uso (fluxo de caixa descontado)`! Se `Valor Contábil > Valor Recuperável`, registra-se PERDA POR DESVALORIZAÇÃO (Impairment) imediatamente no Resultado!',
           'Goodwill (Ágio por expectativa de rentabilidade futura gerado INTERNAMENTE pela própria empresa) NUNCA é reconhecido no Ativo Intangível! Só se reconhece goodwill ADQUIRIDO em combinação de negócios (compra de outra empresa)!',
+          'O goodwill comprado não é amortizado: passa por teste anual de recuperabilidade.',
+          'A perda por impairment do goodwill nunca é revertida.',
         ],
       },
       {
@@ -469,11 +481,13 @@ export const TEORIA_APROFUNDAMENTO_CONTAB: Record<string, ConteudoAprofundadoTop
       {
         titulo: '1. DFC (CPC 03 — Operacional, Investimento e Financiamento) & DVA (CPC 09)',
         conteudo:
-          'Demonstração dos Fluxos de Caixa — DFC (obrigatória para S.A. aberta e S.A. fechada com PL > R$ 2 milhões no BP! — Art. 176 § 6º Lei 6.404): divide o caixa em 3 fluxos (O-I-F): (1) FLUXO OPERACIONAL (FCO — atividades principais geradoras de receita, recebimento de clientes, pagamento a fornecedores/salários/IR; no Método Indireto parte do Lucro Líquido somando depreciação/provisões sem caixa e ajustando variação do Capital de Giro!); (2) FLUXO DE INVESTIMENTO (FCI — compra/venda de Imobilizado, Intangível, Investimentos permanentes e concessão/recebimento de empréstimos a terceiros!); (3) FLUXO DE FINANCIAMENTO (FCF — aumento/redução de capital pelos sócios em dinheiro, pagamento de dividendos segundo CPC 03 preferencial, captação/amortização do principal de empréstimos bancários e ações em tesouraria!).',
+          'Demonstração dos Fluxos de Caixa — DFC (obrigatória para S.A. aberta e S.A. fechada com PL igual ou superior a R$ 2 milhões no BP! — Art. 176 § 6º Lei 6.404): divide o caixa em 3 fluxos (O-I-F): (1) FLUXO OPERACIONAL (FCO — atividades principais geradoras de receita, recebimento de clientes, pagamento a fornecedores/salários/IR; no Método Indireto parte do Lucro Líquido somando depreciação/provisões sem caixa e ajustando variação do Capital de Giro!); (2) FLUXO DE INVESTIMENTO (FCI — compra/venda de Imobilizado, Intangível, Investimentos permanentes e concessão/recebimento de empréstimos a terceiros!); (3) FLUXO DE FINANCIAMENTO (FCF — aumento/redução de capital pelos sócios em dinheiro, pagamento de dividendos segundo CPC 03 preferencial, captação/amortização do principal de empréstimos bancários e ações em tesouraria!).',
         pontosChave: [
-          'CUIDADO NO MÉTODO INDIRETO DA DFC (CAI TODO ANO NA PF!): Na variação do capital de giro dentro do FCO: `Aumento de Ativo Operacional (ex: Contas a Receber / Estoques) = SUBTRAI do Lucro` (prendeu caixa!); `Aumento de Passivo Operacional (ex: Fornecedores / Salários a Pagar) = SOMA ao Lucro` (financiou/poupou caixa!)!',
+          'CUIDADO NO MÉTODO INDIRETO DA DFC: Na variação do capital de giro dentro do FCO: `Aumento de Ativo Operacional (ex: Contas a Receber / Estoques) = SUBTRAI do Lucro` (prendeu caixa!); `Aumento de Passivo Operacional (ex: Fornecedores / Salários a Pagar) = SOMA ao Lucro` (financiou/poupou caixa!)!',
           'Transações que NÃO envolvem caixa (ex: compra de máquina 100% a prazo para pagar no ano seguinte, aumento de capital com integralização de terreno, conversão de dívida em ações) NÃO ENTRAM NA DFC — são apenas divulgadas em NOTAS EXPLICATIVAS!',
           'DVA (Demonstração do Valor Adicionado — obrigatória apenas para companhias ABERTAS!): mostra a riqueza gerada (Valor Adicionado = Receitas - Insumos de Terceiros - Depreciação + VA Recebido em Transferência) e sua distribuição em 4 grupos: Pessoal, Impostos/Taxas/Contribuições, Remuneração de Capitais de Terceiros (Juros/Aluguéis!) e Remuneração de Capitais Próprios (Dividendos/JCP/Lucros Retidos)!',
+          'Os métodos direto e indireto só diferem nas atividades operacionais. Investimento e financiamento ficam iguais nos dois.',
+          'Venda de imobilizado com lucro: o ganho sai do fluxo operacional, e o valor total recebido entra no de investimento.',
         ],
       },
       {
@@ -481,8 +495,9 @@ export const TEORIA_APROFUNDAMENTO_CONTAB: Record<string, ConteudoAprofundadoTop
         conteudo:
           'A DMPL (Mutações do PL) engloba a DLPA (Lucros ou Prejuízos Acumulados) e evidencia todas as alterações internas (como reserva legal, dividendos) e externas (aumento de capital, lucro líquido, ajuste de exercícios anteriores por erro/mudança contábil) no Patrimônio Líquido! Índices clássicos de Análise de Balanços: (1) Liquidez Imediata = `Disponível / PC`; (2) Liquidez Seca = `(AC - Estoques - Despesas Antecipadas) / PC`; (3) Liquidez Corrente = `AC / PC` (Capital Circulante Líquido CCL = `AC - PC`!); (4) Liquidez Geral = `(AC + RLP) / (PC + PNC)`; (5) ROE (Retorno s/ PL) = `Lucro Líquido / PL`; Giro do Ativo = `Vendas Líquidas / Ativo Total`!',
         pontosChave: [
-          'Atenção: O pagamento de uma dívida de curto prazo à vista quando a Liquidez Corrente já era MAIOR que 1 (`AC > PC`) faz a Liquidez Corrente AUMENTAR ainda mais (ex: `200/100 = 2,0` -> paga 50 -> `150/50 = 3,0`!) sem alterar o Capital Circulante Líquido (`CCL = 200-100 = 100 = 150-50`)!',
+          'Atenção: O pagamento de uma dívida de curto prazo à vista quando a Liquidez Corrente já era MAIOR que 1 (`AC > PC`) faz a Liquidez Corrente AUMENTAR ainda mais (ex: `200/100 = 2,0` → paga 50 → `150/50 = 3,0`!) sem alterar o Capital Circulante Líquido (`CCL = 200-100 = 100 = 150-50`)!',
           'Na DVA, o aluguel pago a terceiros entra como distribuição de "Remuneração de Capitais de Terceiros" (junto com juros passivos), e NÃO como insumo adquirido de terceiros!',
+          'Índice de liquidez maior que 1 indica folga para pagar as obrigações daquele prazo.',
         ],
       },
     ],
@@ -492,7 +507,7 @@ export const TEORIA_APROFUNDAMENTO_CONTAB: Record<string, ConteudoAprofundadoTop
         'Empresa compra caminhão de R$ 200.000 totalmente financiado para pagar em 24 meses (zero entrada), tem aumento de R$ 30.000 em Estoques e aumento de R$ 20.000 em Fornecedores no período, além de pagar R$ 40.000 de salários atrasados de PC partindo de `AC = 140k` e `PC = 100k`.',
       analisePassoAPasso: [
         '1º — A compra do caminhão sem desembolso imediato NÃO transita pela DFC no momento da aquisição (apenas quando houver pagamentos futuros de financiamento!); na variação do FCO indireto, `+30k Estoque (-30k)` e `+20k Fornecedores (+20k)` gera ajuste líquido de `-10k`!',
-        '2º — Liquidez Corrente inicial `140 / 100 = 1,40`; pagando `40k` à vista cai para `100 / 60 = 1,67` (AUMENTA o índice, mantendo `CCL = 40k` intacto!).',
+        '2º — Liquidez Corrente inicial `140 / 100 = 1,40`; pagando `40k` à vista passa para `100 / 60 = 1,67` (AUMENTA o índice, mantendo `CCL = 40k` intacto!).',
       ],
       conclusaoBanca: 'Operações sem caixa ficam fora da DFC; aumento de estoque subtrai no FCO; pagar PC com AC quando LC > 1 aumenta a LC.',
     },
@@ -512,7 +527,7 @@ export const TEORIA_APROFUNDAMENTO_CONTAB: Record<string, ConteudoAprofundadoTop
       },
     ],
     dicasProva: [
-      'Na DFC pelo CPC 03, no Brasil a CVM/CPC classifica tradicionalmente Dividendos PAGOS no Fluxo de FINANCIAMENTO (embora o CPC 03 permita Operacional para entidades não financeiras com recomendação de consistência — em provas do Cebraspe, Dividendos PAGOS = Financiamento; Dividendos RECEBIDOS de investidas = Investimento ou Operacional conforme regra da questão, e aquisição de imobilizado à vista = Investimento!).',
+      'Na DFC pelo CPC 03, no Brasil a CVM/CPC classifica tradicionalmente Dividendos PAGOS no Fluxo de FINANCIAMENTO (embora o CPC 03 permita Operacional para entidades não financeiras com recomendação de consistência — na classificação usual, Dividendos PAGOS = Financiamento; Dividendos RECEBIDOS de investidas = Investimento ou Operacional conforme regra da questão, e aquisição de imobilizado à vista = Investimento!).',
       'Ajuste de Exercícios Anteriores (erro contábil de ano passado ou mudança de política contábil): NÃO entra na DRE deste ano — vai direto para o Patrimônio Líquido (DMPL/Lucros Acumulados)!',
     ],
     pegadinhasComparadas: [

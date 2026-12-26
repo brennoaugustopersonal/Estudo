@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { AvisoSituacao } from './AvisoSituacao';
 import { useApp } from '../context/AppContext';
 import { resolverPerfilBanca } from '../data/bancasPerfil';
+import { criarBusca } from '../utils/buscaTexto';
 import {
   SUBITEM_PADRAO,
   calcularEstatisticasEditalVerticalizado,
@@ -146,11 +147,7 @@ export const EditalMatrixView: React.FC = () => {
   );
 
   const disciplinasFiltradas = useMemo(() => {
-    const buscaNorm = termoBusca
-      .normalize('NFD')
-      .replace(/[\u0300-\u036f]/g, '')
-      .trim()
-      .toLowerCase();
+    const encontra = criarBusca(termoBusca);
 
     return concursoAtivo.disciplinas
       .map((disc) => {
@@ -175,15 +172,7 @@ export const EditalMatrixView: React.FC = () => {
             if (!possuiPendencia) return false;
           }
 
-          if (buscaNorm) {
-            const textoAlvo = `${disc.nome} ${topico.nome} ${topico.subitens.join(' ')}`
-              .normalize('NFD')
-              .replace(/[\u0300-\u036f]/g, '')
-              .toLowerCase();
-            if (!textoAlvo.includes(buscaNorm)) return false;
-          }
-
-          return true;
+          return encontra(`${disc.nome} ${topico.nome} ${topico.subitens.join(' ')}`);
         });
 
         return { ...disc, topicos };

@@ -9,6 +9,7 @@ import {
   type AssinaturaRegistro,
   type ResultadoStatusAcesso,
 } from './subscription';
+import { criarBusca } from './buscaTexto';
 import type { ProgressoCompacto } from './cloudProgress';
 
 export interface PerfilAdminRegistro {
@@ -540,7 +541,7 @@ export function filtrarRegistrosAdmin(
   registros: RegistroAlunoAdmin[],
   filtros: FiltrosTabelaAdmin
 ): RegistroAlunoAdmin[] {
-  const termo = filtros.busca.trim().toLowerCase();
+  const encontra = criarBusca(filtros.busca);
 
   return registros.filter((r) => {
     if (filtros.status === 'trial' && r.acesso.estado !== 'trialing') return false;
@@ -566,16 +567,8 @@ export function filtrarRegistrosAdmin(
       if (filtros.inatividade === '15d_mais' && (d === null || d < 15)) return false;
     }
 
-    if (!termo) return true;
-    return (
-      r.nome.toLowerCase().includes(termo) ||
-      r.email.toLowerCase().includes(termo) ||
-      r.uid.toLowerCase().includes(termo) ||
-      r.concursoSigla.toLowerCase().includes(termo) ||
-      r.concursoCargo.toLowerCase().includes(termo) ||
-      r.notas.toLowerCase().includes(termo) ||
-      (r.assinatura?.planId || '').toLowerCase().includes(termo) ||
-      (r.assinatura?.status || '').toLowerCase().includes(termo)
+    return encontra(
+      [r.nome, r.email, r.uid, r.concursoSigla, r.concursoCargo, r.notas, r.assinatura?.planId, r.assinatura?.status].join(' ')
     );
   });
 }

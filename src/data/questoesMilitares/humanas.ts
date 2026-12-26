@@ -7,7 +7,7 @@ export const BATERIAS_HUMANAS: BateriaDeAula[] = [
     aula: 'port-literatura-escolas', disciplina: 'portugues',
     fonte: ['Academia Brasileira de Letras', 'https://www.academia.org.br/'],
     itens: [
-      ['O Barroco brasileiro explora oposições, como corpo e alma, com antíteses e paradoxos.', 'C', 'Gregório de Matos e padre Antônio Vieira são os nomes mais cobrados.'],
+      ['O Barroco brasileiro explora oposições, como corpo e alma, com antíteses e paradoxos.', 'C', 'Gregório de Matos e padre Antônio Vieira são os nomes mais importantes.'],
       ['O Arcadismo valoriza o conflito religioso e a linguagem rebuscada.', 'E', 'Essas marcas são do Barroco. O Arcadismo busca equilíbrio, simplicidade e vida no campo.'],
       ['A terceira geração romântica, ou condoreira, tem em Castro Alves a poesia de denúncia da escravidão.', 'C', 'O Navio Negreiro e Vozes d’África são exemplos.'],
       ['O Cortiço, de Aluísio Azevedo, é obra do Romantismo.', 'E', 'É romance naturalista: o meio e o instinto determinam as personagens.'],
@@ -50,7 +50,7 @@ export const BATERIAS_HUMANAS: BateriaDeAula[] = [
       ['Glasnost foi a política de coletivização das terras adotada por Gorbatchov.', 'E', 'Glasnost foi a abertura política. A reforma econômica se chamou perestroika.'],
     ],
     multiplas: [
-      { comando: 'O estopim da Primeira Guerra Mundial foi:', certa: 'o assassinato do arquiduque Francisco Ferdinando, em Sarajevo.', erradas: [['a invasão da Polônia.', 'É o início da Segunda Guerra.'], ['o ataque a Pearl Harbor.', 'Ocorreu em 1941.'], ['a queda do czar.', 'Ocorreu em 1917, durante a guerra.'], ['a Revolução Industrial.', 'É processo do século XVIII, causa remota no máximo.']], comentario: 'O atentado de 28 de junho de 1914 acionou o sistema de alianças.' },
+      { comando: 'O estopim da Primeira Guerra Mundial foi:', certa: 'o assassinato de Francisco Ferdinando.', erradas: [['a invasão da Polônia.', 'É o início da Segunda Guerra.'], ['o ataque a Pearl Harbor.', 'Ocorreu em 1941.'], ['a queda do czar.', 'Ocorreu em 1917, durante a guerra.'], ['a Revolução Industrial.', 'É processo do século XVIII, causa remota no máximo.']], comentario: 'O atentado de 28 de junho de 1914 acionou o sistema de alianças. Resposta completa: o assassinato do arquiduque Francisco Ferdinando, em Sarajevo.' },
       { comando: 'A Força Expedicionária Brasileira combateu, na Segunda Guerra, na:', certa: 'Itália.', erradas: [['Normandia.', 'O desembarque foi feito por outros países aliados.'], ['África do Norte.', 'A campanha já havia terminado.'], ['Birmânia.', 'Não houve tropa brasileira ali.'], ['Rússia.', 'A frente oriental não teve tropa brasileira.']], comentario: 'A FEB participou de Monte Castelo, Castelnuovo, Montese e da rendição em Fornovo.' },
       { comando: 'A Conferência de Bandung, de 1955, está ligada:', certa: 'ao movimento dos países não alinhados.', erradas: [['à criação da Otan.', 'A Otan é de 1949.'], ['ao Pacto de Varsóvia.', 'É a aliança militar do bloco soviético.'], ['à divisão da Alemanha.', 'Foi resultado do pós-guerra.'], ['à criação do Mercosul.', 'O bloco é de 1991.']], comentario: 'Países da Ásia e da África defenderam a descolonização e a independência em relação aos dois blocos.' },
     ],

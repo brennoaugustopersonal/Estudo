@@ -17,6 +17,8 @@ import { LEITORES, type Linha } from './leis-estaduais';
 
 const DESTINO = join(import.meta.dirname, '../src/data/leis');
 const CACHE = process.env.LEIS_CACHE;
+/** Leis que o município só publica em imagem: a transcrição foi conferida com o documento oficial. */
+const TRANSCRITAS = join(import.meta.dirname, 'leis-digitalizadas');
 
 const ENTIDADES: Record<string, string> = { nbsp: ' ', amp: '&', lt: '<', gt: '>', quot: '"', ordm: 'º', ordf: 'ª', sect: '§', ndash: '–', mdash: '—', ldquo: '“', rdquo: '”', lsquo: '‘', rsquo: '’', deg: '°' };
 const decodificar = (t: string) =>
@@ -43,10 +45,55 @@ const INICIO_NOTA =
 const DENTRO = '(?:[^()]|\\([^()]*\\))*';
 const NOTA = new RegExp(`\\(\\s*(?:${INICIO_NOTA}${DENTRO}|[A-ZÀ-Ú]${DENTRO}(?:acrescid|redação dada|renumerad)${DENTRO})\\)`, 'g');
 const NORMA =
-  /(Lei Complementar|Lei|Emenda Constitucional|Decreto-Lei|Decreto|Medida Provisória|Resolução[^,]*?)\s+n[ºo°]s?\s*([\d.]+)(?:\/(\d{4}))?(?:,\s*de\s*(?:\d{1,2}[ºo°]?\/\d{1,2}\/)?(\d{4}))?/g;
-const SIGLA: Record<string, string> = { 'Lei Complementar': 'LC', Lei: 'Lei', 'Emenda Constitucional': 'EC', 'Decreto-Lei': 'DL', Decreto: 'Decreto', 'Medida Provisória': 'MP' };
+  /(Lei Complementar|Lei|Emenda Constitucional|Emenda à Lei Orgânica|Decreto-Lei|Decreto|Medida Provisória|Resolução[^,]*?)\s+n[ºo°]s?\s*([\d.]+)(?:\/(\d{4}))?(?:,\s*de\s*(?:\d{1,2}[ºo°]?\/\d{1,2}\/)?(\d{4}))?/g;
+const SIGLA: Record<string, string> = { 'Lei Complementar': 'LC', Lei: 'Lei', 'Emenda Constitucional': 'EC', 'Emenda à Lei Orgânica': 'ELO', 'Decreto-Lei': 'DL', Decreto: 'Decreto', 'Medida Provisória': 'MP' };
+
+const RE_DERRUBADO = /declarad[oa]s? (?:\S+ )?inconstituciona(?:l|is)|execu[çc][ãa]o suspensa/i;
+const semVirgulaFinal = (t: string) => t.replace(/[\s,;.]+$/, '');
+
+/** O que o STF derrubou (ou o Senado suspendeu) continua no texto da consolidação: a nota tem de dizer. */
+function resumirDecisao(notas: string[]): string | undefined {
+  const partes = notas.filter((n) => RE_DERRUBADO.test(n)).map((n) => {
+    const acoes = [...n.matchAll(/\b(ADI|ADC|ADPF|ADO)[Nn]?s?\b[ \-]*(?:n[ºo°]s?\.? ?)?(\d[\d.]*)/gi)].map((m) => `${m[1].toUpperCase()} ${semVirgulaFinal(m[2]).replace(/^(\d)(\d{3})$/, '$1.$2')}`);
+    const senado = /execu[çc][ãa]o suspensa/i.test(n) ? /Resolu[çc][ãa]o (?:do Senado Federal )?(?:n\S* )?(\d+),? de (?:\S+\/ ?)?(\d{4})/i.exec(n) : null;
+    const outras = new Set(acoes).size > 1 || /pelas ADI/.test(n) ? ' e outras' : '';
+    const base = senado ? `Resolução do Senado ${senado[1]}/${senado[2]}` : acoes[0] ? acoes[0] + outras : '';
+    const trechos = /express[õã]|locu[çc]/i.test(n) ? [...n.matchAll(/[“"]([^“”"]{4,})[”"]/g)].map((m) => `“${semVirgulaFinal(m[1])}”`).filter((t) => !/^“caput”$/i.test(t)) : [];
+    const quem = senado ? 'Execução suspensa pelo Senado' : 'Inconstitucional, segundo o STF';
+    const trecho = trechos.length ? `, só no trecho ${trechos.join(' e ')}` : '';
+    return `${quem}${trecho}${base ? ` (${base})` : ''}`;
+  });
+  return partes.length ? [...new Set(partes)].join('; ') : undefined;
+}
 
 function resumirNota(notas: string[]): string | undefined {
+  const decisao = resumirDecisao(notas);
+  // A nota do que foi incluído e depois derrubado traz as duas informações.
+  const norma = resumirNorma(notas.map((n) => (RE_DERRUBADO.test(n) ? n.replace(/(?:,? e )?(?:,? com )?(?:declarad|execu[çc][ãa]o suspensa)[\s\S]*$/i, ')') : n)));
+  // A mesma ação não aparece duas vezes na nota.
+  const acao = /\((A\w+) ([\d.]+)/.exec(decisao ?? '')?.[2];
+  const resto = norma?.split(' · ').filter((n) => !(acao && n.startsWith('Ver ') && n.includes(acao))).join(' · ');
+  return [decisao, resto].filter(Boolean).join(' · ') || undefined;
+}
+
+function resumirNorma(notas: string[]): string | undefined {
+  const texto = notas.join(' ');
+  const vides = [...texto.matchAll(/V ?ide ((?:ADI[Nn]?s?|ADC|ADPF|ADO|Súmula)\b[^()]*)/g)].map((m) => m[1]);
+  // "ADI 6050", "ADIn nº 4.277/2009, publicada…": só a ação e o número.
+  const acoes = vides.flatMap((v) => {
+    let tipo = 'ADI';
+    return [...v.replace(/,? cujas? .*|,? publicad.*|,? p\. .*/i, '').matchAll(/(ADI|ADC|ADPF|ADO|Súmula(?: Vinculante)?)|(\d[\d.]*(?:-\d)?)(?:\/\d{4})?/gi)].flatMap((m) => {
+      if (m[1]) tipo = m[1].replace(/^ad\w+$/i, (x) => x.toUpperCase());
+      return m[1] ? [] : [`${tipo} ${semVirgulaFinal(m[2]).replace(/^(\d)(\d{3})$/, '$1.$2')}`];
+    });
+  });
+  const unicas = [...new Set(acoes)];
+  const ver = unicas.length ? `Ver ${unicas.join(', ').replace(/, ([^,]*)$/, ' e $1')}` : undefined;
+  const norma = resumirAlteracao(notas);
+  return [ver, norma].filter(Boolean).join(' · ') || undefined;
+}
+
+function resumirAlteracao(notas: string[]): string | undefined {
   const texto = notas.join(' ');
   const citadas = [...texto.matchAll(NORMA)]
     .map((m) => ({ nome: `${SIGLA[m[1]] ?? m[1]} ${m[2]}`, ano: Number(m[3] ?? m[4] ?? 0), fim: m.index! }))
@@ -54,17 +101,14 @@ function resumirNota(notas: string[]): string | undefined {
   // A medida provisória só é citada quando ela mesma mudou o texto, sem lei de conversão.
   const convertidas = citadas.filter((n) => !n.nome.startsWith('MP'));
   const normas = convertidas.length ? convertidas : citadas;
-  if (!normas.length) {
-    const vide = /Vide ((?:ADIs?|ADC|ADPF|ADO|Súmula)[^()]*)/.exec(texto);
-    return vide ? `Ver ${vide[1].trim().replace(/\s+/g, ' ')}` : undefined;
-  }
+  if (!normas.length) return undefined;
   // As normas vêm em ordem cronológica: a última é a que deu o texto atual.
   const ultima = normas.reduce((a, b) => (b.ano >= a.ano ? b : a));
   // "revogado pela Medida Provisória X, convertida na Lei Y": o verbo está antes da medida provisória.
   const ateNorma = texto.slice(0, ultima.fim);
   const medida = /convertida[^,;()]*$/i.test(ateNorma) ? ateNorma.lastIndexOf('pela Medida Provisória') : -1;
   const antes = medida > 0 ? ateNorma.slice(0, medida).replace(/a partir de [\d/]+ $/, '') : ateNorma;
-  const acao = /revogad[^,;]*$/i.test(antes) ? 'Revogado pela' : /acrescid[^,;]*$/i.test(antes) ? 'Incluído pela' : /redação[^,;]*$/i.test(antes) ? 'Redação da' : /vetad/i.test(antes) ? 'Vetado na' : 'Alterado pela';
+  const acao = /revogad[^,;]*$/i.test(antes) ? 'Revogado pela' : /acrescid[^,;]*$/i.test(antes) ? 'Incluído pela' : /redação[^,;]*$/i.test(antes) ? 'Redação da' : /vetad/i.test(antes) ? 'Veto derrubado: texto da' : 'Alterado pela';
   const masculino = /^(DL|Decreto)/.test(ultima.nome);
   return `${masculino ? acao.replace(/pela$/, 'pelo').replace(/da$/, 'do').replace(/na$/, 'no') : acao} ${ultima.nome}/${ultima.ano}`;
 }
@@ -79,7 +123,7 @@ function situacaoSemTexto(notas: string[]): string {
   return '(Revogado)';
 }
 
-const ARTIGO = /^Arts?\s?\.?\s*(\d[\d.]*(?:[ºo°]? [ae] \d+)?)\s*([ºo°])?\s*((?:-\s?[A-Z]{1,2}(?![a-zà-ú]))+)?\s*[.\-–]?\s*/;
+const ARTIGO = /^Arts?\s?\.?\s*(\d[\d.]*(?:[ºo°]? [ae] \d(?:[\d.]*\d)?)?)\s*([ºo°])?\s*((?:-(?:[A-Z]{1,2}|\s[A-Z]{1,2}(?=\s*(?:[.\-–(]|$)))(?![a-zà-ú]))+)?\s*[.\-–]?\s*/;
 const TITULO = /^(PARTE|LIVRO|T[ÍI]TULO|CAP[ÍI]TULO|SE[ÇC][ÃA]O|SUBSE[ÇC][ÃA]O|DISPOSI[ÇC][ÕO]ES|ANEXO|P\s?A\s?R\s?T\s?E)\b/i;
 const NIVEL: [RegExp, number][] = [[/^PARTE/i, 0], [/^LIVRO/i, 1], [/^T[ÍI]TULO/i, 2], [/^CAP/i, 3], [/^SE[ÇC]/i, 4], [/^SUBSE/i, 5]];
 const DISPOSITIVO = /^(§|Par[áa]grafo [úu]nico|[IVXLCDM]+\s?(-\s?[A-Z]{1,2}\s?)?[-–—.)]|[a-z]{1,2}(-[A-Z])?\s?[)\-–]|\d{1,2}(\.\d+)*\s?[-–).]|Penas?\b)/;
@@ -141,11 +185,15 @@ function lerPlanalto(corpo: string) {
       // Travessão da codificação antiga que a página publica como caractere de controle.
       .replace(/\u0096|\u0097/g, '–')
       .replace(/ ?\bVig[êe]ncia(?: encerrada)?$|\(?Sem eficácia\)?/g, '')
-      .replace(/\(\s*(?:Vide\b|Vig[êe]ncia|Vig[êe]ncia encerrada|Regulament|Produ[çc][ãa]o de efeitos?|NR|Promulga[çc][ãa]o|Convers[ãa]o|Vig[êe]ncia pr)[^()]*(?:\([^()]*\)[^()]*)*\)/gi, '')
+      .replace(/\bV ide\b/g, 'Vide')
+      .replace(/\bADI[Nn]\b/g, 'ADI')
+      .replace(/\(\s*(?:Vide\b(?! (?:ADI|ADC|ADPF|ADO)\b)|Vig[êe]ncia|Vig[êe]ncia encerrada|Regulament|Produ[çc][ãa]o de efeitos?|NR|Promulga[çc][ãa]o|Convers[ãa]o|Vig[êe]ncia pr)[^()]*(?:\([^()]*\)[^()]*)*\)/gi, '')
       .replace(/\(\s*Inclu[íi]d[oa]\b/gi, '(Dispositivo acrescido')
       .replace(/\(\s*(?:Reda[çc][ãa]o dada|Renumerad[oa])\b/gi, (m) => `(Dispositivo com ${/renum/i.test(m) ? 'número renumerado' : 'redação dada'}`)
       .replace(/\(\s*Revogad[oa]\b(?: pel[oa])?(?= \S)/gi, '(Dispositivo revogado pela')
       .replace(/((?:§§?|[Aa]rts?\.) ?\d+) ?o\b/g, '$1º')
+      .replace(/(§§ [^§]{0,40}?\d)o\b/g, '$1º')
+      .replace(/\(?com vigência suspensa pelo Decreto-lei nº 8\.987-A, de 1946\)?/g, '')
       .replace(/^(§ ?\d+)(?= [A-ZÀ-Ú])/, '$1º')
       .replace(/^Artigo (?=\d)/, 'Art. ')
       // "Art. 11 - A receita": o traço separa o texto, não é o artigo 11-A.
@@ -157,7 +205,7 @@ function lerPlanalto(corpo: string) {
     // Redação nova de outra lei: já está no texto atualizado dela.
     const pular = citando || /^[“"]/.test(texto);
     if (pular) {
-      citando = !/[”"](\s*\(NR\))?[.;]?$/.test(texto) || /^[“"][^”"]*$/.test(texto);
+      citando = !/[”"](\s*\(NR\))?\s*[.;]?$/.test(texto) || /^[“"][^”"]*$/.test(texto);
       continue;
     }
     const anterior = linhas.at(-1);
@@ -190,7 +238,10 @@ function lerPdfTocantins(texto: string) {
   const novos = new Set<string>();
   let artigo = '';
   let antigo = false;
-  for (const t of linhas) {
+  for (const lida of linhas) {
+    // Texto vetado que a página risca, e parágrafo revogado que ela ainda transcreve.
+    if (/^§ ?3º A remoção do Delegado de Polícia dar-se-á de ofício/.test(lida)) continue;
+    const t = lida.replace(/^(§ ?4º) Para fins de pagamento das vantagens.*(\(Revogado pela Lei nº 3\.789)/, '$1 $2');
     const nota = /^\*(?:Art\. ?\d+|In[cx]i[sx]o \S+|§ ?\d+\S*) (?:com redação determinada|acrescentado) pela Lei nº ([\d.]+), de (\d+\/\d+\/\d{4})/.exec(t);
     if (nota) {
       saida[saida.length - 1] += ` (Dispositivo com redação dada pela Lei nº ${nota[1]}, de ${nota[2]})`;
@@ -247,12 +298,13 @@ export function converterLei(id: string, html: string, lido?: Linha[]): { lei: L
 
     const notas = bruto.match(NOTA) ?? [];
     const nota = notas.length ? resumirNota(notas) : undefined;
-    let texto = bruto.replace(NOTA, '').replace(/\s+/g, ' ').replace(/ ([,;.:])(?=\s|$)/g, '$1').replace(/,,+/g, ',').trim().replace(/^\.$/, '');
+    let texto = bruto.replace(NOTA, '').replace(/ \(\s*\)/g, '').replace(/\s+/g, ' ').replace(/ ([,;.:])(?=\s|$)/g, '$1').replace(/,,+/g, ',').trim().replace(/^\.$/, '');
     for (const m of texto.matchAll(/\([^()]*(?:redação dada|acrescid|revogad)[^()]*\)/gi)) sobras.push(m[0]);
 
     if (TITULO.test(texto) && texto.length < 200 && !ARTIGO.test(texto)) {
       texto = texto.replace(/\s*\([^()]*(?:\([^()]*\))?[^()]*\)$/, '') || texto;
-      const nivel = NIVEL.find(([re]) => re.test(texto.replace(/^P\s?A\s?R\s?T\s?E/i, 'PARTE')))?.[1] ?? 3;
+      // No código do Paraná, "parte" é divisão da seção.
+      const nivel = id === 'estatuto-militares-pr' && /^PARTE/.test(texto) ? 5 : NIVEL.find(([re]) => re.test(texto.replace(/^P\s?A\s?R\s?T\s?E/i, 'PARTE')))?.[1] ?? 3;
       blocos.push(nota ? { t: texto, l: nivel, o: nota } : { t: texto, l: nivel });
       tituloAberto = true;
       artigo = undefined;
@@ -330,6 +382,7 @@ export function converterLei(id: string, html: string, lido?: Linha[]): { lei: L
   }
   if (doPlanalto || lido) {
     // O número do artigo revogado também vem riscado: a sequência não pode saltar sem explicação.
+    const vivo = limpar(semRiscado(corpo).replace(/<\/?(?:p|br|div|td|tr|li)\b[^>]*>/gi, ' '));
     const numero = (b: LeiIntegral['blocos'][number]) => ('n' in b ? Number(b.n.replace(/\D/g, '')) : 0);
     for (let i = blocos.length - 1; i > 0; i--) {
       const atual = numero(blocos[i]);
@@ -337,11 +390,92 @@ export function converterLei(id: string, html: string, lido?: Linha[]): { lei: L
       if (!atual || atual <= anterior + 1) continue;
       for (let n = atual - 1; n > anterior; n--) {
         if (!new RegExp(`Art(?:\\.|igo)?\\s*${n}(?!\\d)`).test(limpar(corpo))) throw new Error(`${id}: o art. ${n} sumiu na leitura`);
+        // Ausente aqui, mas com texto em vigor na fonte: é falha de leitura, não revogação.
+        const emVigor = new RegExp(`(?:^|\\s)Art(?:\\.|igo)?\\s*${n}\\s*[º°o]?\\s*[-–—.)]*\\s+(?!Revogad)["“]?[A-ZÀ-Ú].{0,160}`).exec(vivo)?.[0];
+        if (emVigor && !/revogad/i.test(emVigor)) throw new Error(`${id}: o art. ${n} está em vigor na fonte e sumiu na leitura: ${emVigor.slice(0, 120)}`);
         blocos.splice(i, 0, { n: `${n}${n < 10 ? 'º' : ''}`, p: ['(Revogado)'] });
       }
     }
   }
-  return { lei: { id, blocos }, sobras };
+  return { lei: arrumar({ id, blocos }), sobras };
+}
+
+const textoDe = (p: ParagrafoLei) => (typeof p === 'string' ? p : p[0]);
+const notaDe = (p: ParagrafoLei) => (typeof p === 'string' ? '' : p[1]);
+const VETADO = /vetad|revogad|suprimid/i;
+const RE_MARCA = /^(?:§ ?\d+[º°]?(?:-[A-Z]+)?|Parágrafo único|[IVXLC]+(?:-[A-Z]+)?(?= ?[-–.])|[a-z]{1,2}(?=\)))/;
+
+/** Letra ou palavra que a página oficial perdeu na digitação. */
+const DIGITACAO: Record<string, [RegExp, string][]> = {
+  clt: [[/^0s pisos/, 'Os pisos'], [/escrutínio,secreto/, 'escrutínio secreto'], [/\)\.Incluído pelo Decreto-lei nº 229, de 28\.2\.1967\)$/, ').']],
+  'codigo-civil': [[/^condomínio edilício poderá adotar o regime/, 'O condomínio edilício poderá adotar o regime']],
+  'parcelamento-solo': [[/^l art\. 108 da Lei nº 10\.406.*$/, '']],
+  'servico-social': [[/^([12])º (?=[A-ZÀ-Ú])/, '§ $1º ']],
+  'codigo-eleitoral': [[/^§(?=\d)/, '§ ']],
+};
+
+/** Defeitos da própria página: itens na mesma linha e versão antiga que ficou ao lado da nova. */
+export function arrumar(lei: LeiIntegral): LeiIntegral {
+  const ano = (p: ParagrafoLei) => Number(/\/(\d{4})$/.exec(notaDe(p))?.[1] ?? 0);
+  const blocos = lei.blocos.map((bloco) => {
+    if ('t' in bloco) return bloco;
+    const separados = bloco.p.flatMap((p) => {
+      let texto = (DIGITACAO[lei.id] ?? []).reduce((t, [de, para]) => t.replace(de, para), textoDe(p))
+        .replace(/ \(\s*\)/g, '')
+        .replace(/(\(Revogado\)) \(Revogado\)/g, '$1')
+        .replace(/^Revogado$/, '(Revogado)')
+        .replace(/º ?º/g, 'º')
+        .replace(/((?:§§?|[Aa]rts?\.) ?\d[\d.]*)o\b/g, '$1º')
+        .replace(/^((?:§ ?\d+|Parágrafo único)\.)\. /, '$1 ')
+        .replace(/([^.])\.\.$/, '$1.')
+        .replace(/ \($/, '')
+        .replace(/^([a-z]) \)/, '$1)')
+        // Rótulo sem texto de dispositivo revogado: "II –;", "a);", "§ 10.. (Revogado)".
+        .replace(/^(§ ?\d+[º°]?(?:-[A-Z]+)?|[IVXLC]+(?:-[A-Z]+)?|[a-z]\)|\dª\))\s*[-–]?\s*[.;:]* ?(?:\(Revogado\))?$/, (t, marca: string) => (/Revogado/.test(notaDe(p) + t) ? `${marca}${/^[IVXLC]/.test(marca) ? ' -' : ''} (Revogado)` : t))
+        .replace(/ ([,;])(e|ou)?(?= )/g, (_, sinal: string, e?: string) => sinal + (e ? ` ${e}` : ''))
+        .replace(/^([IVXLC]+-[A-Z]+)\. ?[-–]? ?/, '$1 - ');
+      // "a) x; b) y; e c) z" na mesma linha; só separa quando as letras seguem a ordem.
+      let letra = /^([a-z])\) /.exec(texto)?.[1];
+      while (letra) {
+        letra = String.fromCharCode(letra.charCodeAt(0) + 1);
+        const junto = new RegExp(`([;.](?: e| ou)?) (?=${letra}\\) )`);
+        if (!junto.test(texto)) break;
+        texto = texto.replace(junto, '$1\n');
+      }
+      // Parágrafo ou inciso colado no fim do anterior.
+      const inciso = /^XXI - /.test(texto) ? /; (?=XXII - )/ : null;
+      const paragrafo = Number(/^§ (\d+)º /.exec(texto)?.[1] ?? 0);
+      if (inciso) texto = texto.replace(inciso, ';\n');
+      if (paragrafo) texto = texto.replace(new RegExp(`\\. (?=§ ${paragrafo + 1}º [A-Z])`), '.\n');
+      if (!RE_MARCA.test(texto)) texto = texto.replace(/\. (?=Parágrafo único\. [A-Z])/, '.\n');
+      // Sem o texto, a própria frase já diz que o STF derrubou.
+      const nota = /\(Declarado inconstitucional pelo STF\)$/.test(texto) ? notaDe(p).split(' · ').filter((n) => !n.startsWith('Inconstitucional')).join(' · ') : notaDe(p);
+      return texto.split('\n').map((t): ParagrafoLei => (nota ? [t.trim(), nota] : t.trim()));
+    });
+    const juntos: ParagrafoLei[] = [];
+    for (const atual of separados) {
+      const texto = textoDe(atual);
+      // Pontilhado de lei alteradora, sobra de trecho riscado e rótulo sem texto.
+      if (/^[^A-Za-zÀ-ú]*(?:\(NR\))?[^A-Za-zÀ-ú]*$/.test(texto) && !/\d%?$/.test(texto) && !VETADO.test(texto)) continue;
+      if (/^(?:[a-z]{1,2}\)|[a-z]\.|[IVXLC]+(?:-[A-Z]+)? ?[-–]?|§ ?\d+[º°]?(?:-[A-Z]+)? ?[-–]?|Parágrafo único\.? ?[-–]?|\dª\))[;:.]?$/.test(texto)) continue;
+      const anterior = juntos.at(-1);
+      // A página quebrou a frase no meio.
+      if (anterior && notaDe(anterior) !== 'rubrica' && /^[a-zà-ú]{2}/.test(texto) && /[a-zà-ú,]$/.test(textoDe(anterior)) && notaDe(atual) !== 'rubrica') {
+        const nota = notaDe(atual) || notaDe(anterior);
+        juntos[juntos.length - 1] = nota ? [`${textoDe(anterior)} ${texto}`, nota] : `${textoDe(anterior)} ${texto}`;
+      } else juntos.push(atual);
+    }
+    const p = juntos.filter((atual, i) => {
+      const seguinte = juntos[i + 1];
+      const marca = RE_MARCA.exec(textoDe(atual))?.[0];
+      if (!seguinte || !marca || RE_MARCA.exec(textoDe(seguinte))?.[0] !== marca) return true;
+      if (textoDe(atual) === textoDe(seguinte)) return false;
+      // Mesmo rótulo com redação posterior: a de cima deixou de valer.
+      return !(/^Redação/.test(notaDe(seguinte)) ? ano(seguinte) > ano(atual) : /^Incluíd/.test(notaDe(seguinte)) && !notaDe(atual));
+    });
+    return { ...bloco, p };
+  });
+  return { ...lei, blocos };
 }
 
 function indexar(lei: LeiIntegral): IndiceLei {
@@ -354,7 +488,7 @@ function indexar(lei: LeiIntegral): IndiceLei {
     const anos = bloco.p.map((p) => (typeof p === 'string' ? 0 : Number(/\/(\d{4})$/.exec(p[1])?.[1] ?? 0)));
     if (anos.some((a) => a >= 2025)) mudancas++;
     for (const p of bloco.p) {
-      const m = typeof p === 'string' ? null : /((?:Lei|EC|LC|DL|Decreto) [\d.]+\/(\d{4}))$/.exec(p[1]);
+      const m = typeof p === 'string' ? null : /((?:Lei|EC|ELO|LC|DL|Decreto) [\d.]+\/(\d{4}))$/.exec(p[1]);
       if (m) normas.set(m[1], Number(m[2]));
     }
   }
@@ -372,10 +506,12 @@ function principal() {
     if (pedidos.length && !pedidos.includes(item.id)) continue;
     const cache = CACHE && join(CACHE, `${item.id}.html`);
     let html: string;
-    if (cache && existsSync(cache)) html = readFileSync(cache, 'utf8');
+    const transcrita = join(TRANSCRITAS, `${item.id}.txt`);
+    if (existsSync(transcrita)) html = readFileSync(transcrita, 'utf8');
+    else if (cache && existsSync(cache)) html = readFileSync(cache, 'utf8');
     else {
       // O site recusa o cliente HTTP do Node, mas atende o curl.
-      const pagina = execFileSync('curl', ['-fsS', '--http1.1', '--retry', '2', '-m', '90', '-A', 'Mozilla/5.0', enderecoDaLei(item.fonte)], { maxBuffer: 32 * 1024 * 1024 });
+      const pagina = execFileSync('curl', ['-fsS', '--http1.1', '--retry', '2', '-m', '90', '-A', 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36', enderecoDaLei(item.fonte)], { maxBuffer: 32 * 1024 * 1024 });
       // O Planalto usa a codificação antiga do Windows em boa parte das páginas.
       html = /\.pdf$/i.test(item.fonte)
         ? execFileSync('pdftotext', ['-layout', '-', '-'], { input: pagina, maxBuffer: 32 * 1024 * 1024 }).toString('utf8')

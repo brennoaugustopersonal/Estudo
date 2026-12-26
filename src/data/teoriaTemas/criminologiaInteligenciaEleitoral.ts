@@ -63,7 +63,7 @@ export const AULAS_CRIMINOLOGIA_INTELIGENCIA: TopicoTeoriaItem[] = [
       ['Labelling é teoria do conflito.', 'Colocá-lo no consenso.'],
       ['Cifra negra é o crime não conhecido.', 'Confundir com crime sem solução.'],
     ],
-    armadilha: 'Subcultura rejeita os valores dominantes dentro de um grupo; na contracultura, a ruptura é global e contestadora. Bancas usam os dois termos na mesma alternativa.',
+    armadilha: 'Subcultura rejeita os valores dominantes dentro de um grupo; na contracultura, a ruptura é global e contestadora. Confira qual dos dois termos a alternativa usa.',
     exemplo: {
       titulo: 'Praça abandonada',
       cenario: 'A prefeitura troca lâmpadas, apaga pichações e coloca guardas numa praça com furtos.',
@@ -105,7 +105,7 @@ export const AULAS_CRIMINOLOGIA_INTELIGENCIA: TopicoTeoriaItem[] = [
       [
         'Ameaças da PNI',
         'São onze: espionagem; sabotagem; interferência externa; ações contrárias à soberania nacional; ataques cibernéticos; terrorismo; atividades ilegais com bens de uso dual e tecnologias sensíveis; armas de destruição em massa; criminalidade organizada; corrupção; e ações contrárias ao Estado Democrático de Direito. O ambiente internacional é sempre considerado.',
-        ['Corrupção está na lista de ameaças, o que surpreende muitos candidatos.'],
+        ['Corrupção também está na lista de ameaças.'],
       ],
       [
         'Ciclo e produção do conhecimento',
@@ -270,7 +270,7 @@ export const MODULO_ELEITORAL: ModuloDisciplinaTeoria = {
           ['O fiscal só pode usar crachá com nome e sigla do partido.'],
         ],
         [
-          'Crimes que mais caem',
+          'Crimes principais',
           'Corrupção eleitoral (art. 299): dar, oferecer, prometer, solicitar ou receber vantagem por voto ou abstenção; até 4 anos; pune quem compra e quem vende, ainda que a oferta não seja aceita. Votar ou tentar votar mais de uma vez (309): a tentativa tem a pena do crime consumado. Violar ou tentar violar o sigilo da urna (317). Falsidade ideológica eleitoral (350): inclui o caixa dois. Denunciação caluniosa eleitoral (326-A). Violência política contra a mulher (326-B): 1 a 4 anos. Transporte ilegal de eleitores (Lei 6.091/1974).',
           ['Calúnia, difamação e injúria eleitorais exigem propaganda ou fim de propaganda.', 'Quando a lei não diz o mínimo, ele é de 15 dias na detenção e 1 ano na reclusão.'],
         ],
@@ -295,8 +295,8 @@ export const MODULO_ELEITORAL: ModuloDisciplinaTeoria = {
         ],
       },
       mnemonicos: [
-        ['5 antes, 48 depois', 'Eleitor', 'Dias antes e horas depois do encerramento.'],
-        ['15 para o candidato', 'Quinze dias antes', 'Prazo maior que o do eleitor.'],
+        ['5 antes, 48 depois', 'O eleitor não pode ser preso de 5 dias antes até 48 horas depois da eleição', 'Exceções: flagrante, sentença por crime inafiançável e desrespeito a salvo-conduto.'],
+        ['15 para o candidato', 'A proteção do candidato começa 15 dias antes da eleição', 'Prazo maior que o do eleitor. A exceção é o flagrante.'],
       ],
       dicas: [
         'Honra na eleição: ação incondicionada, ao contrário do Código Penal.',

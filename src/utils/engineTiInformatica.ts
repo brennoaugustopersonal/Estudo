@@ -8,6 +8,7 @@ export function gerarQuestoesTiInformatica(): Questao[] {
 
   // 7A. Redes IPv4 & Sub-redes CIDR (/20 a /30 × múltiplos prefixos) — ~180 questions
   const redesBase = ['10.0.0.0', '10.10.0.0', '172.16.0.0', '172.20.16.0', '192.168.0.0', '192.168.10.0', '192.168.100.0', '10.40.0.0'];
+  const maiuscula = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
   const cidrs = [20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30];
 
   function mascaraPorCidr(cidr: number): string {
@@ -15,10 +16,17 @@ export function gerarQuestoesTiInformatica(): Questao[] {
     return [(bits >>> 24) & 255, (bits >>> 16) & 255, (bits >>> 8) & 255, bits & 255].join('.');
   }
 
+  /** Troca o 3º octeto quando o endereço não é o início de um bloco daquele tamanho (ex.: 192.168.10.0/20). */
+  function redeAlinhada(base: string, cidr: number): string {
+    const octetos = base.split('.').map(Number);
+    if (cidr < 24 && octetos[2] % 2 ** (24 - cidr) !== 0) octetos[2] = (octetos[2] * 16) % 256;
+    return octetos.join('.');
+  }
+
   for (let ri = 0; ri < redesBase.length; ri++) {
-    const rede = redesBase[ri];
     for (let ci = 0; ci < cidrs.length; ci++) {
       const cidr = cidrs[ci];
+      const rede = redeAlinhada(redesBase[ri], cidr);
       const hostBits = 32 - cidr;
       const totalIps = Math.pow(2, hostBits);
       const hostsValidos = totalIps - 2;
@@ -38,16 +46,16 @@ export function gerarQuestoesTiInformatica(): Questao[] {
           topicoId: 'ti-redes-protocolos-pf',
           topicoNome: 'Endereçamento IPv4, Máscaras e Sub-redes CIDR',
           enunciado: `Em uma delegacia federal foi configurada a sub-rede IPv4 ${rede}/${cidr}. Qual é a máscara decimal correspondente e a quantidade máxima de endereços IP VÁLIDOS atribuíveis a hosts (excluindo endereço de rede e broadcast)?`,
-          corretaTexto: `Máscara ${mascara} — ${hostsValidos.toLocaleString('pt-BR')} hosts válidos (${totalIps.toLocaleString('pt-BR')} endereços totais).`,
+          corretaTexto: `Máscara ${mascara} e ${hostsValidos.toLocaleString('pt-BR')} hosts válidos.`,
           corretaJust: `Em /${cidr}, restam 32 − ${cidr} = ${hostBits} bits de host -> 2^${hostBits} = ${totalIps} IPs totais; descontando rede e broadcast: ${totalIps} − 2 = ${hostsValidos} hosts válidos.`,
           distratores: [
-            { texto: `Máscara ${mascara} — ${totalIps.toLocaleString('pt-BR')} hosts válidos.`, just: 'Esqueceu de subtrair 2 endereços reservados (endereço de rede e broadcast)!' },
+            { texto: `Máscara ${mascara} e ${totalIps.toLocaleString('pt-BR')} hosts válidos.`, just: 'Esqueceu de subtrair 2 endereços reservados (endereço de rede e broadcast)!' },
             cidr === 30
-              ? { texto: `Máscara ${mascaraPorCidr(29)} — 6 hosts válidos.`, just: 'Essa máscara corresponde a /29, não a /30.' }
-              : { texto: `Máscara ${mascaraPorCidr(cidr + 1)} — ${Math.max(2, Math.floor(totalIps / 2) - 2).toLocaleString('pt-BR')} hosts válidos.`, just: `Essa máscara corresponde a /${cidr + 1}, não a /${cidr}.` },
+              ? { texto: `Máscara ${mascaraPorCidr(29)} e 6 hosts válidos.`, just: 'Essa máscara corresponde a /29, não a /30.' }
+              : { texto: `Máscara ${mascaraPorCidr(cidr + 1)} e ${Math.max(2, Math.floor(totalIps / 2) - 2).toLocaleString('pt-BR')} hosts válidos.`, just: `Essa máscara corresponde a /${cidr + 1}, não a /${cidr}.` },
             cidr === 30
-              ? { texto: `Máscara ${mascara} — 8 hosts válidos.`, just: 'Calculou com 1 bit de host a mais.' }
-              : { texto: `Máscara ${mascara} — ${(hostsValidos * 2).toLocaleString('pt-BR')} hosts válidos.`, just: 'Calculou com 1 bit de host a mais.' },
+              ? { texto: `Máscara ${mascara} e 8 hosts válidos.`, just: 'Oito endereços exigiriam 3 bits de host, e em /30 só há 2.' }
+              : { texto: `Máscara ${mascara} e ${(hostsValidos * 2).toLocaleString('pt-BR')} hosts válidos.`, just: 'Dobrou a quantidade de hosts, sem relação com a máscara.' },
           ],
           explicacao: `CIDR /${cidr} possui ${hostBits} bits para hosts:\n- Total de endereços = 2^${hostBits} = ${totalIps}\n- Hosts válidos = 2^${hostBits} − 2 = ${hostsValidos}\n- Máscara decimal = ${mascara}.`,
           conceitoChave: 'IPv4 CIDR /n -> Bits de host = 32 − n; Hosts válidos = 2^(32−n) − 2.',
@@ -130,18 +138,18 @@ export function gerarQuestoesTiInformatica(): Questao[] {
           disciplinaId: 'ti-avancada-pf',
           topicoId: 'ti-python-bigdata-ia-pf',
           topicoNome: 'Python 3 — Indexação, Fatiamento (Slicing) e Funções Built-in',
-          enunciado: `Considere o código em Python 3:\ndados = [${arr.join(', ')}]\nsub = dados[${ini}:${fim}]\nprint(sub, sum(sub))\n\nQual será exatamente a saída exibida na tela?`,
-          corretaTexto: `[${fatia.join(', ')}] e soma igual a ${soma}.`,
+          enunciado: `Considere o código em Python 3:\ndados = [${arr.join(', ')}]\nsub = dados[${ini}:${fim}]\nprint(sub, sum(sub))\n\nQual será a saída exibida na tela?`,
+          corretaTexto: `[${fatia.join(', ')}] ${soma}`,
           corretaJust: `Em Python, índices iniciam em 0 e o fatiamento [a:b] inclui o índice ${ini} e EXCLUI o índice ${fim} -> [${fatia.join(', ')}], soma = ${soma}.`,
           distratores: [
             {
-              texto: `[${errAlt1.join(', ')}] e soma igual a ${somaAlt1}.`,
+              texto: `[${errAlt1.join(', ')}] ${somaAlt1}`,
               just: ehLimiteFinal
-                ? `Descartou indevidamente o último elemento válido de índice ${fim - 1}.`
-                : `Pegadinha clássica: o limite superior (${fim}) em Python é EXCLUSIVO (nunca entra no slice)!`,
+                ? `Descartou o elemento de índice ${fim - 1}, que faz parte do resultado.`
+                : `Incluiu o índice ${fim}. O limite final do fatiamento não entra no resultado.`,
             },
-            { texto: `[${errOneBased.join(', ')}] e soma igual a ${errOneBased.reduce((a, b) => a + b, 0)}.`, just: 'Indexação em Python começa em 0 (zero-based), e não em 1.' },
-            { texto: `Erro de execução (IndexError) por intervalo inválido.`, just: 'Slicing em Python é totalmente válido e seguro nesse intervalo.' },
+            { texto: `[${errOneBased.join(', ')}] ${errOneBased.reduce((a, b) => a + b, 0)}`, just: 'Indexação em Python começa em 0 (zero-based), e não em 1.' },
+            { texto: 'Mensagem de erro IndexError.', just: 'O intervalo existe na lista. Além disso, fatiar além do fim da lista não gera erro em Python.' },
           ],
           explicacao: `Python usa indexação 0-based e fatiamento semiaberto [início:fim), onde "início" (${ini}) entra e "fim" (${fim}) NÃO entra. Resultado: [${fatia.join(', ')}], sum = ${soma}.`,
           conceitoChave: 'Python slicing [a:b]: índice 0-based, inclui a, EXCLUI b.',
@@ -194,22 +202,28 @@ export function gerarQuestoesTiInformatica(): Questao[] {
     { proto: 'HTTPS', porta: '443', transp: 'TCP', camada: 'Aplicação', funcao: 'transferência segura de páginas web cifrada sobre TLS/SSL' },
     { proto: 'SSH', porta: '22', transp: 'TCP', camada: 'Aplicação', funcao: 'acesso remoto seguro por linha de comando com criptografia' },
     { proto: 'Telnet', porta: '23', transp: 'TCP', camada: 'Aplicação', funcao: 'acesso remoto em texto claro (inseguro, sem criptografia)' },
-    { proto: 'FTP', porta: '20 (dados) e 21 (controle)', transp: 'TCP', camada: 'Aplicação', funcao: 'transferência de arquivos cliente-servidor sem criptografia nativa' },
-    { proto: 'DNS', porta: '53', transp: 'UDP (consultas) e TCP (transferência de zona)', camada: 'Aplicação', funcao: 'resolução de nomes de domínio em endereços IP' },
-    { proto: 'SMTP', porta: '25 / 587 (submissão)', transp: 'TCP', camada: 'Aplicação', funcao: 'envio/encaminhamento de mensagens de correio eletrônico' },
-    { proto: 'POP3', porta: '110 (995 com TLS)', transp: 'TCP', camada: 'Aplicação', funcao: 'recebimento de e-mails com download local (padrão remove do servidor)' },
-    { proto: 'IMAP', porta: '143 (993 com TLS)', transp: 'TCP', camada: 'Aplicação', funcao: 'acesso e sincronização de e-mails mantendo as mensagens no servidor' },
-    { proto: 'DHCP', porta: '67 (servidor) e 68 (cliente)', transp: 'UDP', camada: 'Aplicação', funcao: 'atribuição dinâmica automática de IP, máscara, gateway e DNS' },
-    { proto: 'SNMP', porta: '161 / 162 (traps)', transp: 'UDP', camada: 'Aplicação', funcao: 'gerenciamento e monitoramento de dispositivos de rede' },
+    { proto: 'FTP', porta: '20 para dados e 21 para controle', transp: 'TCP', camada: 'Aplicação', funcao: 'transferência de arquivos cliente-servidor sem criptografia nativa' },
+    { proto: 'DNS', porta: '53', transp: 'UDP nas consultas e TCP na transferência de zona', camada: 'Aplicação', funcao: 'resolução de nomes de domínio em endereços IP' },
+    { proto: 'SMTP', porta: '25, ou 587 para submissão', transp: 'TCP', camada: 'Aplicação', funcao: 'envio/encaminhamento de mensagens de correio eletrônico' },
+    { proto: 'POP3', porta: '110, ou 995 com TLS', transp: 'TCP', camada: 'Aplicação', funcao: 'recebimento de e-mails com download local (padrão remove do servidor)' },
+    { proto: 'IMAP', porta: '143, ou 993 com TLS', transp: 'TCP', camada: 'Aplicação', funcao: 'acesso e sincronização de e-mails mantendo as mensagens no servidor' },
+    { proto: 'DHCP', porta: '67 no servidor e 68 no cliente', transp: 'UDP', camada: 'Aplicação', funcao: 'atribuição dinâmica automática de IP, máscara, gateway e DNS' },
+    { proto: 'SNMP', porta: '161, ou 162 para traps', transp: 'UDP', camada: 'Aplicação', funcao: 'gerenciamento e monitoramento de dispositivos de rede' },
     { proto: 'RDP', porta: '3389', transp: 'TCP/UDP', camada: 'Aplicação', funcao: 'área de trabalho remota em sistemas Windows' },
     { proto: 'NTP', porta: '123', transp: 'UDP', camada: 'Aplicação', funcao: 'sincronização de relógios de sistemas em rede' },
-    { proto: 'ICMP', porta: 'Sem porta (Camada de Rede)', transp: 'Camada de Rede (IP)', camada: 'Rede', funcao: 'mensagens de controle, diagnóstico e erro (ex.: utilitários ping e traceroute)' },
-    { proto: 'ARP', porta: 'Sem porta (Enlace/Rede)', transp: 'Camada de Enlace', camada: 'Enlace', funcao: 'resolução de endereço IPv4 conhecido em endereço físico MAC na rede local' },
+    { proto: 'ICMP', porta: '', transp: 'IP', camada: 'Rede', funcao: 'mensagens de controle, diagnóstico e erro (ex.: utilitários ping e traceroute)' },
+    { proto: 'ARP', porta: '', transp: 'quadros da rede local', camada: 'Enlace', funcao: 'resolução de endereço IPv4 conhecido em endereço físico MAC na rede local' },
   ];
 
+  const portaDe = (p: (typeof protocolosRedes)[number]) => (p.porta ? `porta ${p.porta}, ${p.transp}` : `sem porta, direto sobre ${p.transp}`);
   for (let i = 0; i < protocolosRedes.length; i++) {
     const pr = protocolosRedes[i];
-    const outros = protocolosRedes.filter((_, idx) => idx !== i);
+    // Os vizinhos da lista são os mais parecidos (e-mail com e-mail, acesso remoto com acesso remoto).
+    const outros = protocolosRedes
+      .map((p, idx) => ({ p, d: Math.abs(idx - i) }))
+      .filter(({ d }) => d > 0)
+      .sort((x, y) => x.d - y.d)
+      .map(({ p }) => p);
     const b1 = bancas[i % bancas.length];
     const b2 = bancas[(i + 2) % bancas.length];
 
@@ -226,18 +240,18 @@ export function gerarQuestoesTiInformatica(): Questao[] {
         disciplinaId: i % 2 === 0 ? 'ti-avancada-pf' : 'informatica',
         topicoId: i % 2 === 0 ? 'ti-redes-protocolos-pf' : 'redes-internet',
         topicoNome: 'Protocolos de Redes, Portas Padrão e Camadas TCP/IP',
-        enunciado: `No âmbito da arquitetura TCP/IP, o protocolo ${pr.proto} atua na camada de ${pr.camada} utilizando como porta/transporte padrão e função principal, respectivamente:`,
-        corretaTexto: `Porta ${pr.porta} (${pr.transp}) — ${pr.funcao}.`,
-        corretaJust: `Especificação oficial do protocolo ${pr.proto}: porta ${pr.porta} (${pr.transp}), voltado à ${pr.funcao}.`,
+        enunciado: `Na arquitetura TCP/IP, qual opção descreve o protocolo ${pr.proto}?`,
+        corretaTexto: `${maiuscula(pr.funcao)}; ${portaDe(pr)}.`,
+        corretaJust: `É o ${pr.proto}, da camada de ${pr.camada}: ${portaDe(pr)}.`,
         distratores: [
-          { texto: `Porta ${outros[0].porta} (${outros[0].transp}) — ${outros[0].funcao}.`, just: `Essas características pertencem ao protocolo ${outros[0].proto}.` },
-          { texto: `Porta ${outros[1].porta} (${outros[1].transp}) — ${outros[1].funcao}.`, just: `Essas características pertencem ao protocolo ${outros[1].proto}.` },
-          { texto: `Porta ${outros[2].porta} (${outros[2].transp}) — ${outros[2].funcao}.`, just: `Essas características pertencem ao protocolo ${outros[2].proto}.` },
+          { texto: `${maiuscula(outros[0].funcao)}; ${portaDe(outros[0])}.`, just: `Essas características pertencem ao protocolo ${outros[0].proto}.` },
+          { texto: `${maiuscula(outros[1].funcao)}; ${portaDe(outros[1])}.`, just: `Essas características pertencem ao protocolo ${outros[1].proto}.` },
+          { texto: `${maiuscula(outros[2].funcao)}; ${portaDe(outros[2])}.`, just: `Essas características pertencem ao protocolo ${outros[2].proto}.` },
         ],
-        explicacao: `Na pilha TCP/IP, o protocolo ${pr.proto} atua na camada de ${pr.camada}, utilizando por padrão a porta ${pr.porta} sobre ${pr.transp}, com a finalidade específica de ${pr.funcao}.`,
-        conceitoChave: `${pr.proto} = Porta ${pr.porta} (${pr.transp}) -> ${pr.funcao}.`,
-        armadilha: `Trocar as portas padrão de ${pr.proto} com ${outros[0].proto} ou inverter TCP/UDP.`,
-        estrategia: `Associe ${pr.proto} diretamente à porta ${pr.porta}.`,
+        explicacao: `O ${pr.proto} atua na camada de ${pr.camada}: ${portaDe(pr)}. Serve para ${pr.funcao}.`,
+        conceitoChave: `${pr.proto}: ${portaDe(pr)}. Função: ${pr.funcao}.`,
+        armadilha: `Trocar as características de ${pr.proto} pelas de ${outros[0].proto}, ${pr.porta ? 'ou inverter TCP e UDP' : 'ou atribuir porta a quem não usa'}.`,
+        estrategia: pr.porta ? `Associe ${pr.proto} à porta ${pr.porta}.` : `Lembre que ${pr.proto} não usa porta.`,
         dificuldade: 'Fácil',
         fonteUrl: 'https://www.cebraspe.org.br/concursos/pf_21',
         fonteNome: 'Redes de Computadores — RFCs IETF',
@@ -256,12 +270,12 @@ export function gerarQuestoesTiInformatica(): Questao[] {
         disciplinaId: 'informatica',
         topicoId: 'redes-internet',
         topicoNome: 'Protocolos TCP/IP',
-        enunciado: `Em redes TCP/IP, o protocolo ${pr.proto} (porta padrão ${pr.porta}, ${pr.transp}) tem por finalidade a ${pr.funcao}.`,
+        enunciado: `Em redes TCP/IP, o protocolo ${pr.proto} (${portaDe(pr)}) serve para ${pr.funcao}.`,
         gabarito: 'C',
-        explicacao: `CERTO. Na arquitetura TCP/IP, o protocolo ${pr.proto} opera por padrão na porta ${pr.porta} (${pr.transp}), atuando na camada de ${pr.camada} para ${pr.funcao}.`,
-        justC: `CORRETA. ${pr.proto} -> porta ${pr.porta} (${pr.transp}).`,
+        explicacao: `CERTO. Na arquitetura TCP/IP, o ${pr.proto} atua na camada de ${pr.camada} (${portaDe(pr)}) e serve para ${pr.funcao}.`,
+        justC: `CORRETA. ${pr.proto}: ${portaDe(pr)}.`,
         justE: 'INCORRETA. Porta, transporte e função do protocolo estão exatos.',
-        conceitoChave: `${pr.proto} (${pr.porta}/${pr.transp}).`,
+        conceitoChave: `${pr.proto}: ${portaDe(pr)}.`,
         armadilha: 'Confundir protocolos de e-mail (SMTP envio, POP3/IMAP recebimento) ou SSH/Telnet.',
         estrategia: 'Decore as portas clássicas: 21 FTP, 22 SSH, 23 Telnet, 25/587 SMTP, 53 DNS, 80 HTTP, 110 POP3, 143 IMAP, 443 HTTPS.',
         dificuldade: 'Fácil',
@@ -281,14 +295,14 @@ export function gerarQuestoesTiInformatica(): Questao[] {
         disciplinaId: 'ti-avancada-pf',
         topicoId: 'ti-redes-protocolos-pf',
         topicoNome: 'Protocolos TCP/IP',
-        enunciado: `Na pilha TCP/IP, o protocolo ${pr.proto} opera por padrão na porta ${outros[3].porta} com a finalidade de ${outros[3].funcao}.`,
+        enunciado: `Na pilha TCP/IP, o protocolo ${pr.proto} (${portaDe(outros[3])}) serve para ${outros[3].funcao}.`,
         gabarito: 'E',
-        explicacao: `ERRADO. A função e porta descritas pertencem ao ${outros[3].proto}, enquanto o ${pr.proto} usa porta ${pr.porta} para ${pr.funcao}.`,
+        explicacao: `ERRADO. A descrição é do ${outros[3].proto}. O ${pr.proto} (${portaDe(pr)}) serve para ${pr.funcao}.`,
         justC: `INCORRETA. Misturou ${pr.proto} com ${outros[3].proto}.`,
-        justE: `CORRETA. ${pr.proto} atua na porta ${pr.porta} (${pr.funcao}).`,
+        justE: `CORRETA. ${pr.proto}: ${portaDe(pr)}, para ${pr.funcao}.`,
         conceitoChave: `${pr.proto} ≠ ${outros[3].proto}.`,
         armadilha: 'Troca de protocolos semelhantes (ex.: HTTP/HTTPS, SSH/Telnet, SMTP/IMAP).',
-        estrategia: `Verifique se a porta (${outros[3].porta}) bate com o nome (${pr.proto}).`,
+        estrategia: `Confira se a descrição (${portaDe(outros[3])}) combina com o nome ${pr.proto}.`,
         dificuldade: 'Fácil',
         fonteUrl: 'https://www.cebraspe.org.br/concursos/pf_21',
         fonteNome: 'Redes TCP/IP',
@@ -308,15 +322,15 @@ export function gerarQuestoesTiInformatica(): Questao[] {
         disciplinaId: 'informatica',
         topicoId: 'redes-internet',
         topicoNome: 'Identificação de Protocolos de Rede',
-        enunciado: `Um analista de rede precisa configurar regra de firewall especificamente para o serviço responsável pela "${pr.funcao}". Qual protocolo e porta padrão ele deverá identificar?`,
-        corretaTexto: `${pr.proto} — Porta ${pr.porta} (${pr.transp}).`,
+        enunciado: `Um analista de rede precisa identificar o protocolo usado para ${pr.funcao}. Trata-se do:`,
+        corretaTexto: `${pr.proto} (${portaDe(pr)}).`,
         corretaJust: `${pr.proto} é exatamente o protocolo responsável por: ${pr.funcao}.`,
         distratores: [
-          { texto: `${outros[4].proto} — Porta ${outros[4].porta} (${outros[4].transp}).`, just: `${outros[4].proto} serve para ${outros[4].funcao}.` },
-          { texto: `${outros[5].proto} — Porta ${outros[5].porta} (${outros[5].transp}).`, just: `${outros[5].proto} serve para ${outros[5].funcao}.` },
-          { texto: `${outros[6].proto} — Porta ${outros[6].porta} (${outros[6].transp}).`, just: `${outros[6].proto} serve para ${outros[6].funcao}.` },
+          { texto: `${outros[4].proto} (${portaDe(outros[4])}).`, just: `${outros[4].proto} serve para ${outros[4].funcao}.` },
+          { texto: `${outros[5].proto} (${portaDe(outros[5])}).`, just: `${outros[5].proto} serve para ${outros[5].funcao}.` },
+          { texto: `${outros[6].proto} (${portaDe(outros[6])}).`, just: `${outros[6].proto} serve para ${outros[6].funcao}.` },
         ],
-        explicacao: `Para o serviço descrito (${pr.funcao}), o protocolo padrão da suíte TCP/IP é o ${pr.proto}, configurado na porta ${pr.porta} com transporte ${pr.transp} na camada de ${pr.camada}.`,
+        explicacao: `Para ${pr.funcao}, o protocolo é o ${pr.proto}, da camada de ${pr.camada}: ${portaDe(pr)}.`,
         conceitoChave: `${pr.funcao} = ${pr.proto}.`,
         armadilha: 'Trocar protocolos de mesma camada.',
         estrategia: 'Relacione a função ao protocolo e confira a porta.',
@@ -446,7 +460,7 @@ export function gerarQuestoesTiInformatica(): Questao[] {
 
   // 7E. SQL Comandos (DDL, DML, DCL, TCL) & Big Data / Segurança / Criptografia (~160 questions)
   const comandosSql = [
-    { cmd: 'SELECT', cat: 'DQL / DML (Consulta)', funcao: 'recupera e projeta tuplas de tabelas com suporte a filtros WHERE, agrupamento GROUP BY e ordenação ORDER BY' },
+    { cmd: 'SELECT', cat: 'DML (Manipulação de Dados)', funcao: 'recupera e projeta tuplas de tabelas com suporte a filtros WHERE, agrupamento GROUP BY e ordenação ORDER BY' },
     { cmd: 'INSERT', cat: 'DML (Manipulação de Dados)', funcao: 'insere novas linhas (tuplas) em uma tabela existente no banco relacional' },
     { cmd: 'UPDATE', cat: 'DML (Manipulação de Dados)', funcao: 'altera valores de colunas em registros existentes (exigindo cautela com a cláusula WHERE)' },
     { cmd: 'DELETE', cat: 'DML (Manipulação de Dados)', funcao: 'remove linhas específicas conforme WHERE, registrando no log de transações e permitindo ROLLBACK' },
@@ -459,6 +473,12 @@ export function gerarQuestoesTiInformatica(): Questao[] {
     { cmd: 'COMMIT', cat: 'TCL (Controle de Transações)', funcao: 'confirma e torna duráveis todas as operações realizadas dentro da transação corrente' },
     { cmd: 'ROLLBACK', cat: 'TCL (Controle de Transações)', funcao: 'desfaz as operações não confirmadas da transação corrente, garantindo a Atomicidade (ACID)' },
   ];
+  const papelSql: Record<string, string> = {
+    DDL: 'A DDL cria, altera ou exclui estruturas: CREATE, ALTER, DROP e TRUNCATE.',
+    DML: 'A DML consulta e altera os registros: SELECT, INSERT, UPDATE e DELETE.',
+    DCL: 'A DCL trata de permissões: GRANT e REVOKE.',
+    TCL: 'A TCL controla a transação: COMMIT e ROLLBACK.',
+  };
   const catsSql = ['DDL (Definição de Dados)', 'DML (Manipulação de Dados)', 'DCL (Controle de Dados)', 'TCL (Controle de Transações)'];
 
   for (let i = 0; i < comandosSql.length; i++) {
@@ -478,16 +498,16 @@ export function gerarQuestoesTiInformatica(): Questao[] {
         disciplinaId: 'ti-avancada-pf',
         topicoId: 'ti-bd-sql-modelagem',
         topicoNome: 'SQL ANSI — Sublinguagens DDL, DML, DCL e TCL',
-        enunciado: `Na linguagem SQL padrão, o comando "${s.cmd}" integra qual sublinguagem e desempenha qual papel principal no SGBD?`,
-        corretaTexto: `${s.cat} — ${s.funcao}.`,
-        corretaJust: `Classificação exata na SQL ANSI: ${s.cmd} -> ${s.cat}.`,
-        distratores: outrasCats.slice(0, 3).map((oc) => ({
-          texto: `${oc} — opera exclusivamente sobre metadados de controle alheios à função do comando ${s.cmd}.`,
-          just: `${s.cmd} pertence à sublinguagem ${s.cat}, não ${oc}.`,
-        })),
-        explicacao: `Na SQL ANSI, o comando "${s.cmd}" integra a sublinguagem ${s.cat}, pois ${s.funcao} — atenção à distinção clássica entre DDL (estrutura), DML (registros), DCL (permissões) e TCL (transações).`,
-        conceitoChave: 'DDL (CREATE/ALTER/DROP/TRUNCATE) | DML (INSERT/UPDATE/DELETE) | DCL (GRANT/REVOKE) | TCL (COMMIT/ROLLBACK).',
-        armadilha: 'Classificar TRUNCATE como DML ou GRANT/REVOKE como DDL.',
+        enunciado: `Na linguagem SQL, o comando ${s.cmd} pertence a qual sublinguagem?`,
+          corretaTexto: `${s.cat}.`,
+          corretaJust: `O ${s.cmd} ${s.funcao}.`,
+          distratores: outrasCats.slice(0, 3).map((oc) => ({
+            texto: `${oc}.`,
+            just: papelSql[oc.slice(0, 3)],
+          })),
+          explicacao: `O ${s.cmd} ${s.funcao}. É ${s.cat}.${s.cmd === 'SELECT' ? ' Parte dos autores separa o SELECT em uma categoria própria, a DQL.' : ''} DDL trata da estrutura, DML dos registros, DCL das permissões e TCL das transações.`,
+          conceitoChave: 'DDL: CREATE, ALTER, DROP, TRUNCATE. DML: SELECT, INSERT, UPDATE, DELETE. DCL: GRANT, REVOKE. TCL: COMMIT, ROLLBACK.',
+          armadilha: 'Classificar TRUNCATE como DML ou GRANT/REVOKE como DDL.',
         estrategia: 'DDL mexe na estrutura (Drop/Alter/Create/Truncate); DCL mexe em permissões (Grant/Revoke); TCL em transações (Commit/Rollback).',
         dificuldade: 'Fácil',
         fonteUrl: 'https://www.cebraspe.org.br/concursos/pf_21',

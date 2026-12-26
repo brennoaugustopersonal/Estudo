@@ -1,19 +1,8 @@
-import { useEffect, useState } from 'react';
-
-export type CorMarcaTexto = 'nenhuma' | 'amarelo' | 'verde' | 'azul' | 'rosa';
-
-export interface EstadoAnotacoesTeoria {
-  grifosSecoes: Record<string, CorMarcaTexto>; // chave: `${topicoId}::${secaoIdx}`
-  notasTopicos: Record<string, string>; // chave: topicoId
-}
-
+import { useSyncExternalStore } from 'react';
 import { useApp } from '../context/AppContext';
-import { chaveAluno } from '../utils/studentStorage';
+import { gravarAreasSincronizadas, lerAreasSincronizadas, ouvirAreas, type CorGrifo } from '../utils/studentStorage';
 
-const ESTADO_INICIAL: EstadoAnotacoesTeoria = {
-  grifosSecoes: {},
-  notasTopicos: {},
-};
+export type CorMarcaTexto = 'nenhuma' | CorGrifo;
 
 export const ESTILOS_GRIFO: Record<CorMarcaTexto, { label: string; swatch: string; classeSecao: string }> = {
   nenhuma: {
@@ -47,75 +36,36 @@ export const ESTILOS_GRIFO: Record<CorMarcaTexto, { label: string; swatch: strin
   },
 };
 
+/** Grifos (chave `${topicoId}::${secaoIdx}`) e anotações das aulas; acompanham a conta do aluno. */
 export function useTheoryAnnotations() {
-  const STORAGE_KEY = chaveAluno(useApp().uid, 'notas');
-  const [estado, setEstado] = useState<EstadoAnotacoesTeoria>(() => {
-    if (typeof window === 'undefined') return ESTADO_INICIAL;
-    try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (!raw) return ESTADO_INICIAL;
-      const parsed = JSON.parse(raw);
-      return {
-        grifosSecoes:
-          parsed && typeof parsed.grifosSecoes === 'object' ? parsed.grifosSecoes : {},
-        notasTopicos:
-          parsed && typeof parsed.notasTopicos === 'object' ? parsed.notasTopicos : {},
-      };
-    } catch {
-      return ESTADO_INICIAL;
-    }
-  });
-
-  useEffect(() => {
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(estado));
-    } catch {
-      // ignora restrições de armazenamento
-    }
-  }, [estado]);
+  const { uid } = useApp();
+  const { notas } = useSyncExternalStore(ouvirAreas, () => lerAreasSincronizadas(uid));
 
   const definirGrifoSecao = (topicoId: string, secaoIdx: number, cor: CorMarcaTexto) => {
-    const chave = `${topicoId}::${secaoIdx}`;
-    setEstado((prev) => {
-      const next = { ...prev.grifosSecoes };
-      if (cor === 'nenhuma') {
-        delete next[chave];
-      } else {
-        next[chave] = cor;
-      }
-      return { ...prev, grifosSecoes: next };
-    });
+    const atuais = lerAreasSincronizadas(uid).notas;
+    const { [`${topicoId}::${secaoIdx}`]: _, ...grifosSecoes } = atuais.grifosSecoes;
+    if (cor !== 'nenhuma') grifosSecoes[`${topicoId}::${secaoIdx}`] = cor;
+    gravarAreasSincronizadas(uid, { notas: { ...atuais, grifosSecoes } });
   };
 
-  const obterGrifoSecao = (topicoId: string, secaoIdx: number): CorMarcaTexto => {
-    return estado.grifosSecoes[`${topicoId}::${secaoIdx}`] || 'nenhuma';
-  };
+  const obterGrifoSecao = (topicoId: string, secaoIdx: number): CorMarcaTexto =>
+    notas.grifosSecoes[`${topicoId}::${secaoIdx}`] || 'nenhuma';
 
   const salvarNotaTopico = (topicoId: string, texto: string) => {
-    setEstado((prev) => {
-      const next = { ...prev.notasTopicos };
-      if (!texto.trim()) {
-        delete next[topicoId];
-      } else {
-        next[topicoId] = texto;
-      }
-      return { ...prev, notasTopicos: next };
-    });
+    const atuais = lerAreasSincronizadas(uid).notas;
+    const { [topicoId]: _, ...notasTopicos } = atuais.notasTopicos;
+    if (texto.trim()) notasTopicos[topicoId] = texto;
+    gravarAreasSincronizadas(uid, { notas: { ...atuais, notasTopicos } });
   };
 
-  const obterNotaTopico = (topicoId: string): string => {
-    return estado.notasTopicos[topicoId] || '';
-  };
-
-  const totalGrifos = Object.keys(estado.grifosSecoes).length;
-  const totalNotas = Object.keys(estado.notasTopicos).length;
+  const obterNotaTopico = (topicoId: string): string => notas.notasTopicos[topicoId] || '';
 
   return {
     definirGrifoSecao,
     obterGrifoSecao,
     salvarNotaTopico,
     obterNotaTopico,
-    totalGrifos,
-    totalNotas,
+    totalGrifos: Object.keys(notas.grifosSecoes).length,
+    totalNotas: Object.keys(notas.notasTopicos).length,
   };
 }

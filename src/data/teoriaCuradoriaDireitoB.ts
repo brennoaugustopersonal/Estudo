@@ -23,11 +23,11 @@ export const CURADORIA_DIREITO_B: Record<string, CuradoriaTopicoTeoria> = {
       titulo: 'Uso da Força pelos Agentes de Segurança Pública',
       colunas: ['Princípio ou regra', 'Conteúdo', 'Fonte'],
       linhas: [
-        ['Legalidade', 'A força só pode ser usada para atingir objetivo legal, por meios legais', 'Portaria Interministerial 4.226/2010 e Lei 13.060/2014'],
-        ['Necessidade', 'Só quando meios menos gravosos se mostrarem ineficazes', 'Portaria 4.226/2010'],
-        ['Proporcionalidade', 'Nível de força compatível com a gravidade da ameaça e a resistência', 'Portaria 4.226/2010'],
-        ['Moderação e conveniência', 'Reduzir danos e avaliar momento e local para não expor terceiros a risco', 'Portaria 4.226/2010'],
-        ['Vedações à arma de fogo', 'Não é legítimo disparar contra pessoa em fuga desarmada ou sem risco imediato de morte ou lesão, nem contra veículo que fura bloqueio sem esse risco', 'Lei 13.060/2014, art. 2º, parágrafo único'],
+        ['Legalidade', 'A força só pode ser usada para atingir objetivo legal, por meios legais', 'Lei 13.060/2014, art. 2º, I, e Decreto 12.341/2024, art. 2º, I'],
+        ['Necessidade', 'Só quando meios menos gravosos não bastarem para o objetivo legal', 'Lei 13.060/2014, art. 2º, II, e Decreto 12.341/2024, art. 2º, III'],
+        ['Proporcionalidade', 'Nível de força compatível com a gravidade da ameaça e com os objetivos legítimos da ação', 'Lei 13.060/2014, art. 2º, III, e Decreto 12.341/2024, art. 2º, IV'],
+        ['Precaução', 'Planejar a ação para evitar ou reduzir o uso da força e os danos a qualquer pessoa', 'Decreto 12.341/2024, art. 2º, II'],
+        ['Vedações à arma de fogo', 'Não é legítimo disparar contra pessoa em fuga desarmada ou sem risco imediato de morte ou lesão, nem contra veículo que fura bloqueio, salvo se o ato representar risco de morte ou lesão', 'Lei 13.060/2014, art. 2º, parágrafo único'],
         ['Algemas', 'Só em caso de resistência, fundado receio de fuga ou perigo à integridade, com justificativa escrita', 'Súmula Vinculante 11'],
       ],
     },
@@ -154,7 +154,7 @@ export const CURADORIA_DIREITO_B: Record<string, CuradoriaTopicoTeoria> = {
         ['Agravo em execução (art. 197)', 'Recurso contra decisões do juiz da execução, sem efeito suspensivo', '5 dias (Súmula 700 STF)'],
         ['Saída temporária (Lei 14.843/2024)', 'Só para estudo, no regime semiaberto', 'O juiz pode determinar monitoração eletrônica'],
         ['Exame criminológico (art. 112, § 1º)', 'Exigido para a progressão de regime desde a Lei 14.843/2024', 'Somado ao bom comportamento carcerário'],
-        ['Livramento condicional (art. 83 do CP)', 'Mais de 1/3 (primário com bons antecedentes), mais de 1/2 (reincidente em crime doloso) ou mais de 2/3 (hediondo, salvo reincidente específico)', 'Vedado ao condenado por hediondo ou equiparado com resultado morte (art. 112, VI, a, e VIII, da LEP)'],
+        ['Livramento condicional (art. 83 do CP)', 'Mais de 1/3 (primário com bons antecedentes), mais de 1/2 (reincidente em crime doloso) ou mais de 2/3 (hediondo, salvo reincidente específico)', 'Vedado em quatro casos do art. 112 da LEP: hediondo com resultado morte (VI, a, e VIII), comando de organização criminosa ultraviolenta (VI, b) e feminicídio (VI, d)'],
       ],
     },
   },
@@ -217,7 +217,7 @@ export const CURADORIA_DIREITO_B: Record<string, CuradoriaTopicoTeoria> = {
       colunas: ['Crime', 'Conduta', 'Pena'],
       linhas: [
         ['Deserção (art. 187)', 'Ausentar-se sem licença da unidade por mais de 8 dias', 'Detenção de 6 meses a 2 anos'],
-        ['Abandono de posto (art. 195)', 'Abandonar, sem ordem superior, o posto ou o serviço antes de terminá-lo', 'Detenção de 3 meses a 1 ano, se o fato não constitui crime mais grave'],
+        ['Abandono de posto (art. 195)', 'Abandonar, sem ordem superior, o posto ou o serviço antes de terminá-lo', 'Detenção de 3 meses a 1 ano'],
         ['Embriaguez em serviço (art. 202)', 'Embriagar-se em serviço ou apresentar-se embriagado para prestá-lo', 'Detenção de 6 meses a 2 anos'],
         ['Dormir em serviço (art. 203)', 'Dormir quando em serviço como sentinela, vigia, plantão ou equivalente', 'Detenção de 3 meses a 1 ano'],
         ['Motim x revolta (art. 149)', 'Motim: militares reunidos contra a ordem · Revolta: os agentes estão armados', 'A revolta tem pena maior'],
@@ -280,9 +280,9 @@ export const CURADORIA_DIREITO_B: Record<string, CuradoriaTopicoTeoria> = {
     },
     mnemonicos: [
       {
-        sigla: 'FPSPM',
-        significado: 'Física, Psicológica, Sexual, Patrimonial, Moral',
-        aplicacao: 'As cinco formas de violência doméstica e familiar contra a mulher do art. 7º da Lei 11.340/2006 — rol exemplificativo.',
+        sigla: 'FPS-PMV',
+        significado: 'Física, Psicológica, Sexual, Patrimonial, Moral e Vicária',
+        aplicacao: 'As seis formas de violência doméstica e familiar contra a mulher do art. 7º da Lei 11.340/2006 — rol exemplificativo.',
       },
     ],
     dicasProva: [
@@ -322,10 +322,10 @@ export const CURADORIA_DIREITO_B: Record<string, CuradoriaTopicoTeoria> = {
       titulo: 'Regime Disciplinar na Polícia Civil do Maranhão',
       colunas: ['Tema', 'Regra', 'Fonte'],
       linhas: [
-        ['Penalidades', 'Advertência, repreensão, suspensão (até 90 dias, conversível em multa), demissão, cassação de aposentadoria ou disponibilidade e destituição de cargo em comissão', 'Lei 8.508/2006'],
+        ['Penalidades', 'Advertência, repreensão, suspensão (até 90 dias), demissão, cassação de aposentadoria ou disponibilidade e destituição de cargo em comissão', 'Lei 8.508/2006, art. 59'],
         ['Defesa técnica', 'A falta de advogado no PAD não ofende a Constituição', 'Súmula Vinculante 5'],
         ['Independência das instâncias', 'Responsabilidades civil, penal e administrativa são independentes', 'A absolvição penal só vincula a esfera administrativa quando nega o fato ou a autoria'],
-        ['Falta que também é crime', 'A prescrição disciplinar segue o prazo da lei penal', 'Regra geral dos estatutos de servidores'],
+        ['Falta que também é crime', 'A prescrição disciplinar segue o prazo da lei penal', 'Lei 8.508/2006, art. 70, IV'],
         ['Controle judicial', 'O Judiciário controla a legalidade e a proporcionalidade da sanção, não o mérito administrativo', 'Jurisprudência do STJ'],
       ],
     },
@@ -352,26 +352,26 @@ export const CURADORIA_DIREITO_B: Record<string, CuradoriaTopicoTeoria> = {
     dicasProva: [
       'Transgressões no Ceará são leves, médias ou graves (art. 13 da Lei 13.407/2003); só as praças têm classificação de comportamento, e a praça começa no comportamento BOM.',
       'O Ceará tem controle disciplinar externo por órgão civil: a Controladoria-Geral de Disciplina (CGD).',
-      'Conselho de Justificação é para oficiais; Conselho de Disciplina, para praças — não troque os dois na prova.',
+      'Conselho de Justificação é para oficiais; Conselho de Disciplina, para praças com 10 anos ou mais de serviço; processo administrativo-disciplinar, para as praças com menos tempo.',
     ],
     secoesExtras: [
       {
         titulo: 'Processos Disciplinares: Conselho de Justificação, Conselho de Disciplina e PAD',
         conteudo:
-          'O código cearense prevê procedimentos distintos conforme o destinatário. O Conselho de Justificação avalia se o oficial tem condições de permanecer na corporação, diante de conduta incompatível com o oficialato. O Conselho de Disciplina examina a mesma questão em relação às praças, especialmente as que já contam com estabilidade. O processo administrativo disciplinar apura transgressões que não exigem esses colegiados. Em todos eles valem o contraditório e a ampla defesa: o acusado é citado, conhece a acusação, produz provas e apresenta defesa escrita antes da decisão da autoridade competente.',
+          'O código cearense prevê procedimentos distintos conforme o destinatário. O Conselho de Justificação avalia se o oficial tem condições de permanecer na corporação, diante de conduta incompatível com o oficialato. O Conselho de Disciplina examina a mesma questão em relação às praças com 10 anos ou mais de serviço militar no Estado. O processo administrativo-disciplinar é o das praças com menos de 10 anos de serviço (art. 71). Em todos eles valem o contraditório e a ampla defesa: o acusado é citado, conhece a acusação, produz provas e apresenta defesa escrita antes da decisão da autoridade competente.',
         pontosChave: [
           'Conselho de Justificação: oficiais.',
-          'Conselho de Disciplina: praças.',
+          'Conselho de Disciplina: praças com 10 anos ou mais de serviço.', 'Processo administrativo-disciplinar: praças com menos de 10 anos.',
           'Contraditório e ampla defesa em todos os procedimentos.',
         ],
       },
       {
         titulo: 'Recursos Disciplinares e Controle da Sanção',
         conteudo:
-          'Contra a punição, o militar dispõe de recursos internos: a reconsideração de ato, dirigida à própria autoridade que puniu, e a queixa ou representação, encaminhadas à autoridade superior. A sanção deve observar a proporcionalidade entre a gravidade da transgressão, os antecedentes do militar e as circunstâncias do fato. O Judiciário pode anular a punição por ilegalidade, desvio de finalidade ou desproporcionalidade manifesta, mas não substitui o juízo de conveniência da Administração quando a sanção é válida.',
+          'Contra a punição, o militar dispõe de dois recursos internos: o pedido de reconsideração de ato, dirigido à própria autoridade que puniu, e o recurso hierárquico, à autoridade imediatamente superior. A representação (art. 30) não é recurso: é a comunicação contra ato irregular de superior e, em matéria disciplinar, só cabe depois de resolvidos os recursos. A sanção deve observar a proporcionalidade entre a gravidade da transgressão, os antecedentes do militar e as circunstâncias do fato. O Judiciário pode anular a punição por ilegalidade, desvio de finalidade ou desproporcionalidade manifesta, mas não substitui o juízo de conveniência da Administração quando a sanção é válida.',
         pontosChave: [
           'Reconsideração de ato: mesma autoridade.',
-          'Queixa e representação: autoridade superior.',
+          'Recurso hierárquico: autoridade imediatamente superior.',
           'Controle judicial da legalidade e da proporcionalidade.',
         ],
       },
@@ -448,7 +448,7 @@ export const CURADORIA_DIREITO_B: Record<string, CuradoriaTopicoTeoria> = {
           'exclusivamente as polícias civis e militares dos Estados',
         ],
         corretaIndex: 2,
-        explicacao: 'O art. 9º, § 2º, lista amplo rol de integrantes operacionais, incluindo guardas municipais, órgãos de trânsito, institutos de perícia e o sistema socioeducativo.',
+        explicacao: 'O art. 9º, § 2º, lista amplo rol de integrantes operacionais, incluindo guardas municipais, agentes de trânsito, institutos de perícia e órgãos do sistema penitenciário.',
       },
       {
         pergunta: 'Na Lei 13.675/2018, são integrantes estratégicos do SUSP:',
@@ -503,15 +503,15 @@ export const CURADORIA_DIREITO_B: Record<string, CuradoriaTopicoTeoria> = {
         explicacao: 'Art. 2º, parágrafo único, I, da Lei 13.060/2014. As demais situações configuram risco atual ou iminente que pode justificar o uso da arma.',
       },
       {
-        pergunta: 'Os princípios do uso da força previstos na Portaria Interministerial 4.226/2010 incluem:',
+        pergunta: 'Além dos princípios da Lei nº 13.060/2014, o Decreto nº 12.341/2024 prevê para o uso da força:',
         opcoes: [
-          'legalidade, necessidade, proporcionalidade, moderação e conveniência',
-          'legalidade, impessoalidade, moralidade, publicidade e eficiência',
+          'precaução, responsabilização e não discriminação',
+          'impessoalidade, moralidade e publicidade',
           'hierarquia, disciplina e lealdade',
           'oportunidade, discricionariedade e autoexecutoriedade',
         ],
         corretaIndex: 0,
-        explicacao: 'São os princípios da Portaria 4.226/2010. A segunda opção traz os princípios da Administração (art. 37 da CF); as demais misturam bases militares e atributos do ato administrativo.',
+        explicacao: 'O art. 2º do decreto soma esses três a legalidade, necessidade, proporcionalidade e razoabilidade. Impessoalidade, moralidade e publicidade são princípios da Administração (art. 37 da CF); as demais misturam bases militares e atributos do ato administrativo.',
       },
     ],
   },

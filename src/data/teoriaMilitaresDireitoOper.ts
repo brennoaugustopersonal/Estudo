@@ -29,7 +29,7 @@ export const TEORIA_MILITARES_DIREITO_OPER: ModuloDisciplinaTeoria[] = [
           'CF/88, Art. 144, § 5º e § 6º: PMs (polícia ostensiva/ordem pública) e CBMs (defesa civil) subordinados aos Governadores',
         ],
         resumoDoutrinario:
-          'Promulgada em dezembro de 2023, a Lei nº 14.751/2023 revogou boa parte do Decreto-Lei nº 667/1969 e passou a ser o principal diploma nacional das PMs e CBMs em concursos a partir de 2024. Ela traz normas gerais sobre quadros, ingresso, garantias e competências das duas corporações. Na ADI 6.595, o STF declarou a Lei nº 13.967/2019 inconstitucional por vícios formais e materiais.',
+          'Sancionada em dezembro de 2023, a Lei nº 14.751/2023 revogou boa parte do Decreto-Lei nº 667/1969 e passou a ser o principal diploma nacional das PMs e CBMs em concursos a partir de 2024. Ela traz normas gerais sobre quadros, ingresso, garantias e competências das duas corporações. Na ADI 6.595, o STF declarou a Lei nº 13.967/2019 inconstitucional por vícios formais e materiais.',
         secoesDoutrina: [
           {
             titulo: '1. Competências Institucionais na Lei nº 14.751/2023',
@@ -81,7 +81,7 @@ export const TEORIA_MILITARES_DIREITO_OPER: ModuloDisciplinaTeoria[] = [
           {
             sigla: '14.751 = PM/BM · 14.735 = PC',
             significado: 'Os dois marcos orgânicos nacionais de 2023 — nunca inverta o número!',
-            aplicacao: 'A banca adora trocar 14.751 (militar) por 14.735 (civil).',
+            aplicacao: 'A banca pode trocar 14.751 (militar) por 14.735 (civil).',
           },
         ],
         exemploAplicado: {
@@ -138,34 +138,34 @@ export const TEORIA_MILITARES_DIREITO_OPER: ModuloDisciplinaTeoria[] = [
         artigosOuFundamentos: [
           'Lei Estadual CE nº 13.407/2003: Código Disciplinar dos Militares Estaduais do Ceará (PMCE e CBMCE)',
           'Art. 13: Transgressões disciplinares classificadas em Leves, Médias e Graves',
-          'Sanções disciplinares estaduais e efeitos da ADI 6.595',
+          'Art. 14: oito sanções, da advertência à proibição do uso do uniforme e do porte de arma',
           'Comportamento militar: Excelente, Ótimo, Bom, Regular e Mau (praças)',
         ],
         resumoDoutrinario:
-          'Campeã absoluta de questões na banca IDECAN para a PMCE! A Lei nº 13.407/2003 disciplina a deontologia policial militar, hierarquia, manifestação de respeito, classificação das transgressões (leve, média e grave), prazos prescricionais, recursos (reconsideração de ato, queixa e representação), e processos administrativos (Conselho de Justificação, Conselho de Disciplina e PAD militar).',
+          'A Lei nº 13.407/2003 disciplina a deontologia policial militar, hierarquia, manifestação de respeito, classificação das transgressões (leve, média e grave), prazos prescricionais, recursos (pedido de reconsideração de ato e recurso hierárquico) e processos regulares (Conselho de Justificação, Conselho de Disciplina e processo administrativo-disciplinar).',
         secoesDoutrina: [
           {
             titulo: '1. Valores, Deontologia e Transgressões Disciplinares',
             conteudo:
-              'A deontologia militar reúne deveres éticos e funcionais como o civismo, a probidade, a coragem, a lealdade e a preservação da vida e da dignidade humana. O art. 13 classifica as transgressões em leves, médias e graves. O art. 14 enumera as sanções.',
+              'A deontologia militar reúne deveres éticos e funcionais como o civismo, a probidade, a coragem, a lealdade e a preservação da vida e da dignidade humana. O art. 13 classifica as transgressões em leves, médias e graves. O art. 14 enumera as sanções: advertência, repreensão, permanência disciplinar, custódia disciplinar, reforma administrativa disciplinar, demissão, expulsão e proibição do uso do uniforme e do porte de arma.',
             pontosChave: [
               'Se a transgressão também constituir crime, confira o art. 74, § 1º, e, sobre o prazo prescricional.',
-              'Atentar às causas de justificação (força maior, legítima defesa, estrito cumprimento do dever) que isentam punição!',
+              'As causas de justificação do art. 34 afastam a sanção: força maior ou caso fortuito, preservação da ordem pública, legítima defesa, ordem superior não manifestamente ilegal e força para fazer o subordinado cumprir o dever em caso de perigo.',
             ],
           },
           {
             titulo: '2. Classificação de Comportamento e Recursos Disciplinares',
             conteudo:
-              'Apenas as PRAÇAS possuem classificação de comportamento militar (Excelente, Ótimo, Bom, Regular e Mau). Ao ingressar, a praça inicia no comportamento BOM. Contra punição aplicada, o militar pode interpor reconsideração de ato (dirigida à mesma autoridade que puniu, prazo de 5 dias úteis) ou recurso hierárquico superior conforme o CDM.',
+              'Apenas as PRAÇAS possuem classificação de comportamento militar (Excelente, Ótimo, Bom, Regular e Mau). Ao ingressar, a praça inicia no comportamento BOM. São dois os recursos (art. 56): o pedido de reconsideração de ato, dirigido à própria autoridade que puniu em até 5 dias da ciência, e depois o recurso hierárquico, dirigido à autoridade imediatamente superior, também em 5 dias. Os dois têm efeito suspensivo e só podem ser usados uma vez (arts. 57 e 58).',
             pontosChave: [
               'Oficiais NÃO têm comportamento classificado em Excelente/Ótimo/Bom/Regular/Mau.',
-              'A reconsideração de ato não pode agravar a punição do recorrente (vedação à reformatio in pejus).',
+              'A sanção não pode ser agravada por causa do recurso do militar (art. 65, parágrafo único).',
             ],
           },
           {
             titulo: '3. Competência para Aplicação das Sanções',
             conteudo:
-              'Na Lei nº 13.407/2003, têm competência disciplinar: Governador do Estado (todos os militares estaduais), Secretário da Segurança (SSPDS), Comandante-Geral, Controlador-Geral de Disciplina (CGD — órgão civil de controle externo no CE!), e oficiais em função de comando/direção/chefia em relação aos seus subordinados.',
+              'Na Lei nº 13.407/2003, têm competência disciplinar: Governador do Estado (todos os militares estaduais), Secretário da Segurança (SSPDS), Comandante-Geral, Controlador-Geral de Disciplina (CGD — órgão civil de controle externo no CE!), e os oficiais da ativa em relação aos militares sob seu comando (art. 31).',
             pontosChave: [
               'Demissão/expulsão exige processo regular com ampla defesa e contraditório (Súmula Vinculante 5 e CF art. 5º LV).',
             ],
@@ -181,13 +181,13 @@ export const TEORIA_MILITARES_DIREITO_OPER: ModuloDisciplinaTeoria[] = [
         ],
         tabelaComparativa: {
           titulo: 'Classificação do Comportamento da Praça (Lei CE nº 13.407/2003)',
-          colunas: ['Comportamento', 'Regra Geral'],
+          colunas: ['Comportamento', 'Quando se aplica (art. 54)'],
           linhas: [
-            ['Excelente', '9 anos de serviço sem qualquer punição disciplinar'],
-            ['Ótimo', '4 anos sem punição mais grave que repreensão / limite de pontos'],
-            ['Bom', 'Classificação inicial ao ingressar na corporação'],
-            ['Regular', 'Acumula transgressões médias/graves abaixo do nível Mau'],
-            ['Mau', 'Excede limite de punições graves no período de 2 anos'],
+            ['Excelente', '10 anos sem nenhuma sanção, mesmo por falta leve'],
+            ['Ótimo', '5 anos com até 2 repreensões'],
+            ['Bom', '2 anos com até 2 permanências disciplinares; é também a classificação de entrada (art. 55)'],
+            ['Regular', '1 ano com até 2 permanências ou 1 custódia disciplinar'],
+            ['Mau', '1 ano com mais de 2 permanências ou mais de 1 custódia disciplinar'],
           ],
         },
         mnemonicos: [
@@ -198,15 +198,15 @@ export const TEORIA_MILITARES_DIREITO_OPER: ModuloDisciplinaTeoria[] = [
           },
         ],
         exemploAplicado: {
-          titulo: 'Competência e Defesa na PMCE (Padrão IDECAN)',
+          titulo: 'Competência e Defesa na PMCE',
           cenario:
             'Um Cabo da PMCE, recém-ingresso no comportamento Bom, sofre punição disciplinar injusta e interpõe reconsideração de ato. A autoridade decide puni-lo mais severamente apenas por ter recorrido.',
           analisePassoAPasso: [
             '1. O direito de petição e reconsideração de ato é garantia expressa do CDM-CE.',
-            '2. É vedado agravar a sanção no julgamento de recurso do próprio punido (proibição de reformatio in pejus).',
+            '2. O art. 65, parágrafo único, proíbe agravar a sanção por causa do recurso do próprio punido.',
             '3. A decisão agravada é nula, cabendo anulação pela autoridade superior ou pelo Judiciário.',
           ],
-          conclusaoBanca: 'Questão recorrente na IDECAN unindo CDM-CE e garantias constitucionais.',
+          conclusaoBanca: 'O recurso do punido não pode agravar a sanção (CDM-CE, art. 65, parágrafo único).',
         },
         pegadinhasComparadas: [
           {
@@ -256,7 +256,7 @@ export const TEORIA_MILITARES_DIREITO_OPER: ModuloDisciplinaTeoria[] = [
     topicos: [
       {
         id: 'historia-geo-piaui',
-        titulo: 'História e Geografia do Estado do Piauí (Foco NUCEPE / PMPI)',
+        titulo: 'História e Geografia do Estado do Piauí',
         subtitulo: 'Povoamento pelo Interior, Batalha do Jenipapo (1823), Teresina (1852), Delta e Serra da Capivara',
         artigosOuFundamentos: [
           'Colonização do interior para o litoral (frente pastoril do São Francisco / gado)',
@@ -281,15 +281,19 @@ export const TEORIA_MILITARES_DIREITO_OPER: ModuloDisciplinaTeoria[] = [
               'Em 13 de março de 1823, em Campo Maior, sertanejos piauienses, maranhenses e cearenses enfrentaram as tropas portuguesas do Major João José da Cunha Fidié. Mesmo sofrendo muitas baixas, desgastaram Fidié (rendido em Caxias/MA), garantindo a unidade do Norte/Nordeste ao Brasil independente! Em 1852, o presidente da província José Antônio Saraiva transferiu a capital de Oeiras para Teresina (planejada em tabuleiro de xadrez na confluência Poti-Parnaíba).',
             pontosChave: [
               'Primeira capital: Oeiras (colonial) · Capital atual: Teresina (1852, única capital nordestina não litorânea!).',
+              'Povoamento do interior para o litoral: as fazendas de gado avançaram do vale do São Francisco para o sertão nos séculos XVII e XVIII.',
             ],
           },
           {
-            titulo: '3. Hidrografia, Relevo e Parques Naturais',
-            conteudo:
-              'A Bacia do Rio Parnaíba drena quase todo o estado e forma a fronteira natural entre Piauí e Maranhão. Na foz situa-se o Delta do Parnaíba (único em mar aberto das Américas). No sudeste, o Parque Nacional da Serra da Capivara (São Raimundo Nonato — Patrimônio Mundial da UNESCO) abriga o maior acervo de arte rupestre das Américas.',
+            titulo: 'Teresina e a Geografia do Piauí',
+            conteudo: 'Em 1852 a capital foi transferida de Oeiras para Teresina, cidade planejada à margem do rio Parnaíba, por iniciativa do presidente da província, o Conselheiro José Antônio Saraiva; o nome homenageia a Imperatriz Teresa Cristina. O Piauí tem o menor litoral do Nordeste, onde fica o Delta do Parnaíba, único delta em mar aberto das Américas. No sudeste do estado, o Parque Nacional da Serra da Capivara, Patrimônio Mundial da UNESCO, reúne a maior concentração de sítios com pinturas rupestres das Américas. O sul do estado integra a fronteira agrícola do MATOPIBA, no Cerrado.',
             pontosChave: [
-              'Teresina é a "Cidade Verde" (entre os rios Parnaíba e Poti).',
-              'Litoral piauiense tem apenas 66 km (Luís Correia, Parnaíba, Cajueiro da Praia e Ilha Grande).',
+              'Teresina: capital desde 1852, homenagem a Teresa Cristina.',
+              'Menor litoral do Nordeste e Delta do Parnaíba.',
+              'Serra da Capivara: Patrimônio Mundial da UNESCO.',
+              'O litoral tem apenas 66 km, em Luís Correia, Parnaíba, Cajueiro da Praia e Ilha Grande.',
+              'A bacia do rio Parnaíba drena quase todo o estado e forma a divisa com o Maranhão.',
+              'Teresina, a "Cidade Verde", fica entre os rios Parnaíba e Poti.',
             ],
           },
           {
@@ -302,7 +306,7 @@ export const TEORIA_MILITARES_DIREITO_OPER: ModuloDisciplinaTeoria[] = [
           },
         ],
         tabelaComparativa: {
-          titulo: 'Marcos Essenciais do Piauí (Padrão NUCEPE)',
+          titulo: 'Marcos Essenciais do Piauí',
           colunas: ['Marco', 'Data / Local', 'Relevância'],
           linhas: [
             ['Batalha do Jenipapo', '13/03/1823 — Campo Maior', 'Impediu a separação do Norte/Nordeste na Independência'],
@@ -314,17 +318,17 @@ export const TEORIA_MILITARES_DIREITO_OPER: ModuloDisciplinaTeoria[] = [
           {
             sigla: 'GADO → JENIPAPO → TERESINA (1852)',
             significado: 'Interior p/ litoral (gado) · 1823 (Fidié) · Saraiva (1852)',
-            aplicacao: 'Linha do tempo certeira da prova NUCEPE.',
+            aplicacao: 'Linha do tempo da formação do Piauí.',
           },
         ],
         exemploAplicado: {
-          titulo: 'Questão Clássica de Geografia do Piauí',
+          titulo: 'Questão de Geografia do Piauí',
           cenario: 'Um enunciado afirma que Teresina é a capital estadual nordestina fundada diretamente na foz oceânica do Rio Parnaíba.',
           analisePassoAPasso: [
             '1. Na foz oceânica fica o Delta do Parnaíba (Parnaíba / Ilha Grande / Luís Correia).',
             '2. Teresina situa-se no interior (confluência Parnaíba–Poti), sendo a ÚNICA capital nordestina não litorânea.',
           ],
-          conclusaoBanca: 'Afirmativa falsa — distrator clássico da banca NUCEPE.',
+          conclusaoBanca: 'Afirmativa falsa: Teresina fica no interior, longe da foz.',
         },
         pegadinhasComparadas: [
           {
@@ -337,7 +341,7 @@ export const TEORIA_MILITARES_DIREITO_OPER: ModuloDisciplinaTeoria[] = [
           },
           {
             certo: 'Teresina (1852) é a única capital da Região Nordeste que não está localizada no litoral.',
-            pegadinha: 'Atribuir essa condição a Feira de Santana ou afirmar que Teresina fica na foz oceânica.',
+            pegadinha: 'Afirmar que Teresina fica no litoral, na foz do rio Parnaíba.',
           },
         ],
         miniQuizFixacao: [
@@ -360,7 +364,7 @@ export const TEORIA_MILITARES_DIREITO_OPER: ModuloDisciplinaTeoria[] = [
       },
       {
         id: 'historia-geo-ceara',
-        titulo: 'História e Geografia do Estado do Ceará (Foco IDECAN / PMCE)',
+        titulo: 'História e Geografia do Estado do Ceará',
         subtitulo: 'Abolição em 1884 (Dragão do Mar), Sedição de Juazeiro, Caatinga, Castanhão e Porto do Pecém',
         artigosOuFundamentos: [
           'Abolição precoce da escravatura no Ceará: 25 de março de 1884 (4 anos antes da Lei Áurea!)',
@@ -369,7 +373,7 @@ export const TEORIA_MILITARES_DIREITO_OPER: ModuloDisciplinaTeoria[] = [
           'Geografia: Bacia do Jaguaribe, Açude Castanhão, Complexo do Pecém e transição energética (hidrogênio verde)',
         ],
         resumoDoutrinario:
-          'O Ceará ocupa lugar de destaque na história social brasileira por ter abolido a escravidão em 1884 ("Terra da Luz") e pela projeção política do Cariri (Padre Cícero e Sedição de Juazeiro, 1914). Na Geografia física e econômica, a banca IDECAN cobra o domínio da Caatinga e dos brejos de altitude (serras úmidas: Baturité, Ibiapaba, Araripe), o Açude Castanhão e o polo industrial-portuário do Pecém.',
+          'O Ceará ocupa lugar de destaque na história social brasileira por ter abolido a escravidão em 1884 ("Terra da Luz") e pela projeção política do Cariri (Padre Cícero e Sedição de Juazeiro, 1914). Na Geografia física e econômica, destacam-se o domínio da Caatinga e dos brejos de altitude (serras úmidas: Baturité, Ibiapaba, Araripe), o Açude Castanhão e o polo industrial-portuário do Pecém.',
         secoesDoutrina: [
           {
             titulo: '1. Abolição Precoce (1884) — "Terra da Luz"',
@@ -382,7 +386,7 @@ export const TEORIA_MILITARES_DIREITO_OPER: ModuloDisciplinaTeoria[] = [
           {
             titulo: '2. Sedição de Juazeiro (1914) e Campos de Concentração',
             conteudo:
-              'Durante a Política das Salvações do presidente Hermes da Fonseca, a deposição do governador Franco Rabelo resultou na Sedição de Juazeiro (1914), articulada por Floro Bartolomeu e apoiada pelos seguidores de Padre Cícero. Nas grandes secas (1915 e 1932), o governo estadual criou os "currais do governo" (campos de concentração da seca) para impedir a chegada de retirantes a Fortaleza.',
+              'Durante a Política das Salvações do presidente Hermes da Fonseca, a deposição do governador Franco Rabelo resultou na Sedição de Juazeiro (1914), articulada por Floro Bartolomeu, com apoio dos seguidores do Padre Cícero e do governo federal. Nas grandes secas (1915 e 1932), o governo estadual criou os "currais do governo" (campos de concentração da seca) para impedir a chegada de retirantes a Fortaleza.',
             pontosChave: [
               'A seca de 1915 é eternizada no romance "O Quinze", de Rachel de Queiroz.',
             ],
@@ -390,17 +394,20 @@ export const TEORIA_MILITARES_DIREITO_OPER: ModuloDisciplinaTeoria[] = [
           {
             titulo: '3. Relevo, Serras Úmidas e Recursos Hídricos',
             conteudo:
-              'O relevo cearense é dominado pela Depressão Sertaneja (semiárido/Caatinga), cercada por chapadas e serras úmidas de clima tropical de altitude (Maciço de Baturité, Serra da Ibiapaba e Chapada do Araripe). A maior bacia interna é a do Rio Jaguaribe, onde se encontra o Açude Castanhão (maior reservatório de água doce construído pelo homem no Nordeste).',
+              'O relevo cearense é dominado pela Depressão Sertaneja (semiárido/Caatinga), cercada por chapadas e serras úmidas de clima tropical de altitude (Maciço de Baturité, Serra da Ibiapaba e Chapada do Araripe). A maior bacia interna é a do Rio Jaguaribe, onde se encontra o Açude Castanhão (o maior açude do Ceará, usado para abastecimento, irrigação e controle de cheias).',
             pontosChave: [
               'Eixo Norte da Transposição do São Francisco reforça a segurança hídrica do Jaguaribe/Castanhão.',
+              'O Castanhão é o maior reservatório público de usos múltiplos do país e abastece a região metropolitana de Fortaleza por canais de integração.',
+              'As chuvas são irregulares e se concentram no primeiro semestre.',
             ],
           },
           {
             titulo: '4. Economia Moderna: Pecém, Turismo e Energias Limpas',
             conteudo:
-              'O Complexo Industrial e Portuário do Pecém (São Gonçalo do Amarante) integra porto de águas profundas, siderurgia, termelétricas e a primeira ZPE do país, consolidando o Ceará como hub estratégico de cabos submarinos de internet, energia eólica offshore e projetos de hidrogênio verde.',
+              'O Complexo Industrial e Portuário do Pecém (São Gonçalo do Amarante) integra porto de águas profundas, siderurgia, termelétricas e a primeira ZPE do país a entrar em operação, consolidando o Ceará como hub estratégico de cabos submarinos de internet, energia eólica offshore e projetos de hidrogênio verde.',
             pontosChave: [
               'Região Metropolitana de Fortaleza concentra grande parte do PIB de serviços e comércio estadual.',
+              'ZPE é a Zona de Processamento de Exportação: área industrial com regime tributário, cambial e administrativo próprio, voltada à exportação.',
             ],
           },
         ],
@@ -421,7 +428,7 @@ export const TEORIA_MILITARES_DIREITO_OPER: ModuloDisciplinaTeoria[] = [
           },
         ],
         exemploAplicado: {
-          titulo: 'Obra de Infraestrutura e Serras Úmidas (IDECAN)',
+          titulo: 'Obra de Infraestrutura e Serras Úmidas',
           cenario: 'Questão afirma que o Açude Castanhão pertence à bacia do Rio Parnaíba e foi construído apenas após a transposição do São Francisco.',
           analisePassoAPasso: [
             '1. O Castanhão pertence à bacia do Rio Jaguaribe (a maior totalmente cearense), não à bacia do Parnaíba.',
@@ -472,7 +479,7 @@ export const TEORIA_MILITARES_DIREITO_OPER: ModuloDisciplinaTeoria[] = [
           'FEB (1944–1945): "A cobra vai fumar" — campanha da Itália (Monte Castelo) na 2ª Guerra Mundial',
         ],
         resumoDoutrinario:
-          'Tema clássico de História do Brasil no CFO-PMMA (UEMA/PAES) e em provas militares estaduais. Compreender a evolução institucional do Exército Brasileiro e das forças estaduais desde a Independência, passando pela profissionalização na Guerra do Paraguai, o papel político do Tenentismo, a participação da FEB na Segunda Guerra e a transição democrática da Constituição de 1988.',
+          'Vale entender a evolução institucional do Exército Brasileiro e das forças estaduais desde a Independência, passando pela profissionalização na Guerra do Paraguai, o papel político do Tenentismo, a participação da FEB na Segunda Guerra e a transição democrática da Constituição de 1988.',
         secoesDoutrina: [
           {
             titulo: '1. Da Independência à Guerra do Paraguai (1864–1870)',
@@ -480,7 +487,7 @@ export const TEORIA_MILITARES_DIREITO_OPER: ModuloDisciplinaTeoria[] = [
               'A Guerra do Paraguai (Tríplice Aliança: Brasil, Argentina e Uruguai contra o Paraguai de Solano López) fortaleceu o Exército Brasileiro como instituição profissional e abolicionista — muitos escravizados lutaram como Voluntários da Pátria. Ao final do conflito, emergiu a "Questão Militar", minando a sustentabilidade política do Segundo Reinado.',
             pontosChave: [
               'Duque de Caxias (Luís Alves de Lima e Silva): patrono do Exército Brasileiro e comandante na fase decisiva da Guerra do Paraguai.',
-              'Almirante Tamandaré: patrono da Marinha (Batalha Naval do Riachuelo — Barroso) · Eduardo Gomes / Santos Dumont na Aeronáutica.',
+              'Almirante Tamandaré: patrono da Marinha (Batalha Naval do Riachuelo — Barroso) · Santos Dumont é o patrono da Aeronáutica, e Eduardo Gomes, o da Força Aérea Brasileira.',
               'Questão Militar: choques disciplinares entre oficiais e o Império sobre política e abolição que aceleraram o golpe de 15/11/1889.',
             ],
           },
@@ -496,7 +503,7 @@ export const TEORIA_MILITARES_DIREITO_OPER: ModuloDisciplinaTeoria[] = [
           {
             titulo: '3. Segunda Guerra Mundial e a Força Expedicionária Brasileira (FEB)',
             conteudo:
-              'Após o torpedeamento de navios mercantes brasileiros na costa atlântica, o Brasil declarou guerra às potências do Eixo (1942) e enviou ~25 mil soldados da FEB à Itália (1944–1945) sob comando do Marechal Mascarenhas de Moraes, além do 1º Grupo de Aviação de Caça da FAB ("Senta a Pua!"). Destacaram-se as conquistas de Monte Castelo, Castelnuovo e Montese. O paradoxo de combater o fascismo na Europa enquanto vivia o Estado Novo acelerou a redemocratização em 1945.',
+              'Após o torpedeamento de navios mercantes brasileiros na costa atlântica, o Brasil declarou guerra às potências do Eixo (1942) e enviou ~25 mil soldados da FEB à Itália (1944–1945) sob comando do General (depois Marechal) Mascarenhas de Moraes, além do 1º Grupo de Aviação de Caça da FAB ("Senta a Pua!"). Destacaram-se as conquistas de Monte Castelo, Castelnuovo e Montese. O paradoxo de combater o fascismo na Europa enquanto vivia o Estado Novo acelerou a redemocratização em 1945.',
             pontosChave: [
               'A participação na Itália expôs a contradição da ditadura do Estado Novo, levando à queda de Vargas em outubro de 1945.',
               'O lema "A cobra vai fumar" nasceu da ironia popular de que era mais fácil uma cobra fumar do que o Brasil entrar na guerra.',
@@ -508,8 +515,8 @@ export const TEORIA_MILITARES_DIREITO_OPER: ModuloDisciplinaTeoria[] = [
               '1824 (Império — Poder Moderador, voto censitário); 1891 (1ª Republicana — federalismo/presidencialismo); 1934 (Vargas — voto feminino e direitos trabalhistas); 1937 (Estado Novo — "Polaca", autoritária); 1946 (Redemocratização); 1967/EC 1-1969 (Regime Militar — Atos Institucionais como o AI-5/1968); 1988 ("Constituição Cidadã" — Estado Democrático de Direito, direitos fundamentais e Art. 144 sobre segurança pública).',
             pontosChave: [
               'Constituições promulgadas (democráticas): 1891, 1934, 1946 e 1988.',
-              'Constituições outorgadas (impostas): 1824, 1937 e 1967 (e EC 1/69).',
-              'Desde 1988, as Polícias Militares e Corpos de Bombeiros Militares são forças auxiliares e reserva do Exército (Art. 144, §6º).',
+              'Constituições outorgadas (impostas): 1824, 1937 e 1967 (e EC 1/69). A de 1967 foi votada por um Congresso pressionado pelo regime; por isso a maioria a trata como outorgada.',
+              'Na Constituição de 1988, as Polícias Militares e os Corpos de Bombeiros Militares são forças auxiliares e reserva do Exército (art. 144, § 6º).',
             ],
           },
         ],
@@ -528,18 +535,18 @@ export const TEORIA_MILITARES_DIREITO_OPER: ModuloDisciplinaTeoria[] = [
           {
             sigla: 'OUT = 24 · 37 · 67',
             significado: 'Outorgadas (impostas) — todas as demais (91, 34, 46, 88) foram Promulgadas',
-            aplicacao: 'Acerto imediato em qualquer questão de história constitucional.',
+            aplicacao: 'Use para pôr as Constituições em ordem.',
           },
         ],
         exemploAplicado: {
           titulo: 'Impacto Interno da FEB em 1945',
-          cenario: 'Questão UEMA pergunta qual foi a consequência política interna direta da participação brasileira ao lado dos Aliados na 2ª Guerra Mundial.',
+          cenario: 'A questão pergunta qual foi a consequência política interna direta da participação brasileira ao lado dos Aliados na 2ª Guerra Mundial.',
           analisePassoAPasso: [
             '1. O Brasil lutava contra ditaduras nazi-fascistas na Europa enquanto vivia sob a ditadura do Estado Novo (1937–1945).',
             '2. Essa contradição fortaleceu a oposição liberal e militar pela volta das eleições e da Constituição.',
             '3. Resultado: deposição de Vargas em outubro de 1945 e promulgação da Constituição democrática de 1946.',
           ],
-          conclusaoBanca: 'Foco analítico típico do PAES/UEMA.',
+          conclusaoBanca: 'A guerra contra o nazifascismo fora do país enfraqueceu a ditadura dentro dele.',
         },
         pegadinhasComparadas: [
           {
@@ -598,7 +605,7 @@ export const TEORIA_MILITARES_DIREITO_OPER: ModuloDisciplinaTeoria[] = [
           'Fenômenos extremos: Flashover (inflamação generalizada) vs. Backdraft (explosão por entrada súbita de O₂)',
         ],
         resumoDoutrinario:
-          'Núcleo absoluto de qualquer prova de Corpo de Bombeiros Militar. Saber escolher o extintor correto para cada classe (e reconhecer onde a ÁGUA é PROIBIDA — Classes B em jato pleno, C energizado, D e K!), além de diferenciar flashover de backdraft, garante pontuação direta na objetiva e na discursiva.',
+          'Aprenda a escolher o extintor correto para cada classe (e reconhecer onde a ÁGUA é PROIBIDA — Classes B em jato pleno, C energizado, D e K!), e a diferenciar flashover de backdraft.',
         secoesDoutrina: [
           {
             titulo: '1. Triângulo vs. Tetraedro e os 4 Métodos de Extinção',
@@ -649,7 +656,7 @@ export const TEORIA_MILITARES_DIREITO_OPER: ModuloDisciplinaTeoria[] = [
           {
             sigla: 'A-B-C-D-K',
             significado: 'A(Sólido/Água) · B(Líquido/Espuma) · C(Corrente/CO₂) · D(Metal/Pó D) · K(Kitchen/Óleo)',
-            aplicacao: 'Acerto instantâneo em questões de agente extintor.',
+            aplicacao: 'Use nas questões de agente extintor.',
           },
         ],
         exemploAplicado: {
@@ -661,7 +668,7 @@ export const TEORIA_MILITARES_DIREITO_OPER: ModuloDisciplinaTeoria[] = [
             '2. Risco iminente de BACKDRAFT (não de flashover comum!).',
             '3. Conduta: NÃO arrombar a porta frontalmente! Realizar ventilação vertical controlada ou resfriamento prévio da camada gasosa.',
           ],
-          conclusaoBanca: 'A questão sempre tenta induzir o candidato a marcar "arrombar rapidamente" ou "flashover".',
+          conclusaoBanca: 'A questão pode induzir o candidato a marcar "arrombar rapidamente" ou "flashover".',
         },
         pegadinhasComparadas: [
           {
@@ -742,7 +749,7 @@ export const TEORIA_MILITARES_DIREITO_OPER: ModuloDisciplinaTeoria[] = [
           {
             titulo: '4. Engasgo (OVACE: obstrução das vias aéreas por corpo estranho) e Estado de Choque',
             conteudo:
-              'Engasgo grave em adulto ou criança consciente: a diretriz da AHA de 2025 manda alternar ciclos de 5 golpes nas costas e 5 compressões abdominais (Heimlich) até o objeto sair. Até então, a regra era só a manobra de Heimlich, e é ela que aparece nas provas mais antigas. No fim da gestação, ou quando não dá para envolver o abdome: compressões TORÁCICAS no lugar das abdominais. Em lactentes (< 1 ano): 5 pancadas interescapulares + 5 compressões torácicas (nunca Heimlich abdominal!). Se a vítima ficar inconsciente, deite-a e inicie RCP imediatamente. Quanto ao choque (hipoperfusão tecidual), os principais tipos cobrados em Bombeiro são: hipovolêmico (hemorragia/queimadura), cardiogênico, obstrutivo (pneumotórax hipertensivo/tamponamento) e distributivo (anafilático, séptico e neurogênico).',
+              'Engasgo grave em adulto ou criança consciente: a diretriz da AHA de 2025 manda alternar ciclos de 5 golpes nas costas e 5 compressões abdominais (Heimlich) até o objeto sair. Até então, a regra era só a manobra de Heimlich, e é ela que aparece nas provas mais antigas. No fim da gestação, ou quando não dá para envolver o abdome: compressões TORÁCICAS no lugar das abdominais. Em lactentes (< 1 ano): 5 pancadas interescapulares + 5 compressões torácicas (nunca Heimlich abdominal!). Se a vítima ficar inconsciente, deite-a e inicie RCP imediatamente. Quanto ao choque (hipoperfusão tecidual), os principais tipos são: hipovolêmico (hemorragia/queimadura), cardiogênico, obstrutivo (pneumotórax hipertensivo/tamponamento) e distributivo (anafilático, séptico e neurogênico).',
             pontosChave: [
               'No engasgo leve (vítima tosse e fala), apenas incentive a tosse — não dê tapas nas costas!',
               'No choque neurogênico há hipotensão com bradicardia (pele quente/seca), diferente do hipovolêmico (taquicardia e pele fria/pegajosa).',
@@ -774,7 +781,7 @@ export const TEORIA_MILITARES_DIREITO_OPER: ModuloDisciplinaTeoria[] = [
             '2. Face anterior (frente) do tronco = 18%.',
             '3. Soma = 9% + 18% = 27% de superfície corporal queimada (grande queimado!).',
           ],
-          conclusaoBanca: 'Questão clássica e direta de provas de Bombeiro Militar.',
+          conclusaoBanca: 'Confira cada passo na ordem do protocolo.',
         },
         pegadinhasComparadas: [
           {
@@ -826,21 +833,24 @@ export const TEORIA_MILITARES_DIREITO_OPER: ModuloDisciplinaTeoria[] = [
           'A Constituição Federal (art. 144, § 5º) confere aos Corpos de Bombeiros Militares a execução de atividades de DEFESA CIVIL além das atribuições definidas em lei. Este tópico cobre a espinha dorsal legal (Lei 12.608/12 e Lei Kiss 13.425/17) somada aos princípios operacionais de salvamento aquático e em altura.',
         secoesDoutrina: [
           {
-            titulo: '1. Lei nº 12.608/2012 (PNPDEC e SINPDEC)',
-            conteudo:
-              'Reúne ações de prevenção, mitigação, preparação, resposta e recuperação voltadas à redução de riscos de desastres. A incerteza científica absoluta NÃO pode impedir a adoção de medidas preventivas (princípio da precaução!). Os Municípios têm dever legal de mapear áreas de risco e elaborar Plano de Contingência.',
+            titulo: 'Política Nacional de Proteção e Defesa Civil',
+            conteudo: 'A Lei 12.608/2012 instituiu a Política Nacional de Proteção e Defesa Civil (PNPDEC) e o Sistema Nacional de Proteção e Defesa Civil (SINPDEC), que integra União, Estados, Distrito Federal e Municípios. A política abrange cinco ações integradas: prevenção, mitigação, preparação, resposta e recuperação. É dever de todos os entes adotar medidas para reduzir o risco de desastre, e a incerteza quanto ao risco não impede a adoção de medidas preventivas. Aos municípios cabe, entre outras tarefas, identificar e mapear as áreas de risco, fiscalizá-las, vedar novas ocupações nelas e manter a população informada.',
             pontosChave: [
-              'As 5 fases (P-M-P-R-R): Prevenção, Mitigação, Preparação, Resposta e Recuperação.',
-              'Prevenção evita a instalação do risco; Mitigação reduz o impacto de um desastre já previsível.',
+              'Cinco ações: prevenção, mitigação, preparação, resposta e recuperação.',
+              'A incerteza sobre o risco não impede a prevenção.',
+              'Município mapeia e fiscaliza as áreas de risco.',
+              'Prevenção evita que o risco se instale. Mitigação reduz o impacto do desastre já previsível.',
+              'O Município também elabora o plano de contingência.',
             ],
           },
           {
             titulo: '2. Lei nº 13.425/2017 ("Lei Kiss")',
             conteudo:
-              'Editada após a tragédia da Boate Kiss (Santa Maria/RS, 2013), estabelece diretrizes gerais de prevenção e combate a incêndio e desastres em estabelecimentos, edificações e áreas de reunião de público. Integra a fiscalização dos CBMs e das Prefeituras, vedando alvará definitivo sem vistoria/laudo de segurança contra incêndio.',
+              'Editada após a tragédia da Boate Kiss (Santa Maria/RS, 2013), estabelece diretrizes gerais de prevenção e combate a incêndio e desastres em estabelecimentos, edificações e áreas de reunião de público. Integra a fiscalização dos CBMs e das Prefeituras, e o alvará municipal deve observar as exigências do laudo dos bombeiros e vale só enquanto esse laudo valer (art. 4º, V e § 2º).',
             pontosChave: [
-              'Estabelecimentos de reunião de público devem manter visíveis a lotação máxima e as saídas de emergência desobstruídas.',
-              'A Lei Kiss impõe responsabilidade solidária e dever de fiscalização técnica integrada (CBM + Município).',
+              'O alvará e a capacidade máxima de pessoas ficam divulgados na entrada (art. 11, parágrafo único).',
+              'Município e Bombeiros fazem vistorias periódicas. Quem constatar alto risco interdita na hora, e a defesa vem depois (art. 5º, § 4º).',
+              'Cabe ao Corpo de Bombeiros Militar planejar, analisar, avaliar, vistoriar, aprovar e fiscalizar as medidas de prevenção e combate a incêndio (art. 3º).',
             ],
           },
           {
@@ -885,7 +895,7 @@ export const TEORIA_MILITARES_DIREITO_OPER: ModuloDisciplinaTeoria[] = [
             '1. O art. 2º, § 2º da Lei nº 12.608/2012 consagra expressamente que a incerteza quanto ao risco de desastre NÃO constituirá óbice para adoção das medidas preventivas.',
             '2. A omissão viola a política nacional de proteção e defesa civil e pode gerar responsabilização.',
           ],
-          conclusaoBanca: 'Clássica pegadinha de concurso de Bombeiros e Defesa Civil.',
+          conclusaoBanca: 'Pegadinha de concurso de Bombeiros e Defesa Civil.',
         },
         pegadinhasComparadas: [
           {

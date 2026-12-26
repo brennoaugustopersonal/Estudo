@@ -111,7 +111,7 @@ const DISCIPLINAS_EXTRAS_POR_CONCURSO: Record<string, DisciplinaEdital[]> = {
           ],
           teoriaModuloId: 'lingua-estrangeira-prf',
           teoriaTopicoId: 'le-ingles-instrumental-prf',
-          questoesDisciplinaId: 'portugues',
+          questoesDisciplinaId: 'lingua-estrangeira',
         },
         {
           id: 'prf-le-espanhol',
@@ -123,7 +123,7 @@ const DISCIPLINAS_EXTRAS_POR_CONCURSO: Record<string, DisciplinaEdital[]> = {
           ],
           teoriaModuloId: 'lingua-estrangeira-prf',
           teoriaTopicoId: 'le-espanhol-instrumental-prf',
-          questoesDisciplinaId: 'portugues',
+          questoesDisciplinaId: 'lingua-estrangeira',
         },
       ],
     },
@@ -150,7 +150,7 @@ const DISCIPLINAS_EXTRAS_POR_CONCURSO: Record<string, DisciplinaEdital[]> = {
           nome: '2. SUSP (13.675/18), Uso da Força (13.060/14) e Abuso de Autoridade',
           subitens: [
             'Órgãos operacionais do SUSP e coordenação pelo MJSP',
-            'Proibição de disparo contra fura-bloqueio sem risco imediato (Lei 13.060/14)',
+            'Proibição de disparo contra fura-bloqueio sem risco de morte ou lesão (Lei 13.060/14)',
             'Dolo específico e cumprimento noturno de mandado (Lei 13.869/19)',
           ],
           teoriaModuloId: 'seguranca-criminologia-susp',
@@ -162,7 +162,7 @@ const DISCIPLINAS_EXTRAS_POR_CONCURSO: Record<string, DisciplinaEdital[]> = {
           nome: '3. Redação Oficial (Manual 2018) & Discursiva CEBRASPE',
           subitens: [
             'Padrão Ofício único, fechos ("Respeitosamente," / "Atenciosamente,") e Decreto 9.758/19',
-            'Estrutura discursiva de 30 linhas e fórmula NPD = NC − 2×NE/TL',
+            'Estrutura discursiva de 30 linhas e fórmula NPD = NC − 4×NE/TL (edital de 2021)',
           ],
           teoriaModuloId: 'redacao-oficial-discursiva',
           teoriaTopicoId: 'red-manual-presidencia-2018',

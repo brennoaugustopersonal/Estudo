@@ -20,11 +20,25 @@ const MILITAR = ['direito-militar', 'direito-militar-estadual'];
 
 const MUDANCAS: MudancaLegislativa[] = [
   {
+    ate: 2019,
+    disciplinas: PENAIS,
+    termo: /preventiva.{0,120}de oficio|de oficio.{0,120}preventiva/,
+    salvo: /13\.?964/,
+    aviso: 'Desde a Lei nº 13.964/2019 o juiz não decreta prisão preventiva de ofício: depende de pedido do Ministério Público, do querelante ou do assistente, ou de representação da autoridade policial (art. 311 do CPP). O gabarito é o da época.',
+  },
+  {
     ate: 2021,
     disciplinas: ['ctb-especifica', 'contran-mbft'],
     termo: /tolerancia.{0,120}(peso|eixo)|(peso|eixo).{0,120}tolerancia/,
     salvo: /14\.?229/,
     aviso: 'A Lei nº 14.229/2021 fixou a tolerância de peso por eixo em 12,5%; antes eram 10%. Sobre o peso bruto total, continua em 5%.',
+  },
+  {
+    ate: 2020,
+    disciplinas: ['ctb-especifica', 'contran-mbft'],
+    termo: /(antigo proprietario|proprietario antigo).{0,200}(trinta|30) dias|(trinta|30) dias.{0,200}(antigo proprietario|proprietario antigo)/,
+    salvo: /14\.?071/,
+    aviso: 'A Lei nº 14.071/2020 aumentou de 30 para 60 dias o prazo para o antigo proprietário comunicar a venda do veículo (art. 134 do CTB). O gabarito é o da época.',
   },
   // Mudanças de 2025 e 2026 primeiro: são as que ainda não estão em nenhum material antigo.
   {
@@ -59,7 +73,7 @@ const MUDANCAS: MudancaLegislativa[] = [
     ate: 2026,
     disciplinas: PENAIS,
     termo: /progress(ao|oes) (de|do|para o|ao) regime|progredir (de|para)|requisito objetivo.{0,60}progressao/,
-    salvo: /15\.?358|15\.?402/,
+    salvo: /15\.?358|15\.?402|exploracao de prestigio/,
     aviso: 'As Leis nº 15.358 e 15.402/2026 mudaram as frações do art. 112 da LEP para crimes praticados desde 25/3/2026. A prova usa a tabela anterior, que ainda vale para fatos mais antigos.',
   },
   {
@@ -89,6 +103,13 @@ const MUDANCAS: MudancaLegislativa[] = [
     termo: /(furto|roubo|receptacao|latrocinio)\b.{0,250}(pena de|reclusao|detencao|anos de)/,
     salvo: /15\.?397/,
     aviso: 'A Lei nº 15.397/2026 aumentou as penas de furto, roubo, receptação e latrocínio. Os limites de pena citados na prova são os da época.',
+  },
+  {
+    ate: 2024,
+    disciplinas: PENAIS,
+    termo: /ameaca\b.{0,250}(depende de|condicionad|necessidade de|mediante) .{0,20}representa|(depende de|condicionad|necessidade de|mediante) .{0,20}representa.{0,250}\bameaca\b/,
+    salvo: /14\.?994|grave ameaca/,
+    aviso: 'Desde a Lei nº 14.994/2024, a ameaça contra a mulher por razões da condição do sexo feminino é de ação pública incondicionada (CP, art. 147, § 2º). Nos demais casos, ela continua dependendo de representação.',
   },
   {
     ate: 2026,
@@ -187,13 +208,14 @@ const MUDANCAS: MudancaLegislativa[] = [
   {
     ate: 2023,
     disciplinas: ['constitucional'],
-    termo: /nacionalidade|naturaliza/,
+    termo: /(perd\w+|perda|cancelad\w+|adquir\w+|aquisicao|outra).{0,60}nacionalidade|nacionalidade.{0,60}(perd\w+|perda|cancelad\w+)|naturaliza/,
     salvo: /131\/2023/,
     aviso: 'A EC nº 131/2023 mudou o art. 12 da Constituição: adquirir outra nacionalidade deixou de causar, por si só, a perda da brasileira.',
   },
   {
-    ate: 2022,
+    ate: 2023,
     disciplinas: [...PENAIS, 'constitucional'],
+    salvo: /14\.?532/,
     termo: /injuria (racial|preconceituosa|qualificada)|7\.?716/,
     aviso: 'A Lei nº 14.532/2023 levou a injúria racial para a Lei nº 7.716/1989, equiparando-a ao crime de racismo.',
   },

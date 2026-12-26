@@ -15,13 +15,13 @@ export const TEORIA_EXPANSAO_PF_PRF: Record<string, TopicoTeoriaItem[]> = {
       titulo: 'Polícia Federal (Art. 144 §1º) e Justiça Federal (Art. 109 CF/88)',
       subtitulo: 'Atribuições Exclusivas da PF, Crimes Políticos, Fronteiras e Deslocamento para a Justiça Federal',
       artigosOuFundamentos: [
-        'Art. 144, § 1º, I a IV CF/88: PF apura infrações penais contra ordem política/social ou em detrimento de bens/serviços/interesses da União (e autarquias/EP federais — SEM sociedades de economia mista)',
+        'Art. 144, § 1º, I a IV CF/88: PF apura infrações penais contra ordem política/social ou em detrimento de bens/serviços/interesses da União, inclusive o meio ambiente (e autarquias/EP federais — SEM sociedades de economia mista), e as de repercussão interestadual ou internacional que exijam repressão uniforme, como as de organizações criminosas e milícias privadas (EC 142/2026)',
         'Art. 144, § 1º, III e IV: Polícia marítima, aeroportuária e de fronteiras; polícia judiciária da União com EXCLUSIVIDADE',
         'Art. 109, IV e V-A CF/88: Justiça Federal julga crimes políticos e infrações contra bens/serviços/interesses da União (excluídas as contravenções penais!) e graves violações a Direitos Humanos (IDC)',
-        'Art. 109, IX CF/88 e STF: Crimes cometidos a bordo de navios (grande porte em alto-mar/águas territoriais) ou aeronaves -> Justiça Federal; Súmula 147 STJ (crime contra funcionário público federal no exercício da função -> JF)',
+        'Art. 109, IX CF/88 e STF: Crimes cometidos a bordo de navios (grande porte em alto-mar/águas territoriais) ou aeronaves → Justiça Federal; Súmula 147 STJ (crime contra funcionário público federal no exercício da função → JF)',
       ],
       resumoDoutrinario:
-        'A Polícia Federal (órgão permanente, organizado e mantido pela União e estruturado em carreira) exerce quatro eixos constitucionais no Art. 144, § 1º: (I) apurar infrações contra a ordem política e social ou em detrimento de bens, serviços e interesses da União ou de suas entidades autárquicas e empresas públicas; (II) prevenir e reprimir o tráfico ilícito de entorpecentes, o contrabando e o descaminho (sem prejuízo da ação fazendária); (III) exercer funções de polícia marítima, aeroportuária e de fronteiras; e (IV) exercer, com exclusividade, as funções de polícia judiciária da União. Atenção cirúrgica à exclusão das Sociedades de Economia Mista (ex.: Banco do Brasil e Petrobras): fraudes contra SEM são investigadas pela Polícia Civil e julgadas pela Justiça Estadual (Súmula 42 STJ), salvo se houver prejuízo direto a serviço ou interesse específico da União! Da mesma forma, contravenções penais, mesmo contra bens da União, são julgadas pela Justiça Estadual (Súmula 38 STJ).',
+        'A Polícia Federal (órgão permanente, organizado e mantido pela União e estruturado em carreira) exerce quatro eixos constitucionais no Art. 144, § 1º: (I) apurar infrações contra a ordem política e social ou em detrimento de bens, serviços e interesses da União, inclusive o meio ambiente, ou de suas entidades autárquicas e empresas públicas, e as de repercussão interestadual ou internacional que exijam repressão uniforme, como as de organizações criminosas e milícias privadas (redação da EC 142/2026); (II) prevenir e reprimir o tráfico ilícito de entorpecentes, o contrabando e o descaminho (sem prejuízo da ação fazendária); (III) exercer funções de polícia marítima, aeroportuária e de fronteiras; e (IV) exercer, com exclusividade, as funções de polícia judiciária da União. Atenção cirúrgica à exclusão das Sociedades de Economia Mista (ex.: Banco do Brasil e Petrobras): fraudes contra SEM são investigadas pela Polícia Civil e julgadas pela Justiça Estadual (Súmula 42 STJ), salvo se houver prejuízo direto a serviço ou interesse específico da União! Da mesma forma, contravenções penais, mesmo contra bens da União, são julgadas pela Justiça Estadual (Súmula 38 STJ).',
       tabelaComparativa: {
         titulo: 'Repartição de Competência: Justiça Federal (PF) vs Justiça Estadual (PC)',
         colunas: ['Situação / Ente Lesado', 'Competência Jurisdicional', 'Base Constitucional / Súmula'],
@@ -46,7 +46,7 @@ export const TEORIA_EXPANSAO_PF_PRF: Record<string, TopicoTeoriaItem[]> = {
         },
       ],
       dicasProva: [
-        'No CEBRASPE, identifique imediatamente a natureza jurídica da vítima: Correios/CEF/IBAMA/INSS (Federal) vs Banco do Brasil/Petrobras (Estadual).',
+        'Identifique imediatamente a natureza jurídica da vítima: Correios/CEF/IBAMA/INSS (Federal) vs Banco do Brasil/Petrobras (Estadual).',
         'Para o Incidente de Deslocamento de Competência (IDC — grave violação a DH), a legitimidade ativa exclusiva é do Procurador-Geral da República (PGR) perante o STJ.',
         'Lembre que "polícia judiciária da União com exclusividade" não impede o Ministério Público de investigar por PIC nem CPI de apurar fatos determinados.',
       ],
@@ -64,10 +64,10 @@ export const TEORIA_EXPANSAO_PF_PRF: Record<string, TopicoTeoriaItem[]> = {
         {
           titulo: '1. Competência Investigativa da PF (Art. 144, § 1º CF/88) vs Polícia Civil',
           conteudo:
-            'A Polícia Federal possui quatro missões constitucionais permanentes no Art. 144, § 1º: (I) apurar infrações penais contra a ordem política e social ou em detrimento de bens, serviços e interesses da União ou de suas entidades autárquicas e empresas públicas (excluindo contravenções penais e sociedades de economia mista sem prejuízo direto à União); (II) prevenir e reprimir o tráfico ilícito de entorpecentes e drogas afins, o contrabando e o descaminho, sem prejuízo da ação fazendária; (III) exercer funções de polícia marítima, aeroportuária e de fronteiras; e (IV) exercer, com exclusividade, as funções de polícia judiciária da União. A expressão "com exclusividade" afasta outras polícias (PC, PM, PRF) de instaurar inquérito policial federal, mas não impede investigações paralelas pelo Ministério Público (PIC) nem por CPIs.',
+            'A Polícia Federal possui quatro missões constitucionais permanentes no Art. 144, § 1º: (I) apurar infrações penais contra a ordem política e social ou em detrimento de bens, serviços e interesses da União ou de suas entidades autárquicas e empresas públicas (excluindo contravenções penais e sociedades de economia mista sem prejuízo direto à União), além das infrações de repercussão interestadual ou internacional que exijam repressão uniforme — a EC 142/2026 citou o meio ambiente, as organizações criminosas e as milícias privadas; (II) prevenir e reprimir o tráfico ilícito de entorpecentes e drogas afins, o contrabando e o descaminho, sem prejuízo da ação fazendária; (III) exercer funções de polícia marítima, aeroportuária e de fronteiras; e (IV) exercer, com exclusividade, as funções de polícia judiciária da União. A expressão "com exclusividade" afasta outras polícias (PC, PM, PRF) de instaurar inquérito policial federal, mas não impede investigações paralelas pelo Ministério Público (PIC) nem por CPIs.',
           pontosChave: [
-            'Caixa Econômica Federal, Correios, IBAMA, INSS e Banco Central = Autarquias/Empresas Públicas Federais -> Justiça Federal / PF.',
-            'Banco do Brasil e Petrobras = Sociedades de Economia Mista -> Súmula 42 STJ -> Justiça Estadual / PC (salvo lesão específica a interesse direto da União).',
+            'Caixa Econômica Federal, Correios, IBAMA, INSS e Banco Central = Autarquias/Empresas Públicas Federais → Justiça Federal / PF.',
+            'Banco do Brasil e Petrobras = Sociedades de Economia Mista → Súmula 42 STJ → Justiça Estadual / PC (salvo lesão específica a interesse direto da União).',
           ],
         },
         {
@@ -76,23 +76,27 @@ export const TEORIA_EXPANSAO_PF_PRF: Record<string, TopicoTeoriaItem[]> = {
             'Pelo Art. 109, IV, compete aos juízes federais processar e julgar crimes políticos e infrações praticadas em detrimento de bens, serviços ou interesses da União/autarquias/EP, RESSALVADAS as contravenções penais (Súmula 38 STJ). No Incidente de Deslocamento de Competência (IDC — Art. 109, V-A e § 5º), em caso de grave violação a direitos humanos para assegurar o cumprimento de obrigações decorrentes de tratados internacionais, SOMENTE o Procurador-Geral da República (PGR) pode suscitar o deslocamento perante o Superior Tribunal de Justiça (STJ), em qualquer fase do inquérito ou processo.',
           pontosChave: [
             'Tráfico internacional de drogas (Art. 40, I Lei 11.343/06): Justiça Federal (Súmula 522 STF; a Súmula 607 STJ dispensa a efetiva transposição da fronteira).',
-            'Crime cometido a bordo de navio de grande porte ou aeronave (Art. 109, IX): Justiça Federal (Súmula 147 STJ aplica-se também a crime contra servidor federal em razão da função).',
+            'Crime cometido a bordo de navio de grande porte ou de aeronave: Justiça Federal, salvo a competência da Justiça Militar (art. 109, IX).',
+            'Crime contra servidor público federal, relacionado com o exercício da função: Justiça Federal (Súmula 147 do STJ).',
+            'O IDC entrou na Constituição pela EC 45/2004. Quem decide é o STJ, não o STF.',
+            'Súmula 73 do STJ: papel-moeda grosseiramente falsificado é estelionato, da Justiça Estadual. A falsificação capaz de iludir é moeda falsa, da Justiça Federal.',
+            'Súmula 122 do STJ: na conexão entre crime federal e estadual, os dois vão para a Justiça Federal.',
           ],
         },
       ],
       exemploAplicado: {
-        titulo: 'Caso Prático PF/CEBRASPE — Fraude Bancária e Contravenção contra a União',
+        titulo: 'Caso prático — Fraude Bancária e Contravenção contra a União',
         cenario:
           'Um agente pratica (A) estelionato contra correntista da Caixa Econômica Federal via phishing e (B) contravenção penal de vias de fato contra segurança terceirizado na entrada do Ministério da Fazenda.',
         analisePassoAPasso: [
-          '1º — Conduta A (Caixa Econômica Federal): a CEF é Empresa Pública Federal; o crime afeta diretamente seus bens/serviços -> Justiça Federal / Polícia Federal.',
-          '2º — Conduta B (Contravenção Penal): o Art. 109, IV exclui expressamente as contravenções penais da Justiça Federal -> Súmula 38 STJ -> Justiça Estadual.',
+          '1º — Conduta A (Caixa Econômica Federal): a CEF é Empresa Pública Federal; o crime afeta diretamente seus bens/serviços → Justiça Federal / Polícia Federal.',
+          '2º — Conduta B (Contravenção Penal): o Art. 109, IV exclui expressamente as contravenções penais da Justiça Federal → Súmula 38 STJ → Justiça Estadual.',
         ],
         conclusaoBanca:
           'O estelionato contra a CEF é apurado pela PF e julgado na Justiça Federal; a contravenção penal permanece na Justiça Estadual.',
       },
       jurisprudenciaVinculada: [
-        'STJ Súmula 42: Compete à Justiça Comum Estadual processar e julgar as causas cíveis (e criminais correlatas sem lesão direta à União) em que é parte sociedade de economia mista.',
+        'STJ Súmula 42: Compete à Justiça Comum Estadual processar e julgar as causas cíveis em que é parte sociedade de economia mista e os crimes praticados em seu detrimento.',
         'STJ Súmula 38: Compete à Justiça Estadual Comum, na vigência da CF/88, o processo por contravenção penal, ainda que praticada em detrimento de bens, serviços ou interesse da União.',
         'STJ Súmula 147: Compete à Justiça Federal processar e julgar os crimes praticados contra funcionário público federal, quando relacionados com o exercício da função.',
       ],
@@ -123,7 +127,7 @@ export const TEORIA_EXPANSAO_PF_PRF: Record<string, TopicoTeoriaItem[]> = {
         },
       ],
       armadilhaBanca:
-        'CEBRASPE afirma que a PF investiga contravenções penais contra a Caixa ou que Banco do Brasil desloca competência para a Justiça Federal. Ambos os cenários violam o Art. 109, IV da CF e as Súmulas 38 e 42 do STJ.',
+        'CEBRASPE pode afirmar que a PF investiga contravenções penais contra a Caixa ou que Banco do Brasil desloca competência para a Justiça Federal. Ambos os cenários violam o Art. 109, IV da CF e as Súmulas 38 e 42 do STJ.',
       questoesRelacionadasIds: [
         'pfprf-const-109-01',
         'pfprf-const-109-02',
@@ -140,9 +144,9 @@ export const TEORIA_EXPANSAO_PF_PRF: Record<string, TopicoTeoriaItem[]> = {
       titulo: 'Ética no Serviço Público (Dec. 1.171/94, Dec. 6.029/07 e Código de Ética PRF)',
       subtitulo: 'Comissões de Ética, Elemento Ético do Ato Administrativo, Vedações e Sistema de Gestão da Ética',
       artigosOuFundamentos: [
-        'Decreto nº 1.171/1994 (Capítulo I, II): Moralidade administrativa não se limita à distinção bem/mal, mas acrescenta o fim de que o bem comum e o equilíbrio entre legalidade e finalidade determinam o elemento ético',
+        'Decreto nº 1.171/1994 (Item III): a moralidade não se limita à distinção entre o bem e o mal. O fim é sempre o bem comum, e o equilíbrio entre legalidade e finalidade é que consolida a moralidade do ato',
         'Decreto nº 1.171/1994 (Item XXII): A Comissão de Ética só pode aplicar a penalidade de CENSURA (fundamentada e assinada por todos os integrantes com ciência do faltoso)',
-        'Decreto nº 1.171/1994 (Item III / IX): Cortesia, boa vontade, cuidado e tempo dedicados ao usuário caracterizam esforço pela disciplina; ausência injustificada desmoraliza o serviço público',
+        'Decreto nº 1.171/1994 (Itens IX e XII): Cortesia, boa vontade, cuidado e tempo dedicados ao usuário caracterizam esforço pela disciplina; ausência injustificada desmoraliza o serviço público',
         'Decreto nº 6.029/2007: Sistema de Gestão da Ética do Poder Executivo Federal (CEP — Comissão de Ética Pública vinculada ao Presidente da República + Comissões de Ética setoriais)',
       ],
       resumoDoutrinario:
@@ -187,6 +191,7 @@ export const TEORIA_EXPANSAO_PF_PRF: Record<string, TopicoTeoriaItem[]> = {
           pontosChave: [
             'A moralidade administrativa resulta do equilíbrio entre legalidade e finalidade, sempre mirando o bem comum.',
             'É dever ético ter respeito à hierarquia, mas sem nenhum temor de representar contra qualquer comprometimento indevido da estrutura em que se funda o Poder Estatal.',
+            'Na fiscalização rodoviária, o tratamento respeitoso a idosos, gestantes, crianças e pessoas com deficiência é dever ético.',
           ],
         },
         {
@@ -200,7 +205,7 @@ export const TEORIA_EXPANSAO_PF_PRF: Record<string, TopicoTeoriaItem[]> = {
         },
       ],
       exemploAplicado: {
-        titulo: 'Caso Prático PRF/CEBRASPE — Alcance do Decreto 1.171/94 e Sanção Ética',
+        titulo: 'Caso prático — Alcance do Decreto 1.171/94 e Sanção Ética',
         cenario:
           'Um agente da PRF envolve-se em altercação pública fora do expediente usando a credencial funcional para exigir prioridade em evento privado. A Comissão de Ética instaura apuração reservada e recomenda suspensão de 10 dias.',
         analisePassoAPasso: [
@@ -241,7 +246,7 @@ export const TEORIA_EXPANSAO_PF_PRF: Record<string, TopicoTeoriaItem[]> = {
         },
       ],
       armadilhaBanca:
-        'Banca CEBRASPE na PRF adora afirmar que a Comissão de Ética pode aplicar advertência/demissão OU que a ética se restringe à distinção entre legal e ilegal no horário de expediente.',
+        'Item falso possível: afirmar que a Comissão de Ética pode aplicar advertência/demissão OU que a ética se restringe à distinção entre legal e ilegal no horário de expediente.',
       questoesRelacionadasIds: [
         'pfprf-etica-01',
         'pfprf-etica-02',
@@ -259,7 +264,7 @@ export const TEORIA_EXPANSAO_PF_PRF: Record<string, TopicoTeoriaItem[]> = {
       subtitulo: 'Arco Norte/Sul, Corredores Rodoviários (BR-010, BR-163, BR-116, BR-101), Art. 149 CP e Lei 13.344/16',
       artigosOuFundamentos: [
         'Art. 144, § 2º CF/88: PRF faz o policiamento ostensivo das rodovias, ferrovias e hidrovias federais, na redação da EC 142/2026 (NÃO é polícia judiciária)',
-        'Geopolítica das Fronteiras PRF: 16.886 km de fronteiras terrestres (10 países sul-americanos), rotas do Arco Central/Norte e Tríplice Fronteira (PR)',
+        'Geopolítica das Fronteiras PRF: 16.886 km de fronteiras terrestres (10 vizinhos: nove países e a Guiana Francesa), rotas do Arco Central/Norte e Tríplice Fronteira (PR)',
         'Trabalho Análogo ao de Escravo (Art. 149 CP): 4 núcleos alternativos (trabalhos forçados, jornada exaustiva, condições degradantes, restrição por dívida); competência da Justiça Federal (STF, RE 398.041 e RE 459.510)',
         'Tráfico de Pessoas (Lei nº 13.344/2016 e Art. 149-A CP): repressão em terminais e rodovias federais para fins de remoção de órgãos, trabalho escravo, servidão, adoção ilegal ou exploração sexual',
       ],
@@ -270,9 +275,9 @@ export const TEORIA_EXPANSAO_PF_PRF: Record<string, TopicoTeoriaItem[]> = {
         colunas: ['Prefixo (1º Dígito)', 'Categoria', 'Orientação & Exemplos Clássicos'],
         linhas: [
           ['0 (BR-010, BR-040, BR-060)', 'Radiais', 'Partem de Brasília (Anel Rodoviário) rumo aos extremos — ex.: BR-010 (Belém-Brasília via Imperatriz/MA)'],
-          ['1 (BR-101, BR-116, BR-163)', 'Longitudinais', 'Sentido Norte-Sul — ex.: BR-116 (maior extensão pavimentada) e BR-163 (escoamento Centro-Oeste -> Pará)'],
+          ['1 (BR-101, BR-116, BR-163)', 'Longitudinais', 'Sentido Norte-Sul — ex.: BR-116 (maior extensão pavimentada) e BR-163 (escoamento Centro-Oeste → Pará)'],
           ['2 (BR-222, BR-230, BR-277)', 'Transversais', 'Sentido Leste-Oeste — ex.: BR-230 (Transamazônica) e BR-277 (Paraná/Tríplice Fronteira)'],
-          ['3 (BR-319, BR-364, BR-381)', 'Diagonais', 'Ímpares = NO-SE; Pares = NE-SO — ex.: BR-319 (Manaus-Porto Velho) e BR-364 (SP-AC)'],
+          ['3 (BR-319, BR-364, BR-381)', 'Diagonais', 'Pares = NO-SE; Ímpares = NE-SO — ex.: BR-364 (SP-AC), par, e BR-319 (Manaus-Porto Velho), ímpar'],
           ['4 (BR-407, BR-470)', 'Ligação', 'Unem pontos importantes / ramais ou conectam fronteiras/portos a eixos principais'],
         ],
       },
@@ -302,7 +307,7 @@ export const TEORIA_EXPANSAO_PF_PRF: Record<string, TopicoTeoriaItem[]> = {
         {
           titulo: '1. Malha Rodoviária Federal (DNIT), Fronteiras Terrestres e Papel da PRF',
           conteudo:
-            'Com 16.886 km de fronteiras terrestres limítrofes a 10 países sul-americanos (Arco Norte, Arco Central e Arco Sul), as rodovias federais brasileiras são artérias críticas tanto da logística econômica quanto da repressão ao crime organizado transnacional (contrabando, descaminho, tráfico de drogas e armas). Na classificação oficial do DNIT, o primeiro dígito da sigla BR define sua geometria: 0 = Radiais (partem de Brasília, ex.: BR-010 Belém-Brasília via Imperatriz/MA); 1 = Longitudinais (Norte-Sul, ex.: BR-101 litorânea, BR-116 e BR-163); 2 = Transversais (Leste-Oeste, ex.: BR-222 e BR-230 Transamazônica); 3 = Diagonais (ímpares NO-SE, pares NE-SO); e 4 = Ligação.',
+            'Com 16.886 km de fronteiras terrestres com 10 vizinhos (nove países e a Guiana Francesa) (Arco Norte, Arco Central e Arco Sul), as rodovias federais brasileiras são artérias críticas tanto da logística econômica quanto da repressão ao crime organizado transnacional (contrabando, descaminho, tráfico de drogas e armas). Na classificação oficial do DNIT, o primeiro dígito da sigla BR define sua geometria: 0 = Radiais (partem de Brasília, ex.: BR-010 Belém-Brasília via Imperatriz/MA); 1 = Longitudinais (Norte-Sul, ex.: BR-101 litorânea, BR-116 e BR-163); 2 = Transversais (Leste-Oeste, ex.: BR-222 e BR-230 Transamazônica); 3 = Diagonais (pares NO-SE, ímpares NE-SO); e 4 = Ligação.',
           pontosChave: [
             'BR-010 (Radial) e BR-222 (Transversal) constituem os principais corredores federais monitorados na Região Tocantina/MA.',
             'A PRF exerce o policiamento ostensivo das rodovias, ferrovias e hidrovias federais (art. 144, § 2º, da CF), não exercendo função de polícia judiciária.',
@@ -361,7 +366,7 @@ export const TEORIA_EXPANSAO_PF_PRF: Record<string, TopicoTeoriaItem[]> = {
         },
       ],
       armadilhaBanca:
-        'Bancas confundem o prefixo 0 (Radial) com 1 (Longitudinal) e afirmam que a ausência de cadeado/cárcere afasta o Art. 149 do Código Penal.',
+        'Confundir o prefixo 0 (Radial) com 1 (Longitudinal) ou dizer que a ausência de cadeado/cárcere afasta o Art. 149 do Código Penal.',
       questoesRelacionadasIds: [
         'pfprf-geo-dh-01',
         'pfprf-geo-dh-02',
@@ -379,15 +384,15 @@ export const TEORIA_EXPANSAO_PF_PRF: Record<string, TopicoTeoriaItem[]> = {
       subtitulo: 'Conversão km/h ↔ m/s, Equação de Torricelli, Energia Cinética, Quantidade de Movimento e Coeficiente de Atrito',
       artigosOuFundamentos: [
         'Conversão de Velocidade: dividir por 3,6 transforma km/h em m/s (72 km/h = 20 m/s; 108 km/h = 30 m/s); multiplicar por 3,6 converte m/s em km/h',
-        'MRUV e Equação de Torricelli (sem o tempo!): v² = v₀² + 2·a·Δs (para frenagem até parar: v = 0 -> Δs = v₀² / (2·μ·g))',
+        'MRUV e Equação de Torricelli (sem o tempo!): v² = v₀² + 2·a·Δs (para frenagem até parar: v = 0 → Δs = v₀² / (2·μ·g))',
         'Leis de Newton: 1ª Inércia (cinto de segurança / encosto de cabeça); 2ª F_R = m·a; 3ª Ação e Reação (forças em corpos distintos durante colisão, mesma intensidade, mesma direção e sentidos opostos!)',
         'Quantidade de Movimento (Q = m·v — conserva-se sempre em sistemas isolados, mesmo em colisões inelásticas!) vs Energia Cinética (E_c = m·v²/2 — só se conserva em colisão perfeitamente elástica)',
       ],
       resumoDoutrinario:
-        'A Física Aplicada à Perícia de Acidentes de Trânsito é marca registrada da prova da Polícia Rodoviária Federal (CEBRASPE). Em colisões e frenagens, duas propriedades dominam as assertivas: (1) Durante uma frenagem com travamento completo de pneus (força de atrito F_at = μ·N = μ·m·g), a desaceleração máxima vale a = -μ·g e NÃO DEPENDE DA MASSA DO VEÍCULO! Logo, pela Equação de Torricelli (d = v₀² / (2·μ·g)), a distância de frenagem cresce com o QUADRADO da velocidade inicial: se um motorista dobra a velocidade (ex.: de 50 km/h para 100 km/h), a distância necessária para frear até parar QUADRUPLICA (4×)! (2) Em toda colisão entre dois veículos (ex.: caminhão pesado vs automóvel leve), as forças trocadas no instante do impacto têm EXATAMENTE A MESMA INTENSIDADE pela 3ª Lei de Newton (Ação e Reação), mas o carro leve sofre aceleração muito maior por possuir massa menor (a = F/m)! E em qualquer colisão em sistema mecanicamente isolado, a Quantidade de Movimento total (Q_antes = Q_depois) sempre se conserva, enquanto a Energia Cinética diminui nas colisões reais (parcialmente elásticas ou inelásticas) devido à deformação das latarias e calor.',
+        'Na Física aplicada à perícia de acidentes de trânsito, guarde duas propriedades de colisões e frenagens: (1) Durante uma frenagem com travamento completo de pneus (força de atrito F_at = μ·N = μ·m·g), a desaceleração máxima vale a = -μ·g e NÃO DEPENDE DA MASSA DO VEÍCULO! Logo, pela Equação de Torricelli (d = v₀² / (2·μ·g)), a distância de frenagem cresce com o QUADRADO da velocidade inicial: se um motorista dobra a velocidade (ex.: de 50 km/h para 100 km/h), a distância necessária para frear até parar QUADRUPLICA (4×)! (2) Em toda colisão entre dois veículos (ex.: caminhão pesado vs automóvel leve), as forças trocadas no instante do impacto têm EXATAMENTE A MESMA INTENSIDADE pela 3ª Lei de Newton (Ação e Reação), mas o carro leve sofre aceleração muito maior por possuir massa menor (a = F/m)! E em qualquer colisão em sistema mecanicamente isolado, a Quantidade de Movimento total (Q_antes = Q_depois) sempre se conserva, enquanto a Energia Cinética diminui nas colisões reais (parcialmente elásticas ou inelásticas) devido à deformação das latarias e calor.',
       tabelaComparativa: {
         titulo: 'Fórmulas Essenciais de Perícia Rodoviária PRF',
-        colunas: ['Grandeza / Fenômeno', 'Fórmula Fundamental', 'Interpretação em Prova CEBRASPE'],
+        colunas: ['Grandeza / Fenômeno', 'Fórmula Fundamental', 'Interpretação'],
         linhas: [
           ['Distância de Reação (MRU)', 'Δs_reacao = v₀ · t_reacao', 'Durante o tempo de reação (~0,7s a 1s), velocidade ainda é constante!'],
           ['Distância de Frenagem (MRUV)', 'Δs_fren = v₀² / (2 · μ · g)', 'Independe da massa! Dobrar v₀ quadruplica Δs_fren (4×).'],
@@ -398,14 +403,14 @@ export const TEORIA_EXPANSAO_PF_PRF: Record<string, TopicoTeoriaItem[]> = {
       },
       mnemonicos: [
         {
-          sigla: 'd ∝ v² (Dobrou V -> Quadruplica d)',
-          significado: 'Distância de frenagem (e Energia Cinética) varia com o QUADRADO da velocidade e INDEPENDE da massa na fórmula simplificada com atrito seco.',
-          aplicacao: 'Velocidade 2× -> distância 4×; Velocidade 3× -> distância 9×.',
+          sigla: 'd ∝ v² (Dobrou V → Quadruplica d)',
+          significado: 'Distância de frenagem varia com o QUADRADO da velocidade e INDEPENDE da massa na fórmula simplificada com atrito seco. A energia cinética também cresce com v², mas depende da massa.',
+          aplicacao: 'Velocidade 2× → distância 4×; Velocidade 3× → distância 9×.',
         },
         {
           sigla: 'I = F·Δt (Mais tempo, Menos força)',
           significado: 'Airbag e para-choque deformável aumentam o tempo de colisão (Δt) mantendo o mesmo ΔQ, logo diminuem drasticamente a força de impacto no corpo.',
-          aplicacao: 'Questão clássica do CEBRASPE afirmando que o airbag diminui o impulso (ERRADO — o impulso ΔQ é o mesmo, o que diminui é a FORÇA MÉDIA!).',
+          aplicacao: 'Item afirmando que o airbag diminui o impulso (ERRADO — o impulso ΔQ é o mesmo, o que diminui é a FORÇA MÉDIA!).',
         },
       ],
       dicasProva: [
@@ -431,6 +436,7 @@ export const TEORIA_EXPANSAO_PF_PRF: Record<string, TopicoTeoriaItem[]> = {
           pontosChave: [
             'Conversões obrigatórias: 36 km/h = 10 m/s; 54 km/h = 15 m/s; 72 km/h = 20 m/s; 90 km/h = 25 m/s; 108 km/h = 30 m/s.',
             'Atrito estático (freio ABS sem travar a roda) > atrito cinético (pneu derrapando), reduzindo a distância de parada e mantendo a dirigibilidade.',
+            'A distância de reação cresce na mesma proporção da velocidade. De 60 para 120 km/h, ela dobra, enquanto a distância de frenagem e a energia cinética ficam 4 vezes maiores.',
           ],
         },
         {
@@ -439,25 +445,27 @@ export const TEORIA_EXPANSAO_PF_PRF: Record<string, TopicoTeoriaItem[]> = {
             'A 1ª Lei (Inércia) explica por que ocupantes são projetados para frente em colisões frontais (uso obrigatório do cinto) ou para trás em colisões traseiras (papel protetor do encosto de cabeça contra o efeito chicote). Pela 3ª Lei (Ação e Reação), no choque entre uma carreta e um carro de passeio, as forças trocadas têm EXATAMENTE o mesmo módulo e direção, com sentidos opostos — mas o automóvel sofre desaceleração drasticamente superior pela 2ª Lei (a = F/m). Em todo impacto, a Quantidade de Movimento total (Q = m·v) se conserva em sistema isolado, e o Impulso necessário para frear o motorista (I = ΔQ = F_média · Δt) permanece igual com ou sem airbag: o que o airbag e a deformação programada fazem é AUMENTAR Δt para REDUZIR a força média F sobre os órgãos.',
           pontosChave: [
             'Em colisão perfeitamente inelástica (veículos engavetados juntos após o choque), conserva-se Q = m·v, mas parte expressiva da Energia Cinética dissipa-se em deformação/calor.',
-            'Cálculo inverso de perícia: rastro de frenagem de 45 m em pista com μ = 0,8 e g = 10 m/s² -> v₀ = √(2·0,8·10·45) = √720 ≈ 26,8 m/s (~96,6 km/h).',
+            'Cálculo inverso de perícia: rastro de frenagem de 45 m em pista com μ = 0,8 e g = 10 m/s² → v₀ = √(2·0,8·10·45) = √720 ≈ 26,8 m/s (~96,6 km/h).',
+            'A energia cinética só se conserva na colisão perfeitamente elástica.',
+            'Curva plana com atrito: v máxima = √(μ·g·R), sem depender da massa.',
           ],
         },
       ],
       exemploAplicado: {
-        titulo: 'Cálculo Pericial PRF/CEBRASPE — Marca de Frenagem e Tempo de Reação',
+        titulo: 'Cálculo pericial — Marca de Frenagem e Tempo de Reação',
         cenario:
           'Um veículo trafegando a 108 km/h em pista horizontal com coeficiente de atrito μ = 0,75 (g = 10 m/s²) percorre 0,8 s durante o tempo de reação do condutor antes de iniciar a frenagem até a imobilização total.',
         analisePassoAPasso: [
           '1º — Converter velocidade: 108 km/h ÷ 3,6 = 30 m/s.',
           '2º — Distância de reação (MRU): Δs_r = 30 × 0,8 = 24 metros.',
-          '3º — Desaceleração e Distância de frenagem (Torricelli): a = −μ·g = −7,5 m/s² -> Δs_f = 30² / (2 × 7,5) = 900 / 15 = 60 metros.',
+          '3º — Desaceleração e Distância de frenagem (Torricelli): a = −μ·g = −7,5 m/s² → Δs_f = 30² / (2 × 7,5) = 900 / 15 = 60 metros.',
           '4º — Distância total de parada = 24 + 60 = 84 metros.',
         ],
         conclusaoBanca:
           'O veículo percorre 24 m durante a reação e 60 m na frenagem, totalizando 84 metros até parar.',
       },
       jurisprudenciaVinculada: [
-        'CEBRASPE PRF: Testa sistematicamente a igualdade de forças na 3ª Lei de Newton em colisões desiguais e a invariância do impulso ΔQ quando há airbag.',
+        'A prova pode testar a igualdade de forças na 3ª Lei de Newton em colisões desiguais e a invariância do impulso ΔQ quando há airbag.',
       ],
       miniQuizFixacao: [
         {
@@ -466,7 +474,7 @@ export const TEORIA_EXPANSAO_PF_PRF: Record<string, TopicoTeoriaItem[]> = {
           opcoes: ['50 metros.', '100 metros.', '75 metros.'],
           corretaIndex: 1,
           explicacao:
-            'Como Δs_f = v₀²/(2·μ·g), dobrar a velocidade (2×) multiplica a distância de frenagem por 2² = 4× -> 25 m × 4 = 100 m.',
+            'Como Δs_f = v₀²/(2·μ·g), dobrar a velocidade (2×) multiplica a distância de frenagem por 2² = 4× → 25 m × 4 = 100 m.',
         },
         {
           pergunta:
@@ -482,7 +490,7 @@ export const TEORIA_EXPANSAO_PF_PRF: Record<string, TopicoTeoriaItem[]> = {
         },
       ],
       armadilhaBanca:
-        'Banca mistura unidade (km/h com m/s²), afirma que veículo mais pesado sempre freia em distância menor/maior pela fórmula pura de atrito seco, ou diz que o airbag reduz o impulso total.',
+        'Misturar unidades (km/h com m/s²), afirmar que veículo mais pesado sempre freia em distância menor ou maior pela fórmula pura de atrito seco, ou dizer que o airbag reduz o impulso total.',
       questoesRelacionadasIds: [
         'pfprf-fisica-01',
         'pfprf-fisica-02',
@@ -490,7 +498,7 @@ export const TEORIA_EXPANSAO_PF_PRF: Record<string, TopicoTeoriaItem[]> = {
         'pfprf-fisica-04',
         'pfprf-fisica-05',
       ],
-      questoesDisciplinaId: 'contran-mbft',
+      questoesDisciplinaId: 'fisica-militar',
     },
   ],
   'ti-avancada-pf': [
@@ -499,7 +507,7 @@ export const TEORIA_EXPANSAO_PF_PRF: Record<string, TopicoTeoriaItem[]> = {
       titulo: 'Perícia Digital, Cadeia de Custódia Cibernética, Governança (COBIT/ITIL) & Metodologias PF',
       subtitulo: 'Extração Forense (Bits/Bit-stream), Hash de Integridade, ISO 27037, COBIT 2019 e ITIL 4 no Bloco II da PF',
       artigosOuFundamentos: [
-        'ABNT NBR ISO/IEC 27037: Identificação, coleta, aquisição e preservação de evidências digitais (ordem de volatilidade: registradores/cache -> memória RAM -> disco/SSD -> backup offline)',
+        'ABNT NBR ISO/IEC 27037: Identificação, coleta, aquisição e preservação de evidências digitais (ordem de volatilidade: registradores/cache → memória RAM → disco/SSD → backup offline)',
         'RFC 3227 & Boas Práticas Forenses: Jamais analisar mídia original diretamente — gerar imagem bit-a-bit (dd/FTK) com bloqueador de escrita (write-blocker) e calcular hash SHA-256 antes e depois',
         'COBIT 2019: Governança (EDM — Avaliar, Dirigir e Monitorar) distinta de Gestão (APO, BAI, DSS, MEA); 40 objetivos de governança e gestão orientados a partes interessadas',
         'ITIL 4: Sistema de Valor de Serviço (SVS), Cadeia de Valor de Serviço (CVS), 4 dimensões do gerenciamento de serviço e Gestão de Incidentes vs Gestão de Problemas (causa raiz)',
@@ -508,9 +516,9 @@ export const TEORIA_EXPANSAO_PF_PRF: Record<string, TopicoTeoriaItem[]> = {
         'No Bloco II de Agente e Escrivão da PF, a perícia em evidências digitais e governança de TI complementa Redes e Banco de Dados. Na informática forense, o princípio cardeal é não alterar a evidência original: todo exame deve operar sobre cópia forense bit-a-bit (bit-stream clone), garantindo integridade matemática mediante comparação de funções resumo criptográficas (hashes SHA-256/SHA-512 — MD5 e SHA-1 são considerados inseguros contra colisões intencionais). Além disso, na coleta em cenas de crime cibernético, deve-se respeitar a ordem de volatilidade: dados na memória RAM (senhas em aberto, chaves de criptografia de disco BitLocker/VeraCrypt, conexões TCP ativas e processos ocultos) desaparecem ao desligar o computador, exigindo aquisição de RAM ANTES do desligamento! Em Governança Corporativa de TI, o COBIT separa claramente Governança (Conselho — Avaliar, Dirigir e Monitorar no domínio EDM) de Gestão (Diretoria Executiva — Planejar, Construir, Executar e Monitorar nos domínios APO, BAI, DSS e MEA). Já na ITIL 4, Incidente é interrupção não planejada que exige restauração rápida (workaround), enquanto Problema investiga a causa raiz recorrente.',
       tabelaComparativa: {
         titulo: 'Forense Digital & Frameworks de Governança (PF Bloco II)',
-        colunas: ['Conceito / Framework', 'Escopo Principal', 'Pegadinha Típica CEBRASPE'],
+        colunas: ['Conceito / Framework', 'Escopo Principal', 'Confusão a evitar'],
         linhas: [
-          ['Ordem de Volatilidade (RFC 3227)', 'Registradores/Cache -> RAM -> Swap/Conexões -> Disco -> Logs remotos', 'Desligar imediatamente PC ligado com disco criptografado (perde chave da RAM!)'],
+          ['Ordem de Volatilidade (RFC 3227)', 'Registradores/Cache → RAM → Swap/Conexões → Disco → Logs remotos', 'Desligar imediatamente PC ligado com disco criptografado (perde chave da RAM!)'],
           ['Imagem Forense vs Cópia Lógica', 'Bit-stream clona inclusive espaço não alocado e slack space (arquivos apagados)', 'Cópia comum (Ctrl+C) NÃO recupera arquivos deletados nem preserva metadados intactos'],
           ['COBIT (Governança vs Gestão)', 'Governança = EDM (5 processos); Gestão = APO, BAI, DSS, MEA', 'Trocar EDM por processo de gestão operacional ou dizer que COBIT substitui normas técnicas'],
           ['ITIL 4 (Incidente vs Problema)', 'Incidente = restabelecer serviço rápido; Problema = eliminar causa raiz', 'Dizer que gestão de incidentes busca erradicar definitivamente erros conhecidos'],
@@ -524,7 +532,7 @@ export const TEORIA_EXPANSAO_PF_PRF: Record<string, TopicoTeoriaItem[]> = {
         },
         {
           sigla: 'R-A-D-O (Volatilidade)',
-          significado: 'Registradores -> RAM -> Disco -> Offline/Backup (do mais volátil ao mais persistente).',
+          significado: 'Registradores → RAM → Disco → Offline/Backup (do mais volátil ao mais persistente).',
           aplicacao: 'Sempre coletar o mais volátil primeiro!',
         },
       ],
@@ -551,6 +559,8 @@ export const TEORIA_EXPANSAO_PF_PRF: Record<string, TopicoTeoriaItem[]> = {
           pontosChave: [
             'Cópia lógica comum (Ctrl+C) altera timestamps (MAC times) e ignora arquivos apagados e espaço não alocado — nunca substitui a imagem forense!',
             'Função Hash criptográfica (SHA-256) garante INTEGRIDADE (alteração de 1 bit muda todo o resumo via efeito avalanche), mas NÃO promove sigilo/confidencialidade.',
+            'A análise nunca é feita na mídia original, e sim na cópia verificada por hash.',
+            'No fim da ordem de volatilidade ficam os registros remotos e, por último, as mídias de backup.',
           ],
         },
         {
@@ -560,6 +570,9 @@ export const TEORIA_EXPANSAO_PF_PRF: Record<string, TopicoTeoriaItem[]> = {
           pontosChave: [
             'Scrum (Framework Ágil): Product Owner maximiza valor e gerencia o Product Backlog; Scrum Master remove impedimentos e assegura o método; Developers criam o Incremento pronto em Sprints (1 a 4 semanas).',
             'COBIT 2019: 6 Princípios do Sistema de Governança (Prover Valor às Partes, Abordagem Holística, Dinâmico, Distinto da Gestão, Adaptado às Necessidades, Fim-a-Fim) + 3 Princípios do Framework.',
+            'Segregação de funções: quem desenvolve não promove para produção nem audita o próprio código.',
+            'Risco inerente existe antes dos controles; risco residual é o que sobra depois deles.',
+            'Bolsa de Faraday: bloqueia o sinal do celular apreendido e impede que ele seja apagado a distância.',
           ],
         },
       ],
@@ -605,7 +618,7 @@ export const TEORIA_EXPANSAO_PF_PRF: Record<string, TopicoTeoriaItem[]> = {
         },
       ],
       armadilhaBanca:
-        'Banca CEBRASPE afirma que desligar da tomada preserva integralmente todas as provas digitais ou que funções Hash oferecem sigilo/confidencialidade reversível.',
+        'Banca CEBRASPE pode afirmar que desligar da tomada preserva integralmente todas as provas digitais ou que funções Hash oferecem sigilo/confidencialidade reversível.',
       questoesRelacionadasIds: [
         'pfprf-forense-01',
         'pfprf-forense-02',

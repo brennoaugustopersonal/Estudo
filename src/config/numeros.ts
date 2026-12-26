@@ -4,13 +4,13 @@
  * `numeros.test.ts` compara cada um com a base e falha se ela mudar.
  */
 export const ACERVO = {
-  questoesOficiais: 6609,
-  questoesTreino: 9623,
+  questoesOficiais: 6664,
+  questoesTreino: 8613,
   provasOficiais: 88,
   aulas: 680,
-  leisIntegrais: 130,
+  leisIntegrais: 139,
   discursivas: 119,
-  flashcards: 4141,
+  flashcards: 4106,
   carreiras: 231,
 } as const;
 

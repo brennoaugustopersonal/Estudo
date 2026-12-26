@@ -22,6 +22,7 @@ test('cadernos oficiais: índice e pacotes contam a mesma história', () => {
   assert.ok(questoes.length >= 6424, `${questoes.length} questões`);
   assert.equal(porId.size, questoes.length, 'IDs repetidos');
   const pacotes = new Set(PACOTES_PROVAS.map((p) => p.nome));
+  const materiaDa = new Map(PACOTES_PROVAS.flatMap((p) => p.pacote.questoes.map((q) => [q.id, q.d] as const)));
   for (const prova of INDICE_PROVAS) {
     const itens = provas.get(prova.id) ?? [];
     assert.ok(pacotes.has(prova.pacote), prova.id);
@@ -29,7 +30,9 @@ test('cadernos oficiais: índice e pacotes contam a mesma história', () => {
     assert.ok(itens.every(([, id]) => porId.has(id)), `${prova.id}: questão ausente`);
     assert.equal(new Set(itens.map(([n]) => n)).size, itens.length, `${prova.id}: número repetido`);
     assert.equal(Math.max(...itens.map(([n]) => n)), prova.ultimaNumerada, prova.id);
-    assert.equal(Object.values(prova.disciplinas).reduce((a, b) => a + b, 0), prova.questoes, prova.id);
+    const porMateria: Record<string, number> = {};
+    for (const [, id] of itens) porMateria[materiaDa.get(id)!] = (porMateria[materiaDa.get(id)!] ?? 0) + 1;
+    assert.deepEqual(prova.disciplinas, porMateria, prova.id);
     assert.match(prova.fonteUrl, /^https:\/\//, prova.id);
   }
 });
@@ -112,6 +115,18 @@ test('treino da aula reúne aulas irmãs e conta as oficiais da carreira', () =>
   assert.equal(resolverTreinoDaAula(questoes, 'inexistente', 'pcma-investigador'), undefined);
 });
 
+test('treino da aula completa com as demais carreiras quando a ativa tem menos de dez questões', () => {
+  const banco = [...questoes, ...QUESTOES_DATA];
+  for (const aula of aulas) {
+    const treino = resolverTreinoDaAula(banco, aula.id, 'pcma-investigador');
+    if (!treino) continue;
+    const ids = new Set(treino.topicosIds);
+    const todas = banco.filter((q) => ids.has(q.topicoId)).length;
+    assert.ok(treino.total >= Math.min(10, todas), `${aula.id}: ${treino.total} de ${todas}`);
+    if (!treino.daCarreira) assert.equal(treino.total, todas, aula.id);
+  }
+});
+
 test('ordenarPorRelevancia: prova do cargo, mesma banca, outras provas e só então treino', () => {
   const concurso = CONCURSOS_DATA.find((c) => c.id === 'pcma-investigador')!;
   const lista = ordenarPorRelevancia([...QUESTOES_DATA.slice(0, 50), ...questoes], concurso);
@@ -172,6 +187,13 @@ test('questões oficiais trazem o texto que citam, sem sobras de conversão nem 
   }
 });
 
+test('questões oficiais mostram um item por linha, como no caderno', () => {
+  const coladas = /(?:^|[.;:”"?] |[a-zà-ú] )I(?:\.| —| –)? (?=\S)[^\n]*[.;:”"?),] II(?:\.| —| –)? (?=\S)[^\n]*[.;:”"?),] III(?:\.| —| –)? (?=[\S])/m;
+  const citaDeclaracoes = /declarações? I/;
+  const ruins = BANCO_PROVAS.questoes.filter((q) => coladas.test(q.enunciado) && !citaDeclaracoes.test(q.enunciado));
+  assert.deepEqual(ruins.map((q) => q.id), []);
+});
+
 test('dicas das questões oficiais são da própria questão, não uma frase repetida', () => {
   const normaliza = (t: string) => t.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
   for (const campo of ['er', 'ar', 'es'] as const) {
@@ -186,4 +208,20 @@ test('dicas das questões oficiais são da própria questão, não uma frase rep
       }
     }
   }
+});
+
+test('comentário de prova oficial explica a resposta e não traz nota de bastidor nem frase cortada', () => {
+  const bastidor = /chave oficial|preserv\w* (o|a) (gabarito|chave|linha)|deve ser preservad|gabarito definitiva|a correta é a d|tensão (técnica|doutrinária|didática|textual)|documentad[ao]\.$/i;
+  const cortada = /( d[aeo]| a| e| que| com)\.$/;
+  const ruins = BANCO_PROVAS.questoes
+    .filter((q) => bastidor.test(q.explicacao) || cortada.test(q.explicacao.trim()))
+    .map((q) => q.id);
+  assert.deepEqual(ruins, []);
+});
+
+test('todo complemento de aula nascido de prova oficial aponta para uma aula que existe', async () => {
+  const { COMPLEMENTOS_PROVAS } = await import('../data/teoriaComplementosProvas');
+  const { TEORIA_COMPLETA_DATA } = await import('../data/teoriaCompleta');
+  const aulas = new Set(TEORIA_COMPLETA_DATA.flatMap((m) => m.topicos.map((t) => t.id)));
+  assert.deepEqual(Object.keys(COMPLEMENTOS_PROVAS).filter((id) => !aulas.has(id)), []);
 });

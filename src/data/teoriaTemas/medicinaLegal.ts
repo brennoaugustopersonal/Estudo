@@ -23,7 +23,7 @@ export const MODULO_MEDICINA_LEGAL: ModuloDisciplinaTeoria = {
         'Art. 8º do Código Civil: comoriência (mortes simultâneas presumidas)',
       ],
       resumo:
-        'A cronotanatognose estima há quanto tempo a pessoa morreu pela leitura conjunta dos fenômenos cadavéricos. Os abióticos imediatos (parada das funções) fazem suspeitar da morte; os abióticos consecutivos (esfriamento, livores, rigidez, desidratação) e os transformativos (autólise, putrefação, maceração, mumificação, saponificação) a confirmam. Nenhum sinal isolado dá a hora exata: a prova cobra a sequência e os intervalos aproximados.',
+        'A cronotanatognose estima há quanto tempo a pessoa morreu pela leitura conjunta dos fenômenos cadavéricos. Os abióticos imediatos (parada das funções) fazem suspeitar da morte; os abióticos consecutivos (esfriamento, livores, rigidez, desidratação) e os transformativos (autólise, putrefação, maceração, mumificação, saponificação) a confirmam. Nenhum sinal isolado dá a hora exata: guarde a sequência e os intervalos aproximados.',
       secoes: [
         [
           'Fenômenos abióticos: imediatos e consecutivos',
@@ -62,7 +62,7 @@ export const MODULO_MEDICINA_LEGAL: ModuloDisciplinaTeoria = {
       ],
       tabela: {
         titulo: 'Relógio cadavérico (médias de prova, em temperatura ambiente)',
-        colunas: ['Fenômeno', 'Quando aparece', 'O que mais cai'],
+        colunas: ['Fenômeno', 'Quando aparece', 'O que guardar'],
         linhas: [
           ['Rigidez de face e nuca', '1 a 2 horas', 'Começa pela cabeça e desce'],
           ['Livores de hipóstase', '2 a 3 horas; fixos entre 8 e 12 horas', 'Indicam a posição e a mudança do corpo'],
@@ -74,10 +74,10 @@ export const MODULO_MEDICINA_LEGAL: ModuloDisciplinaTeoria = {
       },
       mnemonicos: [
         ['CoGaCoE', 'Coloração, Gasosa, Coliquativa e Esqueletização', 'Ordem das fases da putrefação.'],
-        ['Múmia no deserto, sabão no brejo', 'Mumificação = seco e ventilado; saponificação = úmido e sem ar', 'Separa os dois fenômenos conservadores mais cobrados.'],
+        ['Múmia no deserto, sabão no brejo', 'Mumificação = seco e ventilado; saponificação = úmido e sem ar', 'Separa os dois fenômenos conservadores mais importantes.'],
       ],
       dicas: [
-        'Livor em local incompatível com a posição do corpo é o jeito clássico de a banca descrever um cadáver movido.',
+        'Livor em local incompatível com a posição do corpo indica que o cadáver foi movido depois da fixação.',
         'Rigidez só em face, nuca e braços indica poucas horas; rigidez completa afasta "duas horas de morte".',
       ],
       pegadinhas: [
@@ -86,7 +86,7 @@ export const MODULO_MEDICINA_LEGAL: ModuloDisciplinaTeoria = {
         ['A necropsia espera 6 horas, mas pode ser feita antes se os sinais de morte forem evidentes.', 'Afirmar que o prazo de 6 horas é absoluto.'],
         ['Hipóstase depende da gravidade e aparece nas partes de baixo do corpo.', 'Colocar o livor nas partes que ficam para cima.'],
       ],
-      armadilha: 'A banca troca os nomes: chama livor de fenômeno transformativo, ou descreve ambiente seco para saponificação. Classifique primeiro (abiótico ou transformativo) e só depois confira o intervalo.',
+      armadilha: 'Livor não é fenômeno transformativo, e saponificação não ocorre em ambiente seco. Classifique primeiro (abiótico ou transformativo) e só depois confira o intervalo.',
       exemplo: {
         titulo: 'Corpo achado de bruços com livores no dorso',
         cenario: 'Um corpo é encontrado de bruços, com rigidez em todo o corpo, livores fixos nas costas e sem mancha verde abdominal. A defesa diz que a pessoa morreu ali mesmo, uma hora antes.',
@@ -116,7 +116,7 @@ export const MODULO_MEDICINA_LEGAL: ModuloDisciplinaTeoria = {
         'Classificação dos agentes mecânicos: cortante, perfurante, contundente, perfurocortante, cortocontundente e perfurocontundente',
       ],
       resumo:
-        'Para acertar traumatologia, ligue três colunas: instrumento, mecanismo e nome da lesão. Instrumento cortante desliza e faz ferida incisa; perfurante faz ferida punctória; contundente faz lesão contusa; os mistos somam os dois nomes. No tiro, a pergunta quase sempre é entrada ou saída e a que distância. No laudo do art. 129, é o tipo de consequência que define a gravidade.',
+        'Para acertar traumatologia, ligue três colunas: instrumento, mecanismo e nome da lesão. Instrumento cortante desliza e faz ferida incisa; perfurante faz ferida punctória; contundente faz lesão contusa; os mistos somam os dois nomes. No tiro, verifique se a lesão é de entrada ou de saída e a que distância foi feito o disparo. No laudo do art. 129, é o tipo de consequência que define a gravidade.',
       secoes: [
         [
           'Instrumentos simples e suas lesões',
@@ -206,7 +206,7 @@ export const MODULO_MEDICINA_LEGAL: ModuloDisciplinaTeoria = {
         'Modificação do meio: afogamento (líquido), soterramento (sólido pulverulento) e confinamento ou gases',
       ],
       resumo:
-        'Nas asfixias, a prova quer a diferença entre as três constrições do pescoço e os sinais do afogamento. No enforcamento, o sulco é oblíquo e interrompido no nó; no estrangulamento, horizontal e contínuo; na esganadura não há sulco, há marcas de unhas e dedos. Nas energias físicas, decore os epônimos: Jellinek (eletricidade industrial), Lichtenberg (raio), Tardieu e Paltauf (asfixias).',
+        'Nas asfixias, saiba a diferença entre as três constrições do pescoço e os sinais do afogamento. No enforcamento, o sulco é oblíquo e interrompido no nó; no estrangulamento, horizontal e contínuo; na esganadura não há sulco, há marcas de unhas e dedos. Nas energias físicas, decore os epônimos: Jellinek (eletricidade industrial), Lichtenberg (raio), Tardieu e Paltauf (asfixias).',
       secoes: [
         [
           'Sinais gerais de asfixia',
@@ -249,7 +249,7 @@ export const MODULO_MEDICINA_LEGAL: ModuloDisciplinaTeoria = {
         ['Li-RAIO, Jelli-FIO', 'Lichtenberg = raio; Jellinek = eletricidade industrial', 'Epônimos da energia elétrica.'],
       ],
       dicas: [
-        'Procure no enunciado a direção do sulco: a resposta costuma estar aí.',
+        'Procure no enunciado a direção do sulco: a resposta pode estar aí.',
         'Pele rosada ou cor de cereja em ambiente fechado: pense em monóxido de carbono.',
       ],
       pegadinhas: [
@@ -258,7 +258,7 @@ export const MODULO_MEDICINA_LEGAL: ModuloDisciplinaTeoria = {
         ['A posição de boxeador é efeito do calor.', 'Interpretá-la como reação de defesa da vítima.'],
         ['Fulminação mata; fulguração lesiona sem matar.', 'Inverter os dois termos do raio.'],
       ],
-      armadilha: 'A banca descreve corpo com os pés tocando o chão e afirma que não pode ser enforcamento. Pode: é o enforcamento incompleto, e basta parte do peso do corpo para ocluir vasos e vias aéreas.',
+      armadilha: 'A banca pode descrever corpo com os pés tocando o chão e afirmar que não pode ser enforcamento. Pode: é o enforcamento incompleto, e basta parte do peso do corpo para ocluir vasos e vias aéreas.',
       exemplo: {
         titulo: 'Suicídio ou homicídio simulado?',
         cenario: 'Corpo suspenso por corda no galho de uma árvore. O exame do pescoço mostra um sulco horizontal, contínuo e de profundidade uniforme, abaixo da laringe, e escoriações nos antebraços.',
@@ -306,7 +306,7 @@ export const MODULO_MEDICINA_LEGAL: ModuloDisciplinaTeoria = {
         ],
         [
           'Infanticídio e docimasias',
-          'As docimasias provam que houve respiração. A mais cobrada é a hidrostática de Galeno: fragmentos do pulmão são postos na água; se flutuam, o pulmão respirou. O resultado pode ser falseado por putrefação (gases) ou por manobras de ressuscitação. A docimasia histológica observa os alvéolos abertos; a gastrointestinal de Breslau procura ar no tubo digestivo; a auricular procura ar no ouvido médio. Sem vida, o fato pode ser crime impossível ou natimorto, não infanticídio.',
+          'As docimasias provam que houve respiração. A mais importante é a hidrostática de Galeno: fragmentos do pulmão são postos na água; se flutuam, o pulmão respirou. O resultado pode ser falseado por putrefação (gases) ou por manobras de ressuscitação. A docimasia histológica observa os alvéolos abertos; a gastrointestinal de Breslau procura ar no tubo digestivo; a auricular procura ar no ouvido médio. Sem vida, o fato pode ser crime impossível ou natimorto, não infanticídio.',
           ['Docimasia de Galeno positiva: pulmão flutua, houve respiração.', 'Infanticídio exige dolo; morte por descuido é homicídio culposo.'],
         ],
         [
@@ -337,7 +337,7 @@ export const MODULO_MEDICINA_LEGAL: ModuloDisciplinaTeoria = {
         ['A lei penal não fixa semanas para o aborto.', 'Trazer o limite de 22 semanas da obstetrícia para o crime.'],
         ['Putrefação pode fazer o pulmão flutuar sem ter havido respiração.', 'Tratar a docimasia de Galeno como prova absoluta.'],
       ],
-      armadilha: 'A banca afirma que o laudo negativo para espermatozoides descarta o estupro. O tempo, o uso de preservativo, a vasectomia ou a prática de outro ato libidinoso explicam o resultado, e o crime se prova por outros meios.',
+      armadilha: 'A banca pode afirmar que o laudo negativo para espermatozoides descarta o estupro. O tempo, o uso de preservativo, a vasectomia ou a prática de outro ato libidinoso explicam o resultado, e o crime se prova por outros meios.',
       exemplo: {
         titulo: 'Recém-nascido encontrado morto',
         cenario: 'Um recém-nascido é achado morto horas após o parto. O corpo está conservado, sem putrefação. Na necropsia, os fragmentos do pulmão flutuam e há ar no estômago.',
@@ -477,7 +477,7 @@ export const MODULO_MEDICINA_LEGAL: ModuloDisciplinaTeoria = {
       ],
       tabela: {
         titulo: 'Documentos médico-legais',
-        colunas: ['Documento', 'Para que serve', 'Detalhe que cai'],
+        colunas: ['Documento', 'Para que serve', 'Detalhe a guardar'],
         linhas: [
           ['Atestado', 'Afirmar um fato médico', 'Simples, sem compromisso legal; falso é crime (art. 302 do CP)'],
           ['Laudo', 'Descrever a perícia', 'Redigido pelo próprio perito'],
@@ -500,7 +500,7 @@ export const MODULO_MEDICINA_LEGAL: ModuloDisciplinaTeoria = {
         ['A falta do exame direto pode ser suprida por testemunhas quando os vestígios desapareceram.', 'Estender essa suplência à confissão.'],
         ['Prontuário é documento clínico.', 'Chamar de prontuário o laudo do perito legista.'],
       ],
-      armadilha: 'Em cadeia de custódia, a banca diz que a coleta é "obrigatoriamente" feita por perito oficial. A lei diz "preferencialmente".',
+      armadilha: 'Em cadeia de custódia, a banca pode dizer que a coleta é "obrigatoriamente" feita por perito oficial. A lei diz "preferencialmente".',
       exemplo: {
         titulo: 'Vítima que só procurou a delegacia um mês depois',
         cenario: 'A vítima de agressão procura a delegacia 40 dias depois, sem marcas visíveis. Há prontuário do hospital, fotos e duas testemunhas. O autor confessou.',

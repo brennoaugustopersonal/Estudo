@@ -73,7 +73,7 @@ export const MODULO_AMBIENTAL: ModuloDisciplinaTeoria = {
         ['A responsabilidade civil ambiental é objetiva.', 'Exigir prova de culpa do poluidor.'],
         ['Legislar sobre meio ambiente é competência concorrente.', 'Dizer que é privativa da União.'],
       ],
-      armadilha: 'Competência comum (art. 23) é para agir; concorrente (art. 24) é para legislar. A banca troca as duas.',
+      armadilha: 'Competência comum (art. 23) é para agir; concorrente (art. 24) é para legislar. Não troque as duas.',
       exemplo: {
         titulo: 'Terreno comprado já degradado',
         cenario: 'Alguém compra uma chácara e descobre que o antigo dono desmatou a margem do rio. O Ministério Público cobra a recuperação de quem comprou.',
@@ -100,7 +100,7 @@ export const MODULO_AMBIENTAL: ModuloDisciplinaTeoria = {
         'Art. 225, § 1º, III, da CF: alteração e supressão só por lei',
       ],
       resumo:
-        'APP protege água, encosta e solo e existe na cidade e no campo. Reserva Legal existe só em imóvel rural e varia por região. O SNUC tem 12 categorias em dois grupos: 5 de Proteção Integral (uso indireto) e 7 de Uso Sustentável. A questão costuma dar o nome da unidade e pedir o grupo.',
+        'APP protege água, encosta e solo e existe na cidade e no campo. Reserva Legal existe só em imóvel rural e varia por região. O SNUC tem 12 categorias em dois grupos: 5 de Proteção Integral (uso indireto) e 7 de Uso Sustentável. A questão pode dar o nome da unidade e pedir o grupo.',
       secoes: [
         [
           'Área de Preservação Permanente',

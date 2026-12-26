@@ -12,7 +12,7 @@ export const AULAS_GESTAO_ESTRATEGIA = [
     disciplina,
     base: [EDITAL, 'Taylor, Fayol, Weber, Mayo, Simon, Bertalanffy e Lawrence & Lorsch', 'Gareth Morgan: “Imagens da Organização”'],
     resumo:
-      'Cada teoria olhou para uma variável: tarefa, estrutura, pessoas, ambiente ou tecnologia. A FCC descreve a ideia sem dizer o nome do autor. O caminho é achar a variável central e, depois, o autor.',
+      'Cada teoria olhou para uma variável: tarefa, estrutura, pessoas, ambiente ou tecnologia. A FCC pode descrever a ideia sem dizer o nome do autor. O caminho é achar a variável central e, depois, o autor.',
     secoes: [
       ['Tarefa e estrutura', 'Administração Científica (Taylor): estuda tempos e movimentos, escolhe o melhor método, treina o operário e paga por produção; a ênfase é na tarefa. Ford levou a ideia à linha de montagem. Teoria Clássica (Fayol): olha a empresa de cima para baixo, com funções administrativas e 14 princípios, como unidade de comando e divisão do trabalho; a ênfase é na estrutura. As duas veem a organização como sistema fechado e o trabalhador movido por dinheiro, o “homem econômico”.', ['Taylor: do chão de fábrica para cima. Fayol: da direção para baixo.']],
       ['Pessoas', 'A Teoria das Relações Humanas nasceu da experiência de Hawthorne, conduzida por Elton Mayo. Mostrou que grupos informais, atenção e reconhecimento pesam na produção: é o “homem social”. A Teoria Comportamental (Simon, Maslow, Herzberg, McGregor, Likert) aprofundou o tema com motivação, liderança e decisão. Simon trouxe a racionalidade limitada: decide-se com informação incompleta, e por isso escolhe-se o satisfatório, não o ótimo.', ['Racionalidade limitada é de Simon.']],
@@ -42,7 +42,7 @@ export const AULAS_GESTAO_ESTRATEGIA = [
       ['Equifinalidade: vários caminhos, mesmo fim.', 'Confundir com sinergia, em que o todo supera a soma das partes.'],
       ['Hawthorne é relações humanas.', 'Colocar a experiência na conta de Taylor.'],
     ],
-    armadilha: 'Taylor e Fayol são clássicos, mas trocam de lugar nas alternativas. Tempos e movimentos é Taylor; unidade de comando e funções do administrador é Fayol.',
+    armadilha: 'Taylor e Fayol são clássicos, e é fácil trocar um pelo outro. Tempos e movimentos é Taylor; unidade de comando e funções do administrador é Fayol.',
     exemplo: {
       titulo: 'Qual metáfora?',
       cenario: 'Num órgão, as decisões dependem de alianças entre diretorias, troca de favores e disputa por orçamento.',
@@ -109,7 +109,7 @@ export const AULAS_GESTAO_ESTRATEGIA = [
     disciplina,
     base: [EDITAL, 'Boston Consulting Group, McKinsey/GE e Ansoff', 'Kaplan e Norton: Balanced Scorecard'],
     resumo:
-      'São ferramentas com perguntas diferentes: SWOT, onde estou; Ansoff, para onde crescer; BCG e McKinsey, em que investir; BSC, como medir. A banca descreve o quadrante e pede o nome.',
+      'São ferramentas com perguntas diferentes: SWOT, onde estou; Ansoff, para onde crescer; BCG e McKinsey, em que investir; BSC, como medir. A banca pode descrever o quadrante e pedir o nome.',
     secoes: [
       ['SWOT e cenários', 'Forças e fraquezas são internas; oportunidades e ameaças, externas. Do cruzamento saem quatro posturas: forças com oportunidades, desenvolvimento; fraquezas com oportunidades, crescimento; forças com ameaças, manutenção; fraquezas com ameaças, sobrevivência. Cenários são histórias coerentes sobre futuros possíveis, úteis quando a incerteza é alta. Não são previsão: servem para testar a estratégia em mais de um futuro.', ['Projeção estende o passado; cenário imagina futuros alternativos.']],
       ['BCG e McKinsey', 'A matriz BCG cruza crescimento do mercado e participação relativa. Estrela: ambos altos; pede investimento. Vaca leiteira: mercado parado, participação alta; gera caixa. Ponto de interrogação (criança-problema): mercado cresce, participação baixa; investir ou sair. Abacaxi: ambos baixos. A matriz McKinsey/GE usa nove quadrantes e critérios compostos: atratividade do mercado e força do negócio.', ['Vaca leiteira financia a estrela e a interrogação.', 'BCG: 4 células. McKinsey: 9.']],
@@ -226,7 +226,7 @@ export const AULAS_GESTAO_ESTRATEGIA = [
       ['17-169-2030', '17 objetivos, 169 metas, até 2030', 'Os números da agenda.'],
       ['ITERS', 'Integridade, Transparência, Equidade, Responsabilização, Sustentabilidade', 'Princípios do IBGC.'],
     ],
-    dicas: ['Questão de ESG costuma pedir a classificação de um exemplo.', 'ODS são da ONU e valem para países ricos e pobres.'],
+    dicas: ['Questão de ESG pode pedir a classificação de um exemplo.', 'ODS são da ONU e valem para países ricos e pobres.'],
     pegadinhas: [
       ['A base da pirâmide é econômica.', 'Colocar a filantropia na base.'],
       ['São 17 ODS globais.', 'Dizer que a ONU aprovou 18.'],
@@ -251,7 +251,7 @@ export const AULAS_GESTAO_ESTRATEGIA = [
     disciplina,
     base: [EDITAL, 'Balanço Patrimonial, DRE e Demonstração dos Fluxos de Caixa (Lei nº 6.404/1976)', 'Índices de análise econômico-financeira'],
     resumo:
-      'Lucro não é caixa. O lucro segue a competência; o caixa, o dinheiro que entra e sai. A partir daí, a prova pede conta simples: capital de giro, ciclo financeiro, ponto de equilíbrio e índices.',
+      'Lucro não é caixa. O lucro segue a competência; o caixa, o dinheiro que entra e sai. A partir daí, pratique as contas simples: capital de giro, ciclo financeiro, ponto de equilíbrio e índices.',
     secoes: [
       ['Fluxo de caixa', 'Registra entradas e saídas de dinheiro num período. O realizado olha para trás; o projetado antecipa sobras e faltas. Na demonstração oficial há três atividades: operacionais (vendas, salários, fornecedores), de investimento (compra e venda de imobilizado) e de financiamento (empréstimos, aportes, dividendos). O método direto mostra recebimentos e pagamentos; o indireto parte do lucro e ajusta o que não mexeu no caixa, como a depreciação.', ['Depreciação reduz o lucro, mas não sai do caixa.']],
       ['Capital de giro e ciclos', 'Capital circulante líquido = ativo circulante − passivo circulante. Ciclo operacional = prazo médio de estocagem + prazo médio de recebimento. Ciclo financeiro (ou de caixa) = ciclo operacional − prazo médio de pagamento. Quanto maior o ciclo financeiro, mais dinheiro próprio ou emprestado é preciso. Para reduzi-lo: girar o estoque mais rápido, receber antes ou pagar depois.', ['Estoque 40 + recebimento 30 − pagamento 25 = 45 dias de ciclo financeiro.']],
@@ -260,7 +260,7 @@ export const AULAS_GESTAO_ESTRATEGIA = [
       ['Análise vertical, horizontal e risco', 'Vertical: peso de cada conta no total do ano, sobre a receita líquida na DRE ou o ativo no balanço. Horizontal: evolução da mesma conta entre anos. Risco e retorno andam juntos: diversificar reduz o risco específico, mas não o de mercado. Alavancagem financeira usa dívida para aumentar o retorno do dono e funciona quando o ativo rende mais que o custo da dívida.', ['Um índice só diz algo quando comparado com outro ano ou outra empresa.']],
     ],
     tabela: {
-      titulo: 'Fórmulas que caem',
+      titulo: 'Fórmulas dos índices',
       colunas: ['Índice', 'Fórmula', 'Leitura'],
       linhas: [
         ['Liquidez corrente', 'AC ÷ PC', 'Maior é mais folga no curto prazo'],
@@ -317,7 +317,7 @@ export const AULAS_GESTAO_ESTRATEGIA = [
       ],
     },
     mnemonicos: [
-      ['PP = C × TR + ES', 'Consumo x Tempo de Reposição + Estoque de Segurança', 'A conta mais cobrada de materiais.'],
+      ['PP = C × TR + ES', 'Consumo x Tempo de Reposição + Estoque de Segurança', 'A conta mais importante de materiais.'],
       ['ABC é valor; XYZ é vital', 'Valor de consumo x criticidade', 'Não misture as duas classificações.'],
     ],
     dicas: ['Confira se o consumo e o prazo estão na mesma unidade (dia ou mês).', 'Giro alto significa estoque renovado mais vezes.'],

@@ -1,0 +1,17 @@
+import { writeFileSync } from 'node:fs';
+import { TEORIA_COMPLETA_DATA } from '../../src/data/teoriaCompleta';
+import { enriquecerTopicoTeoria } from '../../src/utils/teoriaEnrichment';
+import { FLASHCARDS_BANCO } from '../../src/data/flashcardsBanco';
+import { BANCO_PROVAS } from '../../src/utils/bancoProvasTeste';
+import * as D from '../../src/data/discursivas';
+let s = Number(process.env.SEED ?? 1);
+const r = () => { s = (s * 1664525 + 1013904223) % 4294967296; return s / 4294967296; };
+const am = <T,>(a: readonly T[], n: number) => { const c = [...a]; const o: T[] = []; while (o.length < n && c.length) o.push(c.splice(Math.floor(r() * c.length), 1)[0]); return o; };
+const S = process.env.S!;
+const txt = (v: unknown, k = ''): string => v == null ? '' : typeof v === 'string' ? v : typeof v !== 'object' ? String(v) : Array.isArray(v) ? v.map((x) => txt(x)).join(' ¦ ') : Object.entries(v).map(([a, b]) => `${a}: ${txt(b)}`).join('\n');
+writeFileSync(`${S}/r4f.txt`, am(FLASHCARDS_BANCO, 150).map((f: any, i) => `#${i + 1} [${f.id}] ${f.frente ?? f.pergunta}\n→ ${f.verso ?? f.resposta}`).join('\n'));
+writeFileSync(`${S}/r4o.txt`, am(BANCO_PROVAS.questoes as any[], 60).map((q: any, i) => `#${i + 1} ${q.id}\n${(q.textoBase ?? q.textoApoio ?? '').slice(0, 500)}\n${q.enunciado}\n${q.alternativas.map((a: any) => `${a.letra}) ${a.texto}`).join(' | ')}\nGAB ${q.gabaritoOficial} — ${q.explicacao}`).join('\n\n'));
+writeFileSync(`${S}/r4a.txt`, am((TEORIA_COMPLETA_DATA as any[]).flatMap((m) => m.topicos.map((t: any) => ({ m, t }))), 14).map(({ m, t }: any) => `##### ${t.id}\n${txt(enriquecerTopicoTeoria(m, t))}`).join('\n\n'));
+const casos = Object.values(D).filter(Array.isArray).sort((a: any, b: any) => b.length - a.length)[0] as any[];
+writeFileSync(`${S}/r4d.txt`, am(casos, 10).map((d) => txt(d)).join('\n\n=====\n'));
+console.log(casos.length, FLASHCARDS_BANCO.length);

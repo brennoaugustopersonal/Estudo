@@ -1198,14 +1198,10 @@ export async function consultarAssinaturaFirestore(
   return doc.fields;
 }
 
-/** Nível de uso da IA. Conta sem documento ainda está em cadastro e conta como teste. */
-export function definirNivelIA(
-  campos: FirestoreDocFields | undefined,
-  agora: Date = new Date()
-): 'paid' | 'trial' | 'sem_acesso' {
-  if (!campos) return 'trial';
-  if (devePreservarAssinaturaManualPermanente(campos)) return 'paid';
-  const { temAcesso, estado } = calcularStatusAcesso(
+/** O mesmo cálculo de acesso da tela, com os campos lidos pelo servidor. */
+export function calcularAcessoFirestore(campos: FirestoreDocFields | undefined, agora: Date = new Date()) {
+  if (!campos) return calcularStatusAcesso(null, agora);
+  return calcularStatusAcesso(
     {
       status: campos.status?.stringValue as StatusAssinatura | undefined,
       planId: campos.planId?.stringValue as PlanoRegistroId | undefined,
@@ -1214,6 +1210,16 @@ export function definirNivelIA(
     },
     agora
   );
+}
+
+/** Nível de uso da IA. Conta sem documento ainda está em cadastro e conta como teste. */
+export function definirNivelIA(
+  campos: FirestoreDocFields | undefined,
+  agora: Date = new Date()
+): 'paid' | 'trial' | 'sem_acesso' {
+  if (!campos) return 'trial';
+  if (devePreservarAssinaturaManualPermanente(campos)) return 'paid';
+  const { temAcesso, estado } = calcularAcessoFirestore(campos, agora);
   if (!temAcesso) return 'sem_acesso';
   return estado === 'trialing' ? 'trial' : 'paid';
 }

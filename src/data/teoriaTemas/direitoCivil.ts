@@ -121,7 +121,7 @@ export const MODULO_DIREITO_CIVIL: ModuloDisciplinaTeoria = {
         ],
         [
           'Prescrição',
-          'Violado o direito, nasce a pretensão, que se extingue pela prescrição. Prazo geral: 10 anos. Especiais mais cobrados: 1 ano (hospedeiros e fornecedores de víveres para consumo no local), 2 anos (prestação de alimentos), 3 anos (aluguéis, enriquecimento sem causa e reparação civil), 4 anos (tutela) e 5 anos (dívida líquida em instrumento e honorários). A Lei 15.579/2026 criou prazo de 20 anos, contado dos 18 anos da vítima, para a reparação civil de criança ou adolescente vítima de crime sexual. Os prazos não podem ser alterados pelas partes. A renúncia só vale depois de consumada. A interrupção ocorre uma única vez e reinicia o prazo. Não corre contra o absolutamente incapaz nem entre cônjuges na constância do casamento.',
+          'Violado o direito, nasce a pretensão, que se extingue pela prescrição. Prazo geral: 10 anos. Especiais mais importantes: 1 ano (hospedeiros e fornecedores de víveres para consumo no local), 2 anos (prestação de alimentos), 3 anos (aluguéis, enriquecimento sem causa e reparação civil), 4 anos (tutela) e 5 anos (dívida líquida em instrumento e honorários). A Lei 15.579/2026 criou prazo de 20 anos, contado dos 18 anos da vítima, para a reparação civil de criança ou adolescente vítima de crime sexual. Os prazos não podem ser alterados pelas partes. A renúncia só vale depois de consumada. A interrupção ocorre uma única vez e reinicia o prazo. Não corre contra o absolutamente incapaz nem entre cônjuges na constância do casamento.',
           ['Contra o relativamente incapaz a prescrição corre.', 'O juiz reconhece a prescrição de ofício.'],
         ],
         [
@@ -154,7 +154,7 @@ export const MODULO_DIREITO_CIVIL: ModuloDisciplinaTeoria = {
         ['Simulação torna o negócio nulo.', 'Incluí-la entre as causas de anulabilidade, como no Código de 1916.'],
         ['As partes não podem mudar prazo de prescrição.', 'Aceitar cláusula que amplia o prazo.'],
       ],
-      armadilha: 'Prazo para pedir a anulação por coação começa quando ela cessa; por erro, dolo, estado de perigo, lesão e fraude, do dia do negócio. A banca troca os marcos.',
+      armadilha: 'Prazo para pedir a anulação por coação começa quando ela cessa; por erro, dolo, estado de perigo, lesão e fraude, do dia do negócio. Não troque os marcos.',
       exemplo: {
         titulo: 'Venda pela metade do preço',
         cenario: 'Pessoa em apuros vende imóvel de R$ 400 mil por R$ 150 mil para pagar cirurgia do filho. O comprador não sabia do motivo.',
@@ -235,7 +235,7 @@ export const MODULO_DIREITO_CIVIL: ModuloDisciplinaTeoria = {
         ['Absolvição por falta de provas não impede a indenização.', 'Afirmar que toda absolvição faz coisa julgada no cível.'],
         ['Credor não é obrigado a receber coisa mais valiosa.', 'Dizer que ele deve aceitar porque não há prejuízo.'],
       ],
-      armadilha: 'O art. 935 começa dizendo que a responsabilidade civil independe da criminal. A banca corta a segunda parte: quando o crime já decidiu a existência do fato e a autoria, isso não se rediscute.',
+      armadilha: 'O art. 935 começa dizendo que a responsabilidade civil independe da criminal. Não esqueça a segunda parte: quando o crime já decidiu a existência do fato e a autoria, isso não se rediscute.',
       exemplo: {
         titulo: 'Entregador e atropelamento',
         cenario: 'Entregador, a serviço da loja, atropela pedestre por excesso de velocidade. Na ação penal, é absolvido por falta de provas. O pedestre processa a loja.',
@@ -263,7 +263,7 @@ export const MODULO_DIREITO_CIVIL: ModuloDisciplinaTeoria = {
         'Art. 1.225: rol dos direitos reais',
       ],
       resumo:
-        'Posse é situação de fato protegida pelo direito; propriedade é o direito. Quem conserva a coisa em nome de outro, como o caseiro, é detentor, e não possuidor. Na usucapião, a prova cobra prazos. Imóvel se transfere com registro; móvel, com a entrega.',
+        'Posse é situação de fato protegida pelo direito; propriedade é o direito. Quem conserva a coisa em nome de outro, como o caseiro, é detentor, e não possuidor. Na usucapião, guarde os prazos. Imóvel se transfere com registro; móvel, com a entrega.',
       secoes: [
         [
           'Classificação dos bens',

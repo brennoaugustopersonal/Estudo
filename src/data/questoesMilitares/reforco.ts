@@ -19,7 +19,7 @@ export const BATERIAS_REFORCO: BateriaDeAula[] = [
     ],
     multiplas: [
       { comando: 'O tema é “O papel da polícia comunitária na prevenção da violência”. A tese mais adequada é:', certa: 'A aproximação entre polícia e moradores melhora a prevenção, porque amplia a confiança e a troca de informações.', erradas: [['A polícia comunitária é um tema muito discutido nos dias de hoje.', 'É uma constatação genérica, sem posição a defender.'], ['Existem vários tipos de policiamento no Brasil.', 'Informa, mas não responde ao tema.'], ['Neste texto, vou falar sobre a polícia comunitária.', 'Anuncia o assunto em primeira pessoa, sem tese.'], ['A violência existe desde os primórdios da humanidade.', 'É frase genérica, sem posição sobre o tema.']], comentario: 'A boa tese toma posição e já indica os motivos que serão desenvolvidos.' },
-      { comando: 'Em qual frase há erro que costuma ser descontado na prova escrita?', certa: 'Os policiais que atuam na fronteira, enfrentam longas distâncias.', erradas: [['Os policiais, que são servidores públicos, têm deveres legais.', 'A oração explicativa fica entre vírgulas.'], ['Na fronteira, os policiais enfrentam longas distâncias.', 'O adjunto adverbial deslocado aceita vírgula.'], ['Enfrentam longas distâncias os policiais da fronteira.', 'É ordem inversa, sem vírgula entre verbo e sujeito.'], ['Os policiais da fronteira enfrentam, todos os dias, longas distâncias.', 'As vírgulas isolam corretamente o adjunto adverbial.']], comentario: 'Não se separa o sujeito do verbo com vírgula. A oração restritiva faz parte do sujeito.' },
+      { comando: 'Em qual frase há erro de pontuação?', certa: 'Os policiais que atuam na fronteira, enfrentam longas distâncias.', erradas: [['Os policiais, que são servidores públicos, têm deveres legais.', 'A oração explicativa fica entre vírgulas.'], ['Na fronteira, os policiais enfrentam longas distâncias.', 'O adjunto adverbial deslocado aceita vírgula.'], ['Enfrentam longas distâncias os policiais da fronteira.', 'É ordem inversa, sem vírgula entre verbo e sujeito.'], ['Os policiais da fronteira enfrentam, todos os dias, longas distâncias.', 'As vírgulas isolam corretamente o adjunto adverbial.']], comentario: 'Não se separa o sujeito do verbo com vírgula. A oração restritiva faz parte do sujeito.' },
       { comando: 'Para substituir “onde” em “uma situação onde o diálogo falhou”, a forma correta é:', certa: 'em que.', erradas: [['aonde.', 'Indica movimento para um lugar.'], ['cujo.', 'Indica posse.'], ['de que.', 'A preposição não é pedida pelo contexto.'], ['que.', 'Falta a preposição exigida pela ideia de lugar figurado.']], comentario: '“Onde” só retoma lugar físico. Para situações e ideias, usa-se “em que” ou “na qual”.' },
     ],
   },
@@ -125,7 +125,7 @@ export const BATERIAS_REFORCO: BateriaDeAula[] = [
   },
   {
     aula: 'codigo-disciplinar-ceara-13407', disciplina: 'direito-militar-estadual',
-    fonte: ['Lei estadual nº 13.407/2003 (Ceará)', 'https://belt.al.ce.gov.br/'],
+    fonte: ['Lei estadual nº 13.407/2003 (Ceará)', 'https://www2.al.ce.gov.br/legislativo/legislacao5/leis2003/13407.htm'],
     itens: [
       ['No Código Disciplinar do Ceará, a classificação do comportamento se aplica apenas às praças.', 'C', 'Vai de excelente a mau. O oficial não recebe essa classificação.'],
       ['Ao ingressar na corporação cearense, a praça é classificada no comportamento excelente.', 'E', 'A classificação inicial é bom. O excelente depende de anos sem punição.'],
@@ -142,7 +142,7 @@ export const BATERIAS_REFORCO: BateriaDeAula[] = [
       ['O Piauí faz divisa com o Pará.', 'E', 'Os vizinhos são Maranhão, Ceará, Pernambuco, Bahia e Tocantins.'],
     ],
     multiplas: [
-      { comando: 'A nova fronteira agrícola da soja no Piauí fica:', certa: 'no sudoeste, em áreas de Cerrado como Uruçuí e Bom Jesus.', erradas: [['no litoral, em Parnaíba.', 'Ali predominam turismo, comércio e pesca.'], ['no entorno de Teresina.', 'A capital concentra comércio e serviços.'], ['na região de Picos.', 'Destaca-se pelo mel e pelo comércio.'], ['no norte, em Piripiri.', 'A fronteira agrícola está no Cerrado do sudoeste.']], comentario: 'O sudoeste piauiense integra o Matopiba.' },
+      { comando: 'A nova fronteira agrícola da soja no Piauí fica:', certa: 'no sudoeste, em Uruçuí e Bom Jesus.', erradas: [['no litoral, em Parnaíba.', 'Ali predominam turismo, comércio e pesca.'], ['no entorno de Teresina.', 'A capital concentra comércio e serviços.'], ['na região de Picos.', 'Destaca-se pelo mel e pelo comércio.'], ['no norte, em Piripiri.', 'A fronteira agrícola está no Cerrado do sudoeste.']], comentario: 'O sudoeste piauiense integra o Matopiba. Resposta completa: no sudoeste, em áreas de Cerrado como Uruçuí e Bom Jesus.' },
     ],
   },
   {
@@ -153,7 +153,7 @@ export const BATERIAS_REFORCO: BateriaDeAula[] = [
       ['Em “Aunque llueva, saldremos”, a palavra “aunque” expressa concessão.', 'C', 'Equivale a “embora” ou “ainda que”: a chuva não impede a saída.'],
     ],
     multiplas: [
-      { comando: 'Em “El agente llenó un vaso con agua”, a palavra “vaso” significa:', certa: 'copo.', erradas: [['jarro de flores.', 'Em espanhol, é “florero” ou “jarrón”.'], ['balde.', 'É “cubo” ou “balde”.'], ['garrafa.', 'É “botella”.'], ['bacia.', 'Em espanhol seria “palangana” ou “cuenca”, conforme o sentido.']], comentario: 'É um falso amigo muito cobrado em provas.' },
+      { comando: 'Em “El agente llenó un vaso con agua”, a palavra “vaso” significa:', certa: 'copo.', erradas: [['jarro de flores.', 'Em espanhol, é “florero” ou “jarrón”.'], ['balde.', 'É “cubo” ou “balde”.'], ['garrafa.', 'É “botella”.'], ['bacia.', 'Em espanhol seria “palangana” ou “cuenca”, conforme o sentido.']], comentario: 'É um falso amigo: a palavra se parece com outra do português, mas tem sentido diferente.' },
       { comando: 'Em “El informe es largo”, o adjetivo “largo” significa:', certa: 'comprido, extenso.', erradas: [['de grande largura.', 'Largura, em espanhol, é expressa por “ancho”.'], ['difícil.', 'Não é o sentido da palavra.'], ['atrasado.', 'Seria “atrasado” ou “retrasado”.'], ['leve.', 'Em espanhol, “liviano” ou “ligero”.']], comentario: '“Largo” indica comprimento ou duração. O contrário é “corto”.' },
     ],
   },

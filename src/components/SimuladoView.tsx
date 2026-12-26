@@ -16,7 +16,7 @@ import { ordenarPorRelevancia } from '../utils/ordemQuestoes';
 import { montarSimuladoAdaptativo } from '../utils/adaptiveSimulado';
 import { calcularRaioXPosSimulado } from '../utils/simuladoQuestoesIntelligence';
 import { resumirCartaoResposta } from '../utils/simuladoCartao';
-import { AlternativasCorrigidas, EnunciadoQuestao, ProcedenciaQuestao } from './QuestaoConteudo';
+import { AlternativasCorrigidas, EnunciadoQuestao, ProcedenciaQuestao, TextoProva } from './QuestaoConteudo';
 import { QuestionExplanation } from './QuestionExplanation';
 import { RecortadorProvaPanel } from './RecortadorProvaPanel';
 import { CadernoLongoPlayer } from './CadernoLongoPlayer';
@@ -1444,7 +1444,7 @@ export const SimuladoView: React.FC = () => {
                           riscada ? 'line-through opacity-45' : ''
                         }`}
                       >
-                        {alt.texto}
+                        <TextoProva texto={alt.textoMarcado ?? alt.texto} />
                       </span>
                     </button>
 

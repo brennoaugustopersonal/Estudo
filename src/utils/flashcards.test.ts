@@ -60,6 +60,9 @@ test('cartões têm pergunta que se entende sozinha', () => {
   assert.ok(certos > 0.35 && certos < 0.65, `${certos} de respostas "certo"`);
   for (const c of FLASHCARDS_BANCO) {
     assert.ok(c.frente && c.verso && !/ERRADO|undefined/.test(c.frente), `${c.id}: ${c.frente}`);
+    if (c.comando === 'Certo ou errado?') {
+      assert.doesNotMatch(c.frente, /![)"”]*\.?$|\([^)]*(?:revogad|é a regra|na verdade)[^)]*\)/i, `${c.id} entrega a resposta: ${c.frente}`);
+    }
     if (c.categoria === 'LEI_SECA') assert.ok(!c.frente.includes(c.verso), `${c.id} mostra a resposta`);
   }
 });

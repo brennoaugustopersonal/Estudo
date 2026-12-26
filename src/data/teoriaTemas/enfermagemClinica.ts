@@ -12,11 +12,11 @@ export const AULAS_ENFERMAGEM_CLINICA: TopicoTeoriaItem[] = [
   aula({
     id: 'enf-anatomia-basica',
     titulo: 'Anatomia Humana Básica para o Técnico de Enfermagem',
-    subtitulo: 'Planos e termos de posição, quadrantes do abdome e os sistemas que mais caem',
+    subtitulo: 'Planos e termos de posição, quadrantes do abdome e os sistemas do corpo',
     disciplina,
     base: [EDITAL, 'Anatomia humana: terminologia de uso corrente'],
     resumo:
-      'A prova cobra localização e trajeto. Saiba dizer onde fica cada órgão, qual é o caminho do sangue no coração e o caminho do ar até o alvéolo. Com isso, você acerta também as questões de injeção, sonda e ausculta.',
+      'Estude localização e trajeto. Saiba dizer onde fica cada órgão, qual é o caminho do sangue no coração e o caminho do ar até o alvéolo. Com isso, você acerta também as questões de injeção, sonda e ausculta.',
     secoes: [
       ['Posição e planos', 'Na posição anatômica, a pessoa está em pé, de frente, com os braços ao longo do corpo e as palmas para a frente. O plano sagital separa direita e esquerda. O plano frontal, ou coronal, separa a frente das costas. O plano transversal separa a parte de cima da parte de baixo. Proximal é o que está mais perto da raiz do membro; distal, o que está mais longe. Medial fica perto da linha média; lateral, afastado dela.', ['O punho é distal em relação ao cotovelo', 'A ulna é medial e o rádio é lateral']],
       ['Cavidades e quadrantes', 'O diafragma separa a cavidade torácica da abdominal. No abdome, o quadrante superior direito abriga o fígado e a vesícula biliar. O superior esquerdo tem o baço e a maior parte do estômago. O inferior direito tem o ceco e o apêndice. O inferior esquerdo tem o colo sigmoide. Dor que se fixa no quadrante inferior direito faz pensar em apendicite.', ['Fígado: superior direito', 'Baço: superior esquerdo', 'Apêndice: inferior direito']],
@@ -40,7 +40,7 @@ export const AULAS_ENFERMAGEM_CLINICA: TopicoTeoriaItem[] = [
     disciplina,
     base: [EDITAL, 'Patologia geral: conceitos de uso corrente'],
     resumo:
-      'Sinal é o que o profissional observa ou mede. Sintoma é o que a pessoa sente e conta. Depois dessa diferença, a banca passa aos termos clínicos: disúria, melena, hemoptise, oligúria. Aprenda pelos pedaços da palavra.',
+      'Sinal é o que o profissional observa ou mede. Sintoma é o que a pessoa sente e conta. Depois dessa diferença, estude os termos clínicos: disúria, melena, hemoptise, oligúria. Aprenda pelos pedaços da palavra.',
     secoes: [
       ['Doença, sinal e sintoma', 'Patologia estuda as doenças: a causa (etiologia), o modo como se desenvolvem (patogenia) e as alterações que provocam. Sinal é dado objetivo, como febre medida, edema, cianose e pressão alta. Sintoma é queixa subjetiva, como dor, náusea e tontura. Síndrome é o conjunto de sinais e sintomas que aparecem juntos e podem ter várias causas.', ['Febre medida: sinal', 'Dor: sintoma', 'Prognóstico: evolução esperada']],
       ['Inflamação e infecção', 'Inflamação é a resposta do tecido vivo a uma agressão. Os sinais clássicos são calor, rubor, tumor (inchaço), dor e perda da função. Infecção é a invasão e multiplicação de microrganismos. Uma torção inflama sem infectar. Uma ferida com pus, calor e febre sugere infecção.', ['Nem toda inflamação é infecção']],
@@ -88,10 +88,10 @@ export const AULAS_ENFERMAGEM_CLINICA: TopicoTeoriaItem[] = [
     disciplina,
     base: ['POP de administração de medicamentos do Hospital Universitário Lauro Wanderley (UFPB/Ebserh), 2022', 'POP de via subcutânea do Hospital Universitário Professor Alberto Antunes (UFAL/Ebserh)', EDITAL],
     resumo:
-      'Três perguntas resolvem a maior parte das questões: qual via, qual ângulo e qual músculo. Intradérmica a 15 graus, subcutânea de 45 a 90 graus e intramuscular a 90 graus. Depois, saiba reconhecer o tipo de erro e o que fazer.',
+      'Comece por três perguntas: qual via, qual ângulo e qual músculo. Intradérmica a 15 graus, subcutânea de 45 a 90 graus e intramuscular a 90 graus. Depois, saiba reconhecer o tipo de erro e o que fazer.',
     secoes: [
       ['Conceitos', 'Fármaco é a substância que age no organismo. Medicamento é o produto pronto, com fármaco, dose e forma. Remédio é qualquer recurso que alivia ou cura, como repouso e compressa. Farmacocinética é o que o corpo faz com o fármaco: absorção, distribuição, metabolismo e excreção. Farmacodinâmica é o que o fármaco faz no corpo. O metabolismo ocorre sobretudo no fígado, e a excreção, sobretudo no rim.', ['Todo medicamento é remédio; nem todo remédio é medicamento']],
-      ['Classes que caem', 'Analgésico alivia a dor; antitérmico baixa a febre; anti-inflamatório reduz a inflamação; antibiótico age contra bactérias, e não contra vírus. Diurético aumenta a urina. Broncodilatador abre os brônquios. Anticoagulante dificulta a formação de coágulo. Antídotos frequentes: naloxona para opioides e flumazenil para benzodiazepínicos.', ['Antibiótico não trata gripe', 'Naloxona: opioide']],
+      ['Classes de medicamentos', 'Analgésico alivia a dor; antitérmico baixa a febre; anti-inflamatório reduz a inflamação; antibiótico age contra bactérias, e não contra vírus. Diurético aumenta a urina. Broncodilatador abre os brônquios. Anticoagulante dificulta a formação de coágulo. Antídotos frequentes: naloxona para opioides e flumazenil para benzodiazepínicos.', ['Antibiótico não trata gripe', 'Naloxona: opioide']],
       ['Pela boca, pele e reto', 'A via oral é a mais usada e a mais simples, mas exige pessoa consciente e que engula bem. Pela via sublingual, o comprimido fica sob a língua até dissolver e não é engolido nem mastigado; a ação é rápida porque evita a primeira passagem pelo fígado. Comprimido de liberação prolongada e com revestimento gastrorresistente não deve ser triturado.', ['Sublingual: não engolir', 'Vômito ou inconsciência: evitar a via oral']],
       ['Injeções: ângulo e volume', 'Intradérmica: bisel para cima, 15 graus, forma uma pápula, sem massagear. É a via da BCG e do teste tuberculínico. Subcutânea: de 45 a 90 graus, conforme a agulha e a gordura; é a via da insulina e da heparina, com rodízio e sem massagear. Intramuscular: 90 graus. O protocolo da UFPB admite até 2 mL no deltoide, 5 mL no glúteo e, no vasto lateral, 5 mL no adulto e 3 mL na criança. O limite varia com o manual: leia o que o enunciado traz.', ['15, 45 a 90 e 90 graus', 'Deltoide: volume pequeno']],
       ['Escolha do músculo', 'O protocolo da UFPB aponta a região ventroglútea como a mais indicada para a injeção intramuscular. A dorsoglútea exige aplicar no quadrante superior externo, para não atingir o nervo ciático, e não deve ser usada em lactentes nem em crianças de 1 a 3 anos. No bebê, o local é o vasto lateral da coxa. Penicilina benzatina é só intramuscular profunda, e nunca na veia.', ['Bebê: vasto lateral', 'Dorsoglútea: quadrante superior externo']],

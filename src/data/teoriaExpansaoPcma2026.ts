@@ -44,7 +44,7 @@ export const TEORIA_NOVOS_MODULOS_PCMA_2026: ModuloDisciplinaTeoria[] = [
           'Na responsabilidade civil bancária, a ausência de bloqueio ou alerta diante de operação atípica pode evidenciar falha interna de segurança e atrair a Súmula 479 do STJ. A tutela do nascituro não deve ser confundida com personalidade plena desde a concepção: o Código Civil protege expectativas de direito, mas a personalidade civil começa com o nascimento com vida. Em negócios jurídicos, distinga nulidade, anulabilidade, simulação e vícios de consentimento. O dolo de representante convencional tem consequência mais intensa que o dolo de representante legal porque este último limita a responsabilidade do representado ao proveito obtido.',
         questoesDisciplinaId: 'direito-digital-civil-agrario-ambiental',
         armadilhaBanca:
-          'O erro clássico é afirmar que o nascituro possui personalidade civil plena desde a fecundação ou que qualquer fraude digital exclui automaticamente a responsabilidade do banco.',
+          'O erro é afirmar que o nascituro possui personalidade civil plena desde a fecundação ou que qualquer fraude digital exclui automaticamente a responsabilidade do banco.',
         questoesRelacionadasIds: ['real-pcmadelegado2026-q02', 'real-pcmadelegado2026-q05', 'real-pcmadelegado2026-q06'],
       },
       {
@@ -60,7 +60,7 @@ export const TEORIA_NOVOS_MODULOS_PCMA_2026: ModuloDisciplinaTeoria[] = [
           'Competência absoluta trata de matéria, função e hierarquia; competência relativa envolve principalmente território e pode se modificar por prorrogação ou preclusão. O juiz não declina de ofício de competência territorial. A tutela de urgência pode antecipar ou garantir resultado prático, mas depende de provocação da parte, não de iniciativa oficiosa. No plano internacional, imóvel situado no Brasil atrai competência exclusiva da jurisdição brasileira, impedindo execução de decisão estrangeira sobre a propriedade desse bem. Por fim, o habeas corpus pode ser usado contra coerção ilegal à liberdade no processo civil, como prisão por alimentos mantida apesar da impossibilidade comprovada de pagamento.',
         questoesDisciplinaId: 'direito-digital-civil-agrario-ambiental',
         armadilhaBanca:
-          'A pegadinha mais frequente é tratar competência territorial como absoluta ou autorizar tutela de ofício porque o réu estaria oculto.',
+          'A pegadinha é tratar competência territorial como absoluta ou autorizar tutela de ofício porque o réu estaria oculto.',
         questoesRelacionadasIds: ['real-pcmadelegado2026-q09', 'real-pcmadelegado2026-q10', 'real-pcmadelegado2026-q11', 'real-pcmadelegado2026-q12'],
       },
       {
@@ -115,7 +115,7 @@ export const TEORIA_NOVOS_MODULOS_PCMA_2026: ModuloDisciplinaTeoria[] = [
           'Motivação, desempenho, recompensas e gestão de equipes de trabalho',
         ],
         resumoDoutrinario:
-          'A administração gerencial estuda como organizações combinam pessoas, recursos, processos e objetivos. No comportamento organizacional, a prova costuma cobrar cultura, poder, liderança, política, motivação e desempenho. O núcleo de Maslow é hierárquico: necessidades fisiológicas e de segurança formam a base; depois vêm necessidades sociais, de estima e de autorrealização.',
+          'A administração gerencial estuda como organizações combinam pessoas, recursos, processos e objetivos. No comportamento organizacional, estude cultura, poder, liderança, política, motivação e desempenho. O núcleo de Maslow é hierárquico: necessidades fisiológicas e de segurança formam a base; depois vêm necessidades sociais, de estima e de autorrealização.',
         secoesDoutrina: [
           {
             titulo: 'Perspectiva gerencial: eficiência, eficácia e coordenação',
@@ -130,7 +130,7 @@ export const TEORIA_NOVOS_MODULOS_PCMA_2026: ModuloDisciplinaTeoria[] = [
           {
             titulo: 'Motivação e desempenho: o que a banca realmente cobra',
             conteudo:
-              'Em prova, motivação não deve ser decorada como lista solta. A pergunta central é: qual mecanismo explica o comportamento? Na hierarquia de Maslow, a ordem clássica é fisiologia, segurança, social, estima e autorrealização. O erro mais comum é colocar autorrealização como primeira necessidade ou tratar todas as necessidades como simultâneas. Desempenho depende de motivação, capacidade, ambiente e clareza de expectativas. Recompensas podem reforçar comportamentos, mas recompensa mal desenhada gera efeito indesejado. Equipes eficazes combinam objetivo comum, papéis definidos, comunicação e confiança; equipes mal geridas sofrem conflito de papéis, ambiguidade e baixa responsabilização.',
+              'Em prova, motivação não deve ser decorada como lista solta. A pergunta central é: qual mecanismo explica o comportamento? Na hierarquia de Maslow, a ordem clássica é fisiologia, segurança, social, estima e autorrealização. Um erro a evitar é colocar autorrealização como primeira necessidade ou tratar todas as necessidades como simultâneas. Desempenho depende de motivação, capacidade, ambiente e clareza de expectativas. Recompensas podem reforçar comportamentos, mas recompensa mal desenhada gera efeito indesejado. Equipes eficazes combinam objetivo comum, papéis definidos, comunicação e confiança; equipes mal geridas sofrem conflito de papéis, ambiguidade e baixa responsabilização.',
             pontosChave: [
               'Maslow: fisiologia → segurança → social → estima → autorrealização',
               'Desempenho não depende apenas de recompensa financeira',
@@ -168,7 +168,7 @@ export const TEORIA_NOVOS_MODULOS_PCMA_2026: ModuloDisciplinaTeoria[] = [
           },
         ],
         armadilhaBanca:
-          'A Cebraspe costuma transformar uma teoria correta em erro por inversão de ordem, exclusividade ou causalidade absoluta. Leia cada termo sequencial com atenção.',
+          'A Cebraspe pode transformar uma teoria correta em erro por inversão de ordem, exclusividade ou causalidade absoluta. Leia cada termo sequencial com atenção.',
         questoesRelacionadasIds: ['pcma26-adm-mc-01', 'pcma26-adm-ce-02'],
         miniQuizFixacao: [
           {
@@ -248,7 +248,7 @@ export const TEORIA_NOVOS_MODULOS_PCMA_2026: ModuloDisciplinaTeoria[] = [
           },
         ],
         armadilhaBanca:
-          'O erro favorito é trocar liquidação por pagamento, aplicar estágios da despesa à receita e tratar restos a pagar como sinônimo de despesas de exercícios anteriores.',
+          'Não troque liquidação por pagamento, não aplique os estágios da despesa à receita e não trate restos a pagar como sinônimo de despesas de exercícios anteriores.',
         questoesRelacionadasIds: ['pcma26-adm-mc-03', 'pcma26-adm-ce-04', 'pcma26-adm-mc-05', 'pcma26-adm-mc-07'],
         miniQuizFixacao: [
           {
@@ -472,7 +472,7 @@ export const TEORIA_NOVOS_MODULOS_PCMA_2026: ModuloDisciplinaTeoria[] = [
           {
             titulo: 'Os quatro objetos sem confusão',
             conteudo:
-              'O delito é o comportamento humano definido e percebido como crime em determinado contexto social e jurídico. O delinquente é o autor ou sujeito atribuído à conduta criminal, estudado sem redução biológica automática. A vítima é a pessoa ou coletividade direta ou indiretamente afetada, objeto da vitimologia. O controle social reúne reações formais — polícia, juízo, prisão, execução penal — e informais — família, escola, comunidade, estigma, reputação. A banca costuma omitir vítima ou controle social para tornar a afirmativa errada. Também explora a diferença entre crime como construção social/jurídica e crime como evento concreto investigado.',
+              'O delito é o comportamento humano definido e percebido como crime em determinado contexto social e jurídico. O delinquente é o autor ou sujeito atribuído à conduta criminal, estudado sem redução biológica automática. A vítima é a pessoa ou coletividade direta ou indiretamente afetada, objeto da vitimologia. O controle social reúne reações formais — polícia, juízo, prisão, execução penal — e informais — família, escola, comunidade, estigma, reputação. A banca pode omitir vítima ou controle social para tornar a afirmativa errada. Também explora a diferença entre crime como construção social/jurídica e crime como evento concreto investigado.',
             pontosChave: [
               'Delito, delinquente, vítima e controle social são os quatro objetos clássicos',
               'Controle social inclui instâncias formais e informais',
@@ -842,7 +842,7 @@ export const TEORIA_EXPANSAO_PCMA_2026: Record<string, TopicoTeoriaItem[]> = {
         },
       ],
       armadilhaBanca:
-        'A banca costuma tratar o Maranhão como território uniforme ou misturar bacias internas com bacias limítrofes.',
+        'A banca pode tratar o Maranhão como território uniforme ou misturar bacias internas com bacias limítrofes.',
       questoesRelacionadasIds: ['pcma26-geo-mc-29', 'pcma26-geo-ce-30', 'pcma26-geo-mc-31'],
       miniQuizFixacao: [
         {

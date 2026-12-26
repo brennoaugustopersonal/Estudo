@@ -28,7 +28,7 @@ const JURISPRUDENCIA_BASE: TeseJurisprudencial[] = [
     aplicacaoPraticaPolicial:
       'Denúncia anônima ou mera atitude suspeita (como indivíduo que corre ao avistar a viatura) NÃO autorizam, por si sós, a violação do domicílio. É obrigatória investigação preliminar e elementos concretos prévios que justifiquem a urgência.',
     pegadinhaBanca:
-      'O Cebraspe adora afirmar que "por ser o tráfico de drogas crime permanente, a autoridade policial tem salvo-conduto irrestrito para ingressar em qualquer residência a qualquer hora com base em denúncia anônima". Isso está ERRADO!',
+      'Item típico afirma que "por ser o tráfico de drogas crime permanente, a autoridade policial tem salvo-conduto irrestrito para ingressar em qualquer residência a qualquer hora com base em denúncia anônima". Isso está ERRADO!',
     artigosCorrelacionados: ['Art. 5º, XI da CF/88', 'Art. 157 do CPP', 'Art. 33 da Lei 11.343/2006'],
   },
   {
@@ -41,9 +41,9 @@ const JURISPRUDENCIA_BASE: TeseJurisprudencial[] = [
     textoIntegral:
       'Só é lícito o uso de algemas em casos de resistência e de fundado receio de fuga ou de perigo à integridade física própria ou alheia, por parte do preso ou de terceiros, justificada a excepcionalidade por escrito, sob pena de responsabilidade disciplinar, civil e penal do agente ou da autoridade e de nulidade da prisão ou do ato processual a que se refere, sem prejuízo da responsabilidade civil do Estado.',
     aplicacaoPraticaPolicial:
-      'Regra mnemônica do PRD: Perigo à integridade, Resistência física ou Desejo/Receio de fuga. Deve ser sempre consignado no boletim de ocorrência e no auto de prisão os motivos concretos do algemamento.',
+      'Regra mnemônica PRF: Perigo à integridade física, Resistência ou fundado receio de Fuga. Deve ser sempre consignado no boletim de ocorrência e no auto de prisão os motivos concretos do algemamento.',
     pegadinhaBanca:
-      'A banca afirma que "o crime inafiançável ou grave justifica o algemamento automático de todos os presos". Incorreto: a gravidade abstrata do delito não autoriza algemas sem os requisitos fáticos do PRD.',
+      'A banca pode afirmar que "o crime inafiançável ou grave justifica o algemamento automático de todos os presos". Incorreto: a gravidade abstrata do delito não autoriza algemas sem os requisitos fáticos do PRF.',
     artigosCorrelacionados: ['Art. 5º, III da CF/88', 'Art. 284 e 292 do CPP', 'Decreto 8.858/2016'],
   },
   {
@@ -70,7 +70,7 @@ const JURISPRUDENCIA_BASE: TeseJurisprudencial[] = [
     textoIntegral:
       'O princípio da insignificância é inaplicável aos crimes contra a administração pública.',
     aplicacaoPraticaPolicial:
-      'A moralidade administrativa e a probidade do serviço público são bens jurídicos indisponíveis. Mesmo subtrações de valor ínfimo (como uma resma de papel por servidor ou desacato leve) não admitem trancamento por insignificância.',
+      'A moralidade administrativa e a probidade do serviço público são bens jurídicos indisponíveis. Mesmo subtrações de valor ínfimo (como uma resma de papel levada por servidor) seguem a súmula. Há decisões isoladas do STJ e do STF que afastaram a regra em casos excepcionais, mas a prova pode cobrar o enunciado.',
     pegadinhaBanca:
       'Atenção à exceção do crime de Descaminho (tributário), onde STF e STJ admitem insignificância até R$ 20.000,00. Nos crimes funcionais contra a administração (peculato, corrupção), a súmula 599 aplica-se rigidamente.',
     artigosCorrelacionados: ['Art. 312 a 327 do Código Penal (Crimes Funcionais)'],
@@ -84,9 +84,9 @@ const JURISPRUDENCIA_BASE: TeseJurisprudencial[] = [
     enunciadoResumido: 'Lesão corporal em violência doméstica contra a mulher é de ação penal pública incondicionada, ainda que leve.',
     textoIntegral: 'A ação penal relativa ao crime de lesão corporal resultante de violência doméstica contra a mulher é pública incondicionada.',
     aplicacaoPraticaPolicial:
-      'A autoridade policial DEVE instaurar o inquérito e lavrar o flagrante independentemente da manifestação de vontade ou retratação da vítima. Renúncia à representação (art. 16 da Lei Maria da Penha) só é admitida para crimes que dependem de representação (como ameaça), e perante o juiz em audiência específica.',
+      'A autoridade policial DEVE instaurar o inquérito e lavrar o flagrante independentemente da manifestação de vontade ou retratação da vítima. Renúncia à representação (art. 16 da Lei Maria da Penha) só é admitida para crimes que dependem de representação (como a perseguição), e perante o juiz em audiência específica. A ameaça contra a mulher por razões da condição do sexo feminino deixou de depender de representação (Lei 14.994/2024).',
     pegadinhaBanca:
-      'O Cebraspe frequentemente confunde os candidatos dizendo que "a vítima de lesão corporal leve pode perdoar o agressor na própria delegacia perante o investigador e arquivar o procedimento". Errado!',
+      'Item típico afirma que "a vítima de lesão corporal leve pode perdoar o agressor na própria delegacia perante o investigador e arquivar o procedimento". Errado!',
     artigosCorrelacionados: ['Art. 129, § 13 do CP', 'Lei 11.340/2006 (Lei Maria da Penha)'],
   },
   {
@@ -102,13 +102,13 @@ const JURISPRUDENCIA_BASE: TeseJurisprudencial[] = [
     aplicacaoPraticaPolicial:
       'O agente de trânsito pode e deve lavrar o auto de infração gravíssima (fator x10, suspensão por 12 meses e retenção do veículo) pela simples recusa, mesmo que o condutor não aparente embriaguez externa.',
     pegadinhaBanca:
-      'A banca alega que "o condutor só pode ser multado se consentir com o bafômetro ou se houver laudo pericial". Errado: a recusa é infração de trânsito autônoma e objetiva.',
+      'Dizer que "o condutor só pode ser multado se consentir com o bafômetro ou se houver laudo pericial". Errado: a recusa é infração de trânsito autônoma e objetiva.',
     artigosCorrelacionados: ['Art. 165-A e 277 do CTB', 'Art. 306 do CTB'],
   },
   {
     id: 'stf-adpf-995-susp-guardas',
     tribunal: 'STF',
-    tipo: 'REPERCUSSÃO GERAL',
+    tipo: 'JULGADO RELEVANTE',
     identificador: 'ADPF 995 STF (Guardas Municipais no SUSP)',
     ramoDireito: 'Trânsito & Municipal',
     enunciadoResumido: 'Guardas Municipais integram formalmente o Sistema Único de Segurança Pública (SUSP).',
@@ -124,7 +124,7 @@ const JURISPRUDENCIA_BASE: TeseJurisprudencial[] = [
   {
     id: 'stf-adc-38-porte-arma-gmi',
     tribunal: 'STF',
-    tipo: 'REPERCUSSÃO GERAL',
+    tipo: 'JULGADO RELEVANTE',
     identificador: 'ADC 38 / ADIs 5.538 e 5.948 STF',
     ramoDireito: 'Trânsito & Municipal',
     enunciadoResumido: 'Porte de arma de fogo para Guardas Municipais sem restrição populacional.',
@@ -234,7 +234,7 @@ const JURISPRUDENCIA_BASE: TeseJurisprudencial[] = [
     textoIntegral:
       'É constitucional o compartilhamento dos relatórios de inteligência financeira da UIF (COAF) e da íntegra do procedimento fiscalizatório da Receita Federal do Brasil com os órgãos de persecução penal para fins criminais, sem a obrigatoriedade de prévia autorização judicial, devendo ser resguardado o sigilo das informações em procedimentos formalmente instaurados.',
     aplicacaoPraticaPolicial:
-      'Precedente fundamental para investigações de lavagem de capitais na Polícia Federal e PCMA: a autoridade policial pode requisitar RIFs ao COAF diretamente sem depender de mandado judicial, mas NÃO pode acessar diretamente extratos bancários brutos completos sem quebra judicial de sigilo.',
+      'Precedente fundamental para investigações de lavagem de capitais na Polícia Federal e PCMA: o COAF pode enviar o RIF à polícia e ao MP sem ordem judicial. O pedido feito pela própria polícia (RIF por encomenda) está em discussão no Tema 1.404: a liminar de 27/3/2026 só o admite em procedimento formal já instaurado. Extratos bancários completos continuam dependendo de quebra judicial de sigilo.',
     pegadinhaBanca:
       'Dizer que o compartilhamento de RIF do COAF com a Polícia Federal exige prévia autorização judicial (ERRADO — Tema 990 STF dispensou!).',
     artigosCorrelacionados: ['Lei nº 9.613/1998 (Lavagem de Capitais)', 'LC nº 105/2001'],
@@ -295,7 +295,7 @@ const JURISPRUDENCIA_BASE: TeseJurisprudencial[] = [
     textoIntegral:
       'A falta grave não interrompe o prazo para obtenção de livramento condicional.',
     aplicacaoPraticaPolicial:
-      'Contraste essencial na Polícia Penal: a falta grave INTERROMPE a contagem para progressão de regime (Súm. 534 STJ), mas NÃO interrompe o prazo do livramento condicional (Súm. 441 STJ) nem do indulto/comutação (Súm. 535 STJ).',
+      'Contraste essencial na Polícia Penal: a falta grave INTERROMPE a contagem para progressão de regime (Súm. 534 STJ), mas NÃO interrompe o prazo do livramento condicional (Súm. 441 STJ) nem do indulto/comutação (Súm. 535 STJ). Atenção: não ter falta grave nos últimos 12 meses é requisito próprio do livramento (art. 83, III, b, do CP).',
     pegadinhaBanca:
       'Afirmar que a falta grave interrompe simultaneamente a progressão de regime e o livramento condicional.',
     artigosCorrelacionados: ['Art. 83 CP', 'Arts. 50 e 112 LEP'],

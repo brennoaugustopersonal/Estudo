@@ -34,7 +34,7 @@ export const TEORIA_EXPANSAO_PROFUNDA_3: Record<string, TopicoTeoriaItem[]> = {
         'Tributos Recuperáveis (ICMS, PIS/COFINS não cumulativos) NÃO integram o custo do estoque (vão para Ativo "Tributos a Recuperar"); Tributos NÃO recuperáveis (ex.: IPI para revendedor) INTEGRAM o custo do estoque; Frete na COMPRA soma ao estoque; Frete na VENDA é despesa comercial na DRE',
       ],
       resumoDoutrinario:
-        'A cobrança do CEBRASPE em operações com mercadorias é cirúrgica: o frete e seguro pagos pelo comprador na aquisição de mercadorias INTEGRAM o custo dos estoques, enquanto o frete sobre vendas é despesa operacional de vendas (nunca entra no CMV!). Os descontos incondicionais (comerciais) obtidos na nota fiscal reduzem o custo de aquisição, enquanto descontos financeiros (condicionais, obtidos no pagamento antecipado) são receitas financeiras.',
+        'Em operações com mercadorias, separe: o frete e seguro pagos pelo comprador na aquisição de mercadorias INTEGRAM o custo dos estoques, enquanto o frete sobre vendas é despesa operacional de vendas (nunca entra no CMV!). Os descontos incondicionais (comerciais) obtidos na nota fiscal reduzem o custo de aquisição, enquanto descontos financeiros (condicionais, obtidos no pagamento antecipado) são receitas financeiras.',
       armadilhaBanca:
         'Incluir o ICMS recuperável no custo unitário das mercadorias ou afirmar que o método UEPS é permitido pelo CPC 16.',
       questoesRelacionadasIds: [],
@@ -61,7 +61,7 @@ export const TEORIA_EXPANSAO_PROFUNDA_3: Record<string, TopicoTeoriaItem[]> = {
       subtitulo: 'Fluxos Operacional, de Investimento e de Financiamento + Fórmulas de Liquidez Corrente, Seca, Geral e Imediata',
       artigosOuFundamentos: [
         'DFC (CPC 03 — 3 Atividades): Operacional (clientes, fornecedores, salários, estoques), Investimento (compra/venda de imobilizado, intangível, participações) e Financiamento (empréstimos obtidos, integralização de capital, pagamento de dividendos/principal)',
-        'Obrigatoriedade da DFC (Lei 6.404/76): Obrigatória para companhias abertas e companhias fechadas com PL > R$ 2.000.000,00 na data do balanço; DVA obrigatória apenas para companhias ABERTAS',
+        'Obrigatoriedade da DFC (Lei 6.404/76): Obrigatória para companhias abertas e companhias fechadas com PL igual ou superior a R$ 2.000.000,00 na data do balanço; DVA obrigatória apenas para companhias ABERTAS',
         'Índices de Liquidez: Imediata = Disponível / PC | Corrente = AC / PC | Seca = (AC − Estoques − Desp. Antecipadas) / PC | Geral = (AC + ARLP) / (PC + PNC)',
         'Capital Circulante Líquido (CCL): CCL = Ativo Circulante (AC) − Passivo Circulante (PC)',
       ],
@@ -85,7 +85,7 @@ export const TEORIA_EXPANSAO_PROFUNDA_3: Record<string, TopicoTeoriaItem[]> = {
         'Assimetria: Simétrica (Média = Mediana = Moda) | Assimétrica Positiva / à Direita (Moda < Mediana < Média) | Assimétrica Negativa / à Esquerda (Média < Mediana < Moda)',
       ],
       resumoDoutrinario:
-        'Na Estatística da Polícia Federal, o Box-Plot (Diagrama de Caixa) é ferramenta frequente: a caixa vai de Q1 a Q3 (contendo exatamente os 50% centrais dos dados) com um traço interno marcando a MEDIANA (Q2 — nunca a média!). A Mediana e o IQR são medidas ROBUSTAS (pouco sensíveis a outliers), ao passo que Média, Variância e Desvio-Padrão são altamente sensíveis a valores extremos. Na curtose (achatamento): Leptocúrtica (mais afunilada/alta), Mesocúrtica (Normal) e Platicúrtica (mais achatada).',
+        'No Box-Plot (Diagrama de Caixa), a caixa vai de Q1 a Q3 (contendo exatamente os 50% centrais dos dados) com um traço interno marcando a MEDIANA (Q2 — nunca a média!). A Mediana e o IQR são medidas ROBUSTAS (pouco sensíveis a outliers), ao passo que Média, Variância e Desvio-Padrão são altamente sensíveis a valores extremos. Na curtose (achatamento): Leptocúrtica (mais afunilada/alta), Mesocúrtica (Normal) e Platicúrtica (mais achatada).',
       armadilhaBanca:
         'Afirmar que a linha central da caixa do Box-Plot representa sempre a média aritmética (é a MEDIANA!) ou que em uma distribuição assimétrica positiva a média é menor que a mediana (na positiva, a cauda longa à direita puxa a MÉDIA para cima: Mo < Md < Média).',
       questoesRelacionadasIds: [],
@@ -101,7 +101,7 @@ export const TEORIA_EXPANSAO_PROFUNDA_3: Record<string, TopicoTeoriaItem[]> = {
         'Teorema de Bayes: P(A_i | B) = [P(B | A_i)·P(A_i)] / Σ [P(B | A_j)·P(A_j)]',
       ],
       resumoDoutrinario:
-        'O CEBRASPE ama testar a distinção conceitual entre eventos "mutuamente exclusivos" (disjuntos: A ∩ B = ∅, logo P(A ∩ B) = 0) e eventos "independentes" (P(A ∩ B) = P(A)·P(B) > 0). Já o Teorema de Bayes resolve problemas de perícia e testes diagnósticos (ex.: probabilidade de um suspeito ser culpado dado que o teste forense deu positivo, considerando a prevalência prévia e a taxa de falsos positivos). Monte sempre uma árvore de probabilidades com as ramificações e divida o ramo favorável pela soma de todos os ramos que levam ao evento observado.',
+        'Não confunda eventos "mutuamente exclusivos" (disjuntos: A ∩ B = ∅, logo P(A ∩ B) = 0) e eventos "independentes" (P(A ∩ B) = P(A)·P(B) > 0). Já o Teorema de Bayes resolve problemas de perícia e testes diagnósticos (ex.: probabilidade de um suspeito ser culpado dado que o teste forense deu positivo, considerando a prevalência prévia e a taxa de falsos positivos). Monte sempre uma árvore de probabilidades com as ramificações e divida o ramo favorável pela soma de todos os ramos que levam ao evento observado.',
       armadilhaBanca:
         'Afirmar que eventos mutuamente exclusivos são necessariamente independentes — FALSO! Se P(A)>0 e P(B)>0 e P(A∩B)=0, então P(A)·P(B) ≠ 0 = P(A∩B), provando que são DEPENDENTES.',
       questoesRelacionadasIds: [],
@@ -117,7 +117,7 @@ export const TEORIA_EXPANSAO_PROFUNDA_3: Record<string, TopicoTeoriaItem[]> = {
         'Teorema Central do Limite (TCL): Para amostras grandes (n ≥ 30), a distribuição da média amostral X̄ converge para uma Normal N(μ, σ²/n), independentemente da forma da população original',
       ],
       resumoDoutrinario:
-        'Memorize as características-chave que o CEBRASPE cobra na PF sem precisar de tabela: (1) na Normal, a soma/combinação linear de variáveis normais independentes também é Normal (com variância igual à SOMA das variâncias ponderadas pelo quadrado dos coeficientes: Var(aX − bY) = a²Var(X) + b²Var(Y)!); (2) a distribuição t de Student é simétrica como a Normal Padrão, porém com caudas mais pesadas (usada quando σ populacional é DESCONHECIDO), convergindo para Z quando os graus de liberdade crescem; (3) na Uniforme Contínua U(a, b): Média = (a+b)/2 e Variância = (b−a)²/12.',
+        'Características que se resolvem sem tabela: (1) na Normal, a soma/combinação linear de variáveis normais independentes também é Normal (com variância igual à SOMA das variâncias ponderadas pelo quadrado dos coeficientes: Var(aX − bY) = a²Var(X) + b²Var(Y)!); (2) a distribuição t de Student é simétrica como a Normal Padrão, porém com caudas mais pesadas (usada quando σ populacional é DESCONHECIDO), convergindo para Z quando os graus de liberdade crescem; (3) na Uniforme Contínua U(a, b): Média = (a+b)/2 e Variância = (b−a)²/12.',
       armadilhaBanca:
         'Subtrair variâncias ao calcular Var(X − Y) de variáveis independentes — ERRADO! A variância da diferença SOMA as variâncias: Var(X − Y) = Var(X) + Var(Y)!',
       questoesRelacionadasIds: [],
@@ -152,7 +152,7 @@ export const TEORIA_EXPANSAO_PROFUNDA_3: Record<string, TopicoTeoriaItem[]> = {
         '2FN (em 1FN + sem dependência funcional PARCIAL de parte da chave composta) | 3FN (em 2FN + sem dependência funcional TRANSITIVA entre atributos não-chave)',
       ],
       resumoDoutrinario:
-        'No Bloco II da Polícia Federal (36 itens de TI), as três primeiras Formas Normais são cobradas assim: (1) 1FN elimina atributos multivalorados/compostos; (2) 2FN só precisa ser verificada quando a chave primária é COMPOSTA (toda tabela em 1FN com PK simples já está automaticamente em 2FN!); (3) 3FN elimina dependências transitivas (quando um atributo não-chave A determina outro atributo não-chave B, ex.: CEP → Cidade). A Forma Normal de Boyce-Codd (BCNF) reforça a 3FN exigindo que todo determinante funcional seja uma superchave.',
+        'No Bloco II da Polícia Federal (36 itens de TI), as três primeiras Formas Normais funcionam assim: (1) 1FN elimina atributos multivalorados/compostos; (2) 2FN só precisa ser verificada quando a chave primária é COMPOSTA (toda tabela em 1FN com PK simples já está automaticamente em 2FN!); (3) 3FN elimina dependências transitivas (quando um atributo não-chave A determina outro atributo não-chave B, ex.: CEP → Cidade). A Forma Normal de Boyce-Codd (BCNF) reforça a 3FN exigindo que todo determinante funcional seja uma superchave.',
       armadilhaBanca:
         'Dizer que toda chave estrangeira é obrigatoriamente NOT NULL ou que uma tabela com chave primária simples pode violar a 2ª Forma Normal (impossível se estiver em 1FN!).',
       questoesRelacionadasIds: [],
@@ -168,7 +168,7 @@ export const TEORIA_EXPANSAO_PROFUNDA_3: Record<string, TopicoTeoriaItem[]> = {
         'Propriedades ACID das Transações: Atomicidade (tudo ou nada: COMMIT/ROLLBACK), Consistência, Isolamento (concorrência) e Durabilidade (persiste após falha)',
       ],
       resumoDoutrinario:
-        'Dois pontos decisivos do CEBRASPE em SQL: (1) Diferença entre COUNT(*) (conta todas as linhas, inclusive com NULL) e COUNT(coluna) (ignora valores NULL naquela coluna!); (2) Diferença entre DELETE (DML — remove linhas com WHERE, gera log, pode sofrer ROLLBACK), TRUNCATE (DDL — apaga todas as linhas rapidamente sem WHERE, mantém estrutura) e DROP (DDL — elimina a tabela inteira e sua estrutura do catálogo).',
+        'Dois pontos a separar em SQL: (1) Diferença entre COUNT(*) (conta todas as linhas, inclusive com NULL) e COUNT(coluna) (ignora valores NULL naquela coluna!); (2) Diferença entre DELETE (DML — remove linhas com WHERE, gera log, pode sofrer ROLLBACK), TRUNCATE (DDL — apaga todas as linhas rapidamente sem WHERE, mantém estrutura) e DROP (DDL — elimina a tabela inteira e sua estrutura do catálogo).',
       armadilhaBanca:
         'Usar função de agregação (como SUM(valor) > 1000) dentro da cláusula WHERE em vez de HAVING, ou afirmar que COUNT(coluna) contabiliza registros nulos.',
       questoesRelacionadasIds: [],
@@ -184,7 +184,7 @@ export const TEORIA_EXPANSAO_PROFUNDA_3: Record<string, TopicoTeoriaItem[]> = {
         'Criptografia para Confidencialidade (Assimétrica): Emissor cifra com a CHAVE PÚBLICA do destinatário; só o destinatário decifra com sua CHAVE PRIVADA',
       ],
       resumoDoutrinario:
-        'A troca das chaves na Assinatura Digital vs Criptografia Assimétrica é a pegadinha nº 1 da PF em Segurança da Informação: para SIGILO (confidencialidade), cifre com a chave PÚBLICA do destinatário; para ASSINATURA DIGITAL (autenticidade/integridade/irretratabilidade), assine o resumo criptográfico (hash SHA-256) com a chave PRIVADA do remetente! Em ataques Web (OWASP Top 10): SQL Injection injeta comandos SQL em entradas não parametrizadas; XSS (Cross-Site Scripting) injeta JavaScript malicioso no navegador da vítima; CSRF forja requisições autenticadas aproveitando cookies ativos.',
+        'A troca das chaves na Assinatura Digital vs Criptografia Assimétrica é pegadinha em Segurança da Informação: para SIGILO (confidencialidade), cifre com a chave PÚBLICA do destinatário; para ASSINATURA DIGITAL (autenticidade/integridade/irretratabilidade), assine o resumo criptográfico (hash SHA-256) com a chave PRIVADA do remetente! Em ataques Web (OWASP Top 10): SQL Injection injeta comandos SQL em entradas não parametrizadas; XSS (Cross-Site Scripting) injeta JavaScript malicioso no navegador da vítima; CSRF forja requisições autenticadas aproveitando cookies ativos.',
       armadilhaBanca:
         'Afirmar que a assinatura digital garante confidencialidade da mensagem ou que o emissor assina usando sua chave pública.',
       questoesRelacionadasIds: [],
@@ -219,7 +219,7 @@ export const TEORIA_EXPANSAO_PROFUNDA_3: Record<string, TopicoTeoriaItem[]> = {
         'Windows 10/11: Shift+Del (exclui permanentemente sem Lixeira), Win+L (bloqueia tela), Ctrl+Shift+Esc (Gerenciador de Tarefas direto), Win+E (Explorador de Arquivos)',
       ],
       resumoDoutrinario:
-        'Em Informática, o sistema de permissões octais do Linux e os diretórios padrão são cobrados com frequência: lembre que o Linux é CASE-SENSITIVE (Arquivo.txt ≠ arquivo.txt), usa barra normal "/" e a pasta pessoal do administrador é "/root" (e NÃO "/home/root"). No Windows, o sistema de arquivos padrão é NTFS (suporta criptografia EFS, permissões granulares e arquivos >4GB, ao contrário do FAT32).',
+        'Em Informática, o sistema de permissões octais do Linux e os diretórios padrão merecem atenção: lembre que o Linux é CASE-SENSITIVE (Arquivo.txt ≠ arquivo.txt), usa barra normal "/" e a pasta pessoal do administrador é "/root" (e NÃO "/home/root"). No Windows, o sistema de arquivos padrão é NTFS (suporta criptografia EFS, permissões granulares e arquivos >4GB, ao contrário do FAT32).',
       armadilhaBanca:
         'Afirmar que Ctrl+Shift+Esc abre o menu Iniciar ou que no Linux arquivos "Relatorio.pdf" e "relatorio.pdf" não podem coexistir na mesma pasta (no Linux podem, pois é case-sensitive!).',
       questoesRelacionadasIds: [],
@@ -254,7 +254,7 @@ export const TEORIA_EXPANSAO_PROFUNDA_3: Record<string, TopicoTeoriaItem[]> = {
         'Diagramas Lógicos: "Todo A é B" → conjunto A dentro de B (NÃO implica "Todo B é A"!); "Algum A é B" → interseção não vazia (pode até ser todos!)',
       ],
       resumoDoutrinario:
-        'Para testar rapidamente qualquer questão de Argumentação Lógica: assuma TODAS as premissas como VERDADEIRAS (comece sempre pela proposição simples ou conjunção "E", que forçam valores únicos) e propague os valores lógicos até a conclusão. Se a conclusão resultar obrigatoriamente VERDADEIRA em todos os casos, o argumento é VÁLIDO. Atenção máxima: a negação de "Todos os agentes foram promovidos" NUNCA é "Nenhum agente foi promovido" — basta existir PELO MENOS UM (algum) agente que NÃO foi promovido!',
+        'Para testar um argumento: assuma TODAS as premissas como VERDADEIRAS (comece sempre pela proposição simples ou conjunção "E", que forçam valores únicos) e propague os valores lógicos até a conclusão. Se a conclusão resultar obrigatoriamente VERDADEIRA em todos os casos, o argumento é VÁLIDO. Atenção máxima: a negação de "Todos os agentes foram promovidos" NUNCA é "Nenhum agente foi promovido" — basta existir PELO MENOS UM (algum) agente que NÃO foi promovido!',
       armadilhaBanca:
         'Negar "Todo A é B" com "Nenhum A é B" (erro fatal!) ou deduzir "Todo B é A" a partir de "Todo A é B".',
       questoesRelacionadasIds: [],
@@ -286,7 +286,7 @@ export const TEORIA_EXPANSAO_PROFUNDA_3: Record<string, TopicoTeoriaItem[]> = {
         'Aumentos e Descontos Sucessivos: Fator total = (1 ± i₁)·(1 ± i₂)... — ex.: aumento de 20% seguido de desconto de 20% = 1,2 × 0,8 = 0,96 (queda líquida de 4%, e não volta ao valor original!)',
       ],
       resumoDoutrinario:
-        'Em Matemática Financeira, a pegadinha dos aumentos e descontos sucessivos é comum a todas as bancas: nunca some ou subtraia porcentagens sucessivas diretamente — multiplique os fatores! Para taxas equivalentes em juros compostos: (1 + i_anual) = (1 + i_mensal)^12; já nos juros simples, taxas proporcionais são obtidas multiplicando/dividindo diretamente (ex.: 2% a.m. = 24% a.a. no regime simples, mas >24% a.a. no composto).',
+        'Em Matemática Financeira, a pegadinha dos aumentos e descontos sucessivos exige atenção: nunca some ou subtraia porcentagens sucessivas diretamente — multiplique os fatores! Para taxas equivalentes em juros compostos: (1 + i_anual) = (1 + i_mensal)^12; já nos juros simples, taxas proporcionais são obtidas multiplicando/dividindo diretamente (ex.: 2% a.m. = 24% a.a. no regime simples, mas >24% a.a. no composto).',
       armadilhaBanca:
         'Afirmar que subir um valor em 25% e depois reduzir em 25% retorna ao preço inicial (1,25 × 0,75 = 0,9375 → perda real de 6,25%!) ou multiplicar matrizes comutativamente.',
       questoesRelacionadasIds: [],
@@ -299,8 +299,8 @@ export const TEORIA_EXPANSAO_PROFUNDA_3: Record<string, TopicoTeoriaItem[]> = {
       titulo: 'Regime Disciplinar, Transgressões, Penalidades & PAD na PCMA (Lei Estadual nº 8.508/2006)',
       subtitulo: 'Deveres Funcionais, Sanções (Advertência a Demissão/Cassação), Sindicância e Prescrição Administrativa',
       artigosOuFundamentos: [
-        'Lei Estadual nº 8.508/2006 (Estatuto da Polícia Civil do MA): Estrutura a carreira policial civil sob os princípios da hierarquia, disciplina, legalidade, eficiência e moralidade',
-        'Penalidades Disciplinares: Advertência, Repreensão, Suspensão (até 90 dias, conversível em multa quando conveniente ao serviço), Demissão, Cassação de Aposentadoria/Disponibilidade e Destituição de Cargo em Comissão',
+        'Lei Estadual nº 8.508/2006, arts. 50 a 150: deveres, infrações, penas, sindicância, processo disciplinar, recursos e revisão do policial civil',
+        'Penalidades Disciplinares: Advertência, Repreensão, Suspensão (até 90 dias; a de até 30 dias pode virar multa, se o servidor for primário), Demissão, Cassação de Aposentadoria/Disponibilidade e Destituição de Cargo em Comissão',
         'Garantias no PAD: Contraditório e ampla defesa obrigatórios (Súmula Vinculante 5 STF: falta de defesa técnica por advogado no PAD não ofende a CF)',
         'Independência das Instâncias: Responsabilidades civil, penal e administrativa são independentes e cumuláveis; absolvição penal só repercute na esfera administrativa quando negar a EXISTÊNCIA DO FATO ou a AUTORIA (Art. 126 Lei 8.112 / simetria estatutária)',
       ],
@@ -321,10 +321,10 @@ export const TEORIA_EXPANSAO_PROFUNDA_3: Record<string, TopicoTeoriaItem[]> = {
         'ADPF 995 (STF — 2023): Reconheceu expressamente que as Guardas Municipais integram o Sistema de Segurança Pública (Art. 144, §8º CF e Lei 13.675/2018 — SUSP)',
         'RE 608.588 / Tema 656 (STF — 2025): É CONSTITUCIONAL lei municipal que atribui às Guardas Municipais ações de policiamento ostensivo e comunitário e prisões em flagrante diante de condutas lesivas a pessoas, bens e serviços — RESPEITADOS os limites constitucionais (NÃO exercem função de polícia judiciária/investigativa!)',
         'Controle Externo: A atividade de segurança urbana das Guardas Municipais sujeita-se ao controle externo do Ministério Público',
-        'Porte de Arma (STF ADI 5538/5948): Porte de arma funcional e particular autorizado a TODAS as Guardas Municipais do país, independentemente do porte populacional do município (superada a antiga trava de 50 mil habitantes do Estatuto do Desarmamento!)',
+        'Porte de Arma (STF ADI 5538/5948): porte de arma em serviço e fora dele para TODAS as Guardas Municipais do país, cumpridos os requisitos legais, independentemente do porte populacional do município (superada a antiga trava de 50 mil habitantes do Estatuto do Desarmamento!)',
       ],
       resumoDoutrinario:
-        'A jurisprudência constitucional sobre Guardas Municipais consolidou-se definitivamente entre 2023 e 2025 e é tema obrigatório para GMI Imperatriz e todas as GCMs do Brasil: (1) ADPF 995 confirmou as GMs como órgãos integrantes da segurança pública; (2) ADI 5538/5948 derrubou a distinção populacional para porte de arma das GMs; (3) RE 608.588 (Tema 656 STF, 2025) validou o policiamento ostensivo preventivo/comunitário e prisões em flagrante pelas GMs em cooperação com demais forças, vedando porém invasão de competência de polícia judiciária (investigação criminal típica da PC/PF).',
+        'A jurisprudência constitucional sobre Guardas Municipais consolidou-se definitivamente entre 2023 e 2025 e é tema de estudo para GMI Imperatriz e todas as GCMs do Brasil: (1) ADPF 995 confirmou as GMs como órgãos integrantes da segurança pública; (2) ADI 5538/5948 derrubou a distinção populacional para porte de arma das GMs; (3) RE 608.588 (Tema 656 STF, 2025) validou o policiamento ostensivo preventivo/comunitário e prisões em flagrante pelas GMs em cooperação com demais forças, vedando porém invasão de competência de polícia judiciária (investigação criminal típica da PC/PF).',
       armadilhaBanca:
         'Cobrar a regra inconstitucional antiga que restringia o porte de arma de Guardas Municipais a cidades com mais de 50.000 habitantes, ou afirmar que a GM pode instaurar inquérito policial.',
       questoesRelacionadasIds: [],

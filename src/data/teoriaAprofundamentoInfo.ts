@@ -9,10 +9,11 @@ export const TEORIA_APROFUNDAMENTO_INFO: Record<string, ConteudoAprofundadoTopic
       {
         titulo: '1. Protocolos de Rede, Portas Padrão, HTTP/HTTPS, E-mail e DNS',
         conteudo:
-          'As bancas cobram literalmente a função e a porta dos protocolos TCP/IP: (1) HTTP (porta 80) = transferência de hipertexto em texto claro; HTTPS (porta 443) = HTTP sobre TLS/SSL (criptografia + autenticidade com certificado digital + integridade!); (2) DNS (porta 53 — UDP/TCP) = resolve nomes de domínio ("pf.gov.br") em endereços IP; (3) DHCP = atribui automaticamente IP, máscara de sub-rede, gateway padrão e DNS na rede local; (4) FTP (portas 20/21) = transferência de arquivos; SSH (porta 22) = acesso remoto criptografado (substitui o inseguro Telnet porta 23!); (5) Protocolos de E-MAIL: SMTP (portas 25/587/465) = ENVIO de e-mails (Sua Mensagem Tá Partindo!); POP3 (porta 110 / 995 segura) = RECEBIMENTO com download local (regra padrão: baixa e apaga do servidor); IMAP (porta 143 / 993 segura) = RECEBIMENTO com sincronização em tempo real diretamente no servidor!',
+          'Memorize a função e a porta dos protocolos TCP/IP: (1) HTTP (porta 80) = transferência de hipertexto em texto claro; HTTPS (porta 443) = HTTP sobre TLS/SSL (criptografia + autenticidade com certificado digital + integridade!); (2) DNS (porta 53 — UDP/TCP) = resolve nomes de domínio ("pf.gov.br") em endereços IP; (3) DHCP = atribui automaticamente IP, máscara de sub-rede, gateway padrão e DNS na rede local; (4) FTP (portas 20/21) = transferência de arquivos; SSH (porta 22) = acesso remoto criptografado (substitui o inseguro Telnet porta 23!); (5) Protocolos de E-MAIL: SMTP (portas 25/587/465) = ENVIO de e-mails (Sua Mensagem Tá Partindo!); POP3 (porta 110 / 995 segura) = RECEBIMENTO com download local (regra padrão: baixa e apaga do servidor); IMAP (porta 143 / 993 segura) = RECEBIMENTO com sincronização em tempo real diretamente no servidor!',
         pontosChave: [
           'VPN (Virtual Private Network): cria túnel criptografado seguro sobre uma rede pública (Internet), garantindo confidencialidade e integridade no acesso remoto a sistemas policiais restritos.',
-          'Intranet vs Extranet vs Internet: Intranet = rede privada interna (acesso restrito a servidores da PC/PF); Extranet = acesso controlado externo de parceiros/usuários autorizados à rede privada interna (ex: delegado acessando via VPN de casa).',
+          'Intranet vs Extranet vs Internet: Intranet = rede privada interna (acesso restrito a servidores da PC/PF); Extranet = parte da rede interna aberta, com controle, a parceiros externos (ex: fornecedor ou órgão conveniado que consulta um sistema). O servidor que entra na intranet de casa, por VPN, continua usando a intranet.',
+          'TCP é orientado à conexão e confirma a entrega. UDP não abre conexão e é mais rápido: streaming, DNS e VoIP.',
         ],
       },
       {
@@ -22,6 +23,7 @@ export const TEORIA_APROFUNDAMENTO_INFO: Record<string, ConteudoAprofundadoTopic
         pontosChave: [
           'Navegação Anônima / InPrivate (Ctrl+Shift+N no Chrome/Edge; Ctrl+Shift+P no Firefox): NÃO grava histórico, cookies nem formulários no computador LOCAL ao fechar as janelas — MAS NÃO TORNA O USUÁRIO ANÔNIMO NA INTERNET (provedor ISP, sites visitados e rede corporativa continuam enxergando o acesso!) E os downloads/favoritos salvos permanecem no disco!',
           'Cookies = pequenos arquivos de texto armazenados pelo site no navegador para manter sessão, login e preferências; Cache = cópia local de imagens/páginas para acelerar carregamentos futuros.',
+          'Quem administra o quê: no IaaS, o cliente cuida do sistema operacional, dos dados e dos aplicativos; no PaaS, dos dados e dos aplicativos; no SaaS, só usa o programa pronto.',
         ],
       },
     ],
@@ -60,7 +62,7 @@ export const TEORIA_APROFUNDAMENTO_INFO: Record<string, ConteudoAprofundadoTopic
         pegadinha: 'Afirmar que o modo anônimo do Chrome ou Firefox criptografa o tráfego igual a uma VPN ou impede que o provedor de internet registre o acesso.',
       },
       {
-        certo: 'O protocolo IMAP mantém as mensagens armazenadas e sincronizadas diretamente no servidor, permitindo acesso consistente de vários dispositivos.',
+        certo: 'O SMTP envia mensagens. Para receber, usa-se o IMAP, que mantém as mensagens sincronizadas no servidor, ou o POP3, que as baixa para o computador.',
         pegadinha: 'Afirmar que o protocolo SMTP é utilizado para baixar mensagens do servidor de e-mail para o computador do usuário.',
       },
     ],
@@ -89,20 +91,22 @@ export const TEORIA_APROFUNDAMENTO_INFO: Record<string, ConteudoAprofundadoTopic
       {
         titulo: '1. Windows 10/11, Linux (Conceitos Essenciais), Backup Completo / Incremental / Diferencial',
         conteudo:
-          'Tipos clássicos de BACKUP (cuidado com a comparação Cebraspe — CAI TODO ANO!): (1) BACKUP COMPLETO / NORMAL: copia TODOS os arquivos selecionados e LIMPA (zera) o bit/atributo de arquivamento ("archive"); (2) BACKUP INCREMENTAL: copia SOMENTE os arquivos criados ou alterados desde o ÚLTIMO backup (seja normal ou incremental) e LIMPA o atributo de arquivamento -> é o MAIS RÁPIDO na gravação e ocupa MENOR espaço, porém a restauração é MAIS LENTA (exige o último Completo + TODOS os Incrementais em sequência!); (3) BACKUP DIFERENCIAL: copia TODOS os arquivos alterados desde o último backup COMPLETO, e NÃO limpa o atributo de arquivamento -> restauração mais rápida que o incremental (exige apenas o último Completo + o ÚLTIMO Diferencial!), porém gera arquivos maiores a cada dia!',
+          'Tipos clássicos de BACKUP (cuidado com a comparação): (1) BACKUP COMPLETO / NORMAL: copia TODOS os arquivos selecionados e LIMPA (zera) o bit/atributo de arquivamento ("archive"); (2) BACKUP INCREMENTAL: copia SOMENTE os arquivos criados ou alterados desde o ÚLTIMO backup (seja normal ou incremental) e LIMPA o atributo de arquivamento → é o MAIS RÁPIDO na gravação e ocupa MENOR espaço, porém a restauração é MAIS LENTA (exige o último Completo + TODOS os Incrementais em sequência!); (3) BACKUP DIFERENCIAL: copia TODOS os arquivos alterados desde o último backup COMPLETO, e NÃO limpa o atributo de arquivamento → restauração mais rápida que o incremental (exige apenas o último Completo + o ÚLTIMO Diferencial!), porém gera arquivos maiores a cada dia!',
         pontosChave: [
           'Backup Diário (Windows): copia apenas arquivos modificados naquele dia específico e NÃO altera o atributo de arquivamento!',
           'Regra de Restauração: Completo + Último Diferencial (apenas 2 mídias!); Completo + TODOS os Incrementais na ordem (várias mídias!).',
           'Exclusão no Windows: Delete = envia para a Lixeira; Shift+Delete = exclusão definitiva sem passar pela Lixeira! Arrastar arquivo na MESMA partição/disco = MOVE; arrastar para OUTRO disco/pendrive = COPIA!',
+          'Arquivo apagado com Shift+Delete não passa pela Lixeira, mas a perícia ainda pode recuperá-lo se o espaço não tiver sido sobrescrito.',
         ],
       },
       {
         titulo: '2. Pacote Office (Word/Writer & Excel/Calc) — Fórmulas e Atalhos Decisivos',
         conteudo:
-          'No Excel / LibreOffice Calc, fórmulas essenciais que decidem provas: (1) SOMA(A1:A5) soma o intervalo contínuo de A1 até A5 (dois-pontos ":" indica ATÉ / intervalo contínuo; ponto-e-vírgula ";" indica E / células separadas!); (2) SE(teste_logico; se_verdadeiro; se_falso); (3) CONT.SE(intervalo; criterio) conta quantas células atendem ao critério; SOMASE(intervalo; criterio; intervalo_soma); (4) Referência ABSOLUTA usa cifrão "$" antes da coluna e/ou linha (ex: $A$1 trava coluna e linha ao copiar/arrastar a fórmula; F4 alterna entre A1, $A$1, A$1, $A1!).',
+          'No Excel / LibreOffice Calc, fórmulas essenciais: (1) SOMA(A1:A5) soma o intervalo contínuo de A1 até A5 (dois-pontos ":" indica ATÉ / intervalo contínuo; ponto-e-vírgula ";" indica E / células separadas!); (2) SE(teste_logico; se_verdadeiro; se_falso); (3) CONT.SE(intervalo; criterio) conta quantas células atendem ao critério; SOMASE(intervalo; criterio; intervalo_soma); (4) Referência ABSOLUTA usa cifrão "$" antes da coluna e/ou linha (ex: $A$1 trava coluna e linha ao copiar/arrastar a fórmula; F4 alterna entre A1, $A$1, A$1, $A1!).',
         pontosChave: [
-          'Precedência matemática no Excel/Calc: Parênteses () -> Porcentagem % -> Exponenciação ^ -> Multiplicação * e Divisão / -> Soma + e Subtração - -> Concatenação & -> Comparação (=, >, <).',
+          'Precedência matemática no Excel/Calc: Parênteses () → Porcentagem % → Exponenciação ^ → Multiplicação * e Divisão / → Soma + e Subtração - → Concatenação & → Comparação (=, >, <).',
           'Atenção à função HOJE() (retorna apenas a DATA atual) vs AGORA() (retorna DATA e HORA atuais)! E atenção a MAIOR(intervalo; k) vs MÁXIMO(intervalo): MAIOR(A1:A5; 2) retorna o 2º maior valor!',
+          'CONT.NÚM conta só números. CONT.VALORES conta qualquer célula preenchida, inclusive texto.',
         ],
       },
     ],
@@ -117,7 +121,7 @@ export const TEORIA_APROFUNDAMENTO_INFO: Record<string, ConteudoAprofundadoTopic
       conclusaoBanca: 'Incremental exige todos os backups desde o último completo; $ trava linha/coluna ao arrastar.',
     },
     jurisprudenciaVinculada: [
-      'Boas Práticas NBR ISO/IEC 27002 (Segurança da Informação): Regra de backup 3-2-1 (3 cópias, 2 mídias distintas, 1 cópia fora do local físico / nuvem imutável contra ransomware).',
+      'NBR ISO/IEC 27002: recomenda cópias de segurança testadas e guardadas em local distinto. Prática de mercado: regra de backup 3-2-1 (3 cópias, 2 mídias distintas, 1 cópia fora do local físico / nuvem imutável contra ransomware).',
     ],
     mnemonicos: [
       {
@@ -172,8 +176,10 @@ export const TEORIA_APROFUNDAMENTO_INFO: Record<string, ConteudoAprofundadoTopic
         conteudo:
           'No Linux (Kernel monolítico modular criado por Linus Torvalds, Case Sensitive — "Prova.txt" é diferente de "prova.txt"!): o diretório RAIZ é "/" (barra normal, diferente da "\\" do Windows!). Diretórios padrão (FHS): /home (pastas dos usuários comuns), /root (pasta do superusuário administrador root — NÃO fica dentro de /home!), /etc (arquivos de configuração do sistema), /bin e /sbin (binários essenciais), /var (logs e dados variáveis), /tmp (temporários), /dev (arquivos de dispositivos). Comandos vitais: ls (listar), cd (mudar diretório), pwd (mostrar diretório atual), cp (copiar), mv (mover ou RENOMEAR!), rm -rf (remover), mkdir (criar pasta), cat/less (ler arquivo), grep (buscar texto), ps/top (processos), sudo (executar como root).',
         pontosChave: [
-          'Permissões no Linux (r = 4 leitura · w = 2 escrita · x = 1 execução): organizadas em 3 trios = Dono (User), Grupo (Group) e Outros (Others)! Ex: chmod 754 arquivo -> Dono = 7 (4+2+1 = rwx), Grupo = 5 (4+1 = r-x), Outros = 4 (r--)!',
+          'Permissões no Linux (r = 4 leitura · w = 2 escrita · x = 1 execução): organizadas em 3 trios = Dono (User), Grupo (Group) e Outros (Others)! Ex: chmod 754 arquivo → Dono = 7 (4+2+1 = rwx), Grupo = 5 (4+1 = r-x), Outros = 4 (r--)!',
           'Dica de Prova: No Linux, para entrar (acessar) um diretório via "cd", o usuário precisa da permissão de EXECUÇÃO ("x") naquele diretório!',
+          'Outros exemplos de permissão: 644 = rw-r--r--; 755 = rwxr-xr-x; 700 = rwx------.',
+          'chmod muda a permissão, chown muda o dono, find procura arquivos e kill encerra processos. Os usuários ficam em /etc/passwd e as senhas cifradas, em /etc/shadow.',
         ],
       },
       {
@@ -181,18 +187,20 @@ export const TEORIA_APROFUNDAMENTO_INFO: Record<string, ConteudoAprofundadoTopic
         conteudo:
           'Sistemas de arquivos no Windows: FAT32 (antigo, compatível com quase tudo, MAS limite máximo de 4 GB por arquivo individual e sem suporte nativo a permissões avançadas/criptografia!); NTFS (padrão moderno do Windows: suporta arquivos gigantes > 4 GB, journaling contra corrupção, cotas de disco, compressão, criptografia EFS e controle de permissões ACL por usuário!); exFAT (ideal para pendrives/cartões SD grandes que precisem guardar arquivos > 4 GB em Windows e Mac!).',
         pontosChave: [
-          'Atalhos do Windows 10/11 (CEBRASPE AMA!): Win + L (bloqueia tela imediatamente!); Win + E (abre Explorador de Arquivos); Win + D (mostra/oculta Área de Trabalho); Win + R (Executar); Win + V (Histórico da Área de Transferência); Ctrl + Shift + Esc (abre DIRETAMENTE o Gerenciador de Tarefas!); Alt + Tab (alterna janelas abertas).',
-          'Memória RAM (volátil, acesso rápido direto da CPU) vs Memória ROM/BIOS/UEFI (não volátil, rotinas iniciais de boot/POST) vs Memória Cache (SRAM ultra-rápida integrada ao processador: L1 mais rápida/menor -> L2 -> L3).',
+          'Atalhos do Windows 10/11: Win + L (bloqueia tela imediatamente!); Win + E (abre Explorador de Arquivos); Win + D (mostra/oculta Área de Trabalho); Win + R (Executar); Win + V (Histórico da Área de Transferência); Ctrl + Shift + Esc (abre DIRETAMENTE o Gerenciador de Tarefas!); Alt + Tab (alterna janelas abertas).',
+          'Memória RAM (volátil, acesso rápido direto da CPU) vs Memória ROM/BIOS/UEFI (não volátil, rotinas iniciais de boot/POST) vs Memória Cache (SRAM ultra-rápida integrada ao processador: L1 mais rápida/menor → L2 → L3).',
+          'Arrastar um arquivo para outra pasta na mesma partição move; para partição diferente, copia.',
+          'A criptografia EFS existe nas edições Pro e Enterprise do Windows, e não na Home.',
         ],
       },
     ],
     exemploAplicado: {
       titulo: 'Casos Sistemas Operacionais — chmod 750 no Linux & Limite de 4 GB do FAT32',
       cenario:
-        'Perito copia imagem forense de 12 GB para pendrive formatado em FAT32 e recebe erro de espaço insuficiente mesmo com 64 GB livres; em paralelo, analisa servidor Linux onde um script tem permissão "rwxr-x---".',
+        'Perito copia imagem forense de 12 GB para pendrive formatado em FAT32 e recebe erro de arquivo grande demais, mesmo com 64 GB livres; em paralelo, analisa servidor Linux onde um script tem permissão "rwxr-x---".',
       analisePassoAPasso: [
         '1º — FAT32 não suporta arquivos individuais maiores que 4 GB (necessário formatar em NTFS ou exFAT para copiar arquivos de 12 GB!).',
-        '2º — "rwxr-x---" no Linux equivale em octal a: rwx (4+2+1=7), r-x (4+0+1=5), --- (0) -> chmod 750!',
+        '2º — "rwxr-x---" no Linux equivale em octal a: rwx (4+2+1=7), r-x (4+0+1=5), --- (0) → chmod 750!',
       ],
       conclusaoBanca: 'FAT32 trava em 4 GB por arquivo; rwxr-x--- equivale a 750 no chmod.',
     },
@@ -207,7 +215,7 @@ export const TEORIA_APROFUNDAMENTO_INFO: Record<string, ConteudoAprofundadoTopic
       },
       {
         sigla: 'WIN + L = Lock (Bloquear) · WIN + E = Explorer · CTRL + SHIFT + ESC = Gerenciador de Tarefas',
-        significado: 'Atalhos mais cobrados de Windows 10/11',
+        significado: 'Atalhos mais importantes de Windows 10/11',
         aplicacao: 'Win+L é essencial para segurança física da estação na delegacia!',
       },
     ],
@@ -254,12 +262,15 @@ export const TEORIA_APROFUNDAMENTO_INFO: Record<string, ConteudoAprofundadoTopic
         pontosChave: [
           'Firewall = barreira de rede que filtra pacotes/conexões segundo regras (portas/IPs), mas NÃO substitui o Antivírus (se você baixar um arquivo malicioso pela porta liberada 443 HTTPS, o firewall não detecta dentro do arquivo sem inspeção antivírus/IPS!).',
           'LGPD (Lei nº 13.709/2018): Controlador (toma as decisões sobre o tratamento) vs Operador (realiza o tratamento em nome do controlador) vs Encarregado/DPO (canal de comunicação com o titular e a ANPD!). Dado Pessoal Sensível (Art. 5º, II): origem racial/étnica, convicção religiosa, opinião política, filiação sindical/religiosa, dado referente à SAÚDE ou à vida sexual, dado GENÉTICO ou BIOMÉTRICO! ATENÇÃO À EXCEÇÃO DO ART. 4º, III: A LGPD NÃO SE APLICA ao tratamento de dados realizado para fins exclusivos de SEGURANÇA PÚBLICA, defesa nacional, segurança do Estado ou atividades de INVESTIGAÇÃO E REPRESSÃO DE INFRAÇÕES PENAIS!',
+          'ANPD: desde a Lei nº 15.352/2026, Agência Nacional de Proteção de Dados, autarquia de natureza especial ligada ao Ministério da Justiça e Segurança Pública.',
+          'Multa simples de até 2% do faturamento no Brasil, limitada a R$ 50 milhões por infração.',
+          'Dado anonimizado não é dado pessoal (art. 12), salvo se o processo puder ser revertido.',
         ],
       },
       {
         titulo: '2. LibreOffice Calc / Excel Avançado, Phishing Avançado e Autenticação em 2 Fatores',
         conteudo:
-          'Funções avançadas cobradas em concursos recentes: PROCV(valor_procurado; matriz_tabela; num_indice_coluna; [procurar_intervalo]) busca verticalmente na PRIMEIRA coluna da matriz e retorna o valor da coluna indicada (se o 4º argumento for FALSO ou 0 = correspondência EXATA!). SE(condição; V; F) e funções lógicas E(...) / OU(...). Em ataques digitais: Spear Phishing = phishing direcionado a um alvo específico (ex: delegado ou perito); Whaling = direcionado a "peixes grandes" (executivos/autoridades); Pharming = envenenamento de DNS ou arquivo hosts redirecionando o usuário mesmo digitando a URL correta!; Ransomware = criptografa arquivos e exige resgate; Rootkit = oculta a presença do invasor/malware no núcleo do sistema.',
+          'Funções avançadas: PROCV(valor_procurado; matriz_tabela; num_indice_coluna; [procurar_intervalo]) busca verticalmente na PRIMEIRA coluna da matriz e retorna o valor da coluna indicada (se o 4º argumento for FALSO ou 0 = correspondência EXATA!). SE(condição; V; F) e funções lógicas E(...) / OU(...). Em ataques digitais: Spear Phishing = phishing direcionado a um alvo específico (ex: delegado ou perito); Whaling = direcionado a "peixes grandes" (executivos/autoridades); Pharming = envenenamento de DNS ou arquivo hosts redirecionando o usuário mesmo digitando a URL correta!; Ransomware = criptografa arquivos e exige resgate; Rootkit = oculta a presença do invasor/malware no núcleo do sistema.',
         pontosChave: [
           'Autenticação Multifator (MFA / 2FA): combina pelo menos dois fatores de categorias distintas — (1) Algo que você SABE (senha/PIN); (2) Algo que você TEM (token/celular/chave FIDO2); (3) Algo que você É (biometria digital/facial)!',
           'Backup imutável / offline é a única defesa restauradora definitiva contra Ransomware (não basta sincronizar na nuvem em tempo real porque a criptografia do ransomware também sincroniza e corrompe a nuvem se não houver versionamento imutável!).',
@@ -282,7 +293,7 @@ export const TEORIA_APROFUNDAMENTO_INFO: Record<string, ConteudoAprofundadoTopic
     mnemonicos: [
       {
         sigla: 'ASSINAR = Sua Chave PRIVADA (Autenticidade/Integridade/Não-Repúdio) · SIGILO = Chave PÚBLICA do Destinatário',
-        significado: 'Regra de ouro da criptografia assimétrica em provas policiais',
+        significado: 'Regra básica da criptografia assimétrica',
         aplicacao: 'Assinatura digital NUNCA garante confidencialidade sozinha — quem garante confidencialidade é a cifragem com a chave pública de quem vai receber!',
       },
     ],

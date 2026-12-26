@@ -8,7 +8,7 @@ export const AULA_MA_COLONIA = aula({
   disciplina: 'geohistoria-imperatriz',
   base: ['Programa de História do Maranhão dos editais PMMA e CBMMA 2026', 'Fundação de São Luís (1612) e Batalha de Guaxenduba (1614)', 'Revolta de Bequimão (1684)'],
   resumo:
-    'A prova quer a sequência: franceses fundam São Luís em 1612, perdem em Guaxenduba em 1614 e saem em 1615; a Coroa cria o Estado do Maranhão em 1621; holandeses ocupam de 1641 a 1644; colonos se revoltam contra a Companhia de Comércio em 1684.',
+    'Guarde a sequência: franceses fundam São Luís em 1612, perdem em Guaxenduba em 1614 e saem em 1615; a Coroa cria o Estado do Maranhão em 1621; holandeses ocupam de 1641 a 1644; colonos se revoltam contra a Companhia de Comércio em 1684.',
   secoes: [
     [
       'França Equinocial (1612–1615)',
@@ -146,7 +146,7 @@ export const AULA_MA_GEO_FISICA = aula({
   disciplina: 'geohistoria-imperatriz',
   base: ['Programa de Geografia do Maranhão dos editais PMMA e CBMMA 2026', 'Lei nº 9.985/2000 (SNUC)', 'IBGE: território e divisão regional'],
   resumo:
-    'O Maranhão é área de transição entre Amazônia, Cerrado e Nordeste semiárido. Quase toda questão explora isso: mais chuva a noroeste, mais seca a leste, planície ao norte e chapadas ao sul.',
+    'O Maranhão é área de transição entre Amazônia, Cerrado e Nordeste semiárido. Guarde o padrão: mais chuva a noroeste, mais seca a leste, planície ao norte e chapadas ao sul.',
   secoes: [
     [
       'Localização e limites',
@@ -258,7 +258,7 @@ export const AULA_MA_GEO_ECONOMIA = aula({
     ['97-07-19-24', 'Centro histórico, Tambor de Crioula, Bumba meu boi e Lençóis', 'A ordem dos reconhecimentos culturais e naturais.'],
     ['CARAJÁS → MADEIRA', 'A ferrovia de Carajás termina na Ponta da Madeira', 'Não termina no Itaqui, que é o porto público.'],
   ],
-  dicas: ['Associe produto e município; a banca troca Balsas por Açailândia.', 'Itaqui é público; Ponta da Madeira é terminal privado.'],
+  dicas: ['Associe produto e município; não troque Balsas por Açailândia.', 'Itaqui é público; Ponta da Madeira é terminal privado.'],
   pegadinhas: [
     ['A BR-010 passa por Imperatriz.', 'Colocar ali a BR-135.'],
     ['Bumba meu boi é título de 2019.', 'Atribuir-lhe o título de 1997.'],
@@ -331,10 +331,10 @@ export const AULA_MA_ORGANIZACAO = aula({
     ['DAAE', 'Direção, Assessoramento, Apoio, Execução', 'Os quatro grupos da PMMA. No CBMMA, tire o assessoramento: DAE.'],
     ['CSE', 'Comando, Subcomando, Estado-Maior', 'Direção geral da PMMA, na ordem de substituição.'],
   ],
-  dicas: ['Subordinar e vincular são verbos diferentes: a banca troca o Governador pelo Secretário.', 'Confira a redação de 2026 antes de usar apostila antiga do CBMMA.'],
+  dicas: ['Subordinar e vincular são verbos diferentes: não troque o Governador pelo Secretário.', 'Confira a redação de 2026 antes de usar apostila antiga do CBMMA.'],
   pegadinhas: [
     ['A PMMA vincula-se à Secretaria.', 'Dizer que se subordina hierarquicamente ao Secretário.'],
-    ['O Subcomandante é indicado pelo Comandante-Geral e nomeado pelo Governador.', 'Afirmar que o Comandante-Geral o nomeia.'],
+    ['O Subcomandante é indicado pelo Comandante-Geral e nomeado pelo Governador.', 'Afirmar que o Comandante-Geral nomeia o Subcomandante.'],
     ['Diretorias são direção setorial.', 'Colocá-las como órgão de execução.'],
   ],
   armadilha: 'Estudar o CBMMA só pela lei de 2015: a separação entre Comandante Adjunto e Chefe do Estado-Maior é de 2026.',

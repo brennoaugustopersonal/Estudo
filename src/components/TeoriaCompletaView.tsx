@@ -8,7 +8,7 @@ import { conceitosParecidos } from '../utils/didaticaDiscursivaEngine';
 import { materiasDoEdital } from '../utils/editalLinks';
 import { rotuloRefLei } from '../utils/leiSecaAcervo';
 import { aulaFoiLida } from '../utils/progressoEdital';
-import { chaveAluno } from '../utils/studentStorage';
+import { gravarAreasSincronizadas, lerAreasSincronizadas } from '../utils/studentStorage';
 import { buscarTopicosTeoriaGlobal } from '../utils/studyAnalytics';
 import { enriquecerTopicoTeoria } from '../utils/teoriaEnrichment';
 import { resolverTreinoDaAula, rotuloTreino } from '../utils/treinoAula';
@@ -25,13 +25,9 @@ const achar = (moduloId?: string, aulaId?: string) => {
   return modulo && aula ? { moduloId: modulo.id, aulaId: aula.id } : null;
 };
 
-function lerUltimaAula(chave: string, concursoId: string): Destino | null {
-  try {
-    const salvo = JSON.parse(localStorage.getItem(chave) ?? '{}')[concursoId];
-    return achar(salvo?.moduloId, salvo?.aulaId);
-  } catch {
-    return null;
-  }
+function lerUltimaAula(uid: string, concursoId: string): Destino | null {
+  const salvo = lerAreasSincronizadas(uid).aula[concursoId];
+  return achar(salvo?.moduloId, salvo?.aulaId);
 }
 
 const CAMPO =
@@ -62,9 +58,8 @@ export const TeoriaCompletaView: React.FC = () => {
   const inicio = (): Destino =>
     doEdital[0]?.aulas[0] ?? { moduloId: TEORIA_COMPLETA_DATA[0].id, aulaId: TEORIA_COMPLETA_DATA[0].topicos[0].id };
 
-  const chaveUltimaAula = chaveAluno(uid, 'aula');
   const [aberta, setAberta] = useState<Destino>(
-    () => achar(teoriaPreset?.moduloId, teoriaPreset?.topicoId) ?? lerUltimaAula(chaveUltimaAula, concursoAtivo.id) ?? inicio()
+    () => achar(teoriaPreset?.moduloId, teoriaPreset?.topicoId) ?? lerUltimaAula(uid, concursoAtivo.id) ?? inicio()
   );
   // Matéria escolhida na lista: a mesma aula pode estar no edital e no acervo completo.
   const [lista, setLista] = useState('');
@@ -100,16 +95,14 @@ export const TeoriaCompletaView: React.FC = () => {
     if (carreira.current === concursoAtivo.id) return;
     carreira.current = concursoAtivo.id;
     setLista('');
-    if (!teoriaPreset) irPara(lerUltimaAula(chaveUltimaAula, concursoAtivo.id) ?? inicio(), false);
+    if (!teoriaPreset) irPara(lerUltimaAula(uid, concursoAtivo.id) ?? inicio(), false);
   }, [concursoAtivo.id]); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
-    try {
-      const salvas = JSON.parse(localStorage.getItem(chaveUltimaAula) ?? '{}');
-      localStorage.setItem(chaveUltimaAula, JSON.stringify({ ...salvas, [concursoAtivo.id]: aberta }));
-    } catch {
-      // Sem armazenamento, a tela só não lembra a última aula.
-    }
+    const { aula } = lerAreasSincronizadas(uid);
+    const salva = aula[concursoAtivo.id];
+    if (salva?.moduloId === aberta.moduloId && salva.aulaId === aberta.aulaId) return;
+    gravarAreasSincronizadas(uid, { aula: { ...aula, [concursoAtivo.id]: aberta } });
   }, [aberta]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const modulo = TEORIA_COMPLETA_DATA.find((m) => m.id === aberta.moduloId) ?? TEORIA_COMPLETA_DATA[0];
@@ -149,7 +142,7 @@ export const TeoriaCompletaView: React.FC = () => {
       return {
         daCarreira: daAula.daCarreira,
         topicosIds: daAula.topicosIds,
-        rotulo: `${rotuloTreino(daAula)}${daAula.daCarreira ? '' : ' (outras carreiras)'}`,
+        rotulo: `${rotuloTreino(daAula)}${daAula.daCarreira ? '' : ' (todas as carreiras)'}`,
       };
     }
     const disciplina = todasQuestoes.filter((q) => q.disciplinaId === aula.questoesDisciplinaId);
@@ -264,7 +257,7 @@ export const TeoriaCompletaView: React.FC = () => {
               value={busca}
               onChange={(e) => setBusca(e.target.value)}
               placeholder="Ex.: cadeia de custódia, crase, improbidade"
-              className={`${CAMPO} pl-9 pr-11`}
+              className={`${CAMPO} pl-9 pr-11 [&::-webkit-search-cancel-button]:hidden`}
             />
             {busca && (
               <button
@@ -395,7 +388,7 @@ export const TeoriaCompletaView: React.FC = () => {
 
               {notaAberta && (
                 <label className="block space-y-1.5">
-                  <span className="text-xs text-slate-600">Sua anotação, salva neste aparelho enquanto você digita</span>
+                  <span className="text-xs text-slate-600">Sua anotação, salva na sua conta enquanto você digita</span>
                   <textarea
                     value={obterNotaTopico(aula.id)}
                     onChange={(e) => salvarNotaTopico(aula.id, e.target.value)}

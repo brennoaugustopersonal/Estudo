@@ -94,9 +94,12 @@ async function lerEstudosNaNuvem(uid: string) {
       getDocFromServer(doc(db, 'progress', uid)),
       getDocsFromServer(collection(db, 'estudos', uid, 'partes')),
     ]);
+    const { extras, ...estudo } = juntar(partes.docs.map((d): [string, Linha[]] => [d.id, lerLinhas(d.data().dados)]));
     return {
       resumo: resumo.data() ?? null,
-      ...juntar(partes.docs.map((d): [string, Linha[]] => [d.id, lerLinhas(d.data().dados)])),
+      ...estudo,
+      discursivasAnotacoesEditalCronogramaTafRecortes: Object.fromEntries(Object.entries(extras).map(([chave, { em, valor }]) =>
+        [chave, { editadoEm: em || null, valor: valor === null ? null : JSON.parse(valor) }])),
     };
   } catch {
     return null;

@@ -16,6 +16,8 @@ import { CONCURSOS_DATA } from '../data/concursos';
 import { TEORIA_COMPLETA_DATA } from '../data/teoriaCompleta';
 import { CATALOGO_LEIS } from '../data/leis/catalogo';
 import { ACERVO_LEIS, DIPLOMAS_COMENTADOS, refDoComentado } from '../utils/leiSecaAcervo';
+import { buscarCarreiras, criarBusca, semAcento } from '../utils/buscaTexto';
+import { buscarTopicosTeoriaGlobal } from '../utils/studyAnalytics';
 import { JURISPRUDENCIA_DATA } from '../data/jurisprudencia';
 import { CASOS_DISCURSIVOS } from '../data/discursivas';
 
@@ -40,12 +42,6 @@ interface ResultadoBusca {
   subtitulo: string;
   acao: () => void;
 }
-
-const normalizar = (s: string) =>
-  s
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .toLowerCase();
 
 const LABELS_CATEGORIA: Record<CategoriaResultado, { label: string; cor: string }> = {
   TEORIA: { label: 'Teoria', cor: 'bg-orange-100 text-orange-800 dark:bg-orange-950/60 dark:text-orange-300' },
@@ -133,55 +129,42 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({ aberto, ao
   );
 
   const resultados = useMemo<ResultadoBusca[]>(() => {
-    const q = normalizar(termo.trim());
+    const q = semAcento(termo.trim());
+    const encontra = criarBusca(termo);
     if (q.length < 2) return atalhosPadrao;
 
     const achados: ResultadoBusca[] = [];
 
     // 1. Editais & Carreiras
-    for (const c of CONCURSOS_DATA) {
-      if (normalizar(`${c.sigla} ${c.nome} ${c.cargo} ${c.banca}`).includes(q)) {
-        achados.push({
-          id: `edital-${c.id}`,
-          categoria: 'EDITAL',
-          titulo: `${c.sigla} — ${c.cargo}`,
-          subtitulo: `${c.cargo} · ${c.banca}`,
-          acao: () => {
-            setConcursoAtivoId(c.id);
-            setAbaAtiva('edital');
-          },
-        });
-      }
-      if (achados.length >= 6) break;
+    for (const c of buscarCarreiras(CONCURSOS_DATA, termo).slice(0, 6)) {
+      achados.push({
+        id: `edital-${c.id}`,
+        categoria: 'EDITAL',
+        titulo: `${c.sigla} — ${c.cargo}`,
+        subtitulo: `${c.cargo} · ${c.banca}`,
+        acao: () => {
+          setConcursoAtivoId(c.id);
+          setAbaAtiva('edital');
+        },
+      });
     }
 
     // 2. Teoria (todos os módulos e tópicos, incluindo fundamentos e armadilhas)
-    let countTeoria = 0;
-    for (const mod of TEORIA_COMPLETA_DATA) {
-      for (const top of mod.topicos) {
-        const alvo = normalizar(
-          `${mod.nome} ${top.titulo} ${top.subtitulo} ${top.resumoDoutrinario} ${top.artigosOuFundamentos.join(' ')} ${top.armadilhaBanca}`
-        );
-        if (alvo.includes(q)) {
-          achados.push({
-            id: `teoria-${top.id}`,
-            categoria: 'TEORIA',
-            titulo: top.titulo,
-            subtitulo: `${mod.nome} · ${top.subtitulo}`,
-            acao: () => abrirTeoriaTopico(mod.id, top.id),
-          });
-          countTeoria += 1;
-          if (countTeoria >= 8) break;
-        }
-      }
-      if (countTeoria >= 8) break;
+    for (const { disciplinaId, disciplinaNome, topico } of buscarTopicosTeoriaGlobal(TEORIA_COMPLETA_DATA, termo).slice(0, 8)) {
+      achados.push({
+        id: `teoria-${topico.id}`,
+        categoria: 'TEORIA',
+        titulo: topico.titulo,
+        subtitulo: `${disciplinaNome} · ${topico.subtitulo}`,
+        acao: () => abrirTeoriaTopico(disciplinaId, topico.id),
+      });
     }
 
     // 3. Lei Seca: "art. 121 CP" abre o artigo; o nome ou o número da norma abre a lei.
     const pedido = /^(?:art\S*\s*)?(\d[\d.]*(?:\s?-\s?[a-z])?)[ºo]?\s+(?:d[aeo]s?\s+)?(.{2,})$/.exec(q);
     const nomeLei = pedido?.[2] ?? q;
     ACERVO_LEIS
-      .map((lei) => ({ lei, sigla: normalizar(lei.sigla), alvo: normalizar(`${lei.sigla} ${lei.nome} ${lei.norma} ${lei.norma.replace(/\./g, '')}`) }))
+      .map((lei) => ({ lei, sigla: semAcento(lei.sigla), alvo: semAcento(`${lei.sigla} ${lei.nome} ${lei.norma} ${lei.norma.replace(/\./g, '')}`) }))
       .filter(({ alvo }) => alvo.includes(nomeLei))
       .sort((x, y) => Number(y.sigla === nomeLei) - Number(x.sigla === nomeLei))
       .slice(0, 5)
@@ -198,8 +181,7 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({ aberto, ao
     let countLei = 0;
     for (const dip of DIPLOMAS_COMENTADOS) {
       for (const art of dip.artigos) {
-        const alvo = normalizar(`${dip.sigla} ${dip.titulo} ${art.numero} ${art.epigrafe} ${art.texto}`);
-        if (!alvo.includes(q) || countLei >= 5) continue;
+        if (countLei >= 5 || !encontra(`${dip.sigla} ${dip.titulo} ${art.numero} ${art.epigrafe} ${art.texto}`)) continue;
         const ref = refDoComentado(dip.id, art);
         achados.push({
           id: `lei-${art.id}`,
@@ -215,8 +197,7 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({ aberto, ao
     // 4. Jurisprudência & Súmulas
     let countJur = 0;
     for (const t of JURISPRUDENCIA_DATA) {
-      const alvo = normalizar(`${t.tribunal} ${t.identificador} ${t.enunciadoResumido} ${t.aplicacaoPraticaPolicial}`);
-      if (alvo.includes(q)) {
+      if (encontra(`${t.tribunal} ${t.identificador} ${t.enunciadoResumido} ${t.aplicacaoPraticaPolicial}`)) {
         achados.push({
           id: `jur-${t.id}`,
           categoria: 'JURISPRUDENCIA',
@@ -232,7 +213,7 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({ aberto, ao
     // 5. Temas Discursivos
     let countDisc = 0;
     for (const d of CASOS_DISCURSIVOS) {
-      if (normalizar(`${d.titulo} ${d.concursoId} ${d.contextoCasoPratico}`).includes(q)) {
+      if (encontra(`${d.titulo} ${d.contextoCasoPratico}`)) {
         achados.push({
           id: `disc-${d.id}`,
           categoria: 'DISCURSIVA',
@@ -248,8 +229,7 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({ aberto, ao
     // 6. Questões (limita a 6 para manter busca instantânea sobre 16k+ itens)
     let countQ = 0;
     for (const item of todasQuestoes) {
-      const alvo = normalizar(`${item.disciplinaNome} ${item.topicoNome} ${item.enunciado}`);
-      if (alvo.includes(q)) {
+      if (encontra(`${item.disciplinaNome} ${item.topicoNome} ${item.enunciado}`)) {
         achados.push({
           id: `q-${item.id}`,
           categoria: 'QUESTAO',

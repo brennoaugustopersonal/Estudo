@@ -8,6 +8,7 @@ import crypto from 'crypto';
 import fs from 'fs';
 import { Type } from '@google/genai';
 import {
+  calcularAcessoFirestore,
   consultarTierAssinaturaFirestoreViaRest,
   consultarAssinaturaFirestore,
   cobrancaReferenciadaNoEvento,
@@ -50,6 +51,9 @@ import {
   type ClienteStripe,
 } from './src/utils/stripeApi.ts';
 import { obterSituacaoReembolso, type StatusAssinatura } from './src/utils/subscription.ts';
+import {
+  cookieDoPasse, criarPasse, derivarChaveSessao, DURACAO_SESSAO_MS, lerPasse, passeValido,
+} from './src/utils/sessaoConteudo.ts';
 
 dotenv.config();
 
@@ -1523,6 +1527,40 @@ app.post('/api/admin/refund', limitarRotasAdmin, exigirAdmin, async (req: Reques
   return res.json({ ok: true, valorCentavos: reembolso.valorCentavos, total: reembolso.total, aviso });
 });
 
+// ---------------- Liberação dos arquivos de estudo ----------------
+const chaveSessaoConteudo = derivarChaveSessao(
+  process.env.STRIPE_SECRET_KEY,
+  process.env.FIREBASE_METACONCURSOS_SERVICE_ACCOUNT_JSON
+);
+
+app.post(
+  '/api/conteudo/sessao',
+  criarRateLimiter(LIMITE_POR_IP, JANELA_LIMITE_MS),
+  criarRateLimiter(30, JANELA_LIMITE_MS, undefined, chaveDaConta),
+  exigirUsuarioAutenticado,
+  async (req: Request, res: Response) => {
+    const { uid, email, emailVerified } = (req as RequestComAuth).authUser!;
+    let duracaoMs = DURACAO_SESSAO_MS;
+    if (!(emailVerified && ehAdminEmailServidor(email))) {
+      const fsConfig = obterConfigFirestoreAdmin();
+      try {
+        if (!fsConfig) throw new Error('Consulta de assinatura não configurada.');
+        const acesso = calcularAcessoFirestore(await consultarAssinaturaFirestore(uid, fsConfig));
+        if (!acesso.temAcesso) return res.status(402).json({ error: 'Sua conta está sem acesso ativo.' });
+        if (acesso.expiraEmIso) duracaoMs = Math.min(duracaoMs, Date.parse(acesso.expiraEmIso) - Date.now());
+      } catch (err) {
+        // Banco fora do ar: a conta já foi conferida, e quem pagou não pode ficar sem estudar.
+        console.warn('[Conteúdo] Assinatura não consultada, liberando por pouco tempo:', (err as Error)?.message);
+        duracaoMs = 30 * 60 * 1000;
+      }
+    }
+    const expiraEm = Date.now() + duracaoMs;
+    res.setHeader('Cache-Control', 'no-store');
+    res.setHeader('Set-Cookie', cookieDoPasse(criarPasse(uid, expiraEm, chaveSessaoConteudo), expiraEm, req.secure));
+    return res.json({ duracaoMs });
+  }
+);
+
 // 404 estruturado em JSON para rotas /api/* desconhecidas
 app.use('/api', (_req: Request, res: Response) => {
   res.status(404).json({ error: 'Endpoint da API não encontrado.' });
@@ -1558,7 +1596,7 @@ async function startServer() {
     app.use(vite.middlewares);
   } else {
     // Modo produção
-    servirBuild(app, path.resolve(__dirname, 'dist'));
+    servirBuild(app, path.resolve(__dirname, 'dist'), (req) => passeValido(lerPasse(req.headers.cookie), chaveSessaoConteudo));
   }
 
   app.listen(PORT, '0.0.0.0', () => {

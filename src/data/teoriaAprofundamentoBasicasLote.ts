@@ -31,7 +31,7 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_LOTE: Record<string, ConteudoAprofund
       },
     ],
     exemploAplicado: {
-      titulo: 'Caso de Prova FSADU — Hidrografia, Rodovias e Ciclos de Imperatriz',
+      titulo: 'Caso de treino — Hidrografia, Rodovias e Ciclos de Imperatriz',
       cenario:
         'Questão de Conhecimentos Regionais afirma que Imperatriz ocupa a margem esquerda do Rio Parnaíba e teve sua explosão populacional iniciada exclusivamente pela inauguração da Ferrovia Norte-Sul em 2010.',
       analisePassoAPasso: [
@@ -41,19 +41,19 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_LOTE: Record<string, ConteudoAprofund
       conclusaoBanca: 'Ambas as proposições são falsas: margem direita do Rio Tocantins e impulso inicial pela BR-010.',
     },
     jurisprudenciaVinculada: [
-      'Padrão FSADU: Cobra exatamente em qual margem do Rio Tocantins está o município (margem direita) e os ciclos econômicos em ordem cronológica.',
+      'Guarde a margem do Rio Tocantins em que está o município (margem direita) e a ordem cronológica dos ciclos econômicos.',
       'IBGE / IMESC-MA: Região de Planejamento do Tocantins Maranhense tem Imperatriz como cidade-polo.',
     ],
     mnemonicos: [
       {
         sigla: 'MA-DI-TO (Margem Direita Tocantins)',
         significado: 'Imperatriz está na Margem Direita do Rio Tocantins.',
-        aplicacao: 'Neutraliza a pegadinha clássica de trocar por "margem esquerda" ou "Rio Parnaíba / Mearim".',
+        aplicacao: 'Neutraliza a pegadinha de trocar por "margem esquerda" ou "Rio Parnaíba / Mearim".',
       },
     ],
     dicasProva: [
       'Não confunda a divisa oeste do Maranhão (Rio Tocantins com o estado do Tocantins) com a divisa leste (Rio Parnaíba com o Piauí).',
-      'Memorize os ciclos em sequência: extrativismo fluvial -> BR-010 / madeira -> arroz/pecuária -> comércio regional/celulose.',
+      'Memorize os ciclos em sequência: extrativismo fluvial → BR-010 / madeira → arroz/pecuária → comércio regional/celulose.',
     ],
     pegadinhasComparadas: [
       {
@@ -92,26 +92,28 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_LOTE: Record<string, ConteudoAprofund
   'balaiada-maranhao': {
     secoesDoutrina: [
       {
-        titulo: '1. Causas, Líderes e Abrangência da Balaiada (1838–1841)',
-        conteudo:
-          'A Balaiada foi uma revolta popular e sertaneja eclodida no Maranhão durante o Período Regencial (1838–1841), motivada pela extrema miséria rural, recrutamento militar forçado contra oposição política (Lei dos Prefeitos aprovada pelos conservadores/cabanos contra os liberais/bem-te-vis) e abuso de autoridade nas comarcas do interior (como Caxias, Manga e Itapecuru). Seus principais líderes representavam grupos populares distintos: Manuel Francisco dos Anjos Ferreira (o "Balaio", fabricante de cestos cujo apelido deu nome ao movimento), Raimundo Gomes Vieira Jutaí (vaqueiro que liderou o levante inicial na Vila da Manga após prisão injusta de seu irmão) e Cosme Bento das Chagas (o "Negro Cosme", líder de mais de 3 mil escravizados aquilombados).',
+        titulo: 'Estrutura Social, Causas Imediatas e Facções da Revolta (1838–1841)',
+        conteudo: 'A Balaiada foi uma revolta popular e heterogênea ocorrida no Período Regencial (1838–1841), desencadeada pela crise econômica da exportação de algodão maranhense (derrocada frente à produção norte-americana), pela extrema pobreza sertaneja e pela violência do recrutamento militar forçado e da Lei dos Prefeitos (criada por conservadores locais/cabanos em oposição aos liberais/bem-te-vis). O estopim em dezembro de 1838 ocorreu na Vila da Manga (atual Nina Rodrigues), quando o vaqueiro Raimundo Gomes (o Cara Preta) invadiu a cadeia para libertar seu irmão preso arbitrariamente. A ele somaram-se Manuel Francisco dos Anjos Ferreira (o Balaio, fabricante de cestos vingando violência contra suas filhas) e Cosme Bento das Chagas (líder quilombola que comandou cerca de 3 mil negros fugidos na região do Alto Itapecuru).',
         pontosChave: [
-          'Três lideranças clássicas: Raimundo Gomes (vaqueiro), Manuel dos Anjos Ferreira (Balaio) e Cosme Bento das Chagas (líder quilombola).',
-          'Não foi uma revolta separatista de elite: foi um levante popular contra opressão provincial e escravidão.',
+          'Cabanos (conservadores) x Bem-te-vis (liberais): disputa de elites que abriu espaço à insurreição popular.',
+          'Três lideranças populares: Raimundo Gomes (vaqueiro), Manuel dos Anjos (Balaio) e Cosme Bento (quilombola).',
+          'Reação imperial: Luís Alves de Lima e Silva (futuro Duque de Caxias) usou força militar + anistia condicional (exceto para escravizados).',
+          'Não foi uma revolta separatista de elite: foi um levante popular contra a opressão e a escravidão.',
         ],
       },
       {
-        titulo: '2. Repressão por Luís Alves de Lima e Silva (Duque de Caxias)',
-        conteudo:
-          'Para sufocar a Balaiada, o governo regencial enviou ao Maranhão o então coronel Luís Alves de Lima e Silva (futuro Duque de Caxias), que combinou ação militar firme com política de anistia condicional e negociação seletiva. Após tomar Caxias — principal reduto rebelde — e desarticular os quilombos remanescentes, pacificou a província em 1841, recebendo como reconhecimento do Império o título nobiliárquico de Barão de Caxias (em homenagem à cidade maranhense de Caxias!). Cosme Bento das Chagas foi capturado e enforcado em 1842.',
+        titulo: 'Repressão, Divisão Interna e Desfecho Histórico',
+        conteudo: 'O governo regencial nomeou o coronel Luís Alves de Lima e Silva presidente da Província do Maranhão e comandante das armas (1840). Sua estratégia combinou operações militares em múltiplas frentes, aproveitamento das divergências internas entre os balaios livres e os quilombolas de Cosme Bento e a oferta seletiva de anistia (Decreto de 1840), que não alcançava escravizados insurgentes. Em troca da rendição e de colaborar na captura de escravizados rebeldes, muitos revoltosos livres abandonaram a luta. O movimento foi definitivamente derrotado em 1841; Cosme Bento foi capturado, condenado à morte e enforcado em 1842. Pelo êxito na pacificação, Lima e Silva recebeu o título de Barão de Caxias, em referência à cidade maranhense de Caxias, epicentro da revolta.',
         pontosChave: [
-          'Título "Barão de Caxias" deriva da tomada da cidade maranhense de Caxias (MA), nunca do município gaúcho!',
-          'Distinga das outras revoltas coloniais do MA: Revolta de Beckman (1684 — monopólio comercial/jesuítas) e Balaiada (1838–1841 — Período Regencial).',
+          'Título nobiliárquico: Barão de Caxias (depois Duque de Caxias, patrono do Exército Brasileiro).',
+          'Anistia imperial excluiu os escravizados, isolando Cosme Bento das Chagas.',
+          'Impacto: a Balaiada expôs a fratura racial e agrária do Maranhão regencial e alcançou também áreas do Piauí.',
+          'Não confunda as duas revoltas do Maranhão: Beckman (1684, contra o monopólio comercial e os jesuítas) e Balaiada (1838–1841, no Período Regencial).',
         ],
       },
     ],
     exemploAplicado: {
-      titulo: 'Análise Comparativa de Revoltas Maranhenses (FSADU / PMMA)',
+      titulo: 'Análise Comparativa de Revoltas Maranhenses',
       cenario:
         'Questão de História do Maranhão confunde a Revolta de Beckman (1684) com a Balaiada (1838–1841) e atribui a pacificação da Balaiada a Bento Gonçalves.',
       analisePassoAPasso: [
@@ -121,7 +123,7 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_LOTE: Record<string, ConteudoAprofund
       conclusaoBanca: 'A Balaiada foi liderada por Raimundo Gomes, Balaio e Negro Cosme, sendo pacificada por Luís Alves de Lima e Silva.',
     },
     jurisprudenciaVinculada: [
-      'Padrão UEMA / CEBRASPE PMMA / FSADU: Cobra a tríade de líderes populares e o papel de Cosme Bento das Chagas na luta abolicionista dentro do movimento.',
+      'Guarde os três líderes populares e o papel de Cosme Bento das Chagas na luta abolicionista dentro do movimento.',
     ],
     mnemonicos: [
       {
@@ -136,7 +138,7 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_LOTE: Record<string, ConteudoAprofund
     ],
     pegadinhasComparadas: [
       {
-        certo: 'A Balaiada (1838–1841) eclodiu no Período Regencial e envolveu vaqueiros, artesãos e escravizados liderados por Negro Cosme.',
+        certo: 'A Balaiada (1838–1841) eclodiu no Período Regencial e teve três líderes populares: o vaqueiro Raimundo Gomes, o artesão Manuel dos Anjos Ferreira (o Balaio) e Negro Cosme, à frente dos escravizados fugidos.',
         pegadinha: 'Dizer que a Balaiada foi liderada por Manuel Beckman contra o monopólio jesuíta no século XVII (ERRADO — isso é a Revolta de Beckman!).',
       },
       {
@@ -169,7 +171,7 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_LOTE: Record<string, ConteudoAprofund
       {
         titulo: '1. Malha Urbana e Principais Eixos Viários de Imperatriz',
         conteudo:
-          'Para a prova da SETRAN e GMI, a banca contextualiza cenários reais de fiscalização viária e patrulhamento usando a malha urbana de Imperatriz. O eixo rodoviário federal estruturante é a BR-010 (Rodovia Belém-Brasília), que corta a cidade longitudinalmente concentrando intenso tráfego de cargas pesadas e rodoviário interestadual. No tecido urbano central e nos bairros populosos, destacam-se as avenidas Getúlio Vargas (comércio central), Dorgival Pinheiro de Sousa (eixo central leste-oeste), Bernardo Sayão (principal corredor comercial dos bairros Nova Imperatriz/Maranhão Novo em direção à BR-010 e aeroporto) e Avenida Beira-Rio (orla fluvial junto ao Rio Tocantins), além da Ponte Dom Affonso Felippe Gregory ligando o Maranhão ao Bico do Papagaio (TO).',
+          'Conhecer a malha urbana de Imperatriz ajuda a entender casos de fiscalização viária e de patrulhamento. O eixo rodoviário federal estruturante é a BR-010 (Rodovia Belém-Brasília), que corta a cidade longitudinalmente concentrando intenso tráfego de cargas pesadas e rodoviário interestadual. No tecido urbano central e nos bairros populosos, destacam-se as avenidas Getúlio Vargas (comércio central), Dorgival Pinheiro de Sousa (eixo central leste-oeste), Bernardo Sayão (principal corredor comercial dos bairros Nova Imperatriz/Maranhão Novo em direção à BR-010 e aeroporto) e Avenida Beira-Rio (orla fluvial junto ao Rio Tocantins), além da Ponte Dom Affonso Felippe Gregory ligando o Maranhão ao Bico do Papagaio (TO).',
         pontosChave: [
           'BR-010: eixo rodoviário federal de travessia urbana e logística pesada.',
           'Avenidas Bernardo Sayão, Dorgival Pinheiro de Sousa e Getúlio Vargas: principais corredores de fiscalização da SETRAN e GMI.',
@@ -182,6 +184,8 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_LOTE: Record<string, ConteudoAprofund
         pontosChave: [
           'MATOPIBA: fronteira agrícola envolvendo Maranhão (sul), Tocantins, Piauí e Bahia com destaque para soja em Balsas.',
           'Mata dos Cocais: vegetação secundária de transição com predomínio de babaçu (economia extrativista das quebradeiras de coco).',
+          'No extremo leste do estado há manchas de Caatinga.',
+          'Parque Nacional dos Lençóis Maranhenses: Patrimônio Natural da Humanidade pela UNESCO desde 2024. Parque Nacional da Chapada das Mesas: Carolina e Riachão, no Cerrado.',
         ],
       },
     ],
@@ -244,6 +248,8 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_LOTE: Record<string, ConteudoAprofund
         pontosChave: [
           'Açailândia (MA): entroncamento estratégico entre a Ferrovia Norte-Sul e a Estrada de Ferro Carajás.',
           'Porto do Itaqui (São Luís): hub exportador de minério de ferro, grãos do MATOPIBA e celulose.',
+          'Rodovias: BR-010 (Belém–Brasília), BR-222 (Açailândia a São Luís e Fortaleza) e BR-230 (Transamazônica, que corta o sul do Maranhão).',
+          'Imperatriz concentra celulose, comércio e serviços. Açailândia concentra siderurgia e o entroncamento ferroviário.',
         ],
       },
       {
@@ -286,7 +292,7 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_LOTE: Record<string, ConteudoAprofund
         pegadinha: 'Dizer que o Maranhão aderiu imediatamente no dia 7 de setembro de 1822 sem conflitos armados (ERRADO).',
       },
       {
-        certo: 'O Rio Itapecuru é totalmente maranhense e abastece grande parcela da Região Metropolitana de São Luís.',
+        certo: 'O Rio Parnaíba faz a divisa entre Maranhão e Piauí; quem abastece grande parte de São Luís é o Rio Itapecuru, que corre só no Maranhão.',
         pegadinha: 'Afirmar que o Rio Parnaíba nasce em São Luís e faz divisa entre Maranhão e Pará (ERRADO — divide MA e PI!).',
       },
     ],
@@ -310,21 +316,26 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_LOTE: Record<string, ConteudoAprofund
   'regencia-pronomes-relativos': {
     secoesDoutrina: [
       {
-        titulo: '1. Verbos de Regência Clássica em Provas (Assistir, Visar, Aspirar, Preferir, Obedecer, Pagar)',
+        titulo: '1. Regência de Verbos Importantes (Assistir, Visar, Aspirar, Preferir, Obedecer, Pagar)',
         conteudo:
           'A regência verbal verifica se o verbo exige preposição e qual preposição rege seu complemento: (1) ASSISTIR: no sentido de ver/presenciar é VTI e EXIGE preposição "a" ("O agente assistiu ao vídeo da câmera"); no sentido de prestar ajuda/socorro pode ser VTD ("O médico assistiu o ferido"); no sentido de caber/pertencer é VTI com "a" ("Esse direito assiste ao preso"). (2) VISAR: no sentido de almejar/ter como objetivo exige preposição "a" ("Visamos à aprovação"); no sentido de pôr visto/mirar é VTD ("Visou o passaporte"). (3) ASPIRAR: cheirar = VTD ("Aspirou o gás"); desejar = VTI com "a" ("Aspirou ao cargo"). (4) OBEDECER / DESOBEDECER: são SEMPRE VTI com preposição "a" ("Obedeceu ao sinal" — logo NÃO aceitam pronome "o/a", exigem "lhe": "Obedeceu-lhe"). (5) PREFERIR: prefere-se algo A outra coisa (proibido "do que", "mais", "mil vezes"). (6) PAGAR / PERDOAR: VTD para coisa ("Pagou a multa"), VTI para pessoa ("Pagou ao frentista / Perdoou-lhe").',
         pontosChave: [
           'Esquecer / Lembrar SEM pronome = VTD ("Esqueci o código"). COM pronome = VTI com DE ("Esqueci-me DO código").',
           'Chegar / Ir / Retornar exigem preposição "A" com movimento ("Chegou AO local", "Foi À delegacia" — nunca "em casa" na norma culta!).',
+          '"Assistir" (ver) e "aspirar" (desejar) não aceitam "lhe": use "a ele" ou "a ela".',
+          '"Assistir" no sentido de morar pede "em".',
+          '"Implicar" no sentido de acarretar não leva "em": "A medida implica redução".',
+          '"Simpatizar" e "antipatizar" não são pronominais: "simpatizei com ele".',
         ],
       },
       {
         titulo: '2. Pronomes Relativos (QUE, QUEM, ONDE, CUJO, O QUAL) & Preposição Antecipada',
         conteudo:
-          'Se o verbo ou nome da oração adjetiva exigir preposição, essa preposição DESLOCA-SE OBRIGATORIAMENTE para ANTES do pronome relativo! Ex.: "A norma A QUE o juiz se referiu" (quem se refere, refere-se A algo); "A arma DE QUE o réu precisava" (quem precisa, precisa DE algo). Regras eliminatórias dos relativos: (a) CUJO(A): indica POSSE entre dois substantivos, concorda com o substantivo SEGUINTE e PROÍBE artigo depois ("o código cujo artigo..." — nunca "cujo o artigo"!). (b) ONDE / AONDE: restringem-se EXCLUSIVAMENTE a LUGAR FÍSICO! Onde = verbos estáticos/preposição EM ("A cidade onde mora"); Aonde = verbos de movimento/preposição A ("O prédio aonde foi"). Jamais use "onde" para tempo, situação ou documento ("O artigo onde diz..." -> ERRADO! Use "em que" ou "no qual"). (c) QUEM: só se refere a pessoa/personificação e sempre exige preposição antes ("O delegado A QUEM obedeci").',
+          'Se o verbo ou nome da oração adjetiva exigir preposição, essa preposição DESLOCA-SE OBRIGATORIAMENTE para ANTES do pronome relativo! Ex.: "A norma A QUE o juiz se referiu" (quem se refere, refere-se A algo); "A arma DE QUE o réu precisava" (quem precisa, precisa DE algo). Regras eliminatórias dos relativos: (a) CUJO(A): indica POSSE entre dois substantivos, concorda com o substantivo SEGUINTE e PROÍBE artigo depois ("o código cujo artigo..." — nunca "cujo o artigo"!). (b) ONDE / AONDE: restringem-se EXCLUSIVAMENTE a LUGAR FÍSICO! Onde = verbos estáticos/preposição EM ("A cidade onde mora"); Aonde = verbos de movimento/preposição A ("O prédio aonde foi"). Jamais use "onde" para tempo, situação ou documento ("O artigo onde diz..." → ERRADO! Use "em que" ou "no qual"). (c) QUEM: só se refere a pessoa/personificação e sempre exige preposição antes ("O delegado A QUEM obedeci").',
         pontosChave: [
           'Proibido usar "cujo o / cuja a": artigo após "cujo" anula imediatamente a alternativa!',
           'Proibido usar "onde" para ideias abstratas, reuniões ou documentos: substitua por "em que" / "na qual".',
+          '"Cujo" recebe preposição quando o verbo pede: "o suspeito de cuja autoria duvidamos".',
         ],
       },
     ],
@@ -334,23 +345,23 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_LOTE: Record<string, ConteudoAprofund
         'Julgue a correção: "O relatório cujo o teor assistimos ontem refere-se ao local aonde ocorreu o acidente."',
       analisePassoAPasso: [
         '1º erro ("cujo o teor"): "cujo" já contém ideia de artigo/determinação; não se usa artigo depois de cujo.',
-        '2º erro ("teor assistimos"): quem assiste (vê/presencia) assiste A algo -> falta a preposição "a" antes de cujo ("a cujo teor assistimos").',
+        '2º erro ("teor assistimos"): quem assiste (vê/presencia) assiste A algo → falta a preposição "a" antes de cujo ("a cujo teor assistimos").',
         '3º erro ("local aonde ocorreu"): o verbo "ocorrer" é estático (ocorre EM algum lugar), portanto exige ONDE (ou em que), não "aonde".',
       ],
       conclusaoBanca: 'Forma culta correta: "O relatório a cujo teor assistimos ontem refere-se ao local onde ocorreu o acidente."',
     },
     jurisprudenciaVinculada: [
-      'CEBRASPE & FGV: 100% de rigor na cobrança de "a cujo / de cujo / em que" e na distinção entre "onde" físico e "em que" abstrato.',
+      'Atenção a "a cujo / de cujo / em que" e na distinção entre "onde" físico e "em que" abstrato.',
     ],
     mnemonicos: [
       {
         sigla: 'OPAR-V (Sempre A ou VTI)',
         significado: 'Obedecer, Pagar (pessoa), Assistir (ver), Responder, Visar (objetivar) exigem preposição A.',
-        aplicacao: 'Use LHE (objeto indireto) em vez de O/A para pessoa com esses verbos (ex.: Obedeceu-lhe).',
+        aplicacao: 'Para pessoa, obedecer, pagar e responder aceitam LHE (Obedeceu-lhe). Assistir (ver) e visar (objetivar) pedem "a ele / a ela" (Assistiu a ele).',
       },
     ],
     dicasProva: [
-      'Substitua o relativo pela palavra antecedente dentro da 2ª oração para testar a preposição: "o artigo [de] que gostei" -> "gostei DO artigo" (exige DE!).',
+      'Substitua o relativo pela palavra antecedente dentro da 2ª oração para testar a preposição: "o artigo [de] que gostei" → "gostei DO artigo" (exige DE!).',
       'Lembre de "namorar": é VTD ("Ele namora a aluna" — sem "com"!).',
     ],
     pegadinhasComparadas: [
@@ -372,7 +383,7 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_LOTE: Record<string, ConteudoAprofund
           'O decreto onde prevê o prazo foi revogado.',
         ],
         corretaIndex: 0,
-        explicacao: 'Quem se submete, submete-se A algo -> preposição "a" deslocada antes de "que". Em B há artigo proibido após cujo; em C "onde" refere-se a documento.',
+        explicacao: 'Quem se submete, submete-se A algo → preposição "a" deslocada antes de "que". Nas outras, há artigo proibido depois de "cujo" e "onde" retomando documento, que não é lugar.',
       },
       {
         pergunta: 'Em qual frase o verbo "assistir" está empregado no sentido de "presenciar/ver" conforme a norma padrão?',
@@ -392,16 +403,17 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_LOTE: Record<string, ConteudoAprofund
       {
         titulo: '1. Regra de Ouro da Vírgula: A Ordem Direta SVC e o Que NÃO Pode Ser Separado',
         conteudo:
-          'A frase em ordem direta (Sujeito + Verbo + Complemento + Adjunto Adverbial) NÃO admite vírgula entre seus termos nucleares! É erro gravíssimo e mortal em qualquer banca separar por vírgula: (a) o SUJEITO do VERBO — mesmo quando o sujeito é longo ("Todos os candidatos aprovados nas etapas anteriores da polícia judicial, compareceram" -> PROIBIDO!) ou oracional ("Quem estuda com constância, passa" -> PROIBIDO!); (b) o VERBO do seu COMPLEMENTO (OD ou OI). As únicas hipóteses legítimas de vírgula entre sujeito e verbo ocorrem quando há DUAS vírgulas isolando um aposto ou adjunto intercalado entre eles ("O candidato, após meses de preparo, foi aprovado").',
+          'A frase em ordem direta (Sujeito + Verbo + Complemento + Adjunto Adverbial) NÃO admite vírgula entre seus termos nucleares! É erro separar por vírgula: (a) o SUJEITO do VERBO — mesmo quando o sujeito é longo ("Todos os candidatos aprovados nas etapas anteriores da polícia judicial, compareceram" → PROIBIDO!) ou oracional ("Quem estuda com constância, passa" → PROIBIDO!); (b) o VERBO do seu COMPLEMENTO (OD ou OI). As únicas hipóteses legítimas de vírgula entre sujeito e verbo ocorrem quando há DUAS vírgulas isolando um aposto ou adjunto intercalado entre eles ("O candidato, após meses de preparo, foi aprovado").',
         pontosChave: [
           'Regra S-V-C: nunca coloque uma única vírgula entre Sujeito e Verbo ou entre Verbo e Objeto!',
           'Termos intercalados exigem SEMPRE par de vírgulas (uma na abertura, outra no fechamento).',
+          'O vocativo vem sempre isolado, e a oração adverbial anteposta recebe vírgula: "Quando choveu, a pista ficou lisa".',
         ],
       },
       {
         titulo: '2. Adjunto Adverbial Deslocado, Orações Adjetivas (Restritiva x Explicativa) e Ponto e Vírgula',
         conteudo:
-          'Quando o Adjunto Adverbial vem deslocado para o início ou meio da oração: se for LONGO (3 ou mais palavras), a vírgula é OBRIGATÓRIA ("Durante a madrugada fria da última sexta-feira, a equipe efetuou a prisão"); se for CURTO (1 ou 2 palavras como "Ontem", "Aqui"), a vírgula é FACULTATIVA ("Ontem(,) choveu"). Nas orações subordinadas adjetivas: SEM vírgula = RESTRITIVA (delimita apenas parte do conjunto); COM vírgula = EXPLICATIVA (atribui característica a TODOS do conjunto). Trocar uma pela outra NÃO gera erro gramatical, mas ALTERA RADICALMENTE O SENTIDO (pegadinha nº 1 do CEBRASPE!). Use ponto e vírgula (;) antes de conjunções adversativas/conclusivas deslocadas ("Ele estudou muito; foi, porém, surpreendido") ou para separar itens extensos de enumeração com vírgulas internas.',
+          'Quando o Adjunto Adverbial vem deslocado para o início ou meio da oração: se for LONGO (3 ou mais palavras), a vírgula é OBRIGATÓRIA ("Durante a madrugada fria da última sexta-feira, a equipe efetuou a prisão"); se for CURTO (1 ou 2 palavras como "Ontem", "Aqui"), a vírgula é FACULTATIVA ("Ontem(,) choveu"). Nas orações subordinadas adjetivas: SEM vírgula = RESTRITIVA (delimita apenas parte do conjunto); COM vírgula = EXPLICATIVA (atribui característica a TODOS do conjunto). Trocar uma pela outra NÃO gera erro gramatical, mas ALTERA RADICALMENTE O SENTIDO. Use ponto e vírgula (;) antes de conjunções adversativas/conclusivas deslocadas ("Ele estudou muito; foi, porém, surpreendido") ou para separar itens extensos de enumeração com vírgulas internas.',
         pontosChave: [
           'Adjetiva sem vírgula = somente alguns (Restritiva); com vírgula = todos sem exceção (Explicativa).',
           'Antes de "e": usa-se vírgula apenas quando os sujeitos das orações forem DIFERENTES ou houver polissíndeto/adversidade.',
@@ -409,9 +421,9 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_LOTE: Record<string, ConteudoAprofund
       },
     ],
     exemploAplicado: {
-      titulo: 'Pegadinha Clássica CEBRASPE — Oração Adjetiva com Vírgula vs Sem Vírgula',
+      titulo: 'Caso de treino — Oração Adjetiva com Vírgula vs Sem Vírgula',
       cenario:
-        'Texto original: "Os agentes que concluíram o curso receberam armamento." A banca propõe reescrever como: "Os agentes, que concluíram o curso, receberam armamento.", afirmando manter correção e sentido.',
+        'Texto original: "Os agentes que concluíram o curso receberam armamento." Proposta de reescrita: "Os agentes, que concluíram o curso, receberam armamento.", afirmando manter correção e sentido.',
       analisePassoAPasso: [
         '1º — Correção gramatical: ambas estão gramaticalmente corretas.',
         '2º — Sentido: na original (restritiva, sem vírgulas), apenas os agentes que fizeram o curso receberam armas; na reescrita (explicativa, entre vírgulas), pressupõe-se que TODOS os agentes concluíram o curso e TODOS receberam!',
@@ -419,7 +431,7 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_LOTE: Record<string, ConteudoAprofund
       conclusaoBanca: 'Mantém a correção gramatical, mas NÃO preserva o sentido original — assertiva da banca ERRADA.',
     },
     jurisprudenciaVinculada: [
-      'CEBRASPE & FGV: Tirar ou pôr a vírgula na oração adjetiva muda o sentido (restritiva x explicativa), mesmo quando a gramática continua correta.',
+      'Tirar ou pôr a vírgula na oração adjetiva muda o sentido (restritiva x explicativa), mesmo quando a gramática continua correta.',
     ],
     mnemonicos: [
       {
@@ -438,7 +450,7 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_LOTE: Record<string, ConteudoAprofund
         pegadinha: 'Dizer que isolar "que atuaram no caso" por vírgulas preserva exatamente a mesma informação restritiva (ERRADO — muda para explicativa!).',
       },
       {
-        certo: 'No fim da tarde chuvosa de sexta-feira, a equipe encerrou a operação (adjunto adverbial longo anteposto com vírgula obrigatória).',
+        certo: 'A equipe tática designada para a operação na fronteira sul encerrou a missão (não há vírgula entre sujeito e verbo, mesmo com sujeito longo).',
         pegadinha: 'Colocar vírgula solta após sujeito extenso: "A equipe tática designada para a operação na fronteira sul, encerrou a missão" (ERRADO!).',
       },
     ],
@@ -461,7 +473,7 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_LOTE: Record<string, ConteudoAprofund
           'O condutor, entretanto, recusou o exame de alcoolemia.',
         ],
         corretaIndex: 0,
-        explicacao: 'Na opção A há uma vírgula proibida separando o núcleo do sujeito ("Todos os servidores...") de seu verbo ("deverão").',
+        explicacao: 'Há uma vírgula proibida separando o núcleo do sujeito ("Todos os servidores...") de seu verbo ("deverão").',
       },
     ],
   },
@@ -469,21 +481,26 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_LOTE: Record<string, ConteudoAprofund
   'ortografia-acentuacao-colocacao-pronominal': {
     secoesDoutrina: [
       {
-        titulo: '1. Acentuação Gráfica (Novo Acordo Ortográfico) — As Regras que Mais Caem',
+        titulo: '1. Acentuação Gráfica (Novo Acordo Ortográfico) — Regras Principais',
         conteudo:
           'Proparoxítonas: TODAS são acentuadas ("cárcere", "jurídico", "íntegro"). Paroxítonas: acentuam-se as terminadas em R, X, N, L, I(s), U(s), UM/UNS, ÃO(s), Ã(s), PS e DITONGO crescente/decrescente ("júri", "táxi", "vírus", "bônus", "órgão", "história", "polícia", "fáceis") — ATENÇÃO: NÃO se acentuam paroxítonas terminadas em ENS ("hifens", "itens", "jovens" SEM acento! Salvo "hífen" no singular!), nem ditongos abertos ÉI/ÓI em paroxítonas ("ideia", "jiboia", "assembleia", "heroico" SEM acento!), nem o "i" após ditongo em paroxítona ("feiura", "bocaiuva"). Oxítonas: acentuam-se as terminadas em A(s), E(s), O(s), EM/ENS ("refém", "armazéns", "você") + ditongos abertos ÉU/ÉI/ÓI ("papéis", "herói", "chapéu"). Monossílabos tônicos: A(s), E(s), O(s). Hiatos I e U tônicos sozinhos ou com S (sem NH depois): "saída", "saúde", "país". Acento diferencial: só permanecem "pôde" (passado) vs "pode" (presente); "pôr" (verbo) vs "por" (preposição); e "têm/vêm" (plural) vs "tem/vem" (singular), além de derivados ("detém/detêm", "mantém/mantêm").',
         pontosChave: [
           '"Itens", "hifens", "ideia", "heroico", "para" (verbo), "pelo" (subst.), "voo" e "creem/leem": TODOS perderam o acento no Novo Acordo!',
           'Regra dos hiatos "têm/vêm" vs "detém/mantêm": no singular oxítonos derivados levam acento AGUDO (detém); no plural levam CIRCUNFLEXO (detêm).',
+          'Na oxítona, o I e o U tônicos depois de ditongo mantêm o acento: "Piauí", "tuiuiú".',
+          'Hífen: letras iguais se separam ("micro-ondas"), letras diferentes se juntam ("autoestima"), e R ou S depois de vogal dobra ("antirracismo").',
+          'Os prefixos "co-" e "re-" se juntam sempre: "coautor", "reedição".',
+          'O acento de "fôrma" é facultativo.',
         ],
       },
       {
         titulo: '2. Colocação Pronominal (Próclise, Ênclise e Mesóclise)',
         conteudo:
-          'Ordem de prioridade na colocação dos pronomes átonos (me, te, se, o, a, lhe, nos, vos): (1º) PRÓCLISE OBRIGATÓRIA diante de palavras atrativas: negação ("Não se aplica"), advérbio sem vírgula ("Sempre me respondeu" — com vírgula após o advérbio, volta à ênclise: "Hoje, lembra-se"), pronomes relativos/indefinidos/interrogativos/demonstrativos neutros ("Quem me chamou?", "Todos se apresentaram", "A lei que o protege"), conjunções subordinativas ("Embora se esforce") e frases exclamativas/optativas ("Bons ventos o levem!"). (2º) PROIBIÇÕES ABSOLUTAS: NUNCA iniciar frase com pronome átono ("Me dê" -> errado; certo: "Dê-me") e NUNCA usar ênclise após verbo no futuro ("Fará-se" -> errado; certo com atrativa: "Não se fará" ou mesóclise sem atrativa: "Far-se-á") nem após particípio ("Tinha entregado-me" -> errado; certo: "Tinha-me entregado").',
+          'Ordem de prioridade na colocação dos pronomes átonos (me, te, se, o, a, lhe, nos, vos): (1º) PRÓCLISE OBRIGATÓRIA diante de palavras atrativas: negação ("Não se aplica"), advérbio sem vírgula ("Sempre me respondeu" — com vírgula após o advérbio, volta à ênclise: "Hoje, lembra-se"), pronomes relativos/indefinidos/interrogativos/demonstrativos neutros ("Quem me chamou?", "Todos se apresentaram", "A lei que o protege"), conjunções subordinativas ("Embora se esforce") e frases exclamativas/optativas ("Bons ventos o levem!"). (2º) PROIBIÇÕES ABSOLUTAS: NUNCA iniciar frase com pronome átono ("Me dê" → errado; certo: "Dê-me") e NUNCA usar ênclise após verbo no futuro ("Fará-se" → errado; certo com atrativa: "Não se fará" ou mesóclise sem atrativa: "Far-se-á") nem após particípio ("Tinha entregado-me" → errado; certo: "Tinha-me entregado").',
         pontosChave: [
           'Mesóclise só existe no Futuro do Presente ou do Pretérito quando NÃO houver palavra atrativa antes ("Realizar-se-á" vs "Não se realizará").',
           'Em locuções verbais sem atrativa, pode-se usar ênclise no auxiliar ou no infinitivo/gerúndio; se houver particípio, nunca após o particípio.',
+          'Verbo terminado em R, S ou Z + lo/la: corta-se a última letra ("fazê-lo", "pô-la"). Verbo com som nasal + no/na ("entregaram-no").',
         ],
       },
     ],
@@ -492,10 +509,10 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_LOTE: Record<string, ConteudoAprofund
       cenario:
         'Verifique os desvios em: "Não realizar-se-á a assembleia heróica porque os ítens não mantêm-se válidos."',
       analisePassoAPasso: [
-        '1º — "Não realizar-se-á": há palavra negativa ("Não" = atrativa), que proíbe mesóclise e exige próclise -> "Não se realizará".',
-        '2º — "heróica": ditongo aberto "ói" em palavra paroxítona perdeu o acento -> "heroica".',
-        '3º — "ítens": paroxítona terminada em ENS não leva acento -> "itens".',
-        '4º — "não mantêm-se": novamente o "não" exige próclise -> "não se mantêm".',
+        '1º — "Não realizar-se-á": há palavra negativa ("Não" = atrativa), que proíbe mesóclise e exige próclise → "Não se realizará".',
+        '2º — "heróica": ditongo aberto "ói" em palavra paroxítona perdeu o acento → "heroica".',
+        '3º — "ítens": paroxítona terminada em ENS não leva acento → "itens".',
+        '4º — "não mantêm-se": novamente o "não" exige próclise → "não se mantêm".',
       ],
       conclusaoBanca: 'Frase correta: "Não se realizará a assembleia heroica porque os itens não se mantêm válidos."',
     },
@@ -510,13 +527,13 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_LOTE: Record<string, ConteudoAprofund
       },
     ],
     dicasProva: [
-      'A banca adora colocar vírgula logo depois de "Hoje": "Hoje, apresentou-se o agente" -> a vírgula isola o advérbio e bloqueia a atração, tornando a ênclise correta!',
+      'A banca pode colocar vírgula logo depois de "Hoje": "Hoje, apresentou-se o agente" → a vírgula isola o advérbio e bloqueia a atração, tornando a ênclise correta!',
       'Cuidado com "porque" (resposta/explicação = pois), "por que" (pergunta/pelo qual), "porquê" (substantivo com "o") e "por quê" (fim de frase antes de ponto).',
     ],
     pegadinhasComparadas: [
       {
         certo: 'Os policiais detêm o suspeito enquanto a juíza detém a competência decisória (plural = ê; singular = é).',
-        pegadinha: 'Usar "os agentes têm" sem acento ou "itens / hifens" acentuados por analogia a "hífen" (ERRADO!).',
+        pegadinha: 'Escrever "os policiais detém", com acento agudo, ou "a juíza detêm", com circunflexo (ERRADO!).',
       },
       {
         certo: 'A norma segundo a qual se aplicam as sanções foi publicada, mas não se aplicará retroativamente.',
@@ -552,16 +569,16 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_LOTE: Record<string, ConteudoAprofund
       {
         titulo: '1. Vozes Verbais: Ativa, Passiva Analítica, Passiva Sintética ("SE" Apassivador) e Reflexiva',
         conteudo:
-          'Na Voz Ativa, o sujeito pratica a ação ("O perito examinou os vestígios"). Na Voz Passiva Analítica, há locução com verbo auxiliar (ser/estar) + particípio ("Os vestígios foram examinados pelo perito"). Na Voz Passiva Sintética (ou Pronominal), usa-se VTD ou VTDI + pronome apassivador "SE" + sujeito paciente sem preposição ("Examinaram-se os vestígios" -> equivale a "Os vestígios foram examinados", logo o verbo CONCORDA com o sujeito no plural!). Atenção absoluta ao contraste com o Índice de Indeterminação do Sujeito (IIS): quando "SE" liga-se a VTI, VI ou VL (com preposição ou sem objeto direto!), o sujeito é indeterminado e o verbo fica RIGOROSAMENTE NO SINGULAR ("Precisa-se de agentes", "Trata-se de infrações", "Vive-se bem aqui")!',
+          'Na Voz Ativa, o sujeito pratica a ação ("O perito examinou os vestígios"). Na Voz Passiva Analítica, há locução com verbo auxiliar (ser/estar) + particípio ("Os vestígios foram examinados pelo perito"). Na Voz Passiva Sintética (ou Pronominal), usa-se VTD ou VTDI + pronome apassivador "SE" + sujeito paciente sem preposição ("Examinaram-se os vestígios" → equivale a "Os vestígios foram examinados", logo o verbo CONCORDA com o sujeito no plural!). Atenção absoluta ao contraste com o Índice de Indeterminação do Sujeito (IIS): quando "SE" liga-se a VTI, VI ou VL (com preposição ou sem objeto direto!), o sujeito é indeterminado e o verbo fica RIGOROSAMENTE NO SINGULAR ("Precisa-se de agentes", "Trata-se de infrações", "Vive-se bem aqui")!',
         pontosChave: [
-          'VTD + SE = Partícula Apassivadora (PA) -> concorda com o sujeito ("Alugam-se casas", "Apreenderam-se armas").',
-          'VTI / VI / VL + SE = Índice de Indeterminação do Sujeito (IIS) -> verbo SEMPRE na 3ª pessoa do singular ("Trata-se de crimes", "Obedece-se às leis").',
+          'VTD + SE = Partícula Apassivadora (PA) → concorda com o sujeito ("Alugam-se casas", "Apreenderam-se armas").',
+          'VTI / VI / VL + SE = Índice de Indeterminação do Sujeito (IIS) → verbo SEMPRE na 3ª pessoa do singular ("Trata-se de crimes", "Obedece-se às leis").',
         ],
       },
       {
         titulo: '2. Emprego e Flexão de Tempos Verbais + Valores de "QUE" e "SE"',
         conteudo:
-          'Observe na transição da Voz Ativa para a Passiva: mantém-se exatamente o MESMO tempo e modo verbal no auxiliar "ser"! Ex.: "O agente lavra (pres. ind.) o auto" -> "O auto é (pres. ind.) lavrado pelo agente"; "O agente lavrou (pret. perf.)" -> "O auto foi (pret. perf.) lavrado"; "O agente lavrara (m-q-p)" -> "foralavrado". Outra questão recorrente da FGV/CEBRASPE é distinguir "QUE" pronome relativo (substituível por "o qual/a qual", inicia oração adjetiva) de "QUE" conjunção integrante (substitui toda a oração por "ISSO", inicia oração substantiva).',
+          'Observe na transição da Voz Ativa para a Passiva: mantém-se exatamente o MESMO tempo e modo verbal no auxiliar "ser"! Ex.: "O agente lavra (pres. ind.) o auto" → "O auto é (pres. ind.) lavrado pelo agente"; "O agente lavrou (pret. perf.)" → "O auto foi (pret. perf.) lavrado"; "O agente lavrara (m-q-p)" → "fora lavrado". Também é preciso distinguir "QUE" pronome relativo (substituível por "o qual/a qual", inicia oração adjetiva) de "QUE" conjunção integrante (substitui toda a oração por "ISSO", inicia oração substantiva).',
         pontosChave: [
           'Se puder trocar a oração por "ISSO", o "QUE" é conjunção integrante ("Afirmou que virá" = "Afirmou ISSO").',
           'Se puder trocar o "QUE" por "o qual/a qual", é pronome relativo ("O código que li" = "O código o qual li").',
@@ -569,22 +586,22 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_LOTE: Record<string, ConteudoAprofund
       },
     ],
     exemploAplicado: {
-      titulo: 'Contraste Fatal de Provas — "Vendem-se" vs "Precisa-se"',
+      titulo: 'Contraste — "Vendem-se" vs "Precisa-se"',
       cenario:
-        'A banca compara: (I) "Instauraram-se dois inquéritos policiais." e (II) "Tratam-se de crimes inafiançáveis."',
+        'Compare as frases: (I) "Instauraram-se dois inquéritos policiais." e (II) "Tratam-se de crimes inafiançáveis."',
       analisePassoAPasso: [
-        'Item I: "Instaurar" é VTD (quem instaura, instaura algo). "Dois inquéritos" é sujeito paciente plural -> verbo no plural ("Instauraram-se") = CORRETO.',
-        'Item II: "Tratar de" é VTI com preposição "de". O "se" é IIS -> o verbo DEVE ficar no singular ("Trata-se de crimes inafiançáveis") = ERRADO no plural.',
+        'Item I: "Instaurar" é VTD (quem instaura, instaura algo). "Dois inquéritos" é sujeito paciente plural → verbo no plural ("Instauraram-se") = CORRETO.',
+        'Item II: "Tratar de" é VTI com preposição "de". O "se" é IIS → o verbo DEVE ficar no singular ("Trata-se de crimes inafiançáveis") = ERRADO no plural.',
       ],
       conclusaoBanca: 'Item I certo (Partícula Apassivadora); Item II errado (IIS impõe singular invariável).',
     },
     jurisprudenciaVinculada: [
-      'Concordância da partícula "se" e conversão de voz ativa em passiva analítica são cobranças recorrentes: identifique antes a transitividade do verbo.',
+      'Concordância da partícula "se" e conversão de voz ativa em passiva analítica pedem um primeiro passo: identifique antes a transitividade do verbo.',
     ],
     mnemonicos: [
       {
         sigla: 'TEM PREPOSIÇÃO? SINGULAR NO BOTÃO!',
-        significado: 'Se após o verbo + SE houver preposição (de, a, em, com), NÃO pode ser sujeito paciente -> verbo fica no SINGULAR (IIS)!',
+        significado: 'Se após o verbo + SE houver preposição (de, a, em, com), NÃO pode ser sujeito paciente → verbo fica no SINGULAR (IIS)!',
         aplicacao: '"Necessita-se de peritos", "Assiste-se a boas aulas", "Obedece-se às normas".',
       },
     ],
@@ -621,7 +638,7 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_LOTE: Record<string, ConteudoAprofund
           'As digitais seriam identificadas pela perícia.',
         ],
         corretaIndex: 0,
-        explicacao: '"Identificará" está no Futuro do Presente do Indicativo -> auxiliar "ser" deve ir para o mesmo tempo ("serão identificadas").',
+        explicacao: '"Identificará" está no Futuro do Presente do Indicativo → auxiliar "ser" deve ir para o mesmo tempo ("serão identificadas").',
       },
     ],
   },
@@ -631,7 +648,7 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_LOTE: Record<string, ConteudoAprofund
       {
         titulo: '1. Conjunções Coordenativas e Subordinativas: Valores Semânticos Decisivos',
         conteudo:
-          'As bancas costumam pedir a troca de conectivos preservando sentido e correção. Domine os blocos: (a) ADVERSIDADE / OPOSIÇÃO: mas, porém, contudo, todavia, entretanto, no entanto (coordenativas; sempre após a 1ª oração — "mas" nunca vai entre vírgulas após o verbo!). (b) CONCESSÃO (subordinada que admite obstáculo vencido): embora, ainda que, mesmo que, conquanto, apesar de, malgrado, posto que (atenção: no padrão culto e CEBRASPE, "posto que" = embora [concessiva], NUNCA causa!; exigem verbo no SUBJUNTIVO!). (c) CAUSA (motivo anterior): porque, pois (antes do verbo), visto que, já que, uma vez que, porquanto, como (anteposto). (d) CONSEQUÊNCIA (resultado): tão/tanto/tamanho... que, de modo que, de sorte que. (e) CONCLUSÃO: logo, portanto, por isso, assim, pois (depois do verbo, entre vírgulas!). (f) FINALIDADE: a fim de que, para que. (g) PROPORÇÃO: à medida que, à proporção que (ambas COM crase!), quanto mais... mais.',
+          'As bancas podem pedir a troca de conectivos preservando sentido e correção. Domine os blocos: (a) ADVERSIDADE / OPOSIÇÃO: mas, porém, contudo, todavia, entretanto, no entanto (coordenativas; sempre após a 1ª oração — "mas" nunca vai entre vírgulas após o verbo!). (b) CONCESSÃO (subordinada que admite obstáculo vencido): embora, ainda que, mesmo que, conquanto, posto que (atenção: no padrão culto, "posto que" = embora [concessiva], NUNCA causa!; exigem verbo no SUBJUNTIVO; já a locução "apesar de" pede infinitivo: "apesar de estar"). (c) CAUSA (motivo anterior): porque, pois (antes do verbo), visto que, já que, uma vez que, porquanto, como (anteposto). (d) CONSEQUÊNCIA (resultado): tão/tanto/tamanho... que, de modo que, de sorte que. (e) CONCLUSÃO: logo, portanto, por isso, assim, pois (depois do verbo, entre vírgulas!). (f) FINALIDADE: a fim de que, para que. (g) PROPORÇÃO: à medida que, à proporção que (ambas COM crase!), quanto mais... mais.',
         pontosChave: [
           'NUNCA misture Concessão ("embora/conquanto") com Causa ("já que/visto que"): elas têm sentidos opostos!',
           '"À medida que" = proporção (COM crase); "na medida em que" = causa (= já que, SEM crase!).',
@@ -640,7 +657,7 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_LOTE: Record<string, ConteudoAprofund
       {
         titulo: '2. "POIS" Explicativo vs "POIS" Conclusivo & "CONQUANTO" vs "PORQUANTO"',
         conteudo:
-          'Armadilha clássica de conectivos irmãos na grafia e opostos no sentido: (1) CONQUANTO = EMBORA (concessiva -> quebra expectativa -> verbo no subjuntivo); PORQUANTO = PORQUE (causa/explicação). (2) POIS antes do verbo = explicativo/causal ("Corram, pois a chuva começou"); POIS deslocado depois do verbo e entre vírgulas = CONCLUSIVO ("Estudou bastante; merece, pois, aprovação" = logo, portanto!). (3) CASO vs SE: embora ambos indiquem condição, "caso" pede subjuntivo ("Caso chova...") enquanto "se" no futuro usa futuro do subjuntivo ("Se chover...") — por isso ao trocar "se" por "caso" sem ajustar o verbo surge erro gramatical!',
+          'Armadilha clássica de conectivos irmãos na grafia e opostos no sentido: (1) CONQUANTO = EMBORA (concessiva → quebra expectativa → verbo no subjuntivo); PORQUANTO = PORQUE (causa/explicação). (2) POIS antes do verbo = explicativo/causal ("Corram, pois a chuva começou"); POIS deslocado depois do verbo e entre vírgulas = CONCLUSIVO ("Estudou bastante; merece, pois, aprovação" = logo, portanto!). (3) CASO vs SE: embora ambos indiquem condição, "caso" pede subjuntivo ("Caso chova...") enquanto "se" no futuro usa futuro do subjuntivo ("Se chover...") — por isso ao trocar "se" por "caso" sem ajustar o verbo surge erro gramatical!',
         pontosChave: [
           'PORQUANTO = PORQUE (Causa); CONQUANTO = EMBORA (Concessão).',
           'Trocar "posto que" ou "conquanto" por "visto que" muda de concessão para causa e torna o item ERRADO.',
@@ -648,24 +665,24 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_LOTE: Record<string, ConteudoAprofund
       },
     ],
     exemploAplicado: {
-      titulo: 'Substituição de Conectivo CEBRASPE — Concessão x Adversidade x Causa',
+      titulo: 'Substituição de conectivo — Concessão x Adversidade x Causa',
       cenario:
         'Frase: "Embora o condutor apresentasse sinais de embriaguez, a defesa alegou nulidade." Banca propõe substituir "Embora" por "Conquanto" ou por "Visto que".',
       analisePassoAPasso: [
         '1º — "Embora" é concessiva e rege subjuntivo ("apresentasse").',
-        '2º — Trocar por "Conquanto": também é concessiva e compatível com subjuntivo ("apresentasse") -> PRESERVA correção e sentido!',
-        '3º — Trocar por "Visto que": é CAUSAL -> destrói a lógica de oposição/concessão -> ERRADO!',
+        '2º — Trocar por "Conquanto": também é concessiva e compatível com subjuntivo ("apresentasse") → PRESERVA correção e sentido!',
+        '3º — Trocar por "Visto que": é CAUSAL → destrói a lógica de oposição/concessão → ERRADO!',
       ],
       conclusaoBanca: '"Conquanto" substitui "Embora" perfeitamente; "Visto que" inverte a relação lógica para causa.',
     },
     jurisprudenciaVinculada: [
-      'CEBRASPE / FGV: Substituição entre conjunções concessivas (embora/conquanto/ainda que/não obstante) e adversativas (contudo/todavia/entretanto) é troca recorrente: as duas opõem ideias, mas a concessiva pede subjuntivo e a adversativa, indicativo.',
+      'Substituição entre conjunções concessivas (embora/conquanto/ainda que/não obstante) e adversativas (contudo/todavia/entretanto) é erro: as duas opõem ideias, mas a concessiva pede subjuntivo e a adversativa, indicativo.',
     ],
     mnemonicos: [
       {
         sigla: 'CON-QUANTO = CON-CESSÃO (Embora) | POR-QUANTO = POR-QUE (Causa)',
-        significado: 'O prefixo entrega o sentido: CON -> Concessiva; POR -> Porque (Causal).',
-        aplicacao: 'Mata instantaneamente o par de conjunções arcaicas mais cobrado em carreiras policiais.',
+        significado: 'O prefixo entrega o sentido: CON → Concessiva; POR → Porque (Causal).',
+        aplicacao: 'Separa duas conjunções formais que se parecem na escrita.',
       },
     ],
     dicasProva: [
@@ -703,7 +720,7 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_LOTE: Record<string, ConteudoAprofund
       {
         titulo: '1. Ponto e Vírgula (;), Dois-Pontos (:) e Travessão (—) na Reescrita de Bancas',
         conteudo:
-          'Além da vírgula, o CEBRASPE testa frequentemente o intercâmbio entre vírgulas duplas, parênteses e travessões para isolar termos explicativos, apostos ou orações intercaladas ("A cadeia de custódia — prevista no Art. 158-A do CPP — assegura a rastreabilidade"). Cuidado: se uma expressão intercalada no meio da frase abre com travessão, deve fechar com travessão (ou ponto final se terminar o período), nunca abrindo com travessão e fechando com vírgula sozinha (exceto quando o travessão encerra um aposto antes de pausa já exigida pela oração principal!). Os DOIS-PONTOS introduzem enumeração, explicação, citação literal ou síntese conclusiva; o PONTO E VÍRGULA separa orações coordenadas extensas que já possuem vírgulas internas ou antecede conjunções adversativas/conclusivas deslocadas.',
+          'Além da vírgula, a prova pode testar a troca entre vírgulas duplas, parênteses e travessões para isolar termos explicativos, apostos ou orações intercaladas ("A cadeia de custódia — prevista no Art. 158-A do CPP — assegura a rastreabilidade"). Cuidado: se uma expressão intercalada no meio da frase abre com travessão, deve fechar com travessão (ou ponto final se terminar o período), nunca abrindo com travessão e fechando com vírgula sozinha (exceto quando o travessão encerra um aposto antes de pausa já exigida pela oração principal!). Os DOIS-PONTOS introduzem enumeração, explicação, citação literal ou síntese conclusiva; o PONTO E VÍRGULA separa orações coordenadas extensas que já possuem vírgulas internas ou antecede conjunções adversativas/conclusivas deslocadas.',
         pontosChave: [
           'Travessões duplos ou parênteses podem substituir as duas vírgulas de aposto/oração intercalada preservando correção e sentido.',
           'Nunca use dois-pontos diretamente após preposição ou verbo ligando termos sem pausa lógica salvo em listagens verticais oficiais.',
@@ -712,7 +729,7 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_LOTE: Record<string, ConteudoAprofund
       {
         titulo: '2. Vírgula Antes de Conjunções Coordenativas ("E", "MAS", "OU") e Elipse Verbal',
         conteudo:
-          'Embora "e" seja aditiva e geralmente dispense vírgula, ela passa a ser CORRETA/RECOMENDADA em três situações: (1) sujeitos diferentes nas orações ligadas por "e" ("O escrivão lavrou o termo, e o perito recolheu a amostra"); (2) repetição enfática do conectivo — polissíndeto ("Trabalha, e estuda, e revisa"); (3) quando o "e" assume valor adversativo (= mas: "Estudou muito, e não leu o edital"). Outro ponto campeão é a vírgula por ZEUGMA (elipse de verbo subentendido): "O investigador atua no inquérito; o guarda, no patrulhamento" (vírgula indica supressão de "atua").',
+          'Embora "e" seja aditiva e geralmente dispense vírgula, ela passa a ser CORRETA/RECOMENDADA em três situações: (1) sujeitos diferentes nas orações ligadas por "e" ("O escrivão lavrou o termo, e o perito recolheu a amostra"); (2) repetição enfática do conectivo — polissíndeto ("Trabalha, e estuda, e revisa"); (3) quando o "e" assume valor adversativo (= mas: "Estudou muito, e não leu o edital"). Outro ponto importante é a vírgula por ZEUGMA (elipse de verbo subentendido): "O investigador atua no inquérito; o guarda, no patrulhamento" (vírgula indica supressão de "atua").',
         pontosChave: [
           'Vírgula vicária (zeugma): marca a omissão de verbo já dito anteriormente ("Eu prefiro penal; você, trânsito").',
           'Antes de "ou": usa-se vírgula apenas quando indica retificação ("ou seja", "ou melhor") ou alternância enfática.',
@@ -720,17 +737,17 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_LOTE: Record<string, ConteudoAprofund
       },
     ],
     exemploAplicado: {
-      titulo: 'Análise CEBRASPE — Substituição por Travessões e Zeugma',
+      titulo: 'Análise — Substituição por Travessões e Zeugma',
       cenario:
         'Frase: "O Estatuto Geral, sancionado em 2014, unificou as guardas; o CTB, os agentes de trânsito."',
       analisePassoAPasso: [
-        '1º — "sancionado em 2014": oração participial explicativa intercalada -> pode trocar as vírgulas por travessões ("— sancionado em 2014 —").',
+        '1º — "sancionado em 2014": oração participial explicativa intercalada → pode trocar as vírgulas por travessões ("— sancionado em 2014 —").',
         '2º — "; o CTB, os agentes": ponto e vírgula separa orações coordenadas paralelas, e a vírgula após CTB marca elipse do verbo "unificou" (zeugma) — CORRETO!',
       ],
       conclusaoBanca: 'Troca por travessões mantém correção e a vírgula após "CTB" é obrigatória pela elipse verbal.',
     },
     jurisprudenciaVinculada: [
-      'CEBRASPE / FGV: Uso de travessões duplos em segmentos explicativos e vírgula por elipse verbal são clássicos em textos jurídicos/jornalísticos.',
+      'Travessões duplos isolam segmentos explicativos, e a vírgula pode marcar a elipse de um verbo.',
     ],
     mnemonicos: [
       {
@@ -782,7 +799,7 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_LOTE: Record<string, ConteudoAprofund
       {
         titulo: '1. Tipologia Textual & Semântica (Coesão Referencial, Polissemia, Parônimos)',
         conteudo:
-          'Diferencie os 5 tipos textuais clássicos: (1) Narrativo (enredo, personagens, progressão temporal — verbos no pretérito perfeito/imperfeito); (2) Descritivo (retrato estático, adjetivação, caracterização simultânea); (3) Dissertativo-Expositivo (apresenta/explica conceitos de modo objetivo sem defesa de tese polêmica); (4) Dissertativo-Argumentativo (defende tese com argumentos lógicos e persuasão — típico de editoriais CEBRASPE); (5) Injuntivo (instruções/comandos com verbo no imperativo/infinitivo: editais, leis, manuais). Na semântica, atenção aos parônimos policiais: FLAGANTE (evidente/ardente) vs FLAGRANTE (no ato do crime); INFRAÇÃO (violação à lei) vs INFLAÇÃO (alta de preços); MANDADO (ordem judicial) vs MANDATO (representação política/procuração); RATIFICAR (confirmar) vs RETIFICAR (corrigir).',
+          'Diferencie os 5 tipos textuais clássicos: (1) Narrativo (enredo, personagens, progressão temporal — verbos no pretérito perfeito/imperfeito); (2) Descritivo (retrato estático, adjetivação, caracterização simultânea); (3) Dissertativo-Expositivo (apresenta/explica conceitos de modo objetivo sem defesa de tese polêmica); (4) Dissertativo-Argumentativo (defende tese com argumentos lógicos e persuasão — comum em editoriais); (5) Injuntivo (instruções/comandos com verbo no imperativo/infinitivo: editais, leis, manuais). Na semântica, atenção aos parônimos policiais: FRAGRANTE (perfumado) vs FLAGRANTE (evidente; no ato do crime); INFRAÇÃO (violação à lei) vs INFLAÇÃO (alta de preços); MANDADO (ordem judicial) vs MANDATO (representação política/procuração); RATIFICAR (confirmar) vs RETIFICAR (corrigir).',
         pontosChave: [
           'Coesão Anafórica: retoma termo JÁ citado (pronome "esse/essa", "ele", "onde"); Catafórica: antecipa o que SERÁ dito ("estes/isto" antes de dois-pontos).',
           'Ratificar = confirmar ("ratificou a prisão"); Retificar = corrigir ("retificou o erro de digitação").',
@@ -791,7 +808,7 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_LOTE: Record<string, ConteudoAprofund
       {
         titulo: '2. Manual de Redação da Presidência da República (3ª Edição) — Padrão Ofício PF/PRF',
         conteudo:
-          'A 3ª edição do Manual de Redação da Presidência da República (MRPR) unificou os antigos Ofício, Aviso e Memorando no PADRÃO OFÍCIO! Seus atributos obrigatórios são: clareza, precisão, objetividade, concisão, coesão/coerência, impessoalidade, formalidade e padronização. Pontos que despencam em provas federais (PF e PRF): (1) Pronomes de Tratamento: acabou "Vossa Senhoria" para autoridades em geral — hoje usa-se "Senhor(a)" seguido do cargo, reservando "Vossa Excelência" apenas a Chefes de Poder/Ministros/Governadores/Magistrados/Senadores/Deputados, e o vocativo passou a ser "Senhor(a) [Cargo]," (exceto Presidente/Rei/Papa: "Excelentíssimo Senhor Presidente da República,"); (2) NÃO se usa mais "Ilustríssimo" nem "Digníssimo", nem "Doutor" como pronome de tratamento sem título acadêmico de doutorado; (3) Fechos Oficiais: apenas DOIS existem -> "Respeitosamente," (para autoridades superiores, inclusive o Presidente) e "Atenciosamente," (para mesma hierarquia ou inferior); (4) Tipografia oficial: fonte Calibri ou Carlito 12pt, numeração automática de parágrafos (exceto o 1º e o fecho!).',
+          'A 3ª edição do Manual de Redação da Presidência da República (MRPR) unificou os antigos Ofício, Aviso e Memorando no PADRÃO OFÍCIO! Seus atributos obrigatórios são: clareza, precisão, objetividade, concisão, coesão/coerência, impessoalidade, formalidade e padronização. Pontos de atenção: (1) Pronomes de Tratamento: entre agentes públicos federais, o Decreto nº 9.758/2019 adotou só "senhor" e "senhora"; no Manual, "Vossa Excelência" cabe a Chefes de Poder/Ministros/Governadores/Magistrados/Senadores/Deputados, e o vocativo passou a ser "Senhor(a) [Cargo]," (exceto Chefes de Poder: "Excelentíssimo Senhor Presidente da República,"); (2) NÃO se usa mais "Ilustríssimo" nem "Digníssimo", nem "Doutor" como pronome de tratamento sem título acadêmico de doutorado; (3) Fechos Oficiais: apenas DOIS existem → "Respeitosamente," (para autoridades superiores, inclusive o Presidente) e "Atenciosamente," (para mesma hierarquia ou inferior); (4) Tipografia oficial: fonte Calibri ou Carlito 12pt, parágrafos numerados só quando o texto tiver três ou mais, sem numerar o vocativo e o fecho.',
         pontosChave: [
           'Apenas 2 fechos oficiais existem: "Respeitosamente," (superior) e "Atenciosamente," (igual ou inferior).',
           'Pronome Vossa Excelência exige concordância na 3ª PESSOA ("Vossa Excelência autorizou", "sua assinatura" — nunca "vossa assinatura"!).',
@@ -799,11 +816,11 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_LOTE: Record<string, ConteudoAprofund
       },
     ],
     exemploAplicado: {
-      titulo: 'Padrão CEBRASPE (PF/PRF) — Auditoria de Redação Oficial',
+      titulo: 'Caso de treino — Auditoria de Redação Oficial',
       cenario:
         'Um agente da PRF redige ofício ao Delegado da PF iniciando com "Digníssimo Senhor Delegado," tratando-o por "Vossa Excelência decidistes" e encerrando com "Cordialmente,".',
       analisePassoAPasso: [
-        '1º erro ("Digníssimo"): abolido pela 3ª edição do MRPR; usar "Senhor Delegado,".',
+        '1º erro ("Digníssimo"): abolido pelo MRPR; usar "Senhor Delegado,".',
         '2º erro ("Vossa Excelência decidistes"): pronomes de tratamento concordam na 3ª pessoa ("decidiu", não 2ª plural "decidistes") — e Delegado não recebe V. Exa. no MRPR.',
         '3º erro ("Cordialmente,"): fecho inválido; só existem "Atenciosamente," e "Respeitosamente,".',
       ],
@@ -815,13 +832,13 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_LOTE: Record<string, ConteudoAprofund
     mnemonicos: [
       {
         sigla: 'R-S / A-I (Fechos do MRPR)',
-        significado: 'Respeitosamente -> Superior | Atenciosamente -> Igual ou Inferior.',
+        significado: 'Respeitosamente → Superior | Atenciosamente → Igual ou Inferior.',
         aplicacao: 'Qualquer outro fecho ("Cordialmente", "Sem mais") é considerado ERRADO em prova!',
       },
     ],
     dicasProva: [
       'Na Redação Oficial, se o texto-base usa primeira pessoa do plural informal ("nós achamos") ou juízo subjetivo emocionado, viola o princípio constitucional da IMPESSOALIDADE.',
-      'Parágrafos do Ofício devem ser numerados a partir do 2º parágrafo? Na verdade, numeram-se TODOS os parágrafos do texto (1, 2, 3...), exceto quando houver apenas um parágrafo único ou na parte do fecho.',
+      'Numeração dos parágrafos do ofício: só quando houver três ou mais, a partir do primeiro. Vocativo e fecho nunca são numerados.',
     ],
     pegadinhasComparadas: [
       {
@@ -867,12 +884,14 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_LOTE: Record<string, ConteudoAprofund
         pontosChave: [
           'Vera Fischer (V → F = F) é o ÚNICO caso em que "se... então" fica falso!',
           'Condição Suficiente vs Necessária em p → q: o antecedente p é CONDIÇÃO SUFICIENTE para q; o consequente q é CONDIÇÃO NECESSÁRIA para p!',
+          '"p somente se q" equivale a p → q. "p é condição necessária para q" equivale a q → p.',
+          'Tautologia: sempre verdadeira. Contradição: sempre falsa. Contingência: ora verdadeira, ora falsa.',
         ],
       },
       {
         titulo: '2. Tautologia, Contradição, Contingência & Condicionais Disfarçadas',
         conteudo:
-          'Quando toda a coluna final da tabela-verdade resulta em V, tem-se TAUTOLOGIA (ex.: p ∨ ~p — Princípio do Terceiro Excluído); quando resulta sempre em F, CONTRADIÇÃO (ex.: p ∧ ~p — Princípio da Não Contradição); quando mistura V e F, CONTINGÊNCIA. Atenção às expressões que equivalem a p → q em provas CEBRASPE: "q se p", "p implica q", "p somente se q", "quando p, q", "todo p é q". Na dúvida sobre "p somente se q", o "somente se" introduz a consequência (p → q)!',
+          'Quando toda a coluna final da tabela-verdade resulta em V, tem-se TAUTOLOGIA (ex.: p ∨ ~p — Princípio do Terceiro Excluído); quando resulta sempre em F, CONTRADIÇÃO (ex.: p ∧ ~p — Princípio da Não Contradição); quando mistura V e F, CONTINGÊNCIA. Atenção às expressões que equivalem a p → q: "q se p", "p implica q", "p somente se q", "quando p, q", "todo p é q". Na dúvida sobre "p somente se q", o "somente se" introduz a consequência (p → q)!',
         pontosChave: [
           'Número de linhas da tabela: 3 proposições distintas = 2³ = 8 linhas; 4 proposições = 2⁴ = 16 linhas.',
           '"P é condição suficiente para Q" escreve-se P → Q; "Q é condição necessária para P" também escreve-se P → Q!',
@@ -880,7 +899,7 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_LOTE: Record<string, ConteudoAprofund
       },
     ],
     exemploAplicado: {
-      titulo: 'Análise CEBRASPE — Valor Lógico com Premissa Falsa e Condição Necessária',
+      titulo: 'Análise — Valor Lógico com Premissa Falsa e Condição Necessária',
       cenario:
         'Sabe-se que é VERDADEIRA a proposição "Se o laudo foi assinado (P), então a busca foi legal (Q)", mas descobriu-se que a busca NÃO foi legal (~Q = V, logo Q = F).',
       analisePassoAPasso: [
@@ -890,13 +909,13 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_LOTE: Record<string, ConteudoAprofund
       conclusaoBanca: 'P é necessariamente Falsa (Modus Tollens: P → Q e ~Q concluem ~P).',
     },
     jurisprudenciaVinculada: [
-      'O que mais aparece: identificação de proposições lógicas, contagem 2ⁿ de linhas e tradução de condição suficiente/necessária.',
+      'Para treinar: identificação de proposições lógicas, contagem 2ⁿ de linhas e tradução de condição suficiente/necessária.',
     ],
     mnemonicos: [
       {
         sigla: 'E (tudo V) · OU (tudo F) · SE...ENTÃO (V→F = F) · SE E SOMENTE SE (Iguais = V)',
         significado: 'Resumo absoluto dos 4 casos determinantes da tabela-verdade.',
-        aplicacao: 'Permite resolver qualquer valoração de fórmulas em 10 segundos sem desenhar a tabela inteira.',
+        aplicacao: 'Permite valorar a fórmula sem desenhar a tabela inteira.',
       },
     ],
     dicasProva: [
@@ -938,10 +957,13 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_LOTE: Record<string, ConteudoAprofund
       {
         titulo: '1. Quantificadores Lógicos e Negação ("TODO", "ALGUM", "NENHUM")',
         conteudo:
-          'Os quantificadores são a base dos diagramas lógicos em provas de polícia. Memorize a tabela de negação exata (nunca negue TODO com NENHUM!): (1) Negação de "TODO A é B" -> "ALGUM A não é B" (ou "Existe pelo menos um A que não é B" / "Pelo menos um A não é B"); (2) Negação de "NENHUM A é B" -> "ALGUM A é B" ("Existe pelo menos um A que é B"); (3) Negação de "ALGUM A é B" -> "NENHUM A é B" (ou "Todo A não é B"); (4) Negação de "ALGUM A não é B" -> "TODO A é B". Lembre que "ALGUM" na lógica significa "pelo menos um", podendo inclusive abranger todos!',
+          'Os quantificadores são a base dos diagramas lógicos em provas de polícia. Memorize a tabela de negação exata (nunca negue TODO com NENHUM!): (1) Negação de "TODO A é B" → "ALGUM A não é B" (ou "Existe pelo menos um A que não é B" / "Pelo menos um A não é B"); (2) Negação de "NENHUM A é B" → "ALGUM A é B" ("Existe pelo menos um A que é B"); (3) Negação de "ALGUM A é B" → "NENHUM A é B" (ou "Todo A não é B"); (4) Negação de "ALGUM A não é B" → "TODO A é B". Lembre que "ALGUM" na lógica significa "pelo menos um", podendo inclusive abranger todos!',
         pontosChave: [
           'Negação de TODO é ALGUM... NÃO (ou PELO MENOS UM... NÃO) — JAMAIS "Nenhum"!',
           'Negação de NENHUM é ALGUM (ou PELO MENOS UM / EXISTE)!',
+          '"Todo A é B" desenha o círculo A inteiro dentro do círculo B.',
+          '"Algum agente é advogado" não garante que exista agente que não é advogado.',
+          'Exemplo: a negação de "Todo policial é honesto" é "Algum policial não é honesto". Basta um caso contrário para derrubar o "todo".',
         ],
       },
       {
@@ -949,13 +971,17 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_LOTE: Record<string, ConteudoAprofund
         conteudo:
           'Nos diagramas: "Todo A é B" significa círculo A DENTRO de B (atenção: não garante que Todo B seja A — só se B = A!). "Nenhum A é B" significa círculos disjuntos (separados). "Algum A é B" significa que os círculos possuem interseção não vazia (pelo menos 1 elemento em comum — mas cuidado: não garante que exista A fora de B!). Para problemas de contagem com dois ou três conjuntos: sempre preencha o diagrama de DENTRO PARA FORA (comece pela interseção tripla A∩B∩C, depois as duplas subtraindo a tripla, depois os exclusivos e por fim os que não pertencem a nenhum). Fórmula para 2 conjuntos: n(A∪B) = n(A) + n(B) − n(A∩B).',
         pontosChave: [
-          'Ordem obrigatória nos conjuntos: (1) Interseção máxima -> (2) Duplas descontando a máxima -> (3) Exclusivos -> (4) Nenhum.',
+          'Ordem obrigatória nos conjuntos: (1) Interseção máxima → (2) Duplas descontando a máxima → (3) Exclusivos → (4) Nenhum.',
           'Em "Algum policial é atleta", NÃO se pode concluir automaticamente que "Algum policial NÃO é atleta"!',
+          'Três conjuntos: n(A∪B∪C) = n(A) + n(B) + n(C) − n(A∩B) − n(A∩C) − n(B∩C) + n(A∩B∩C).',
+          '"Apenas A" = n(A) − n(A∩B). Diferença A − B: elementos de A que não estão em B.',
+          'Um conjunto com n elementos tem 2ⁿ subconjuntos.',
+          'Exemplo resolvido: de 100 candidatos, 60 estudam Direito, 50 estudam Português e 20 estudam as duas matérias. Só Direito: 60 − 20 = 40. Só Português: 50 − 20 = 30. Pelo menos uma: 40 + 20 + 30 = 90. Nenhuma: 100 − 90 = 10.',
         ],
       },
     ],
     exemploAplicado: {
-      titulo: 'Diagrama & Inclusão-Exclusão CEBRASPE',
+      titulo: 'Diagrama e Inclusão-Exclusão',
       cenario:
         'Em uma turma de 80 alunos da academia de polícia, 50 estudam Penal, 45 estudam CTB e 10 não estudam nenhuma das duas. Quantos estudam APENAS Penal?',
       analisePassoAPasso: [
@@ -966,18 +992,18 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_LOTE: Record<string, ConteudoAprofund
       conclusaoBanca: '25 estudam ambas e 25 estudam exclusivamente Penal (e 20 estudam exclusivamente CTB).',
     },
     jurisprudenciaVinculada: [
-      'Negação de "Todo" e contagem de interseção de 2 ou 3 conjuntos aparecem com muita frequência em RLM.',
+      'Negação de "Todo" e contagem de interseção de 2 ou 3 conjuntos merecem treino em RLM.',
     ],
     mnemonicos: [
       {
         sigla: 'PEA (Para Negar TODO/ALGUM/NENHUM)',
-        significado: 'TODO A é B <-> ALGUM A NÃO é B | NENHUM A é B <-> ALGUM A é B (Pelo menos um / Existe / Algum).',
+        significado: 'TODO A é B <→ ALGUM A NÃO é B | NENHUM A é B <→ ALGUM A é B (Pelo menos um / Existe / Algum).',
         aplicacao: 'Troca quantificador universal (Todo/Nenhum) pelo existencial (Algum/Existe) e altera o verbo.',
       },
     ],
     dicasProva: [
-      '"Todo A é B" equivale logicamente à condicional "Se é A, então é B" — logo sua contrapositiva válida é "Todo NÃO-B é NÃO-A" ("Nenhum B que não é...").',
-      'Se o enunciado afirma "Nenhum perito é desatento" e "Todo delegado é perito", o círculo de Delegado está dentro de Perito, separado de Desatento -> logo "Nenhum delegado é desatento" é V!',
+      '"Todo A é B" equivale logicamente à condicional "Se é A, então é B" — logo sua contrapositiva válida é "Todo NÃO-B é NÃO-A" ("Quem não é B não é A").',
+      'Se o enunciado afirma "Nenhum perito é desatento" e "Todo delegado é perito", o círculo de Delegado está dentro de Perito, separado de Desatento → logo "Nenhum delegado é desatento" é V!',
     ],
     pegadinhasComparadas: [
       {
@@ -986,7 +1012,7 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_LOTE: Record<string, ConteudoAprofund
       },
       {
         certo: 'De "Todo agente aprovado estudou", conclui-se validamente que "Quem não estudou não foi aprovado" (contrapositiva).',
-        pegadinha: 'Concluir que "Todo aquele que estudou foi aprovado" (ERRADO — pode haver quem estudou fora do círculo dos aprovados!).',
+        pegadinha: 'Concluir que, se "todo aprovado estudou", então "todo aquele que estudou foi aprovado" (ERRADO: pode haver quem estudou e não foi aprovado).',
       },
     ],
     miniQuizFixacao: [
@@ -1014,19 +1040,23 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_LOTE: Record<string, ConteudoAprofund
       {
         titulo: '1. Porcentagem (Aumentos e Descontos Sucessivos) e Regra de Três Composta',
         conteudo:
-          'Nunca some ou subtraia porcentagens sucessivas aritmeticamente! Para aumentar x%, multiplique por (1 + x/100); para descontar y%, multiplique por (1 − y/100). Exemplo clássico: um valor sobe 20% (× 1,2) e depois cai 20% (× 0,8) -> resultado final = 1,2 × 0,8 = 0,96 (queda líquida de 4%, NUNCA volta ao zero!). Para que um produto que subiu 25% (1,25) volte ao preço original, o desconto necessário é 0,25 / 1,25 = 20% (não 25%!). Na Regra de Três Composta (ex.: agentes × dias × horas = autos lavrados), separe sempre "PROCESSO" (quem trabalha, tempo, máquinas) de "PRODUTO" (o que foi produzido/resolvido): Processo é diretamente proporcional ao Produto, logo multiplique cruzando exatamente no produto!',
+          'Nunca some ou subtraia porcentagens sucessivas aritmeticamente! Para aumentar x%, multiplique por (1 + x/100); para descontar y%, multiplique por (1 − y/100). Exemplo clássico: um valor sobe 20% (× 1,2) e depois cai 20% (× 0,8) → resultado final = 1,2 × 0,8 = 0,96 (queda líquida de 4%, NUNCA volta ao zero!). Para que um produto que subiu 25% (1,25) volte ao preço original, o desconto necessário é 0,25 / 1,25 = 20% (não 25%!). Na Regra de Três Composta (ex.: agentes × dias × horas = autos lavrados), separe sempre "PROCESSO" (quem trabalha, tempo, máquinas) de "PRODUTO" (o que foi produzido/resolvido): Processo é diretamente proporcional ao Produto, logo multiplique cruzando exatamente no produto!',
         pontosChave: [
           'Subir +20% e cair -20% gera redução de 4% (produto 1,2 × 0,8 = 0,96).',
           'Macete da Regra de 3 Composta: (Equipe × Tempo × Eficiência) / Produção = constante!',
+          'Para achar o valor original depois de um aumento de 25%, divida por 1,25. Não tire 25% do valor final.',
+          'Aumento de p% seguido de desconto de p% dá perda de (p/10)²%. Com 10%, a perda é de 1%.',
         ],
       },
       {
         titulo: '2. Análise Combinatória (PFC, Permutação, Arranjo e Combinação) & Probabilidade',
         conteudo:
-          'Na combinatória, faça sempre uma única pergunta-chave: A ORDEM DOS ELEMENTOS IMPORTA? (1) Se a ordem NÃO importa (comissão de peritos sem cargos, equipe de 3 agentes iguais, aperto de mão) -> COMBINAÇÃO: C(n, p) = n! / [p!(n−p)!]. (2) Se a ordem IMPORTA (pódio, senha numérica, placas, presidente+secretário) -> ARRANJO ou Princípio Fundamental da Contagem (PFC — multiplique as opções de cada posição com ou sem restrição, resolvendo SEMPRE as restrições primeiro!). (3) Se usa TODOS os elementos mudando só a ordem -> PERMUTAÇÃO: P(n) = n! (com repetição: n! / (a!·b!...); ex.: ANAGRAMA). Probabilidade clássica = Casos Favoráveis / Casos Possíveis; Probabilidade de "Pelo menos um" = 1 − P(nenhum)!',
+          'Na combinatória, faça sempre uma única pergunta-chave: A ORDEM DOS ELEMENTOS IMPORTA? (1) Se a ordem NÃO importa (comissão de peritos sem cargos, equipe de 3 agentes iguais, aperto de mão) → COMBINAÇÃO: C(n, p) = n! / [p!(n−p)!]. (2) Se a ordem IMPORTA (pódio, senha numérica, placas, presidente+secretário) → ARRANJO ou Princípio Fundamental da Contagem (PFC — multiplique as opções de cada posição com ou sem restrição, resolvendo SEMPRE as restrições primeiro!). (3) Se usa TODOS os elementos mudando só a ordem → PERMUTAÇÃO: P(n) = n! (com repetição: n! / (a!·b!...); ex.: ANAGRAMA). Probabilidade clássica = Casos Favoráveis / Casos Possíveis; Probabilidade de "Pelo menos um" = 1 − P(nenhum)!',
         pontosChave: [
           'Comissão sem distinção de cargo = Combinação C(n,p); Diretoria com Presidente e Vice = Arranjo / PFC!',
           'Sempre resolva primeiro as casas com restrição (ex.: vogal no início, zero proibido no 1º dígito, número par no último dígito).',
+          'Arranjo: A(n, p) = n!/(n − p)!. Exemplo de repetição: os anagramas de ARARA são 5!/(3!·2!) = 10.',
+          'Exemplo: comissão de 3 entre 8 agentes, sem cargos: C(8, 3) = (8 · 7 · 6)/(3 · 2 · 1) = 56. Com presidente, vice e secretário: 8 · 7 · 6 = 336.',
         ],
       },
     ],
@@ -1035,18 +1065,18 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_LOTE: Record<string, ConteudoAprofund
       cenario:
         'Uma delegacia dispõe de 6 investigadores e 4 escrivães para montar uma equipe tática com exatamente 2 investigadores e 2 escrivães.',
       analisePassoAPasso: [
-        '1º — Escolha de 2 investigadores entre 6 (sem cargos diferentes -> Combinação): C(6,2) = (6×5)/(2×1) = 15.',
+        '1º — Escolha de 2 investigadores entre 6 (sem cargos diferentes → Combinação): C(6,2) = (6×5)/(2×1) = 15.',
         '2º — Escolha de 2 escrivães entre 4: C(4,2) = (4×3)/(2×1) = 6.',
         '3º — Pelo PFC (E = multiplica): 15 × 6 = 90 equipes distintas.',
       ],
       conclusaoBanca: 'Existem exatamente 90 formas de compor a equipe mista.',
     },
     jurisprudenciaVinculada: [
-      'Formação de equipes mistas (Combinação × Combinação) e descontos sucessivos são problemas clássicos de prova.',
+      'Formação de equipes mistas (Combinação × Combinação) e descontos sucessivos merecem treino.',
     ],
     mnemonicos: [
       {
-        sigla: 'Ordem IMPORTA -> Arranjo | Ordem NÃO importa -> Combinação (ACHOU)',
+        sigla: 'Ordem IMPORTA → Arranjo | Ordem NÃO importa → Combinação (ACHOU)',
         significado: 'Equipe/Comissão (sem cargo) = Combinação; Senha/Pódio/Cargos = Arranjo (ou PFC).',
         aplicacao: 'Evita multiplicar sem dividir por p! quando os membros da equipe são intercambiáveis.',
       },
@@ -1070,7 +1100,7 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_LOTE: Record<string, ConteudoAprofund
         pergunta: 'Uma mercadoria sofreu reajuste de +10% em janeiro e, em fevereiro, novo aumento de +20%. Qual foi o aumento acumulado total?',
         opcoes: ['32%.', '30%.', '28%.'],
         corretaIndex: 0,
-        explicacao: '1,10 × 1,20 = 1,32 -> aumento acumulado exato de 32%!',
+        explicacao: '1,10 × 1,20 = 1,32 → aumento acumulado exato de 32%!',
       },
       {
         pergunta: 'Quantas comissões distintas de 3 membros podem ser formadas com um grupo de 5 peritos?',
@@ -1086,11 +1116,12 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_LOTE: Record<string, ConteudoAprofund
       {
         titulo: '1. Lógica de Argumentação: Validade Formal vs Verdade Material',
         conteudo:
-          'Um argumento é composto por Premissas (P1, P2, ..., Pn) e uma Conclusão (C). ATENÇÃO CRÍTICA: um argumento pode ser LOGICAMENTE VÁLIDO mesmo com premissas absurdas/falsas na realidade (ex.: "Todo peixe voa; o tubarão é peixe; logo o tubarão voa" -> VÁLIDO!). A validade depende EXCLUSIVAMENTE de ser IMPOSSÍVEL todas as premissas serem verdadeiras e a conclusão ser falsa ao mesmo tempo! Método infalível para provas do CEBRASPE (Método da Conclusão Falsa / Valoração): (1) Assuma TODAS as premissas como V; (2) Se conseguir forçar a conclusão como F sem contradição com as premissas, o argumento é INVÁLIDO (falácia); se a tentativa gerar contradição obrigando a conclusão a ser V, o argumento é VÁLIDO!',
+          'Um argumento é composto por Premissas (P1, P2, ..., Pn) e uma Conclusão (C). ATENÇÃO CRÍTICA: um argumento pode ser LOGICAMENTE VÁLIDO mesmo com premissas absurdas/falsas na realidade (ex.: "Todo peixe voa; o tubarão é peixe; logo o tubarão voa" → VÁLIDO!). A validade depende EXCLUSIVAMENTE de ser IMPOSSÍVEL todas as premissas serem verdadeiras e a conclusão ser falsa ao mesmo tempo! Método da Conclusão Falsa (Valoração): (1) Assuma TODAS as premissas como V; (2) Se conseguir forçar a conclusão como F sem contradição com as premissas, o argumento é INVÁLIDO (falácia); se a tentativa gerar contradição obrigando a conclusão a ser V, o argumento é VÁLIDO!',
         pontosChave: [
           'Modus Ponens (VÁLIDO): P → Q e P ⊢ Q.',
           'Modus Tollens (VÁLIDO): P → Q e ~Q ⊢ ~P.',
           'Falácias Clássicas (INVÁLIDOS!): Afirmação do Consequente (P → Q e Q ⊢ P) e Negação do Antecedente (P → Q e ~P ⊢ ~Q)!',
+          'Por onde começar: uma proposição simples ou uma conjunção nas premissas, porque ela obriga as duas partes a serem V.',
         ],
       },
       {
@@ -1104,7 +1135,7 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_LOTE: Record<string, ConteudoAprofund
       },
     ],
     exemploAplicado: {
-      titulo: 'Detector de Falácias CEBRASPE — Afirmação do Consequente',
+      titulo: 'Detector de falácias — Afirmação do Consequente',
       cenario:
         'P1: Se houve flagrante, então a prisão é legal. P2: A prisão foi legal. Conclusão: Portanto, houve flagrante.',
       analisePassoAPasso: [
@@ -1114,13 +1145,13 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_LOTE: Record<string, ConteudoAprofund
       conclusaoBanca: 'Argumento INVÁLIDO (Falácia da Afirmação do Consequente)!',
     },
     jurisprudenciaVinculada: [
-      'CEBRASPE (PF / PRF / PCMA): Método de verificação de argumentos dedutivos sem necessidade de tabela-verdade longa.',
+      'Método de verificação de argumentos dedutivos sem necessidade de tabela-verdade longa.',
     ],
     mnemonicos: [
       {
         sigla: 'MP & MT (VÁLIDOS) | AC & NA (FALÁCIAS)',
-        significado: 'Modus Ponens (tem P->tem Q) e Modus Tollens (não tem Q->não tem P) são VÁLIDOS; afirmar Q ou negar P é FALÁCIA!',
-        aplicacao: 'Identifica imediatamente 90% dos argumentos inválidos de condicional no CEBRASPE.',
+        significado: 'Modus Ponens (tem P→tem Q) e Modus Tollens (não tem Q→não tem P) são VÁLIDOS; afirmar Q ou negar P é FALÁCIA!',
+        aplicacao: 'Identifica os argumentos inválidos de condicional mais conhecidos.',
       },
     ],
     dicasProva: [
@@ -1156,7 +1187,7 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_LOTE: Record<string, ConteudoAprofund
           'Nenhum servidor público é agente.',
         ],
         corretaIndex: 0,
-        explicacao: 'O elemento que é agente e perito está dentro do círculo maior de servidores públicos -> logo pelo menos um agente é servidor público.',
+        explicacao: 'O elemento que é agente e perito está dentro do círculo maior de servidores públicos → logo pelo menos um agente é servidor público.',
       },
     ],
   },
@@ -1175,7 +1206,7 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_LOTE: Record<string, ConteudoAprofund
       {
         titulo: '2. Contagem Avançada: Permutação Circular, Repetição e Combinação Completa',
         conteudo:
-          'Além de PFC, Arranjo e Combinação simples: (1) Permutação com Repetição (ex.: anagramas de MISSÃO = 6 letras com 2 "S"): P = 6! / 2! = 360; (2) Permutação Circular (dispor n pessoas em mesa redonda sem posições marcadas): PC(n) = (n − 1)!; (3) Combinação com Repetição (distribuir r itens idênticos entre n pessoas/caixas, ou comprar 5 salgados entre 3 tipos): CR(n, r) = C(n + r − 1, r)! Esse último modelo cai frequentemente em questões da PF/CEBRASPE disfarçado de "soluções inteiras não negativas de x + y + z = k".',
+          'Além de PFC, Arranjo e Combinação simples: (1) Permutação com Repetição (ex.: anagramas de MISSÃO = 6 letras com 2 "S"): P = 6! / 2! = 360; (2) Permutação Circular (dispor n pessoas em mesa redonda sem posições marcadas): PC(n) = (n − 1)!; (3) Combinação com Repetição (distribuir r itens idênticos entre n pessoas/caixas, ou comprar 5 salgados entre 3 tipos): CR(n, r) = C(n + r − 1, r)! Esse último modelo pode vir disfarçado de "soluções inteiras não negativas de x + y + z = k".',
         pontosChave: [
           'Mesa redonda com 5 delegados = (5 − 1)! = 4! = 24 disposições distintas.',
           'Se houver restrição ("dois agentes específicos devem sentar juntos"), amarre os dois num único bloco!',
@@ -1183,7 +1214,7 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_LOTE: Record<string, ConteudoAprofund
       },
     ],
     exemploAplicado: {
-      titulo: '3 Conjuntos e Permutação Circular (Padrão PF/CEBRASPE)',
+      titulo: '3 Conjuntos e Permutação Circular',
       cenario:
         'Em uma sala de crise circular com 6 assentos, o Diretor e o Delegado sentam-se sempre lado a lado. De quantos modos a equipe de 6 pessoas pode se sentar à mesa?',
       analisePassoAPasso: [
@@ -1194,7 +1225,7 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_LOTE: Record<string, ConteudoAprofund
       conclusaoBanca: 'Total exato = 48 disposições circulares.',
     },
     jurisprudenciaVinculada: [
-      'CEBRASPE (PF / PRF): Combinatória aplicada a senhas, comissões policiais com restrição ("pelo menos 1 mulher") e diagramas de 3 conjuntos.',
+      'Para treinar: combinatória aplicada a senhas, comissões policiais com restrição ("pelo menos 1 mulher") e diagramas de 3 conjuntos.',
     ],
     mnemonicos: [
       {
@@ -1228,7 +1259,7 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_LOTE: Record<string, ConteudoAprofund
         pergunta: 'Um conjunto A possui exatamente 64 subconjuntos. Quantos elementos tem o conjunto A?',
         opcoes: ['6 elementos.', '8 elementos.', '32 elementos.'],
         corretaIndex: 0,
-        explicacao: '2ⁿ = 64 = 2⁶ -> logo n = 6 elementos.',
+        explicacao: '2ⁿ = 64 = 2⁶ → logo n = 6 elementos.',
       },
     ],
   },
@@ -1238,40 +1269,45 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_LOTE: Record<string, ConteudoAprofund
       {
         titulo: '1. Matrizes, Determinantes (Regra de Sarrus) e Sistemas Lineares',
         conteudo:
-          'Na multiplicação de matrizes A(m×n) · B(p×q): só é possível se n = p (colunas da 1ª = linhas da 2ª!), e a matriz resultante tem ordem m×q (cuidado: em geral A·B ≠ B·A!). Matriz Transposta (Aᵀ) troca linhas por colunas; Matriz Inversa (A⁻¹) existe se, e somente se, det(A) ≠ 0 (matriz inversível), satisfazendo A·A⁻¹ = I e det(A⁻¹) = 1/det(A). Para determinante 2×2: diagonal principal menos secundária. Para 3×3: Regra de Sarrus (repita as 2 primeiras colunas). Propriedades que poupam conta no CEBRASPE: (a) fila de zeros -> det = 0; (b) duas filas paralelas iguais ou proporcionais -> det = 0; (c) multiplicar uma fila por k multiplica o det por k, mas multiplicar toda a matriz n×n por k multiplica o det por kⁿ (det(k·A) = kⁿ·det(A)); (d) Teorema de Binet: det(A·B) = det(A)·det(B)! Um sistema linear Ax = B é SPD (solução única) se det(A) ≠ 0!',
+          'Na multiplicação de matrizes A(m×n) · B(p×q): só é possível se n = p (colunas da 1ª = linhas da 2ª!), e a matriz resultante tem ordem m×q (cuidado: em geral A·B ≠ B·A!). Matriz Transposta (Aᵀ) troca linhas por colunas; Matriz Inversa (A⁻¹) existe se, e somente se, det(A) ≠ 0 (matriz inversível), satisfazendo A·A⁻¹ = I e det(A⁻¹) = 1/det(A). Para determinante 2×2: diagonal principal menos secundária. Para 3×3: Regra de Sarrus (repita as 2 primeiras colunas). Propriedades que poupam conta: (a) fila de zeros → det = 0; (b) duas filas paralelas iguais ou proporcionais → det = 0; (c) multiplicar uma fila por k multiplica o det por k, mas multiplicar toda a matriz n×n por k multiplica o det por kⁿ (det(k·A) = kⁿ·det(A)); (d) Teorema de Binet: det(A·B) = det(A)·det(B)! Um sistema linear Ax = B é SPD (solução única) se det(A) ≠ 0!',
         pontosChave: [
           'det(k · A_3×3) = k³ · det(A) — NÃO é k · det(A)!',
           'Teorema de Binet: det(A · B) = det(A) · det(B) e det(Aᵀ) = det(A).',
+          'Trocar duas linhas de lugar muda o sinal do determinante. E det(A⁻¹) = 1/det(A).',
+          'Sistema linear: possível e determinado (uma solução), possível e indeterminado (infinitas) ou impossível (nenhuma).',
         ],
       },
       {
         titulo: '2. Matemática Financeira: Juros Simples vs Juros Compostos & Taxas Equivalentes',
         conteudo:
-          'Nos Juros Simples (regime linear / progressão aritmética): os juros incidem sempre sobre o capital inicial -> J = C·i·t e M = C(1 + i·t). Taxas proporcionais coincidem com equivalentes (1% ao mês = 12% ao ano). Nos Juros Compostos (capitalização exponencial / progressão geométrica): juros incidem sobre o montante acumulado -> M = C(1 + i)ᵗ e J = M − C. ATENÇÃO: nos juros compostos, a taxa equivalente anual NÃO é 12 × taxa mensal, mas sim (1 + i_anual) = (1 + i_mensal)¹² — sempre MAIOR que a simples proporcional (exceto quando t=1)! Taxa Real (r) descontando a inflação (I) pela Equação de Fisher: (1 + i_aparente) = (1 + r)·(1 + I)!',
+          'Nos Juros Simples (regime linear / progressão aritmética): os juros incidem sempre sobre o capital inicial → J = C·i·t e M = C(1 + i·t). Taxas proporcionais coincidem com equivalentes (1% ao mês = 12% ao ano). Nos Juros Compostos (capitalização exponencial / progressão geométrica): juros incidem sobre o montante acumulado → M = C(1 + i)ᵗ e J = M − C. ATENÇÃO: nos juros compostos, a taxa equivalente anual NÃO é 12 × taxa mensal, mas sim (1 + i_anual) = (1 + i_mensal)¹² — sempre MAIOR que a simples proporcional! Taxa Real (r) descontando a inflação (I) pela Equação de Fisher: (1 + i_aparente) = (1 + r)·(1 + I)!',
         pontosChave: [
           'Para t = 1 período (ex.: 1 mês na taxa mensal), Juros Simples = Juros Compostos!',
           'Desconto da inflação NÃO é subtração direta (r ≈ i − I é só aproximação; exato é (1+i)/(1+I) − 1).',
+          'Taxas equivalentes: 2% ao mês em juros compostos dão cerca de 26,82% ao ano, e não 24%.',
+          'Desconto comercial incide sobre o valor nominal; o racional, sobre o valor atual.',
+          'Exemplo: R$ 1.000 a 10% ao mês por 2 meses rendem R$ 200 em juros simples e R$ 210 em juros compostos.',
         ],
       },
     ],
     exemploAplicado: {
-      titulo: 'Propriedades de Determinantes & Juros Compostos (PF/CEBRASPE)',
+      titulo: 'Propriedades de Determinantes & Juros Compostos',
       cenario:
         'Seja A uma matriz quadrada de ordem 3 com det(A) = 5. Calcule det(2·A) + det(A⁻¹). Além disso, aplique R$ 10.000 a juros compostos de 10% a.m. por 2 meses.',
       analisePassoAPasso: [
-        '1º — det(2·A) = 2³ · det(A) = 8 × 5 = 40; e det(A⁻¹) = 1/5 = 0,2 -> soma = 40,2.',
+        '1º — det(2·A) = 2³ · det(A) = 8 × 5 = 40; e det(A⁻¹) = 1/5 = 0,2 → soma = 40,2.',
         '2º — Juros compostos: M = 10.000 × (1,10)² = 10.000 × 1,21 = R$ 12.100 (Juros = R$ 2.100, e não R$ 2.000 como nos juros simples!).',
       ],
       conclusaoBanca: 'det(2A) = 40; montante composto = R$ 12.100,00.',
     },
     jurisprudenciaVinculada: [
-      'CEBRASPE (PF / Polícia Civil) & FGV: Aplicação das propriedades det(kA) = kⁿdet(A) e Equação de Fisher / Montante composto.',
+      'Para treinar: aplicação das propriedades det(kA) = kⁿdet(A) e Equação de Fisher / Montante composto.',
     ],
     mnemonicos: [
       {
         sigla: 'det(k·A) = kⁿ · det(A) | (1 + i_ap) = (1 + r)(1 + infl)',
         significado: 'Escalar k sai elevado à ordem n da matriz; juros reais exigem divisão de fatores, não subtração simples.',
-        aplicacao: 'Duas fórmulas rápidas que salvam os itens difíceis de Exatas na PF.',
+        aplicacao: 'Duas fórmulas rápidas para itens de Exatas.',
       },
     ],
     dicasProva: [
@@ -1293,7 +1329,7 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_LOTE: Record<string, ConteudoAprofund
         pergunta: 'Se A é uma matriz 3×3 com determinante igual a 4, qual é o valor de det(3·A)?',
         opcoes: ['108 (3³ × 4).', '12 (3 × 4).', '36 (3² × 4).'],
         corretaIndex: 0,
-        explicacao: 'Ao multiplicar todos os elementos de uma matriz de ordem 3 por 3, o determinante fica multiplicado por 3³ = 27 -> 27 × 4 = 108.',
+        explicacao: 'Ao multiplicar todos os elementos de uma matriz de ordem 3 por 3, o determinante fica multiplicado por 3³ = 27 → 27 × 4 = 108.',
       },
       {
         pergunta: 'Um capital de R$ 2.000,00 aplicado a juros compostos de 10% ao mês durante 2 meses produz quanto de JUROS?',

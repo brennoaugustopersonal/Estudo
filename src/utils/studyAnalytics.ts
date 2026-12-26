@@ -1,3 +1,4 @@
+import { criarBusca, termosDaBusca } from './buscaTexto';
 import { obterDataChaveLocal } from './engagementEngine';
 import {
   ItemRevisaoEspacada,
@@ -149,8 +150,8 @@ export function buscarTopicosTeoriaGlobal(
   modulos: ModuloDisciplinaTeoria[],
   termoBusca: string
 ): ResultadoBuscaTeoria[] {
-  const termo = termoBusca.trim().toLowerCase();
-  if (!termo) return [];
+  if (!termosDaBusca(termoBusca).length) return [];
+  const encontra = criarBusca(termoBusca);
 
   const resultados: ResultadoBuscaTeoria[] = [];
 
@@ -161,9 +162,9 @@ export function buscarTopicosTeoriaGlobal(
         .map((m) => `${m.sigla} ${m.significado} ${m.aplicacao}`)
         .join(' ');
       const textoIndexado =
-        `${modulo.nome} ${modulo.sigla} ${topico.titulo} ${topico.subtitulo} ${topico.resumoDoutrinario} ${topico.armadilhaBanca || ''} ${artigos} ${mnemonicos}`.toLowerCase();
+        `${modulo.nome} ${modulo.sigla} ${topico.titulo} ${topico.subtitulo} ${topico.resumoDoutrinario} ${topico.armadilhaBanca || ''} ${artigos} ${mnemonicos}`;
 
-      if (textoIndexado.includes(termo)) {
+      if (encontra(textoIndexado)) {
         resultados.push({
           disciplinaId: modulo.id,
           disciplinaNome: modulo.nome,
@@ -174,5 +175,6 @@ export function buscarTopicosTeoriaGlobal(
     }
   }
 
-  return resultados;
+  // Quem tem o assunto no título vem antes de quem só o cita.
+  return resultados.sort((a, b) => Number(encontra(b.topico.titulo)) - Number(encontra(a.topico.titulo)));
 }

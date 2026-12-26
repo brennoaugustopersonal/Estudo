@@ -76,16 +76,16 @@ export const LessonView: React.FC = () => {
       },
     },
     {
-      rotulo: 'Exemplo 3: Dirigiu-se ___ sua viatura',
+      rotulo: 'Exemplo 3: Dirigiu-se ___ sua sala',
       ctx: {
         termoRegente: 'dirigiu-se',
         exigePreposicaoA: true,
-        termoRegido: 'sua viatura',
+        termoRegido: 'sua sala',
         categoriaTermoRegido: 'pronome_possessivo_feminino_singular',
       },
     },
     {
-      rotulo: 'Exemplo 4: Aludiu ___ aquele relatório',
+      rotulo: 'Exemplo 4: Aludiu ___quele relatório',
       ctx: {
         termoRegente: 'aludiu',
         exigePreposicaoA: true,
@@ -103,9 +103,9 @@ export const LessonView: React.FC = () => {
       },
     },
     {
-      rotulo: 'Exemplo 6: Estiveram cara ___ cara',
+      rotulo: 'Exemplo 6: Ficaram cara ___ cara',
       ctx: {
-        termoRegente: 'estiveram',
+        termoRegente: 'ficaram',
         exigePreposicaoA: false,
         termoRegido: 'cara a cara',
         categoriaTermoRegido: 'palavras_repetidas',
@@ -309,10 +309,12 @@ export const LessonView: React.FC = () => {
                         <CheckCircle2 className="w-3.5 h-3.5 shrink-0 mt-0.5 text-emerald-600" />
                         <span>Correto: {ex.correto}</span>
                       </div>
-                      <div className="flex items-start gap-2 text-rose-800 font-medium">
-                        <XCircle className="w-3.5 h-3.5 shrink-0 mt-0.5 text-rose-600" />
-                        <span>Incorreto: {ex.incorreto}</span>
-                      </div>
+                      {ex.incorreto && (
+                        <div className="flex items-start gap-2 text-rose-800 font-medium">
+                          <XCircle className="w-3.5 h-3.5 shrink-0 mt-0.5 text-rose-600" />
+                          <span>Incorreto: {ex.incorreto}</span>
+                        </div>
+                      )}
                       <p className="text-slate-600 pt-0.5 pl-5 italic text-xs">{ex.explicacao}</p>
                     </div>
                   ))}
@@ -474,7 +476,7 @@ export const LessonView: React.FC = () => {
                   <strong>Regra Aplicada: </strong> {resultadoSimulador.regraAplicada}
                 </p>
                 <p>
-                  <strong>Pegadinha Típica da Banca: </strong> {resultadoSimulador.pegadinhaBancaComum}
+                  <strong>Pegadinha: </strong> {resultadoSimulador.pegadinhaBancaComum}
                 </p>
                 <p>
                   <strong>Teste de Substituição ("ao"): </strong> {resultadoSimulador.explicacaoTeste}
@@ -514,7 +516,7 @@ export const LessonView: React.FC = () => {
 
             {/* Armadilhas Frequentes */}
             <div className="space-y-3">
-              <h3 className="font-bold text-slate-900 text-sm">Pegadinhas mais comuns</h3>
+              <h3 className="font-bold text-slate-900 text-sm">Pegadinhas</h3>
               {AULA_CRASE_COMPLETA.aplicacaoBanca.armadilhasFrequentes.map((arm, i) => (
                 <div key={i} className="bg-amber-50/60 border border-amber-200 rounded-lg p-4 text-sm space-y-1.5">
                   <span className="font-bold text-amber-950 text-sm block">#{i + 1} {arm.armadilha}</span>
@@ -545,7 +547,7 @@ export const LessonView: React.FC = () => {
                 onClick={() => setAbaAtiva('questoes')}
                 className="px-4 py-2 text-sm font-semibold text-white bg-slate-900 rounded-lg hover:bg-slate-800 transition-colors"
               >
-                Resolver Questões Reais de Crase
+                Resolver questões
               </button>
             </div>
           </div>

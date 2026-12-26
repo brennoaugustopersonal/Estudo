@@ -13,6 +13,7 @@ export const TEORIA_APROFUNDAMENTO_CONST: Record<string, ConteudoAprofundadoTopi
         pontosChave: [
           'EC 131/2023 (NOVIDADE CONSTITUCIONAL!): A aquisição voluntária de outra nacionalidade NÃO gera mais perda automática da nacionalidade brasileira — a perda hoje só ocorre por cancelamento judicial da naturalização (fraude/atentado) ou pedido expresso perante autoridade brasileira (sem gerar apatridia).',
           'Extradição (Art. 5º, LI): Brasileiro NATO nunca é extraditado; NATURALIZADO só por crime comum praticado ANTES da naturalização ou tráfico ilícito de drogas a qualquer tempo.',
+          'Ministro do STJ não é cargo privativo de brasileiro nato. Só o do STF.',
         ],
       },
       {
@@ -22,11 +23,12 @@ export const TEORIA_APROFUNDAMENTO_CONST: Record<string, ConteudoAprofundadoTopi
         pontosChave: [
           'Militar alistável com <10 anos de serviço que se candidata: afasta-se da atividade; com >10 anos: é agregado e, se eleito, passa para a inatividade na diplomação.',
           'Princípio da Anterioridade Eleitoral (Art. 16): lei que altera processo eleitoral aplica-se apenas a eleições após 1 ano da vigência.',
+          'É vedada a cassação de direitos políticos (art. 15). A condenação criminal definitiva gera suspensão enquanto durarem seus efeitos, mesmo com pena restritiva de direitos (STF, Tema 370).',
         ],
       },
     ],
     exemploAplicado: {
-      titulo: 'Casos Policiais Art. 12 e Art. 14 CF/88 (CEBRASPE / PF)',
+      titulo: 'Casos Policiais Art. 12 e Art. 14 CF/88',
       cenario:
         'Filha de embaixadora francesa a serviço da França nasce em São Luís/MA; além disso, brasileiro nato adquire cidadania italiana voluntariamente em 2025 por casamento.',
       analisePassoAPasso: [
@@ -85,10 +87,13 @@ export const TEORIA_APROFUNDAMENTO_CONST: Record<string, ConteudoAprofundadoTopi
       {
         titulo: '1. Princípios (Art. 37), Concurso, Acumulação Remunerada e Teto',
         conteudo:
-          'O Art. 37 submete Administração Direta e Indireta ao LIMPE. Regras centrais: (1) Funções de confiança (exclusivas de servidores efetivos) vs Cargos em comissão (direção, chefia e assessoramento); (2) Acumulação remunerada de cargos públicos é PROIBIDA, salvo compatibilidade de horários nos 3 casos: 2 de professor; 1 de professor + 1 técnico ou científico; ou 2 privativos de profissionais de saúde regulamentados; (3) Súmula Vinculante 13 (Nepotismo): vedada nomeação de parente até 3º grau para cargo em comissão/confiança, salvo cargos políticos sem fraude.',
+          'O Art. 37 submete Administração Direta e Indireta ao LIMPE. Regras centrais: (1) Funções de confiança (exclusivas de servidores efetivos) vs Cargos em comissão (direção, chefia e assessoramento); (2) Acumulação remunerada de cargos públicos é PROIBIDA, salvo compatibilidade de horários nos 3 casos: 2 de professor; 1 de professor + 1 de qualquer natureza (EC 138/2025); ou 2 privativos de profissionais de saúde regulamentados; (3) Súmula Vinculante 13 (Nepotismo): vedada nomeação de parente até 3º grau para cargo em comissão/confiança, salvo cargos políticos sem fraude.',
         pontosChave: [
           'Tema 541 STF (ARE 654.432): O exercício do direito de greve é VEDADO a todos os policiais civis, federais, penais e militares.',
           'Prazo de validade do concurso: até 2 anos, prorrogável UMA vez por igual período.',
+          'Tema 377 do STF: na acumulação lícita, o teto vale para cada vínculo separadamente, e não para a soma.',
+          'Tema 161 do STF: quem é aprovado dentro do número de vagas tem direito subjetivo à nomeação, salvo situação excepcional.',
+          'Professor com outro cargo: até a EC 138/2025, o segundo precisava ser técnico ou científico; hoje pode ser de qualquer natureza.',
         ],
       },
       {
@@ -117,13 +122,13 @@ export const TEORIA_APROFUNDAMENTO_CONST: Record<string, ConteudoAprofundadoTopi
     ],
     mnemonicos: [
       {
-        sigla: '2 PROF · 1 PROF+TÉC · 2 SAÚDE',
+        sigla: '2 PROF · 1 PROF + QUALQUER · 2 SAÚDE',
         significado: 'Únicas 3 hipóteses lícitas de acumulação remunerada (havendo compatibilidade de horários).',
         aplicacao: 'No STF, o teto constitucional incide isoladamente sobre cada vínculo lícito acumulado.',
       },
     ],
     dicasProva: [
-      'Cargo meramente administrativo/burocrático de nível médio não se enquadra como "técnico ou científico" para acumular com professor.',
+      'Edital anterior à EC 138/2025 ainda pode cobrar a regra antiga: com o cargo de professor, só outro técnico ou científico.',
       'Agentes públicos respondem regressivamente apenas por DOLO ou CULPA.',
     ],
     pegadinhasComparadas: [
@@ -178,7 +183,7 @@ export const TEORIA_APROFUNDAMENTO_CONST: Record<string, ConteudoAprofundadoTopi
       },
     ],
     exemploAplicado: {
-      titulo: 'Análise CEBRASPE — Lei Municipal, Órgão Fracionário e MP',
+      titulo: 'Análise — Lei Municipal, Órgão Fracionário e MP',
       cenario:
         'Associação ajuíza ADI no STF contra lei municipal; paralelamente, Câmara Criminal do TJ afasta aplicação de lei federal sem ir ao Plenário.',
       analisePassoAPasso: [
@@ -237,6 +242,8 @@ export const TEORIA_APROFUNDAMENTO_CONST: Record<string, ConteudoAprofundadoTopi
         pontosChave: [
           'Norma de eficácia CONTIDA produz todos os efeitos JÁ até a lei restringir; norma LIMITADA aguarda lei para o efeito principal.',
           'Preâmbulo da CF/88 não tem força normativa vinculante nem serve como paradigma de controle.',
+          'Toda norma constitucional tem ao menos eficácia negativa: revoga a lei anterior contrária e impede a lei nova contrária.',
+          'Recepção: a lei anterior compatível com a nova Constituição continua valendo. Repristinação não é automática: depende de previsão expressa (LINDB, art. 2º, § 3º).',
         ],
       },
       {
@@ -246,11 +253,12 @@ export const TEORIA_APROFUNDAMENTO_CONST: Record<string, ConteudoAprofundadoTopi
         pontosChave: [
           'PEC rejeitada não pode ser reapresentada na mesma sessão legislativa (Art. 60, § 5º).',
           'Leis pré-1988 incompatíveis com a CF/88 são NÃO RECEPCIONADAS (revogação), não declaradas inconstitucionais.',
+          'Mutação constitucional: muda a interpretação, sem mudar o texto.',
         ],
       },
     ],
     exemploAplicado: {
-      titulo: 'Classificação CEBRASPE — Art. 5º XIII & Cláusula Pétrea',
+      titulo: 'Classificação — Art. 5º XIII & Cláusula Pétrea',
       cenario:
         'Assertiva diz que Art. 5º, XIII tem eficácia limitada e que o presidencialismo é cláusula pétrea expressa no Art. 60, § 4º.',
       analisePassoAPasso: [
@@ -275,7 +283,7 @@ export const TEORIA_APROFUNDAMENTO_CONST: Record<string, ConteudoAprofundadoTopi
     ],
     pegadinhasComparadas: [
       {
-        certo: 'Norma constitucional de eficácia contida tem aplicabilidade imediata e integral até eventual restrição por lei.',
+        certo: 'Norma constitucional de eficácia contida tem aplicabilidade direta e imediata e produz todos os efeitos até que a lei a restrinja.',
         pegadinha: 'Dizer que norma de eficácia contida não produz efeitos enquanto não houver regulamentação legal (ERRADO — isso é limitada!).',
       },
       {
@@ -338,7 +346,7 @@ export const TEORIA_APROFUNDAMENTO_CONST: Record<string, ConteudoAprofundadoTopi
       {
         sigla: 'EC 131 = Múltipla Cidadania Permitida | Tema 370 = Pena Alternativa Suspende Voto',
         significado: 'Duas atualizações vitais dos Arts. 12 e 15 da CF/88.',
-        aplicacao: 'Neutraliza pegadinhas clássicas sobre perda de cidadania e suspensão eleitoral.',
+        aplicacao: 'Neutraliza pegadinhas sobre perda de cidadania e suspensão eleitoral.',
       },
     ],
     dicasProva: [
@@ -384,10 +392,12 @@ export const TEORIA_APROFUNDAMENTO_CONST: Record<string, ConteudoAprofundadoTopi
       {
         titulo: '1. Federação Brasileira e Repartição de Competências (Arts. 18 a 33 CF)',
         conteudo:
-          'União, Estados, DF e Municípios são entes federativos autônomos (sem soberania nem secessão). Competência Administrativa EXCLUSIVA da União (Art. 21 — indelegável): manter relações internacionais, emitir moeda, organizar e manter PF, PRF, PFF e as polícias/bombeiros do DF (SV 39). Competência Legislativa PRIVATIVA da União (Art. 22 — delegável aos Estados via Lei Complementar em questões específicas): Direito Civil, Comercial, PENAL, PROCESSUAL, Eleitoral, Trabalho, TRÂNSITO E TRANSPORTE, Desapropriação. Competência CONCORRENTE (Art. 24 — União, Estados e DF, SEM Municípios!): Tributário, Financeiro, PENITENCIÁRIO, Urbanístico, PROCEDIMENTOS em matéria processual e Organização das Polícias Civis.',
+          'União, Estados, DF e Municípios são entes federativos autônomos (sem soberania nem secessão). Competência Administrativa EXCLUSIVA da União (Art. 21 — indelegável): manter relações internacionais, emitir moeda, manter a PF e a PRF e organizar e manter as polícias e os bombeiros do DF (SV 39). Competência Legislativa PRIVATIVA da União (Art. 22 — delegável aos Estados via Lei Complementar em questões específicas): Direito Civil, Comercial, PENAL, PROCESSUAL, Eleitoral, Trabalho, TRÂNSITO E TRANSPORTE, Desapropriação. Competência CONCORRENTE (Art. 24 — União, Estados e DF, SEM Municípios!): Tributário, Financeiro, PENITENCIÁRIO, Urbanístico, PROCEDIMENTOS em matéria processual e Organização das Polícias Civis.',
         pontosChave: [
           'Direito Penal, Processual e Trânsito = PRIVATIVA da União (Art. 22); Direito Penitenciário e Procedimentos = CONCORRENTE (Art. 24).',
           'Municípios legislam sobre interesse local e suplementam legislação federal/estadual no que couber (Art. 30, I e II).',
+          'Na competência concorrente, a União edita normas gerais. Sem lei federal, o Estado legisla plenamente. A lei federal posterior suspende (não revoga) a parte contrária da lei estadual (art. 24, §§ 1º a 4º).',
+          'Para o art. 22, I, memorize CAPACETE DE PM: Civil, Agrário, Penal, Aeronáutico, Comercial, Eleitoral, Trabalho, Espacial, Desapropriação, Processual e Marítimo.',
         ],
       },
       {
@@ -464,6 +474,7 @@ export const TEORIA_APROFUNDAMENTO_CONST: Record<string, ConteudoAprofundadoTopi
         pontosChave: [
           'CPI pode quebrar sigilo bancário, fiscal e de registros telefônicos; NÃO pode ordenar grampo, busca domiciliar nem preventiva.',
           'Estado de Defesa = decreta e depois submete em 24h ao CN; Estado de Sítio = autorização PRÉVIA do CN.',
+          'Testemunha convocada pela CPI é obrigada a comparecer e pode ser conduzida.',
         ],
       },
       {
@@ -473,11 +484,13 @@ export const TEORIA_APROFUNDAMENTO_CONST: Record<string, ConteudoAprofundadoTopi
         pontosChave: [
           'Vereador tem imunidade material apenas nos limites do Município e não tem imunidade formal nem foro constitucional na CF.',
           'Medida Provisória nunca pode criar tipo penal ou aumentar pena.',
+          'O prazo da MP fica suspenso no recesso do Congresso.',
+          'O STF já admitiu MP em matéria penal quando favorável ao réu, como na entrega de armas.',
         ],
       },
     ],
     exemploAplicado: {
-      titulo: 'Poderes de CPI vs Reserva de Jurisdição (CEBRASPE PF/PCMA)',
+      titulo: 'Poderes de CPI vs Reserva de Jurisdição',
       cenario:
         'CPI federal determina quebra de sigilo bancário/fiscal, interceptação telefônica em tempo real e busca e apreensão na casa do investigado.',
       analisePassoAPasso: [
@@ -492,14 +505,14 @@ export const TEORIA_APROFUNDAMENTO_CONST: Record<string, ConteudoAprofundadoTopi
     ],
     mnemonicos: [
       {
-        sigla: 'CPI QUEBRA (B-F-D) · SÓ JUIZ PRENDE, GRAPA, BUSCA',
+        sigla: 'CPI QUEBRA (B-F-D) · SÓ JUIZ PRENDE, GRAMPEIA, BUSCA',
         significado: 'Bancário/Fiscal/Dados = CPI pode; Prisão (salvo flagrante)/Grampo/Busca domiciliar = só Juiz.',
         aplicacao: 'Use para separar o que a CPI determina sozinha do que depende de juiz.',
       },
     ],
     dicasProva: [
       'Durante o Estado de Defesa pode haver restrição ao sigilo de correspondência e prisão por crime contra o Estado por até 10 dias comunicada ao juiz.',
-      'Se a PEC ou MP for rejeitada, MP não pode ser reeditada na mesma sessão legislativa.',
+      'MP rejeitada ou que perdeu a eficácia não pode ser reeditada na mesma sessão legislativa (CF, art. 62, § 10). PEC rejeitada também não volta na mesma sessão (art. 60, § 5º).',
     ],
     pegadinhasComparadas: [
       {
@@ -507,8 +520,8 @@ export const TEORIA_APROFUNDAMENTO_CONST: Record<string, ConteudoAprofundadoTopi
         pegadinha: 'Afirmar que o Presidente decreta o Estado de Sítio e comunica ao Congresso em 24h (ERRADO — isso é Estado de Defesa!).',
       },
       {
-        certo: 'CPI pode determinar a quebra de sigilo bancário, fiscal e de registros telefônicos pretéritos.',
-        pegadinha: 'Dizer que CPI pode autorizar interceptação telefônica em tempo real (grampo) (ERRADO — reserva de jurisdição!).',
+        certo: 'CPI de Câmara Municipal não pode, por ato próprio, quebrar sigilo bancário ou fiscal.',
+        pegadinha: 'Estender à CPI municipal os poderes de quebra de sigilo das CPIs federais e estaduais.',
       },
     ],
     miniQuizFixacao: [

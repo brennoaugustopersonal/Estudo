@@ -1,8 +1,10 @@
 import assert from 'node:assert/strict';
+import { readdirSync, readFileSync } from 'node:fs';
 import test from 'node:test';
 import { PERFIS_BANCAS, resolverPerfilBanca } from '../data/bancasPerfil';
 import { CONCURSOS_DATA } from '../data/concursos';
 import type { RefLei } from '../data/leis/leisPorAula';
+import { REFERENCIAS_POLICIAIS } from '../data/editaisPoliciais';
 import { QUESTOES_DATA } from '../data/questoes';
 import { TEORIA_COMPLETA_DATA } from '../data/teoriaCompleta';
 import type { TentativaRegistro } from '../types';
@@ -116,7 +118,8 @@ test('banco ativo preserva o treino e separa atribuições contestadas do invent
   assert.equal(pix.tipo, 'ADAPTADA');
   assert.match(pix.notaAdaptacao!, /Pix/);
   const lep = QUESTOES_DATA.find((q) => q.id === 'lac-lep-org-02')!;
-  assert.match(lep.justificativaAlternativas!.C, /Não são a exceção/);
+  const patronato = lep.alternativas!.find((a) => /Patronato/.test(a.texto))!.letra;
+  assert.match(lep.justificativaAlternativas![patronato], /incisos VI e VII. Não são a exceção/);
   assert.ok(!QUESTOES_DATA.some((q) => /MRPR/.test(q.fonteNome) && /academia.org/.test(q.fonteOficialUrl)));
 });
 
@@ -143,4 +146,66 @@ test('bancas têm filtros sem sobreposição e distinguem treino, recortes e aus
   assert.equal(provas.topTopicos.length, 8);
   assert.ok(provas.totalQuestoesBanco > provas.questoesReaisOficiais);
   assert.match(calcularRaioXBanca('marinha', [], []).vereditoTatico, /Sem questões/);
+});
+
+test('o conteúdo não inventa frequência de cobrança nem taxa de acerto', () => {
+  const invencao = /descarte primeiro as alternativas|elimine qualquer opção com termos absolutos|(pegadinha|troca) comum|erro comum(:| é| no item|')|é o erro comum|questões de nível difícil|erros? cl[áa]ssicos?|(enunciado|prova|questão|pergunta|armadilha|banca) quase sempre |quase sempre decide|(maior|boa) parte das questões|(resolvem?|eliminam?) (a )?metade d|cobrad[ao]s em provas?\b|cl[áa]ssic[ao] (em|de) provas?|nas provas, o (miolo|ponto)|alto retorno em prova|que mais (separa|gera anula|escapa)|divisor de águas nas provas|pontos certeiros|campe(ã|ão|on[íi]ssim[oa]) (de|em) (prova|concurso|cobran)|tema #\d|mais importantes? (em|nas?|para) (as? |os? )?(prova|concurso|banca|pmma|prf\b|pf\b)|resolve (múltiplas|várias|muitas) questões|pegadinhas? (\S+ )?clássicas?|(que|assuntos?|pontos?|crimes?|prazos?) mais (caem|caíram|aparecem?)\b|maior (pegadinha|armadilha) d|nomes? mais trocados?|presença forte (em|nas) |costumam? ser [^.]{0,30}pela banca|(decide|resolve|vale)m? (cerca de )?metade da prova|(resolve|acerto imediato|chave|ouro)[^.]{0,25}(qualquer|toda) questão|quase toda questão|maiores (pegadinhas|armadilhas)|cobrad[ao]s? literalmente|costuma ser testad|(pegadinha|erro|armadilha|troca)s? (é |são )?(a |o )?mais (comum|comuns|frequentes?)|(erro|erros|pegadinha|armadilha|troca) mais (comum|comuns|frequentes?)|entre os (tópicos |temas )?mais frequentes|cobrança (crescente|certa|frequente|tradicional)|(temas?|tópicos?) (obrigatórios? (em|para)|centrais nas provas)|costumam? (cobrar|ser cobrad|cair)|(item|questão) clássic[ao]|reiteradamente (em prova|por \w)|cobrad\S+ reiteradamente|muito cobrad|sempre cobrad|(que|a|o) mais cai\b|(bancas?|provas?|cebraspe|fcc|fgv) costumam? |alt[ií]ssima incidência|(pegadinha|questão|item|cobrança)s? (mais )?recorrentes?|frequentemente cobrad|recorrentes? em provas?|cobrad\S+ pel[ao] (cebraspe|fgv|fcc|ibfc|fsadu|banca)|cai todo ano|cai em toda prova|despencam? (em|na)|campe(ã|ão|ões|ãs)\b|bancas? ador\w+|\bcai muito|\b(caem|cai|aparecem?|cobrad\S+) (muito em|com (muita |enorme |altíssima )?frequência|constantemente|incessantemente|frequentemente|em (quase )?tod[ao]s?( [ao]s)? (provas?|bancas?|edita(l|is)|concursos?))|favorit\S+ (d[aeo]s? |em )?(banca|prova|cebraspe|fgv|fcc|pf|prf)|despenca\b|derrubam? (metade|muita gente|(os )?candidatos)|ador(a|am) (cobrar|trocar|afirmar|propor|contextualizar|associar|substituir)|(pegadinha|erro) nº 1|maioria das questões|100% de rigor|(mais da metade|\d{2} ?%) d[ao]s (itens|questões) d[aeo] (prova|banca|cebraspe|fgv|fcc)|acerte? \d{2} ?%|(?<!(chuvas|folhas) )\bque caem\b|(frequentes?|comuns) em (prova|rlm|concurso)|(armadilha|pegadinha)s? frequentes?|bancas? frequentemente|(teste|dica|método|fórmula|macete|resumo|tabela|regra|template|passos) infal[ií]ve|testa (frequentemente|sistematicamente|sempre)|cobram? (com frequência|categoricamente|literalmente)|alvos? (constantes?|frequentes?|certo) (d[aeo]s? |em )|cobrança (obrigatória|garantida) (em|na|nas|para)|enorme cobrança|cobrad[ií]ssim|questão obrigatória|clássico absoluto|mais quente para|quentíssimo|cai repetidamente|cai dema+is|cebraspe ama|ama testar|decidem provas|centenas de questões|(coluna vertebral|base) d(as|e toda) provas?|tema mais importante|marca registrada da prova|dominam as (assertivas|questões)|mais calculado em|pergunta sempre|predilet[oa]s? d|com insist[êe]ncia nas|penalizam? severamente|núcleo absoluto|acerto instantâneo|para nunca errar|a questão sempre|para gabaritar provas|garante (nota cheia|o ponto)|rendem pontos seguros|em \d+ segundos sem|aparecem (periodicamente|todos os anos)|apatrídia|(armadilha|pegadinha|erro) (número|n[º°.]) ?1\b/i;
+  const textos = [
+    ...TEORIA_COMPLETA_DATA.map((m) => [m.id, JSON.stringify(m)]),
+    ...QUESTOES_DATA.filter((q) => q.tipo !== 'REAL').map((q) => [q.id, `${q.explicacao} ${q.armadilhaIdentificada} ${q.estrategiaResolucao}`]),
+    ...Object.entries(PERFIS_BANCAS).map(([id, p]) => [id, JSON.stringify(p)]),
+  ];
+  // Comentários das questões oficiais (o enunciado é texto da banca e fica fora).
+  for (const nome of readdirSync(new URL('../data/provasReais/', import.meta.url))) {
+    if (!nome.endsWith('.json') || nome === 'indice.json') continue;
+    const { questoes } = JSON.parse(readFileSync(new URL(`../data/provasReais/${nome}`, import.meta.url), 'utf8'));
+    for (const q of questoes) textos.push([q.id, [q.x, q.er, q.ar, q.es].filter(Boolean).join(' ')]);
+  }
+  // Discursivas, lei seca, macetes e jurisprudência não passam pelas listas acima: vão pelo arquivo-fonte.
+  const pasta = new URL('../data/', import.meta.url);
+  for (const nome of readdirSync(pasta, { recursive: true, encoding: 'utf8' })) {
+    if (nome.endsWith('.ts') && !/^(leis|provasReais)[\\/]/.test(nome)) textos.push([nome, readFileSync(new URL(nome, pasta), 'utf8')]);
+  }
+  const achados = textos.flatMap(([id, t]) => { const m = t.match(invencao); return m ? [`${id}: ${m[0]}`] : []; });
+  assert.deepEqual(achados, []);
+});
+
+test('toda alternativa errada do treino traz o seu motivo, sem frase genérica', () => {
+  const generica = /^(INCORRETA\. )?(Incorret[ao]\b|O certo:|Não corresponde à norma|Incompatível com os parâmetros|Contraria (o|a) (Art|Lei)[^.]*\.$)/;
+  const falhas = QUESTOES_DATA.filter((q) => q.formato === 'MULTIPLA_ESCOLHA').flatMap((q) =>
+    q.alternativas!
+      .filter((a) => a.letra !== q.gabaritoOficial)
+      .filter((a) => {
+        const motivo = q.justificativaAlternativas?.[a.letra]?.trim() ?? '';
+        return motivo.length < 6 || generica.test(motivo) || motivo === q.explicacao;
+      })
+      .map((a) => `${q.id}/${a.letra}`)
+  );
+  assert.deepEqual(falhas, []);
+});
+
+test('o conteúdo não tem letra quebrada por codificação errada', () => {
+  const quebrada = /[\u0080-\u009f\ufffd]|Ã[\u0080-\u00bf]|â€/;
+  const itens = [...TEORIA_COMPLETA_DATA, ...QUESTOES_DATA, ...BANCO_PROVAS.questoes, ...Object.values(PERFIS_BANCAS)];
+  assert.deepEqual(itens.filter((item) => quebrada.test(JSON.stringify(item))).map((item) => item.id), []);
+});
+
+// Conferido nos editais do CEBRASPE: PF 2025, PRF 2021, PC-MA 2026 e PC-TO 2026 descontam 4 × NE ÷ TL; SEAP-MA 2026, 2 ×.
+test('o fator de desconto da discursiva segue o edital de cada concurso', () => {
+  for (const id of ['pf-agente', 'prf-policial', 'pcma-investigador', 'pcto-investigador']) {
+    assert.match(REFERENCIAS_POLICIAIS[id].discursiva ?? '', /4 × NE ÷ TL/, id);
+  }
+  for (const id of ['pp-ma', 'ma-monitor-ressocializacao']) {
+    assert.match(REFERENCIAS_POLICIAIS[id].discursiva ?? '', /2 × NE ÷ TL/, id);
+  }
+  const aula = JSON.stringify(TEORIA_COMPLETA_DATA.flatMap((m) => m.topicos).find((t) => t.id === 'red-dissertacao-policial-cebraspe'));
+  assert.match(aula, /4 × \(NE ÷ TL\)/);
+  assert.doesNotMatch(aula, /2 ?× ?\((NE|6|5) ?[÷/]/);
+});
+
+test('exemplo autoral de aula não leva nome de banca no título, para não parecer questão real', () => {
+  for (const [modulo, topico] of TEORIA_COMPLETA_DATA.flatMap((m) => m.topicos.map((t) => [m, t] as const))) {
+    const titulo = enriquecerTopicoTeoria(modulo, topico).exemploAplicado?.titulo ?? '';
+    assert.doesNotMatch(titulo, /CEBRASPE|FSADU|FGV|FCC|IBFC|VUNESP/i, `${topico.id}: ${titulo}`);
+  }
 });

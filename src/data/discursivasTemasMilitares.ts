@@ -29,7 +29,7 @@ export const TEMAS_MILITARES: ProvaDiscursivaCaso[] = [
     concursoId: 'pmma-soldado', para: ['PM'],
     titulo: 'Redação: violência contra a mulher e o papel da Polícia Militar',
     contextoCasoPratico:
-      'A Lei Maria da Penha (Lei nº 11.340/2006) prevê cinco formas de violência: física, psicológica, sexual, patrimonial e moral. Desde a Lei nº 14.994/2024, o feminicídio é crime autônomo, e a pena por descumprir medida protetiva ficou maior. Em muitos municípios, a Polícia Militar é o primeiro órgão a chegar à vítima.',
+      'A Lei Maria da Penha (Lei nº 11.340/2006) prevê seis formas de violência: física, psicológica, sexual, patrimonial, moral e vicária. A última foi incluída em 2026. Desde a Lei nº 14.994/2024, o feminicídio é crime autônomo, e a pena por descumprir medida protetiva ficou maior. Em muitos municípios, a Polícia Militar é o primeiro órgão a chegar à vítima.',
     perguntaComando:
       'Redija texto dissertativo-argumentativo, em 20 a 30 linhas, sobre o tema: “A Polícia Militar na proteção da mulher em situação de violência”. Aborde: (1) por que a violência se repete dentro de casa; (2) como deve ser o primeiro atendimento; e (3) uma medida de prevenção que dependa da ação conjunta de órgãos públicos.',
     padraoRespostaOficial:
@@ -124,7 +124,7 @@ export const TEMAS_MILITARES: ProvaDiscursivaCaso[] = [
       { criterio: 'Princípios', pesoMaximo: 3, descricao: 'Hierarquia, disciplina, legalidade, motivação e proporcionalidade.' },
       { criterio: 'Rito correto', pesoMaximo: 3, descricao: 'Ciência, prazo de defesa, provas, decisão motivada e recurso.' },
     ],
-    dicasRedacaoBanca: ['Cite o regulamento do seu estado só se tiver certeza do dispositivo.', 'Descreva o rito em ordem: a banca pontua cada passo.'],
+    dicasRedacaoBanca: ['Cite o regulamento do seu estado só se tiver certeza do dispositivo.', 'Descreva o rito em ordem, passo a passo.'],
   },
   {
     id: 'discursiva-tema-lideranca',

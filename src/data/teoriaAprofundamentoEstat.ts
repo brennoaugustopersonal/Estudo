@@ -9,7 +9,7 @@ export const TEORIA_APROFUNDAMENTO_ESTAT: Record<string, ConteudoAprofundadoTopi
       {
         titulo: '1. Axiomas de Kolmogorov, União, Eventos Independentes vs Mutuamente Exclusivos',
         conteudo:
-          'Espaço amostral `Omega`, probabilidade `0 <= P(A) <= 1`. Regra da Adição: `P(A u B) = P(A) + P(B) - P(A n B)`. Se A e B são MUTUAMENTE EXCLUSIVOS (Disjuntos — nunca ocorrem juntos): `P(A n B) = 0`, logo `P(A u B) = P(A) + P(B)`! Se A e B são INDEPENDENTES (a ocorrência de um NÃO altera a chance do outro): `P(A n B) = P(A) * P(B)` (e `P(A|B) = P(A)`)! ATENÇÃO À ARMADILHA MORTAL DE ESTATÍSTICA: dois eventos com probabilidade positiva (`P(A)>0` e `P(B)>0`) que são MUTUAMENTE EXCLUSIVOS NUNCA SÃO INDEPENDENTES (são fortemente dependentes, pois se A ocorre, B tem certeza de NÃO ocorrer -> `P(B|A) = 0 != P(B)`)!',
+          'Espaço amostral `Omega`, probabilidade `0 <= P(A) <= 1`. Regra da Adição: `P(A u B) = P(A) + P(B) - P(A n B)`. Se A e B são MUTUAMENTE EXCLUSIVOS (Disjuntos — nunca ocorrem juntos): `P(A n B) = 0`, logo `P(A u B) = P(A) + P(B)`! Se A e B são INDEPENDENTES (a ocorrência de um NÃO altera a chance do outro): `P(A n B) = P(A) * P(B)` (e `P(A|B) = P(A)`)! ATENÇÃO: dois eventos com probabilidade positiva (`P(A)>0` e `P(B)>0`) que são MUTUAMENTE EXCLUSIVOS NUNCA SÃO INDEPENDENTES (são fortemente dependentes, pois se A ocorre, B tem certeza de NÃO ocorrer → `P(B|A) = 0 != P(B)`)!',
         pontosChave: [
           'Complementar: `P(A^c) = 1 - P(A)` — sempre mais rápido calcular "pelo menos um sucesso" fazendo `1 - P(nenhum sucesso)`!',
           'Leis de De Morgan probabilísticas: `P((A u B)^c) = P(A^c n B^c)` e `P((A n B)^c) = P(A^c u B^c)`.',
@@ -20,7 +20,7 @@ export const TEORIA_APROFUNDAMENTO_ESTAT: Record<string, ConteudoAprofundadoTopi
         conteudo:
           'Probabilidade Condicional: `P(A|B) = P(A n B) / P(B)` (o espaço amostral reduz-se ao evento B conhecido!). Teorema da Multiplicação: `P(A n B) = P(B) * P(A|B) = P(A) * P(B|A)`. Teorema de Bayes (permite calcular a probabilidade da CAUSA dado o EFEITO observado): `P(H_i | E) = [P(H_i) * P(E | H_i)] / P(E)`, onde no denominador aplica-se a Probabilidade Total: `P(E) = sum_j P(H_j) * P(E | H_j)`! Muito usado em testes diagnósticos policiais (ex: chance real de culpado/positivo dado teste positivo de DNA ou bafômetro considerando falsos positivos)!',
         pontosChave: [
-          'Dica infalível para resolver Bayes rápido em prova sem decorar fórmula gigante: monte uma árvore de 1.000 ou 10.000 casos concretos (frequência natural)! Ex: 1% culpados (10 de 1000); 99% inocentes (990 de 1000) -> muito mais rápido e sem erro aritmético!',
+          'Dica para resolver Bayes rápido em prova sem decorar fórmula gigante: monte uma árvore de 1.000 ou 10.000 casos concretos (frequência natural)! Ex: 1% culpados (10 de 1000); 99% inocentes (990 de 1000) → muito mais rápido e sem erro aritmético!',
           'Se `P(A|B) = P(A)`, então A e B são independentes!',
         ],
       },
@@ -41,9 +41,9 @@ export const TEORIA_APROFUNDAMENTO_ESTAT: Record<string, ConteudoAprofundadoTopi
     ],
     mnemonicos: [
       {
-        sigla: 'DISJUNTOS (Mut. Excl.) -> P(A n B) = 0 · INDEPENDENTES -> P(A n B) = P(A)·P(B)',
+        sigla: 'DISJUNTOS (Mut. Excl.) → P(A n B) = 0 · INDEPENDENTES → P(A n B) = P(A)·P(B)',
         significado: 'Nunca misture os dois conceitos (eventos positivos disjuntos são DEPENDENTES!)',
-        aplicacao: 'Pegadinha nº 1 do CEBRASPE em questões conceituais de Probabilidade.',
+        aplicacao: 'Pegadinha em questões conceituais de Probabilidade.',
       },
     ],
     dicasProva: [
@@ -85,19 +85,22 @@ export const TEORIA_APROFUNDAMENTO_ESTAT: Record<string, ConteudoAprofundadoTopi
       {
         titulo: '1. Distribuições Discretas: Bernoulli, Binomial e Poisson (Média = Variância!)',
         conteudo:
-          'Três distribuições discretas essenciais na PF: (1) BERNOULLI(p): 1 único ensaio (sucesso/fracasso), `E(X) = p` e `Var(X) = p(1 - p)`; (2) BINOMIAL(n, p): `n` ensaios INDEPENDENTES de Bernoulli com mesma probabilidade `p`: `P(X = k) = C(n, k) * p^k * (1-p)^(n-k)`, `E(X) = n*p` e `Var(X) = n*p*(1-p)` (ATENÇÃO: na Binomial, a média `np` é SEMPRE MAIOR que a variância `np(1-p)` para `0 < p < 1`!); (3) POISSON(lambda): conta número de ocorrências raras num intervalo contínuo de tempo/espaço/área (`P(X=k) = e^(-lambda) * lambda^k / k!`) -> PROPRIEDADE ÚNICA COBRADÍSSIMA: na Poisson, a MÉDIA É IGUAL À VARIÂNCIA: `E(X) = Var(X) = lambda`!',
+          'Três distribuições discretas essenciais na PF: (1) BERNOULLI(p): 1 único ensaio (sucesso/fracasso), `E(X) = p` e `Var(X) = p(1 - p)`; (2) BINOMIAL(n, p): `n` ensaios INDEPENDENTES de Bernoulli com mesma probabilidade `p`: `P(X = k) = C(n, k) * p^k * (1-p)^(n-k)`, `E(X) = n*p` e `Var(X) = n*p*(1-p)` (ATENÇÃO: na Binomial, a média `np` é SEMPRE MAIOR que a variância `np(1-p)` para `0 < p < 1`!); (3) POISSON(lambda): conta número de ocorrências raras num intervalo contínuo de tempo/espaço/área (`P(X=k) = e^(-lambda) * lambda^k / k!`) → PROPRIEDADE MARCANTE: na Poisson, a MÉDIA É IGUAL À VARIÂNCIA: `E(X) = Var(X) = lambda`!',
         pontosChave: [
-          'Comparativo fatal do CEBRASPE: `Var(X) < E(X)` -> Binomial! `Var(X) = E(X)` -> Poisson! `Var(X) > E(X)` -> Geométrica / Binomial Negativa!',
+          'Comparativo: `Var(X) < E(X)` → Binomial! `Var(X) = E(X)` → Poisson! `Var(X) > E(X)` → Binomial Negativa (e Geométrica, quando se contam só os fracassos)!',
           'Propriedade reprodutiva: soma de Binomiais independentes de MESMO `p` é Binomial `(n1+n2, p)`; soma de Poissons independentes é Poisson `(lambda1 + lambda2)`!',
+          'Geométrica: número de tentativas até o primeiro sucesso.',
+          'Hipergeométrica: retirada sem reposição de população finita. A binomial supõe ensaios independentes, como na retirada com reposição.',
         ],
       },
       {
         titulo: '2. Testes de Hipóteses: Erros Tipo I (alfa) e Tipo II (beta), p-valor e Poder do Teste',
         conteudo:
-          'Estrutura do Teste de Hipótese: Hipótese Nula (`H0`: status quo, igualdade `=`, inocência!) vs Hipótese Alternativa (`H1`: o que se quer provar, `!=`, `>` ou `<`). TABELA DE DECISÃO: (1) ERRO TIPO I (Falso Positivo — `alfa` = nível de significância!): Rejeitar `H0` quando `H0` é VERDADEIRA (ex: condenar um réu inocente!); (2) ERRO TIPO II (Falso Negativo — `beta`): NÃO rejeitar `H0` quando `H0` é FALSA (ex: absolver um culpado!); (3) PODER (Potência) DO TESTE = `1 - beta` (probabilidade de rejeitar corretamente uma `H0` falsa!). REGRA DO P-VALOR (p-value): Se `p-valor < alfa`, REJEITA-SE `H0` ("estatisticamente significativo!"); se `p-valor >= alfa`, NÃO se rejeita `H0`!',
+          'Estrutura do Teste de Hipótese: Hipótese Nula (`H0`: status quo, igualdade `=`, inocência!) vs Hipótese Alternativa (`H1`: o que se quer provar, `!=`, `>` ou `<`). TABELA DE DECISÃO: (1) ERRO TIPO I (Falso Positivo — `alfa` = nível de significância!): Rejeitar `H0` quando `H0` é VERDADEIRA (ex: condenar um réu inocente!); (2) ERRO TIPO II (Falso Negativo — `beta`): NÃO rejeitar `H0` quando `H0` é FALSA (ex: absolver um culpado!); (3) PODER (Potência) DO TESTE = `1 - beta` (probabilidade de rejeitar corretamente uma `H0` falsa!). REGRA DO P-VALOR (p-value): Se `p-valor <= alfa`, REJEITA-SE `H0` ("estatisticamente significativo!"); se `p-valor > alfa`, NÃO se rejeita `H0`!',
         pontosChave: [
           'Relação entre `alfa` e `beta` (para `n` fixo): diminuir `alfa` (ser mais rigoroso contra Erro Tipo I) AUMENTA `beta` (e reduz o Poder `1 - beta`)! Só é possível reduzir `alfa` e `beta` SIMULTANEAMENTE aumentando o tamanho da amostra `n`!',
           'Analogia policial memorável: `H0` = Réu Inocente. Rejeitar `H0` = Condenar. Condenar inocente = Erro Tipo I (`alfa`)!',
+          'Não rejeitar H0 não prova que H0 é verdadeira.',
         ],
       },
     ],
@@ -112,16 +115,16 @@ export const TEORIA_APROFUNDAMENTO_ESTAT: Record<string, ConteudoAprofundadoTopi
       conclusaoBanca: 'Média = Variância = Poisson; p-valor < alfa = Rejeita H0.',
     },
     jurisprudenciaVinculada: [
-      'Edital PF (Bloco III — Estatística): Distribuições discretas (Bernoulli, Binomial, Poisson) e Inferência/Testes de Hipóteses.',
+      'Edital PF (Bloco I — Estatística): Distribuições discretas (Bernoulli, Binomial, Poisson) e Inferência/Testes de Hipóteses.',
     ],
     mnemonicos: [
       {
         sigla: 'POISSON: E(X) = Var(X) = lambda · BINOMIAL: E(X) = np > Var(X) = npq',
         significado: 'Identidade de momentos para identificar a distribuição em segundos',
-        aplicacao: 'No Cebraspe, sempre confira se E(X) = Var(X) antes de fazer contas longas!',
+        aplicacao: 'Compare E(X) com Var(X) antes de fazer contas longas.',
       },
       {
-        sigla: 'p-VALOR PEQUENO (< alfa) -> H0 CAI FORA (Rejeita H0!)',
+        sigla: 'p-VALOR PEQUENO (< alfa) → H0 CAI FORA (Rejeita H0!)',
         significado: 'Regra universal de decisão em testes estatísticos',
         aplicacao: '"If p is low, the null must go!"',
       },
@@ -132,7 +135,7 @@ export const TEORIA_APROFUNDAMENTO_ESTAT: Record<string, ConteudoAprofundadoTopi
     ],
     pegadinhasComparadas: [
       {
-        certo: 'Aumentar o nível de significância `alfa` sem alterar o tamanho amostral `n` reduz a probabilidade de Erro Tipo II (`beta`) e aumenta o poder do teste.',
+        certo: 'Com a mesma amostra `n`, diminuir `alfa` reduz o Erro Tipo I, mas aumenta o Erro Tipo II (`beta`) e diminui o poder do teste.',
         pegadinha: 'Afirmar que diminuir `alfa` de 5% para 1% reduz simultaneamente os erros Tipo I e Tipo II sem aumentar a amostra `n`.',
       },
       {
@@ -179,6 +182,7 @@ export const TEORIA_APROFUNDAMENTO_ESTAT: Record<string, ConteudoAprofundadoTopi
         pontosChave: [
           'ASSIMETRIA (Skewness — PODE DECORAR A POSIÇÃO DA CAUDA!): (a) Simétrica: `Média = Mediana = Moda` (`Q2 - Q1 = Q3 - Q2`); (b) Assimetria POSITIVA (à DIREITA — cauda longa para a direita): `Moda < Mediana < Média` (valores altos puxam a Média para cima!); (c) Assimetria NEGATIVA (à ESQUERDA — cauda longa para a esquerda): `Média < Mediana < Moda`!',
           'CURTOSE (Achatamento — coeficiente de Fisher / Pearson): Mesocúrtica (curva normal padrão, excesso de curtose = 0 / `K = 3`), Leptocúrtica (pico alto/afilado e caudas pesadas, excesso > 0 / `K > 3`), Platicúrtica (achatada, excesso < 0 / `K < 3`)!',
+          'Curtose pelo coeficiente percentílico: K = (Q3 − Q1) / [2·(P90 − P10)]. A referência da normal é 0,263: K menor indica curva mais alongada, e K maior, mais achatada.',
         ],
       },
     ],
@@ -193,13 +197,13 @@ export const TEORIA_APROFUNDAMENTO_ESTAT: Record<string, ConteudoAprofundadoTopi
       conclusaoBanca: '65 ultrapassa a cerca superior (60), sendo outlier; cauda direita mais longa = assimetria positiva.',
     },
     jurisprudenciaVinculada: [
-      'Bussab & Morettin (Estatística Básica): Referência bibliográfica clássica de Estatística Descritiva e Boxplot nas provas do CEBRASPE.',
+      'Bussab & Morettin (Estatística Básica): livro de referência em Estatística Descritiva e Boxplot.',
     ],
     mnemonicos: [
       {
         sigla: 'ASSIMETRIA POSITIVA (Cauda à Direita): Mo < Md < Média',
         significado: 'A Média é sempre puxada na direção da cauda longa (onde estão os extremos)',
-        aplicacao: 'No Brasil, distribuição de renda tem poucos salários altíssimos à direita -> Média > Mediana -> Assimetria Positiva!',
+        aplicacao: 'No Brasil, distribuição de renda tem poucos salários altíssimos à direita → Média > Mediana → Assimetria Positiva!',
       },
       {
         sigla: 'OUTLIER BOXPLOT: < Q1 - 1,5·IQR  ou  > Q3 + 1,5·IQR',
@@ -251,9 +255,9 @@ export const TEORIA_APROFUNDAMENTO_ESTAT: Record<string, ConteudoAprofundadoTopi
       {
         titulo: '2. Variância da Soma de Variáveis Aleatórias, Covariância & Correlação',
         conteudo:
-          'Propriedade fundamental para provas da PF (combinando variáveis!): Esperança é sempre linear (`E(aX + bY) = aE(X) + bE(Y)`, mesmo se X e Y forem dependentes!). Já na VARIÂNCIA da soma/subtração: `Var(aX + bY) = a²Var(X) + b²Var(Y) + 2ab*Cov(X, Y)` e `Var(aX - bY) = a²Var(X) + b²Var(Y) - 2ab*Cov(X, Y)`! Se X e Y forem INDEPENDENTES (`Cov(X,Y) = 0`), TANTO na soma quanto na DIFERENÇA as variâncias SE SOMAM (`Var(X - Y) = Var(X) + Var(Y)`) — jamais subtraia variâncias!!',
+          'Propriedade para combinar variáveis: Esperança é sempre linear (`E(aX + bY) = aE(X) + bE(Y)`, mesmo se X e Y forem dependentes!). Já na VARIÂNCIA da soma/subtração: `Var(aX + bY) = a²Var(X) + b²Var(Y) + 2ab*Cov(X, Y)` e `Var(aX - bY) = a²Var(X) + b²Var(Y) - 2ab*Cov(X, Y)`! Se X e Y forem INDEPENDENTES (`Cov(X,Y) = 0`), TANTO na soma quanto na DIFERENÇA as variâncias SE SOMAM (`Var(X - Y) = Var(X) + Var(Y)`) — jamais subtraia variâncias!!',
         pontosChave: [
-          'PEGADINHA DE OURO: Se X e Y são independentes, `Var(X - Y) = Var(X) + Var(Y)` (NÃO é `Var(X) - Var(Y)` porque `(-1)² = +1`!)!',
+          'Atenção ao sinal: se X e Y são independentes, `Var(X - Y) = Var(X) + Var(Y)` (NÃO é `Var(X) - Var(Y)` porque `(-1)² = +1`!)!',
           'Covariância `Cov(X,Y) = E(XY) - E(X)E(Y)`. Independência implica `Cov(X,Y) = 0` (e `rho = 0`), MAS a recíproca NÃO é verdadeira (`Cov = 0` indica apenas ausência de relação LINEAR, não garantindo independência se houver relação quadrática, ex: `Y = X²` com `X` simétrico)!',
         ],
       },
@@ -263,24 +267,23 @@ export const TEORIA_APROFUNDAMENTO_ESTAT: Record<string, ConteudoAprofundadoTopi
       cenario:
         'Variáveis independentes X e Y têm `Var(X) = 9` e `Var(Y) = 16`, definindo-se `W = X - Y`; paralelamente, Z é variável aleatória contínua uniforme em `[0, 10]`.',
       analisePassoAPasso: [
-        '1º — `Var(W) = Var(X - Y) = (+1)²*Var(X) + (-1)²*Var(Y) = 9 + 16 = 25` -> logo Desvio Padrão de `W` é `sqrt(25) = 5`!',
+        '1º — `Var(W) = Var(X - Y) = (+1)²*Var(X) + (-1)²*Var(Y) = 9 + 16 = 25` → logo Desvio Padrão de `W` é `sqrt(25) = 5`!',
         '2º — Como Z é contínua, `P(Z = 5) = 0` e `P(2 <= Z <= 6) = P(2 < Z < 6) = (6 - 2) / 10 = 0,40`!',
       ],
       conclusaoBanca: 'Variância de (X - Y) soma as variâncias; ponto exato em contínua tem probabilidade zero.',
     },
     jurisprudenciaVinculada: [
-      'Meyer (Probabilidade: Aplicações à Estatística) & Magalhães/Lima: Base matemática cobrada pelo CEBRASPE para Polícia Federal.',
-    ],
+          ],
     mnemonicos: [
       {
         sigla: 'INDEPENDENTES: Var(X - Y) = Var(X) + Var(Y) · NUNCA SUBTRAIA VARIÂNCIA!',
-        significado: 'Erro clássico de sinal na variância de diferença de variáveis aleatórias',
-        aplicacao: 'Todo erro de sinal aqui custa um item certo na prova da PF.',
+        significado: 'Erro de sinal na variância de diferença de variáveis aleatórias',
+        aplicacao: 'As variâncias se somam mesmo quando as variáveis se subtraem.',
       },
     ],
     dicasProva: [
-      'Correlação de Pearson `rho = Cov(X,Y) / (DP(X)*DP(Y))` varia estritamente entre `-1` e `+1`, e NÃO se altera se multiplicarmos X ou Y por constantes positivas!',
-      'Em variável aleatória discreta com `E(X²) = 29` e `E(X) = 5`: `Var(X) = 29 - 5² = 4` -> `DP(X) = 2`!',
+      'Correlação de Pearson `rho = Cov(X,Y) / (DP(X)*DP(Y))` varia de `-1` a `+1`, inclusive os extremos, e NÃO se altera se multiplicarmos X ou Y por constantes positivas!',
+      'Em variável aleatória discreta com `E(X²) = 29` e `E(X) = 5`: `Var(X) = 29 - 5² = 4` → `DP(X) = 2`!',
     ],
     pegadinhasComparadas: [
       {
@@ -297,7 +300,7 @@ export const TEORIA_APROFUNDAMENTO_ESTAT: Record<string, ConteudoAprofundadoTopi
         pergunta: 'Se X e Y são variáveis aleatórias independentes com variâncias `Var(X) = 12` e `Var(Y) = 13`, qual é o desvio padrão da variável `Z = X - Y`?',
         opcoes: ['5.', '1.', '25.'],
         corretaIndex: 0,
-        explicacao: 'Var(X - Y) = Var(X) + Var(Y) = 12 + 13 = 25 -> Desvio padrão = sqrt(25) = 5.',
+        explicacao: 'Var(X - Y) = Var(X) + Var(Y) = 12 + 13 = 25 → Desvio padrão = sqrt(25) = 5.',
       },
       {
         pergunta: 'Sendo T uma variável aleatória contínua com função densidade bem definida em todo R, qual é o valor exato de `P(T = 3,5)`?',
@@ -315,17 +318,20 @@ export const TEORIA_APROFUNDAMENTO_ESTAT: Record<string, ConteudoAprofundadoTopi
         conteudo:
           'A Distribuição Normal (Gaussiana) é contínua, simétrica em torno da média (`Média = Mediana = Moda = mu`) e tem formato de sino mesocúrtico! Para consultar probabilidades, PADRONIZA-SE para a Normal Padrão `Z ~ N(0, 1)` via escore-Z: `Z = (X - mu) / sigma`! Valores de referência essenciais: (1) `P(-1 <= Z <= +1) ≈ 68,26%` (~68%); (2) `P(-1,96 <= Z <= +1,96) = 95%` (ou ~95,4% entre `+/- 2 DP`); (3) `P(-3 <= Z <= +3) ≈ 99,7%`! E para 90% bilateral: `Z = +/- 1,645`; para 99% bilateral: `Z = +/- 2,576`!',
         pontosChave: [
-          'Cuidado com `N(mu, sigma²)` vs `N(mu, sigma)`: na notação padrão da PF (CEBRASPE), `X ~ N(10, 25)` significa média `10` e VARIÂNCIA `25` -> logo o DESVIO PADRÃO é `sigma = sqrt(25) = 5` (fique atento se o enunciado informar "variância" ou "desvio padrão"!)!',
-          'Somas lineares de Normais independentes também são Normais: se `X ~ N(mu1, s1²)` e `Y ~ N(mu2, s2²)` independentes -> `X + Y ~ N(mu1 + mu2, s1² + s2²)`!',
+          'Cuidado com `N(mu, sigma²)` vs `N(mu, sigma)`: na notação usual, `X ~ N(10, 25)` significa média `10` e VARIÂNCIA `25` → logo o DESVIO PADRÃO é `sigma = sqrt(25) = 5` (fique atento se o enunciado informar "variância" ou "desvio padrão"!)!',
+          'Somas lineares de Normais independentes também são Normais: se `X ~ N(mu1, s1²)` e `Y ~ N(mu2, s2²)` independentes → `X + Y ~ N(mu1 + mu2, s1² + s2²)`!',
+          'Em variável contínua, P(X = c) = 0.',
+          'Se X e Y são independentes, as variâncias se somam também na diferença: Var(X − Y) = Var(X) + Var(Y).',
         ],
       },
       {
         titulo: '2. Distribuições Uniforme Contínua, Exponencial (Falta de Memória!) & t-Student / Qui-Quadrado / F',
         conteudo:
-          '(1) UNIFORME CONTÍNUA `U(a, b)`: densidade constante `f(x) = 1/(b - a)`, Média `E(X) = (a + b)/2` e Variância `Var(X) = (b - a)² / 12`! (2) EXPONENCIAL `Exp(lambda)`: modela tempo de espera entre ocorrências de Poisson (`f(x) = lambda * e^(-lambda*x)`, `x >= 0`); Média `E(X) = 1 / lambda` e Variância `Var(X) = 1 / lambda²` (ou seja, `E(X) = DP(X) = 1/lambda`!) -> PROPRIEDADE EXCLUSIVA CONTÍNUA DE FALTA DE MEMÓRIA: `P(X > s + t | X > s) = P(X > t)`! (3) t-STUDENT: simétrica em torno de 0 com caudas mais pesadas que a Normal Padrão (usada quando `sigma` populacional é DESCONHECIDO em amostras pequenas; converge para `N(0,1)` quando graus de liberdade `n - 1 -> inf`!); (4) QUI-QUADRADO (`X²`) e F-SNEDECOR: assimétricas positivas (>= 0), usadas em variância, aderência/independência e ANOVA!',
+          '(1) UNIFORME CONTÍNUA `U(a, b)`: densidade constante `f(x) = 1/(b - a)`, Média `E(X) = (a + b)/2` e Variância `Var(X) = (b - a)² / 12`! (2) EXPONENCIAL `Exp(lambda)`: modela tempo de espera entre ocorrências de Poisson (`f(x) = lambda * e^(-lambda*x)`, `x >= 0`); Média `E(X) = 1 / lambda` e Variância `Var(X) = 1 / lambda²` (ou seja, `E(X) = DP(X) = 1/lambda`!) → PROPRIEDADE EXCLUSIVA CONTÍNUA DE FALTA DE MEMÓRIA: `P(X > s + t | X > s) = P(X > t)`! (3) t-STUDENT: simétrica em torno de 0 com caudas mais pesadas que a Normal Padrão (usada quando `sigma` populacional é DESCONHECIDO em amostras pequenas; converge para `N(0,1)` quando graus de liberdade `n - 1 → inf`!); (4) QUI-QUADRADO (`X²`) e F-SNEDECOR: assimétricas positivas (>= 0), usadas em variância, aderência/independência e ANOVA!',
         pontosChave: [
-          'Relação Poisson <-> Exponencial: se chamadas chegam segundo Poisson à taxa média de 4 por hora (`lambda = 4/h`), o tempo entre duas chamadas segue Exponencial com média `1/4 = 0,25 hora (15 min)`!',
+          'Relação Poisson <→ Exponencial: se chamadas chegam segundo Poisson à taxa média de 4 por hora (`lambda = 4/h`), o tempo entre duas chamadas segue Exponencial com média `1/4 = 0,25 hora (15 min)`!',
           'Falta de Memória Contínua = Exponencial; Falta de Memória Discreta = Geométrica!',
+          'Na exponencial, P(X > x) = e^(−λx).',
         ],
       },
     ],
@@ -334,7 +340,7 @@ export const TEORIA_APROFUNDAMENTO_ESTAT: Record<string, ConteudoAprofundadoTopi
       cenario:
         'Altura dos candidatos segue `X ~ N(175, 25)` (variância = 25 cm²). Qual o escore-Z de um candidato com 185 cm? Além disso, o tempo de atendimento segue Exponencial com média 10 min — sabendo que já se passaram 8 min, qual a chance de demorar mais de 18 min no total?',
       analisePassoAPasso: [
-        '1º — `sigma = sqrt(25) = 5 cm`. Logo `Z = (185 - 175) / 5 = +2,0` (está 2 desvios padrões acima da média -> apenas ~2,3% estão acima dele)!',
+        '1º — `sigma = sqrt(25) = 5 cm`. Logo `Z = (185 - 175) / 5 = +2,0` (está 2 desvios padrões acima da média → apenas ~2,3% estão acima dele)!',
         '2º — Pela falta de memória da Exponencial, `P(X > 8 + 10 | X > 8) = P(X > 10)` (igual à chance inicial de passar da média `e^-1 ≈ 36,8%`)!',
       ],
       conclusaoBanca: 'Sempre tire a raiz da variância antes de calcular Z; Exponencial tem perda de memória.',
@@ -351,11 +357,11 @@ export const TEORIA_APROFUNDAMENTO_ESTAT: Record<string, ConteudoAprofundadoTopi
       {
         sigla: 'NORMAL: 68% (+/-1 DP) · 95% (+/-1,96 DP) · 99,7% (+/-3 DP)',
         significado: 'Áreas notáveis da curva normal padrão Z',
-        aplicacao: 'P(|Z| <= 1,96) = 0,95 -> base direta do Intervalo de Confiança de 95%!',
+        aplicacao: 'P(|Z| <= 1,96) = 0,95 → base direta do Intervalo de Confiança de 95%!',
       },
     ],
     dicasProva: [
-      'Fórmula da Variância Uniforme Contínua `U(a, b)`: `(b - a)² / 12` (cai com frequência em questões numéricas rápidas da PF!).',
+      'Fórmula da Variância Uniforme Contínua `U(a, b)`: `(b - a)² / 12`.',
       'A soma de `k` Normais Padrão independentes elevadas ao quadrado `Z1² + Z2² + ... + Zk²` segue distribuição Qui-Quadrado com `k` graus de liberdade!',
     ],
     pegadinhasComparadas: [
@@ -389,20 +395,23 @@ export const TEORIA_APROFUNDAMENTO_ESTAT: Record<string, ConteudoAprofundadoTopi
       {
         titulo: '1. Amostragem Probabilística vs Não Probabilística, TCL & Intervalos de Confiança (IC)',
         conteudo:
-          'Técnicas de Amostragem Probabilística (todas garantem chance conhecida > 0 de seleção!): (1) ALEATÓRIA SIMPLES (AAS — sorteio equiprovável puro, com/sem reposição); (2) SISTEMÁTICA (seleciona 1º aleatório e depois a cada `k` elementos — atenção: ruim se houver periodicidade nos dados!); (3) ESTRATIFICADA (divide população em estratos HOMOGÊNEOS internamente — ex: por região/faixa etária — e sorteia dentro de TODOS os estratos -> REDUZ a variância amostral!); (4) POR CONGLOMERADOS (divide em grupos HETEROGÊNEOS naturalmente existentes — ex: quarteirões/escolas — e sorteia ALGUNS grupos para analisar todos dentro deles -> reduz custo, mas AUMENTA erro amostral!).',
+          'Técnicas de Amostragem Probabilística (todas garantem chance conhecida > 0 de seleção!): (1) ALEATÓRIA SIMPLES (AAS — sorteio equiprovável puro, com/sem reposição); (2) SISTEMÁTICA (seleciona 1º aleatório e depois a cada `k` elementos — atenção: ruim se houver periodicidade nos dados!); (3) ESTRATIFICADA (divide população em estratos HOMOGÊNEOS internamente — ex: por região/faixa etária — e sorteia dentro de TODOS os estratos → REDUZ a variância amostral!); (4) POR CONGLOMERADOS (divide em grupos HETEROGÊNEOS naturalmente existentes — ex: quarteirões/escolas — e sorteia ALGUNS grupos para analisar todos dentro deles → reduz custo, mas AUMENTA erro amostral!).',
         pontosChave: [
           'TEOREMA CENTRAL DO LIMITE (TCL): Para `n` suficientemente grande (`n >= 30`), a distribuição da média amostral `X̄` aproxima-se de uma NORMAL com média `mu` e ERRO PADRÃO `sigma / sqrt(n)` — mesmo que a população original NÃO seja Normal!!',
           'INTERVALO DE CONFIANÇA para média (`sigma` conhecido): `IC = X̄ +/- Z_(alfa/2) * (sigma / sqrt(n))`! PARA REDUZIR A MARGEM DE ERRO PELA METADE (`1/2`), É NECESSÁRIO MULTIPLICAR O TAMANHO DA AMOSTRA `n` POR 4 (pois `n` fica dentro da raiz quadrada!)!!',
           'Interpretação correta de IC de 95%: NÃO significa "95% de chance do parâmetro populacional variar dentro do intervalo" (`mu` é fixo!) — significa que, em repetidas amostras aleatórias de mesmo tamanho, 95% dos intervalos construídos conterão o verdadeiro valor de `mu`!',
+          'Mais confiança (de 95% para 99%) alarga o intervalo. Amostra maior o estreita.',
         ],
       },
       {
         titulo: '2. Regressão Linear Simples (`Y = beta0 + beta1·X + erro`), MQO & Coeficiente R²',
         conteudo:
-          'Pelo método dos Mínimos Quadrados Ordinários (MQO / OLS): estima-se a reta `Ŷ = b0 + b1·X` minimizando a SOMA DOS QUADRADOS DOS RESÍDUOS (`sum (y_i - ŷ_i)²`)! Propriedades obrigatórias na PF: (1) A reta ajustada SEMPRE passa pelo ponto médio `(x̄, ȳ)`, logo `b0 = ȳ - b1·x̄`; (2) `b1 = Cov(X, Y) / Var(X) = r * (s_y / s_x)`; (3) A soma dos resíduos do MQO com intercepto é SEMPRE ZERO (`sum e_i = 0`); (4) Decomposição da Variância (ANOVA): `SQT (Total) = SQR (Regressão/Explicada) + SQE (Erro/Residual)`; (5) COEFICIENTE DE DETERMINAÇÃO (`R² = SQR / SQT = 1 - SQE/SQT`): varia de `0` a `1` (indica o % da variação de Y explicado linearmente pelo modelo!) e, na regressão linear SIMPLES, `R² = r²` (quadrado da correlação de Pearson)!',
+          'Pelo método dos Mínimos Quadrados Ordinários (MQO / OLS): estima-se a reta `Ŷ = b0 + b1·X` minimizando a SOMA DOS QUADRADOS DOS RESÍDUOS (`sum (y_i - ŷ_i)²`)! Propriedades: (1) A reta ajustada SEMPRE passa pelo ponto médio `(x̄, ȳ)`, logo `b0 = ȳ - b1·x̄`; (2) `b1 = Cov(X, Y) / Var(X) = r * (s_y / s_x)`; (3) A soma dos resíduos do MQO com intercepto é SEMPRE ZERO (`sum e_i = 0`); (4) Decomposição da Variância (ANOVA): `SQT (Total) = SQR (Regressão/Explicada) + SQE (Erro/Residual)`; (5) COEFICIENTE DE DETERMINAÇÃO (`R² = SQR / SQT = 1 - SQE/SQT`): varia de `0` a `1` (indica o % da variação de Y explicado linearmente pelo modelo!) e, na regressão linear SIMPLES, `R² = r²` (quadrado da correlação de Pearson)!',
         pontosChave: [
           'Atenção à direção de relação: se `r = -0,80`, então `R² = (-0,80)² = 0,64` (64% de explicação!) e a inclinação `b1` será NEGATIVA!',
           'Pressupostos clássicos de Gauss-Markov para os resíduos `e_i`: Média zero, Homocedasticidade (variância constante `sigma²`), Não autocorrelação (`Cov(e_i, e_j) = 0`) e Normalidade para testes F/t!',
+          'r = 0 indica falta de relação linear, mas pode haver relação não linear. Correlação não é causalidade.',
+          'Mudar a escala (de metros para centímetros) altera a inclinação, mas não altera r nem R².',
         ],
       },
     ],
@@ -411,18 +420,18 @@ export const TEORIA_APROFUNDAMENTO_ESTAT: Record<string, ConteudoAprofundadoTopi
       cenario:
         'Estudo sobre desvios financeiros utiliza amostra de `n = 100` contratos e obtém margem de erro de R$ 2.000 no IC de 95%; em regressão linear simples com `x̄ = 10`, `ȳ = 50`, `b1 = 3` e `r = 0,80`, pergunta-se o novo `n` para margem de R$ 1.000, o valor de `b0` e o `R²`.',
       analisePassoAPasso: [
-        '1º — Reduzir margem de erro à METADE (2.000 -> 1.000) exige `2² = 4` vezes mais amostra -> `n = 4 * 100 = 400` contratos!',
+        '1º — Reduzir margem de erro à METADE (2.000 → 1.000) exige `2² = 4` vezes mais amostra → `n = 4 * 100 = 400` contratos!',
         '2º — `b0 = ȳ - b1·x̄ = 50 - 3*10 = 20` (equação `Ŷ = 20 + 3X`); e `R² = r² = 0,80² = 0,64` (64% da variação explicada)!',
       ],
       conclusaoBanca: 'Erro / 2 = Amostra x 4; R² = r² na regressão simples; reta passa por (x̄, ȳ).',
     },
     jurisprudenciaVinculada: [
-      'Edital PF (Bloco III — Estatística): Amostragem probabilística, TCL, Intervalos de Confiança, Regressão Linear Simples e ANOVA.',
+      'Edital PF (Bloco I — Estatística): Amostragem probabilística, TCL, Intervalos de Confiança, Regressão Linear Simples e ANOVA.',
     ],
     mnemonicos: [
       {
         sigla: 'ESTRATIFICADA = Homogêneos por dentro (Usa TODOS os estratos) · CONGLOMERADO = Heterogêneos (Sorteia ALGUNS)',
-        significado: 'Diferença estrutural entre as duas técnicas de amostragem mais cobradas',
+        significado: 'Diferença estrutural entre as duas técnicas de amostragem mais importantes',
         aplicacao: 'Estratificada reduz a variância amostral; Conglomerado reduz custo de deslocamento em campo!',
       },
       {
@@ -456,7 +465,7 @@ export const TEORIA_APROFUNDAMENTO_ESTAT: Record<string, ConteudoAprofundadoTopi
         pergunta: 'Em uma regressão linear simples estimada por MQO com `SQT = 500` e Soma dos Quadrados dos Resíduos `SQE = 150`, qual o valor do Coeficiente de Determinação `R²`?',
         opcoes: ['0,70 (ou 70%).', '0,30 (ou 30%).', '0,85 (ou 85%).'],
         corretaIndex: 0,
-        explicacao: 'SQR = SQT - SQE = 500 - 150 = 350 -> R² = 350 / 500 = 0,70 (70%).',
+        explicacao: 'SQR = SQT - SQE = 500 - 150 = 350 → R² = 350 / 500 = 0,70 (70%).',
       },
     ],
   },

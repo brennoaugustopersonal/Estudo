@@ -30,7 +30,7 @@ export const AULA_LAI_LGPD = aula({
       ['A restrição de dado pessoal não é classificação de sigilo.'],
     ],
     [
-      'LGPD: conceitos que caem',
+      'LGPD: conceitos',
       'Dado pessoal identifica ou permite identificar uma pessoa natural. Dado sensível é o que trata de origem racial ou étnica, religião, opinião política, filiação sindical, saúde, vida sexual, genética ou biometria. Controlador decide sobre o tratamento; operador trata em nome dele; encarregado é o canal com o titular e com a autoridade nacional. Os princípios principais são finalidade, adequação, necessidade, livre acesso, segurança, prevenção e não discriminação. Consentimento é só uma das bases legais: o poder público costuma tratar dados para executar políticas públicas ou cumprir obrigação legal.',
       ['Placa, CPF e foto são dados pessoais; impressão digital é dado sensível.'],
     ],
@@ -64,7 +64,7 @@ export const AULA_LAI_LGPD = aula({
     ['Só a ultrassecreta admite prorrogação.', 'Dizer que todos os graus admitem.'],
     ['A LGPD não alcança o tratamento feito só para segurança pública.', 'Concluir que nenhum dado de órgão policial segue a LGPD.'],
   ],
-  armadilha: 'A banca troca os prazos dos graus de sigilo ou afirma que o órgão pode exigir o motivo do pedido.',
+  armadilha: 'Trocar os prazos dos graus de sigilo ou dizer que o órgão pode exigir o motivo do pedido.',
   exemplo: {
     titulo: 'Pedido de imagens de uma abordagem',
     cenario: 'Um cidadão pede cópia do registro de uma ocorrência em que afirma ter sido agredido por agentes. O órgão nega, alegando sigilo.',
@@ -92,7 +92,7 @@ export const AULA_CONTRAVENCOES = aula({
     'Lei nº 14.994/2024 (vias de fato contra a mulher)',
   ],
   resumo:
-    'Contravenção é infração penal de menor gravidade, punida com prisão simples ou multa. O que mais cai são as diferenças para o crime: não se pune a tentativa, não se pune o fato ocorrido fora do Brasil e a prisão simples é cumprida sem rigor penitenciário. O segundo ponto é saber o que ainda vale, porque vários artigos foram revogados.',
+    'Contravenção é infração penal de menor gravidade, punida com prisão simples ou multa. Guarde as diferenças para o crime: não se pune a tentativa, não se pune o fato ocorrido fora do Brasil e a prisão simples é cumprida sem rigor penitenciário. O segundo ponto é saber o que ainda vale, porque vários artigos foram revogados.',
   secoes: [
     [
       'Regras gerais',
@@ -131,7 +131,7 @@ export const AULA_CONTRAVENCOES = aula({
     ],
   },
   mnemonicos: [
-    ['SEM TEN-EX', 'Contravenção: SEM TENtativa punível e SEM EXtraterritorialidade', 'As duas diferenças mais cobradas.'],
+    ['SEM TEN-EX', 'Contravenção: SEM TENtativa punível e SEM EXtraterritorialidade', 'As duas diferenças mais importantes.'],
     ['CRI→CON sim, CON→CRI não', 'CRIme antes de CONtravenção gera reincidência; CONtravenção antes de CRIme não gera', 'Leia na ordem dos fatos.'],
   ],
   dicas: [
@@ -143,7 +143,7 @@ export const AULA_CONTRAVENCOES = aula({
     ['Prisão simples não passa de 5 anos.', 'Aplicar o limite de 40 anos.'],
     ['Quem aposta em jogo de azar recebe multa.', 'Afirmar que o apostador fica sujeito à prisão simples do explorador.'],
   ],
-  armadilha: 'A banca apresenta artigo revogado, como mendicância ou importunação ofensiva ao pudor, como se ainda valesse.',
+  armadilha: 'A banca pode apresentar artigo revogado, como mendicância ou importunação ofensiva ao pudor, como se ainda valesse.',
   exemplo: {
     titulo: 'Som alto de madrugada',
     cenario: 'A guarnição atende vários vizinhos que reclamam de som abusivo às 2h. O responsável se nega a baixar o volume.',
@@ -246,7 +246,7 @@ export const AULA_IGUALDADE_RACIAL_GENERO = aula({
     'Decretos nº 65.810/1969, 4.377/2002 e 10.932/2022 (convenções internacionais)',
   ],
   resumo:
-    'Os editais, sobretudo na Bahia, cobram os conceitos do Estatuto da Igualdade Racial, as convenções contra o racismo e contra a discriminação da mulher e a mudança de 2023, que passou a injúria racial para a Lei do Racismo. Saiba distinguir discriminação, desigualdade e ação afirmativa.',
+    'Estude os conceitos do Estatuto da Igualdade Racial, as convenções contra o racismo e contra a discriminação da mulher e a mudança de 2023, que passou a injúria racial para a Lei do Racismo. Saiba distinguir discriminação, desigualdade e ação afirmativa.',
   secoes: [
     [
       'Constituição',
@@ -289,14 +289,14 @@ export const AULA_IGUALDADE_RACIAL_GENERO = aula({
   ],
   dicas: [
     'Se a ofensa usa religião ou deficiência, o crime é do Código Penal.',
-    'Conceitos do art. 1º do Estatuto costumam ser cobrados com as definições trocadas entre si.',
+    'Conceitos do art. 1º do Estatuto podem ser cobrados com as definições trocadas entre si.',
   ],
   pegadinhas: [
     ['População negra = autodeclarados pretos e pardos.', 'Limitar aos pretos ou exigir laudo.'],
     ['Injúria racial é de ação pública incondicionada.', 'Exigir representação da vítima.'],
     ['Ação afirmativa pode ser pública ou privada.', 'Restringir ao Estado.'],
   ],
-  armadilha: 'A banca descreve “desigualdade racial” e a chama de “discriminação racial”: a primeira é uma situação, a segunda é uma conduta.',
+  armadilha: 'A banca pode descrever “desigualdade racial” e chamá-la de “discriminação racial”: a primeira é uma situação, a segunda é uma conduta.',
   exemplo: {
     titulo: 'Ofensa no estádio',
     cenario: 'Um torcedor chama um jogador por nome ofensivo ligado à cor da pele, ouvido por testemunhas.',
@@ -392,7 +392,7 @@ export const AULA_PROCESSO_CIVIL = aula({
   disciplina: 'dir-civil',
   base: ['CPC (Lei nº 13.105/2015), arts. 1º a 12, 17, 183, 219, 294 a 311 e 335', 'Lei nº 7.347/1985 (ação civil pública)', 'Lei nº 12.016/2009 (mandado de segurança)'],
   resumo:
-    'O oficial lida com ordens judiciais, prazos do Estado e ações contra a corporação. Nas provas, o miolo é a tutela provisória: urgência exige probabilidade do direito e perigo; evidência dispensa o perigo. Prazos em dias úteis e prazo em dobro da Fazenda completam o básico.',
+    'O oficial lida com ordens judiciais, prazos do Estado e ações contra a corporação. O centro da aula é a tutela provisória: urgência exige probabilidade do direito e perigo; evidência dispensa o perigo. Prazos em dias úteis e prazo em dobro da Fazenda completam o básico.',
   secoes: [
     [
       'Normas fundamentais',
@@ -472,7 +472,7 @@ export const AULA_DL667_R200 = aula({
     ],
     [
       'Competência das PMs (art. 3º)',
-      'Cabe às polícias militares executar com exclusividade, ressalvadas as missões das Forças Armadas, o policiamento ostensivo fardado; atuar de maneira preventiva, como força de dissuasão, onde se presuma possível a perturbação da ordem; e atuar de maneira repressiva em caso de perturbação, antes do eventual emprego das Forças Armadas. A banca costuma trocar “preventiva” por “repressiva” nessas alíneas.',
+      'Cabe às polícias militares executar com exclusividade, ressalvadas as missões das Forças Armadas, o policiamento ostensivo fardado; atuar de maneira preventiva, como força de dissuasão, onde se presuma possível a perturbação da ordem; e atuar de maneira repressiva em caso de perturbação, antes do eventual emprego das Forças Armadas. A banca pode trocar “preventiva” por “repressiva” nessas alíneas.',
       ['Dissuasão = prevenção. Repressão vem antes das Forças Armadas.'],
     ],
     [
@@ -491,8 +491,8 @@ export const AULA_DL667_R200 = aula({
     ],
   ],
   tabela: {
-    titulo: 'Conceitos que a banca troca',
-    colunas: ['Conceito', 'Definição curta', 'Troca comum'],
+    titulo: 'Conceitos para não trocar',
+    colunas: ['Conceito', 'Definição curta', 'Troca a evitar'],
     linhas: [
       ['Posto', 'Grau do oficial', 'Graduação'],
       ['Graduação', 'Grau da praça', 'Posto'],
@@ -585,7 +585,7 @@ export const AULA_ESTATUTO_MILITARES = aula({
     ['8-8-10-30', 'Núpcias, luto, instalação e trânsito', 'Dias de afastamento do art. 64.'],
   ],
   dicas: [
-    'Separe as três listas (valor, ética e dever): a banca mistura itens entre elas.',
+    'Separe as três listas (valor, ética e dever): não misture itens entre elas.',
     'Estude o estatuto do seu estado anotando só o que muda em relação a este.',
   ],
   pegadinhas: [

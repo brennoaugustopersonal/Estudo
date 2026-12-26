@@ -11,6 +11,7 @@ import { CONFIG_CRONOGRAMA_PADRAO } from '../config/cronograma';
 import { idArtigo } from './artigosLidos';
 import { idAulaLida, type ProgressoDoEdital } from './progressoEdital';
 import { gerarChaveSubitemEdital, resolverLinksTopicoEdital } from './editalLinks';
+import { resolverTreinoDaDisciplina } from './treinoAula';
 import { CATALOGO_LEIS } from '../data/leis/catalogo';
 import type { RefLei } from '../data/leis/leisPorAula';
 
@@ -29,7 +30,6 @@ export interface DisciplinaPrioridade {
   disciplinaNome: string;
   teoriaModuloId?: string;
   teoriaTopicoId?: string;
-  questoesDisciplinaId: string;
   questoesOutrasCarreiras: boolean;
   pesoEdital: number;
   taxaAcerto: number | null;
@@ -45,16 +45,11 @@ export function calcularPrioridadesDisciplinas(params: {
 }): DisciplinaPrioridade[] {
   const { concurso, tentativas, todasQuestoes } = params;
   const dominio = calcularDominioDisciplinasEdital(concurso, todasQuestoes, tentativas);
-  const disciplinasCarreira = new Set<string>();
-  for (const q of todasQuestoes) {
-    if (q.concursoAlvo.includes(concurso.id)) disciplinasCarreira.add(q.disciplinaId);
-  }
 
   return concurso.disciplinas
     .map((d) => {
       const links = d.topicos.map(t => resolverLinksTopicoEdital(concurso.id, d.id, t));
-      const ids = [...links.map(link => link.questoesDisciplinaId), d.id];
-      const questoesDisciplinaId = ids.find(id => disciplinasCarreira.has(id)) ?? ids[0];
+      const treino = resolverTreinoDaDisciplina(todasQuestoes, concurso, d);
       const { taxaAcerto, resolvidas: total } = dominio[d.id];
       const pesoEdital = Math.round((d.peso || 1) * (d.questoesQtd || 10));
 
@@ -80,8 +75,7 @@ export function calcularPrioridadesDisciplinas(params: {
         disciplinaNome: d.nome,
         teoriaModuloId: links[0]?.teoriaModuloId,
         teoriaTopicoId: links[0]?.teoriaTopicoId,
-        questoesDisciplinaId,
-        questoesOutrasCarreiras: !disciplinasCarreira.has(questoesDisciplinaId),
+        questoesOutrasCarreiras: treino?.daCarreira === false,
         pesoEdital,
         taxaAcerto,
         totalTentativas: total,
@@ -199,7 +193,6 @@ export function gerarCronogramaSemanalAdaptativo(params: {
         disciplinaNome: 'Disciplinas do Edital',
         teoriaModuloId: undefined,
         teoriaTopicoId: undefined,
-        questoesDisciplinaId: undefined,
         questoesOutrasCarreiras: false,
         motivo: 'Ciclo geral do concurso ativo.',
         taxaAcerto: null,
@@ -338,7 +331,6 @@ export function gerarCronogramaSemanalAdaptativo(params: {
           titulo: `Questões de ${discB.disciplinaNome}`,
           disciplinaNome: discB.disciplinaNome,
           disciplinaId: discB.disciplinaId,
-          questoesDisciplinaId: discB.questoesDisciplinaId,
           questoesOutrasCarreiras: discB.questoesOutrasCarreiras,
           duracaoMinutos: minQuestoes,
           prioridade: 'ALTA',

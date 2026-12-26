@@ -1,3 +1,4 @@
+import type { ConcursoId } from '../types';
 import type { RegistrosFlashcards } from './flashcards';
 
 const areas = {
@@ -49,6 +50,106 @@ export function gravarAreasLocais(uid: string, dados: AreasLocais) {
       if (dados.flashcards) gravarFlashcards(uid, validarFlashcards(dados.flashcards));
     } else if (dados[area]) localStorage.setItem(chaveAluno(uid, area), JSON.stringify(dados[area]));
   }
+  areasEmMemoria = null;
+  avisarAreas();
+}
+
+// ---- Anotações de aula, rascunhos, carreiras favoritas e última aula: telas e nuvem leem daqui ----
+
+export type CorGrifo = 'amarelo' | 'verde' | 'azul' | 'rosa';
+export interface AreasSincronizadas {
+  notas: { grifosSecoes: Record<string, CorGrifo>; notasTopicos: Record<string, string> };
+  rascunhos: Record<string, string>;
+  carreiras: ConcursoId[];
+  aula: Record<string, { moduloId: string; aulaId: string }>;
+}
+
+let areasEmMemoria: { uid: string; dados: AreasSincronizadas } | null = null;
+const ouvintesAreas = new Set<() => void>();
+const avisarAreas = () => ouvintesAreas.forEach((f) => f());
+
+function filtrarMapa<V>(valor: unknown, serve: (v: unknown) => v is V): Record<string, V> {
+  return ehObjeto(valor) ? Object.fromEntries(Object.entries(valor).filter((par): par is [string, V] => serve(par[1]))) : {};
+}
+const ehTexto = (v: unknown): v is string => typeof v === 'string' && !!v;
+const ehGrifo = (v: unknown): v is CorGrifo => ['amarelo', 'verde', 'azul', 'rosa'].includes(v as string);
+const ehAula = (v: unknown): v is { moduloId: string; aulaId: string } =>
+  ehObjeto(v) && 'moduloId' in v && 'aulaId' in v && ehTexto(v.moduloId) && ehTexto(v.aulaId);
+
+function lerArea(uid: string, area: keyof typeof areas): unknown {
+  try {
+    return JSON.parse(localStorage.getItem(chaveAluno(uid, area)) ?? 'null');
+  } catch {
+    return null;
+  }
+}
+
+function lerAreasDoNavegador(uid: string): AreasSincronizadas {
+  const notas = lerArea(uid, 'notas') as { grifosSecoes?: unknown; notasTopicos?: unknown } | null;
+  const carreiras = lerArea(uid, 'carreiras');
+  return {
+    notas: { grifosSecoes: filtrarMapa(notas?.grifosSecoes, ehGrifo), notasTopicos: filtrarMapa(notas?.notasTopicos, ehTexto) },
+    rascunhos: filtrarMapa((lerArea(uid, 'rascunhos') as { textos?: unknown } | null)?.textos, ehTexto),
+    carreiras: Array.isArray(carreiras) ? carreiras.filter((c): c is ConcursoId => ehTexto(c)) : [],
+    aula: filtrarMapa(lerArea(uid, 'aula'), ehAula),
+  };
+}
+
+/** Devolve a mesma referência enquanto nada mudar. */
+export function lerAreasSincronizadas(uid: string): AreasSincronizadas {
+  if (areasEmMemoria?.uid !== uid) areasEmMemoria = { uid, dados: lerAreasDoNavegador(uid) };
+  return areasEmMemoria.dados;
+}
+
+export function gravarAreasSincronizadas(uid: string, parte: Partial<AreasSincronizadas>) {
+  const antes = lerAreasSincronizadas(uid);
+  const mudou = (Object.keys(parte) as (keyof AreasSincronizadas)[]).filter((a) => parte[a] !== antes[a]);
+  if (!mudou.length) return;
+  const dados = { ...antes, ...parte };
+  areasEmMemoria = { uid, dados };
+  for (const area of mudou) {
+    const valor = area === 'rascunhos' ? { ultimo: lerUltimoRascunho(uid), textos: dados.rascunhos } : dados[area];
+    try {
+      localStorage.setItem(chaveAluno(uid, area), JSON.stringify(valor));
+    } catch {
+      // Sem espaço no aparelho: o conteúdo segue na tela e a nuvem ainda recebe.
+    }
+  }
+  avisarAreas();
+}
+
+/** Última discursiva aberta: só serve para reabrir a tela no mesmo ponto deste aparelho. */
+export function lerUltimoRascunho(uid: string): string | undefined {
+  const ultimo = (lerArea(uid, 'rascunhos') as { ultimo?: unknown } | null)?.ultimo;
+  return ehTexto(ultimo) ? ultimo : undefined;
+}
+
+export function gravarRascunho(uid: string, id: string, texto: string) {
+  const { [id]: _, ...outros } = lerAreasSincronizadas(uid).rascunhos;
+  try {
+    localStorage.setItem(chaveAluno(uid, 'rascunhos'), JSON.stringify({ ultimo: id, textos: lerAreasSincronizadas(uid).rascunhos }));
+  } catch {
+    // Sem espaço no aparelho: a tela só não lembra qual discursiva estava aberta.
+  }
+  if (texto.trim()) gravarAreasSincronizadas(uid, { rascunhos: { ...outros, [id]: texto } });
+  else if (_ !== undefined) gravarAreasSincronizadas(uid, { rascunhos: outros });
+}
+
+export function ouvirAreas(aoMudar: () => void) {
+  // Outra aba do mesmo navegador também grava.
+  const deOutraAba = (e: StorageEvent) => {
+    if (!areasEmMemoria || !e.key) return;
+    const { uid } = areasEmMemoria;
+    if (!(['notas', 'rascunhos', 'carreiras', 'aula'] as const).some((a) => e.key === chaveAluno(uid, a))) return;
+    areasEmMemoria = { uid, dados: lerAreasDoNavegador(uid) };
+    aoMudar();
+  };
+  ouvintesAreas.add(aoMudar);
+  window.addEventListener('storage', deOutraAba);
+  return () => {
+    ouvintesAreas.delete(aoMudar);
+    window.removeEventListener('storage', deOutraAba);
+  };
 }
 
 // ---- Flashcards: a tela e a sincronização com a nuvem usam os mesmos registros ----

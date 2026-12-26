@@ -49,17 +49,17 @@ export const PERFIS_BANCAS: Record<BancaPerfilKey, PerfilBanca> = {
     origem: 'Brasília - DF / Nacional',
     formatosPredominantes: [
       'Certo / Errado (1 item por assertiva)',
-      'Múltipla Escolha com 5 alternativas (A, B, C, D, E) — utilizado na PCMA 2017',
+      'Múltipla Escolha com 5 alternativas (A, B, C, D, E), em parte dos concursos',
     ],
-    extensaoMediaEnunciados: 'Longa a Média (média de 6 a 14 linhas por questão, com situações-problema complexas)',
+    extensaoMediaEnunciados: 'Longa a Média (com situações-problema complexas)',
     usoTextosBase: 'Intensivo: textos opinativos, editoriais de grandes jornais e relatórios periciais de polícia científica',
     casosPraticos: 'Muito frequentes nas questões jurídicas.',
     exigenciaMemorizacaoLiteral: 'Média-Baixa (foca na aplicação prática do instituto e na jurisprudência do STF/STJ)',
     exigenciaInterpretacaoAplicacao: 'Muito Alta (exige inferências lógicas, reescrita de fragmentos sem perda de sentido e subsunção do fato à norma)',
     regrasPontuacaoEspecificas:
-      'Nas provas clássicas Certo/Errado: método Cespe de penalização (1 erro anula 1 acerto). Na prova da PCMA 2017: modelo de múltipla escolha onde cada questão correta somava 1 ponto sem desconto por erro.',
+      'Nas provas Certo/Errado, cada erro costuma anular um acerto, e item em branco vale zero. Nas de múltipla escolha, em geral não há desconto. O edital de cada concurso define a regra.',
     recomendaçõesTempo:
-      'Administrar 2 minutos e 30 segundos por questão de múltipla escolha. Eliminar alternativas absurdas pelo núcleo do verbo e verificar se a assertiva não faz generalização indevida.',
+      'Na múltipla escolha, planeje cerca de 2 minutos e 30 segundos por questão. Eliminar alternativas absurdas pelo núcleo do verbo e verificar se a assertiva não faz generalização indevida.',
     perfilEspecificoSeguranca:
       'Forte ênfase na cadeia de custódia da prova, limites constitucionais da inviolabilidade de domicílio, Súmulas Vinculantes do STF sobre algemas e direito ao silêncio, e crimes previstos no Pacote Anticrime.',
     estruturaDistratores: [
@@ -79,7 +79,7 @@ export const PERFIS_BANCAS: Record<BancaPerfilKey, PerfilBanca> = {
         exemploReal:
           'Narrar prisão em flagrante perfeita e concluir que o investigado não terá direito à audiência de custódia se a pena máxima for superior a 4 anos.',
         comoIdentificar:
-          'Divida a assertiva em duas partes: o fato narrado e o desfecho normativo. A armadilha quase sempre está na última oração.',
+          'Divida a assertiva em duas partes: o fato narrado e o desfecho normativo. Confira com cuidado a última oração.',
       },
       {
         mecanismo: 'Generalização Indevida de Regra Excepcional',
@@ -110,13 +110,13 @@ export const PERFIS_BANCAS: Record<BancaPerfilKey, PerfilBanca> = {
       'Múltipla Escolha com 4 alternativas (A, B, C, D) — padrão em Imperatriz 2019',
       'Múltipla Escolha com 5 alternativas (A, B, C, D, E) — em editais de nível superior',
     ],
-    extensaoMediaEnunciados: 'Curta a Média (enunciados diretos de 2 a 5 linhas, com foco na literalidade legislativa)',
+    extensaoMediaEnunciados: 'Curta a Média (enunciados diretos, com foco na literalidade legislativa)',
     usoTextosBase: 'Moderado: textos curtos de crônicas ou notícias regionais, seguidos de itens pontuais de gramática pura',
     casosPraticos: 'Pouco frequentes: predomina a cobrança direta.',
     exigenciaMemorizacaoLiteral: 'Muito Alta (cobra a letra exata da lei municipal, do Estatuto nº 1.593/2015 e dos artigos do CTB)',
     exigenciaInterpretacaoAplicacao: 'Média (foco em regras gramaticais prescritivas: regência, crase e acentuação)',
     regrasPontuacaoEspecificas:
-      'Sem penalização por erro: cada questão tem peso fixo conforme a disciplina (disciplinas específicas costumam ter peso 3 ou 4, e conhecimentos gerais peso 1 ou 2).',
+      'Sem penalização por erro. O peso de cada disciplina muda conforme o edital.',
     recomendaçõesTempo:
       'Ritmo rápido: 1 minuto e 45 segundos por questão. Como os enunciados são curtos, o tempo economizado deve ser usado para conferir as pegadinhas de prazo e números nas questões do CTB e leis municipais.',
     perfilEspecificoSeguranca:
@@ -155,18 +155,18 @@ export const PERFIS_BANCAS: Record<BancaPerfilKey, PerfilBanca> = {
     id: 'fgv',
     nome: 'Fundação Getulio Vargas',
     apelido: 'FGV',
-    origem: 'Rio de Janeiro - RJ / Nacional (PMTO, PCs, Tribunais)',
+    origem: 'Rio de Janeiro - RJ / Nacional (PMTO 2025, PMERJ 2023, PMAM e CBMAM 2021)',
     formatosPredominantes: [
       'Múltipla Escolha com 5 alternativas (A, B, C, D, E)',
       'Casos práticos densos com personagens e conflito aparente de normas',
     ],
-    extensaoMediaEnunciados: 'Média a Longa (5 a 12 linhas com narrativa situacional realista)',
+    extensaoMediaEnunciados: 'Média a Longa (com narrativa situacional realista)',
     usoTextosBase: 'Muito Alto: textos literários, crônicas e artigos opinativos com cobrança inferencial exigente',
     casosPraticos: 'Muito frequentes nas questões jurídicas.',
     exigenciaMemorizacaoLiteral: 'Média (cobra literalidade combinada com aplicação interpretativa)',
     exigenciaInterpretacaoAplicacao: 'Muito Alta (exige raciocínio fino, ironia, implícitos e jurisprudência atual)',
     regrasPontuacaoEspecificas:
-      'Sem desconto por erro. Em concursos militares como a PMTO, Língua Portuguesa costuma concentrar grande peso eliminatório.',
+      'Sem desconto por erro. Na PMTO 2025 (Soldado), foram 54 questões: Português teve 12, e cada questão específica valeu 2 pontos.',
     recomendaçõesTempo:
       'Reserve 2m40s por questão de Português/Direito e use leitura estratégica de comando antes de ler todo o caso prático.',
     perfilEspecificoSeguranca:
@@ -190,22 +190,22 @@ export const PERFIS_BANCAS: Record<BancaPerfilKey, PerfilBanca> = {
     id: 'idecan',
     nome: 'Instituto de Desenvolvimento Educacional, Cultural e Assistencial Nacional',
     apelido: 'IDECAN',
-    origem: 'Brasília - DF / Forte atuação em PMCE, PPCE e Guardas do Nordeste',
+    origem: 'Brasília - DF / Forte atuação em bombeiros e PMs (CBMRR, CBMMG e CBMES 2026; CBMDF e CBMERJ 2025)',
     formatosPredominantes: [
       'Múltipla Escolha com 5 alternativas (A, B, C, D, E)',
-      'Provas extensas (80 a 100 questões) exigindo resistência de leitura',
+      'Número de questões varia bastante: confira o edital da sua carreira',
     ],
-    extensaoMediaEnunciados: 'Média (4 a 9 linhas com comando claro e forte cobrança de letra de lei)',
+    extensaoMediaEnunciados: 'Média (comando claro e forte cobrança de letra de lei)',
     usoTextosBase: 'Moderado a Alto, combinando interpretação com análise morfossintática precisa',
     casosPraticos: 'Frequentes nas questões jurídicas.',
-    exigenciaMemorizacaoLiteral: 'Muito Alta (artigos, parágrafos, prazos e sanções estaduais)',
-    exigenciaInterpretacaoAplicacao: 'Alta (cobra Criminologia/SUSP e exceções jurisprudenciais)',
+    exigenciaMemorizacaoLiteral: 'Muito Alta (artigos, parágrafos, prazos e legislação da corporação)',
+    exigenciaInterpretacaoAplicacao: 'Alta (cobra exceções legais e entendimento dos tribunais)',
     regrasPontuacaoEspecificas:
-      'Sem desconto por erro; na PMCE (100 questões), a pontuação mínima por bloco e a resistência nas últimas 25 questões definem a aprovação.',
+      'Sem desconto por erro; é comum haver nota mínima no total e por disciplina.',
     recomendaçõesTempo:
       'Ritmo objetivo de 2m10s por questão; faça blocos de 25 questões marcando apenas as que deixarem dúvida real.',
     perfilEspecificoSeguranca:
-      'Na PMCE, cobra exaustivamente o Estatuto CE (Lei 13.729/06), Código Disciplinar CE (Lei 13.407/03 — atento à ADI 6.595!), Criminologia e História/Geografia do Ceará.',
+      'Nos concursos de bombeiros, combina ciências exatas, noções de Direito e a legislação da própria corporação, conforme o edital.',
     estruturaDistratores: [
       {
         mecanismo: 'Inversão de Competência e Sanção Disciplinar',
@@ -225,22 +225,22 @@ export const PERFIS_BANCAS: Record<BancaPerfilKey, PerfilBanca> = {
     id: 'uema',
     nome: 'Universidade Estadual do Maranhão — PAES / CFO-PMMA',
     apelido: 'UEMA / PAES',
-    origem: 'São Luís - MA / Ingresso Oficialato CFO-PMMA e CFO-CBMMA',
+    origem: 'São Luís - MA / Ingresso no oficialato da PMMA e do CBMMA pelo vestibular PAES',
     formatosPredominantes: [
       'Múltipla Escolha com 5 alternativas (A, B, C, D, E) em 60 questões multidisciplinares',
       'Redação dissertativo-argumentativa eliminatória e classificatória',
     ],
     extensaoMediaEnunciados: 'Média a Longa com gráficos, tabelas, equações e trechos históricos/literários',
     usoTextosBase: 'Alto em Português, História, Geografia e questões contextualizadas de Física/Química',
-    casosPraticos: 'Alta em Ciências da Natureza e Matemática aplicada ao cotidiano militar/regional',
+    casosPraticos: 'Alta em Ciências da Natureza e Matemática aplicada ao cotidiano',
     exigenciaMemorizacaoLiteral: 'Média (forte foco conceitual e domínio de fórmulas/leis científicas)',
     exigenciaInterpretacaoAplicacao: 'Muito Alta (cálculos limpos, leitura de gráficos e redação bem estruturada)',
     regrasPontuacaoEspecificas:
-      'Sem desconto por erro; exige nota mínima em redação e desempenho equilibrado em Exatas + Humanas + Redação.',
+      'Sem desconto por erro. São três áreas de 20 questões, e a produção textual tem peso 4, contra 6 da objetiva.',
     recomendaçõesTempo:
-      'Faça primeiro Português/Humanas/Legislação para ganhar segurança, reserve 50–60 min para Redação e resolva Exatas com calma.',
+      'Faça primeiro Português e Humanas para ganhar segurança, reserve 50–60 min para Redação e resolva Exatas com calma.',
     perfilEspecificoSeguranca:
-      'Combina formação acadêmica de nível oficial (Matemática, Física, Química, História do Brasil/MA) com legislação militar estadual (Lei MA 6.513/95 e Lei 14.751/23).',
+      'A prova é o conteúdo do ensino médio (Linguagens, Humanas, Matemática e Ciências da Natureza). O edital não traz legislação militar na objetiva.',
     estruturaDistratores: [
       {
         mecanismo: 'Erro de Unidade ou Sinal em Física/Química',
@@ -260,22 +260,22 @@ export const PERFIS_BANCAS: Record<BancaPerfilKey, PerfilBanca> = {
     id: 'nucepe',
     nome: 'Núcleo de Concursos e Promoção de Eventos — UESPI',
     apelido: 'NUCEPE / UESPI',
-    origem: 'Teresina - PI / PMPI, PCPI e Bombeiros PI',
+    origem: 'Teresina - PI / CBMPI 2023 e CFO-PMPI 2021 (o Soldado da PMPI passou para a FCC em 2026)',
     formatosPredominantes: [
       'Múltipla Escolha com 5 alternativas (A, B, C, D, E)',
-      'Prova objetiva de 80 questões + Redação Dissertativa',
+      'Prova objetiva + redação dissertativa',
     ],
     extensaoMediaEnunciados: 'Curta a Média (objetiva, direta e fiel à legislação)',
     usoTextosBase: 'Moderado em Português e textos curtos de apoio em História/Geografia do Piauí',
     casosPraticos: 'Aparecem em parte das questões.',
-    exigenciaMemorizacaoLiteral: 'Muito Alta (especialmente Estatuto PMPI — Lei Estadual PI nº 3.808/1981)',
+    exigenciaMemorizacaoLiteral: 'Muito Alta (especialmente a legislação da corporação, como a Lei PI nº 3.808/1981)',
     exigenciaInterpretacaoAplicacao: 'Média-Alta (exige atenção a palavras restritivas como "exceto", "apenas", "vedado")',
     regrasPontuacaoEspecificas:
       'Sem penalidade por erro; exige mínimo na objetiva e aprovação na redação dissertativa.',
     recomendaçõesTempo:
       'Como os enunciados são objetivos, mantenha ritmo de 2 minutos por questão para dedicar 50 min com tranquilidade à redação.',
     perfilEspecificoSeguranca:
-      'Valoriza muito a Lei Estadual PI nº 3.808/1981 (Estatuto PMPI), conhecimentos regionais (Batalha do Jenipapo, Oeiras → Teresina, Delta do Parnaíba, Serra da Capivara) e Direito Penal/Constitucional direto.',
+      'Valoriza a legislação institucional (Lei PI nº 3.808/1981), conhecimentos regionais (Batalha do Jenipapo, Oeiras → Teresina, Delta do Parnaíba, Serra da Capivara) e Direito Penal/Constitucional direto.',
     estruturaDistratores: [
       {
         mecanismo: 'Troca de "Exclusivamente", "Salvo" e "Exceto"',
@@ -295,7 +295,7 @@ export const PERFIS_BANCAS: Record<BancaPerfilKey, PerfilBanca> = {
     id: 'vunesp',
     nome: 'Fundação para o Vestibular da UNESP',
     apelido: 'VUNESP',
-    origem: 'São Paulo - SP / PM-SP, CFO Barro Branco, PC-SP e EsPCEx (fase apoio)',
+    origem: 'São Paulo - SP / PM-SP, CFO Barro Branco e PC-SP',
     formatosPredominantes: [
       'Múltipla Escolha com 5 alternativas (A, B, C, D, E)',
       'Prova de 60 questões + Redação Dissertativo-Argumentativa (PM-SP)',
@@ -330,7 +330,7 @@ export const PERFIS_BANCAS: Record<BancaPerfilKey, PerfilBanca> = {
     id: 'fcc',
     nome: 'Fundação Carlos Chagas',
     apelido: 'FCC',
-    origem: 'São Paulo - SP / Nacional (PM-BA, CBM-BA, PM-AP, Polícias Penais e Tribunais)',
+    origem: 'São Paulo - SP / Nacional (PMPI 2026, PMBA, CBMBA e CBMAP 2022, Tribunais)',
     formatosPredominantes: [
       'Múltipla Escolha com 5 alternativas (A, B, C, D, E)',
       'Questões com assertivas romanas (I, II, III e IV) e combinações',
@@ -365,7 +365,7 @@ export const PERFIS_BANCAS: Record<BancaPerfilKey, PerfilBanca> = {
     id: 'ibfc',
     nome: 'Instituto Brasileiro de Formação e Capacitação',
     apelido: 'IBFC',
-    origem: 'São Paulo - SP / Nacional (PM-PB, PM-RN, PM-MG apoio, PM-SC, PP-MG e PP-GO)',
+    origem: 'São Paulo - SP / Nacional (PMPR e CBMPR 2025, PMPB, CBMPB e PMRN 2023)',
     formatosPredominantes: [
       'Múltipla Escolha com 4 ou 5 alternativas (A–D ou A–E)',
       'Itens de Verdadeiro/Falso (V/F) para escolher a sequência correta',
@@ -376,11 +376,11 @@ export const PERFIS_BANCAS: Record<BancaPerfilKey, PerfilBanca> = {
     exigenciaMemorizacaoLiteral: 'Muito Alta (cobra definições, incisos, classificações e prazos textuais)',
     exigenciaInterpretacaoAplicacao: 'Média (excelente previsibilidade para quem revisa Lei Seca e RLM)',
     regrasPontuacaoEspecificas:
-      'Sem desconto por erro; notas de corte costumam ser elevadas, tornando cada erro bobo decisivo.',
+      'Sem desconto por erro; é comum haver mínimo no total e por disciplina.',
     recomendaçõesTempo:
       'Ritmo constante de 2 minutos por questão; cuidado especial para não marcar "correta" quando o enunciado pede "INCORRETA".',
     perfilEspecificoSeguranca:
-      'Tradicional em PMs estaduais e Polícias Penais (ex.: PM-PB, PM-RN, PM-BA, PP-MG). Valoriza Lei Seca (CP, CPP, LEP, CF/88 art. 5º e 144) e RLM proposicional.',
+      'Tradicional em PMs e bombeiros estaduais (ex.: Paraíba, Rio Grande do Norte e Paraná). Valoriza Lei Seca (CP, CPP, LEP, CF/88 art. 5º e 144) e RLM proposicional.',
     estruturaDistratores: [
       {
         mecanismo: 'Sequência V/F com Último Item Trocado',
@@ -400,7 +400,7 @@ export const PERFIS_BANCAS: Record<BancaPerfilKey, PerfilBanca> = {
     id: 'aocp',
     nome: 'Instituto AOCP',
     apelido: 'Instituto AOCP',
-    origem: 'Maringá - PR / Nacional (PM-PR apoio, PM-DF, PM-PE, PC-ES, PP-ES e PP-PE)',
+    origem: 'Maringá - PR / Nacional (PMPE e PMSC 2026, PMDF 2023, PMGO e CBMGO 2022)',
     formatosPredominantes: [
       'Múltipla Escolha com 5 alternativas (A, B, C, D, E)',
       'Questões de lacunas, V/F e análise direta de artigos de lei',
@@ -415,7 +415,7 @@ export const PERFIS_BANCAS: Record<BancaPerfilKey, PerfilBanca> = {
     recomendaçõesTempo:
       '2m10s por questão. Reserve tempo extra para conferir o valor lógico de conectivos ("posto que", "conquanto", "porquanto").',
     perfilEspecificoSeguranca:
-      'Forte presença em PM-DF, PM-PE, PM-PA e Polícias Penais: cobra rigorosamente Direitos Humanos, Lei Maria da Penha, Drogas (11.343/06), LEP e Estatuto estadual.',
+      'Forte presença em PMs (Distrito Federal, Pernambuco, Goiás e Santa Catarina): cobra rigorosamente Direitos Humanos, Lei Maria da Penha, Drogas (11.343/06), LEP e Estatuto estadual.',
     estruturaDistratores: [
       {
         mecanismo: 'Troca de Conjunções com Valor Semântico Próximo',
@@ -435,7 +435,7 @@ export const PERFIS_BANCAS: Record<BancaPerfilKey, PerfilBanca> = {
     id: 'fundatec',
     nome: 'Fundação Universidade Empresa de Tecnologia e Ciências',
     apelido: 'FUNDATEC',
-    origem: 'Porto Alegre - RS / Região Sul (Brigada Militar RS, CBM-RS e Susepe/PP-RS)',
+    origem: 'Porto Alegre - RS / Região Sul (Brigada Militar, bombeiros e Polícia Penal do RS)',
     formatosPredominantes: [
       'Múltipla Escolha com 5 alternativas (A, B, C, D, E)',
       'Questões com assertivas numéricas e somatórias de itens corretos',
@@ -464,26 +464,26 @@ export const PERFIS_BANCAS: Record<BancaPerfilKey, PerfilBanca> = {
     id: 'selecon',
     nome: 'Instituto Nacional de Seleções e Concursos',
     apelido: 'SELECON',
-    origem: 'Rio de Janeiro - RJ / Forte atuação em PM-MT, CBM-MT, PP-MG, PP-MT e Guardas',
+    origem: 'Rio de Janeiro - RJ / PMSE 2024, Polícias Penais e Guardas Municipais',
     formatosPredominantes: [
       'Múltipla Escolha com 4 alternativas (A, B, C, D)',
       'Provas diretas com situações curtas e forte apelo à Lei Seca',
     ],
-    extensaoMediaEnunciados: 'Curta (2 a 6 linhas, linguagem objetiva e leitura rápida)',
+    extensaoMediaEnunciados: 'Curta (linguagem objetiva e leitura rápida)',
     usoTextosBase: 'Moderado em Português; enxuto nas demais disciplinas',
     casosPraticos: 'Aparecem em parte das questões.',
-    exigenciaMemorizacaoLiteral: 'Alta (literalidade direta dos artigos mais cobrados de CF, CP, CPP e LEP)',
+    exigenciaMemorizacaoLiteral: 'Alta (literalidade direta dos artigos mais importantes de CF, CP, CPP e LEP)',
     exigenciaInterpretacaoAplicacao: 'Média (alta conversão de acertos para quem domina grifos de Lei Seca)',
     regrasPontuacaoEspecificas:
       'Sem desconto por erro; em 4 alternativas, o descarte de 2 opções eleva a probabilidade de acerto para 50%.',
     recomendaçõesTempo:
       'Ritmo veloz: 1m50s por questão, sobrando tempo para revisão completa do cartão-resposta.',
     perfilEspecificoSeguranca:
-      'Atua em PM-MT, CBM-MT, Polícias Penais e Guardas Municipais: foca em Direitos Fundamentais, crimes hediondos, abuso de autoridade, violência doméstica e estatutos locais.',
+      'Atua em PMs, Polícias Penais e Guardas Municipais: foca em Direitos Fundamentais, crimes hediondos, abuso de autoridade, violência doméstica e estatutos locais.',
     estruturaDistratores: [
       {
         mecanismo: 'Troca de Órgão, Cargo ou Prazo em Enunciado Curto',
-        descricao: 'Por ter enunciados curtos, a armadilha quase sempre é uma única palavra trocada (ex.: "União" por "Estado").',
+        descricao: 'Por ter enunciados curtos, a armadilha pode ser uma única palavra trocada (ex.: "União" por "Estado").',
         exemploReal: 'Trocar competência da Polícia Penal pela Polícia Civil no art. 144 da CF/88.',
         comoIdentificar: 'Verifique sujeito, verbo modal ("deve"/"pode") e prazo em toda assertiva.',
       },
@@ -533,13 +533,13 @@ export const PERFIS_BANCAS: Record<BancaPerfilKey, PerfilBanca> = {
       'Múltipla Escolha com 4 alternativas (A, B, C, D) — 96 questões (24 por matéria)',
       'Sem prova de redação no concurso regular CFS',
     ],
-    extensaoMediaEnunciados: 'Curta e Objetiva (alto volume: 96 questões em 4h20min)',
+    extensaoMediaEnunciados: 'Curta e objetiva, com alto volume de questões (96)',
     usoTextosBase: 'Baixo a Moderado (textos enxutos em Inglês e Português, foco gramatical forte)',
     casosPraticos: 'Baixa (predomínio de resolução direta de exercícios e regras gramaticais)',
     exigenciaMemorizacaoLiteral: 'Alta (regras gramaticais, fórmulas de Física e vocabulário/tempos verbais em Inglês)',
     exigenciaInterpretacaoAplicacao: 'Alta (velocidade de cálculo e domínio de análise sintática)',
     regrasPontuacaoEspecificas:
-      'Sem desconto por erro; média ponderada rigorosa e mínimo eliminatório em cada uma das 4 matérias (Português, Inglês, Matemática e Física).',
+      'Sem desconto por erro; nota mínima 5,0 em cada uma das 4 matérias (Português, Inglês, Matemática e Física).',
     recomendaçõesTempo:
       'Apenas ~2m30s por questão para 96 itens — pule contas longas na primeira passada e retorne no final.',
     perfilEspecificoSeguranca:
@@ -562,13 +562,13 @@ export const PERFIS_BANCAS: Record<BancaPerfilKey, PerfilBanca> = {
       'Múltipla Escolha com 5 alternativas (A, B, C, D, E) — 50 questões (25 Português + 25 Matemática)',
       'Sem redação; classificação somada a rigoroso TAF com natação 50m e corrida 3.200m',
     ],
-    extensaoMediaEnunciados: 'Curta e Direta (2 a 5 linhas, sem textos longos)',
+    extensaoMediaEnunciados: 'Curta e direta, sem textos longos',
     usoTextosBase: 'Baixo a Moderado (textos objetivos em Português)',
     casosPraticos: 'Baixa (foco em domínio fundamental de Língua Portuguesa e Matemática)',
     exigenciaMemorizacaoLiteral: 'Média-Alta (regras básicas de ortografia, pontuação, frações e geometria plana)',
     exigenciaInterpretacaoAplicacao: 'Média-Alta (alta concorrência torna cada questão acertada extremamente valiosa)',
     regrasPontuacaoEspecificas:
-      'Sem desconto por erro; exige nota mínima tanto em Português quanto em Matemática (50% no mínimo de referência).',
+      'Sem desconto por erro; exige ao menos 10 acertos em Português e 10 em Matemática.',
     recomendaçõesTempo:
       'Ritmo confortável de ~3m por questão para conferir com atenção todas as operações aritméticas e de conversão de medidas.',
     perfilEspecificoSeguranca:
@@ -586,7 +586,7 @@ export const PERFIS_BANCAS: Record<BancaPerfilKey, PerfilBanca> = {
     id: 'cesgranrio',
     nome: 'Fundação Cesgranrio',
     apelido: 'CESGRANRIO',
-    origem: 'Rio de Janeiro - RJ · Nacional (CNU, BB, Petrobras, BNDES)',
+    origem: 'Rio de Janeiro - RJ · Nacional (CNU, BB, Petrobras, BNDES e CFO-PMERJ 2026)',
     formatosPredominantes: [
       'Múltipla Escolha com 5 alternativas (A, B, C, D, E)',
       'Prova objetiva contextualizada + Discursiva/Estudo de Caso no CNU',
@@ -597,7 +597,7 @@ export const PERFIS_BANCAS: Record<BancaPerfilKey, PerfilBanca> = {
     exigenciaMemorizacaoLiteral: 'Média (cobra norma culta, matemática financeira e legislação aplicada sem excesso de decoreba obscura)',
     exigenciaInterpretacaoAplicacao: 'Alta (exige leitura atenta de tabelas, gráficos, reescrita e aplicação prática)',
     regrasPontuacaoEspecificas:
-      'Sem penalização por erro; provas costumam ter nota de corte alta (acima de 80%), tornando cada detalhe de Português e Conhecimentos Específicos decisivo.',
+      'Sem penalização por erro; confira no edital o peso de cada matéria e o mínimo exigido.',
     recomendaçõesTempo:
       'Média de 2m45s a 3m por questão — priorize garantir 100% nas questões médias e evite travar em cálculos extensos.',
     perfilEspecificoSeguranca:
@@ -656,7 +656,7 @@ export const PERFIS_BANCAS: Record<BancaPerfilKey, PerfilBanca> = {
     id: 'iades',
     nome: 'Instituto Americano de Desenvolvimento',
     apelido: 'IADES',
-    origem: 'Brasília - DF · Forte no Centro-Oeste e Segurança Pública (PMDF, CBMDF, PCGO)',
+    origem: 'Brasília - DF · Forte no Distrito Federal, em segurança pública e saúde',
     formatosPredominantes: [
       'Múltipla Escolha com 5 alternativas (A, B, C, D, E)',
       'Prova objetiva + Redação dissertativa (com foco em segurança pública ou tema social)',
@@ -671,7 +671,7 @@ export const PERFIS_BANCAS: Record<BancaPerfilKey, PerfilBanca> = {
     recomendaçõesTempo:
       'Planeje ~2m45s por questão e reserve no mínimo 55 minutos para a redação oficial.',
     perfilEspecificoSeguranca:
-      'Banca clássica da PMDF, CBMDF e concursos de saúde do DF/GO: cobra legislação específica com rigor (LODF, RIDE, Estatuto PM/CBM, Direitos Humanos e Direito Penal Militar).',
+      'Banca com histórico em concursos de segurança e saúde do DF: cobra legislação específica com rigor (LODF, RIDE, Estatuto PM/CBM, Direitos Humanos e Direito Penal Militar).',
     estruturaDistratores: [
       {
         mecanismo: 'Mistura de Requisitos de Institutos Próximos',
@@ -696,7 +696,7 @@ export const PERFIS_BANCAS: Record<BancaPerfilKey, PerfilBanca> = {
     exigenciaMemorizacaoLiteral: 'Alta (literalidade da CF/88, leis penais especiais e gramática tradicional)',
     exigenciaInterpretacaoAplicacao: 'Média-Alta (exige eliminação rigorosa em questões de assertivas múltiplas)',
     regrasPontuacaoEspecificas:
-      'Sem desconto por erro; questões de Conhecimentos Específicos geralmente têm peso 2 em relação às básicas.',
+      'Sem desconto por erro; o peso de cada matéria varia conforme o edital.',
     recomendaçõesTempo:
       'Nas questões de assertivas I, II, III e IV, resolva primeiro a assertiva que você tem 100% de certeza para eliminar 2 ou 3 alternativas imediatamente.',
     perfilEspecificoSeguranca:

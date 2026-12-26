@@ -25,7 +25,7 @@ import {
   X,
 } from 'lucide-react';
 import { ImmersiveQuestionMode } from './ImmersiveQuestionMode';
-import { EnunciadoQuestao, ProcedenciaQuestao } from './QuestaoConteudo';
+import { EnunciadoQuestao, ProcedenciaQuestao, TextoProva } from './QuestaoConteudo';
 import { QuestionExplanation } from './QuestionExplanation';
 import {
   META_SEGUNDOS_POR_QUESTAO,
@@ -185,6 +185,22 @@ export const QuestionSolverView: React.FC = () => {
     }
     return copia;
   }, [buscar, baseBusca, termoBusca, sementeEmbaralhar]);
+
+  // Busca sem resultado na carreira: mostra quantas questões há no app inteiro, mantendo os outros filtros.
+  const totalForaDaCarreira = useMemo(() => {
+    if (questoesFiltradas.length || filtroConcurso === 'TODOS' || !termoBusca.trim() || recorte || filtroEstado !== 'TODOS') return 0;
+    const todas = questoesPorEstado.filter((q) =>
+      (filtroTipo === 'TODOS' || (filtroTipo === 'TREINO' ? q.tipo !== 'REAL' : q.tipo === filtroTipo)) &&
+      (filtroBanca === 'TODAS' || normalizarNomeBanca(q.banca) === filtroBanca)
+    );
+    return buscar(todas, termoBusca).length;
+  }, [questoesFiltradas.length, filtroConcurso, termoBusca, recorte, filtroEstado, questoesPorEstado, filtroTipo, filtroBanca, buscar]);
+
+  const buscarEmTodasAsCarreiras = () => {
+    setFiltroConcurso('TODOS');
+    setFiltroDisciplina('TODAS');
+    setIndiceQuestao(0);
+  };
 
   const indiceSeguro = Math.min(indiceQuestao, Math.max(0, questoesFiltradas.length - 1));
   const questaoAtual: Questao | undefined = questoesFiltradas[indiceSeguro];
@@ -583,15 +599,32 @@ export const QuestionSolverView: React.FC = () => {
           <p className="text-sm text-slate-600 dark:text-[#b4b4c2]">
             {filtroEstado === 'FAVORITAS' && !questoesFavoritas.length
               ? 'Toque no marcador de uma questão para guardá-la nesta lista.'
+              : totalForaDaCarreira
+              ? `A carreira escolhida não tem questões sobre esse termo. ${totalForaDaCarreira === 1 ? 'Há 1 questão' : `Há ${totalForaDaCarreira.toLocaleString('pt-BR')} questões`} em outras carreiras.`
               : 'Remova um filtro ou busque por outro termo.'}
           </p>
-          <button
-            type="button"
-            onClick={limparFiltros}
-            className="min-h-10 px-4 text-xs font-semibold text-white bg-orange-600 hover:bg-orange-700 rounded-lg cursor-pointer"
-          >
-            Limpar filtros
-          </button>
+          <div className="flex flex-wrap justify-center gap-2">
+            {totalForaDaCarreira > 0 && (
+              <button
+                type="button"
+                onClick={buscarEmTodasAsCarreiras}
+                className="min-h-10 px-4 text-xs font-semibold text-white bg-orange-600 hover:bg-orange-700 rounded-lg cursor-pointer"
+              >
+                Buscar em todas as carreiras
+              </button>
+            )}
+            <button
+              type="button"
+              onClick={limparFiltros}
+              className={`min-h-10 px-4 text-xs font-semibold rounded-lg cursor-pointer ${
+                totalForaDaCarreira
+                  ? 'text-slate-700 border border-slate-300 hover:bg-slate-50 dark:text-[#dcdce4] dark:border-[#2a2a35] dark:hover:bg-[#14141c]'
+                  : 'text-white bg-orange-600 hover:bg-orange-700'
+              }`}
+            >
+              Limpar filtros
+            </button>
+          </div>
         </div>
       ) : (
         <article
@@ -690,7 +723,7 @@ export const QuestionSolverView: React.FC = () => {
                     >
                       {alt.letra}
                     </span>
-                    <span className="min-w-0 leading-relaxed wrap-anywhere">{alt.texto}</span>
+                    <span className="min-w-0 leading-relaxed wrap-anywhere"><TextoProva texto={alt.textoMarcado ?? alt.texto} /></span>
                     {respondida && ehCorreta && <span className="sr-only">(gabarito)</span>}
                     {respondida && selecionada && !ehCorreta && <span className="sr-only">(sua resposta)</span>}
                   </button>

@@ -11,14 +11,17 @@ export const TEORIA_APROFUNDAMENTO_PENAL: Record<string, ConteudoAprofundadoTopi
         conteudo:
           'REFORMA HISTÓRICA DA LEI Nº 14.994/2024 (Pacote Antifeminicídio): O feminicídio deixou de ser mera qualificadora do homicídio (antigo Art. 121, § 2º, VI) e tornou-se CRIME AUTÔNOMO no novo Art. 121-A do Código Penal ("Matar mulher por razões da condição do sexo feminino"), com pena elevadíssima de RECLUSÃO DE 20 A 40 ANOS! Consideram-se razões da condição do sexo feminino quando o crime envolve violência doméstica e familiar OU menosprezo/discriminação à condição de mulher.',
         pontosChave: [
-          'Pacote Antifeminicídio (2024): progressão de regime mais rigorosa no feminicídio (55% em 2024 e 75% desde a Lei 15.358/2026, se primário, vedado livramento condicional!) e transferência para presídio federal de segurança máxima quando ameaçar a vítima/familiares.',
+          'Pacote Antifeminicídio (2024): progressão de regime mais rigorosa no feminicídio (55% em 2024 e 75% desde a Lei 15.358/2026, se primário, vedado livramento condicional!) e transferência para presídio de outro Estado, inclusive da União, de quem ameaçar a vítima ou os familiares (art. 86, § 4º, da LEP).',
           'Homicídio Privilegiado-Qualificado (híbrido): É POSSÍVEL coexistirem desde que a qualificadora seja de natureza OBJETIVA (ex: motivo de relevante valor moral + meio cruel/asfixia) — continua sendo crime NÃO HEDIONDO (STJ).',
+          'O feminicídio é crime hediondo, e o condenado não tem direito a visita íntima.',
+          'A Lei nº 14.994/2024 também agravou a lesão corporal, a ameaça e os crimes contra a honra praticados por razões da condição do sexo feminino.',
+          'Efeitos da condenação (CP, art. 92, § 2º): perda do cargo e do poder familiar e proibição de nomeação até o fim da pena.',
         ],
       },
       {
         titulo: '2. Induzimento ao Suicídio (Art. 122), Infanticídio (Art. 123) e Aborto (Arts. 124–128)',
         conteudo:
-          'Art. 122 CP (alterado pela Lei 13.968/19 e 14.811/24): Induzir, instigar ou prestar auxílio material a suicídio ou AUTOMUTILAÇÃO já é crime formal consumado mesmo sem morte ou lesão grave (reclusão 6 meses a 2 anos), com pena aumentada até o dobro em crimes cibernéticos / redes sociais e até ao triplo se contra menor ou vulnerável incapaz de resistência (caso em que responde por homicídio ou lesão gravíssima!). No aborto, são hipóteses legais (excludentes de ilicitude do Art. 128): aborto necessário (risco à vida da gestante), aborto humanitário/sentimental (gravidez resultante de estupro) e aborto de feto anencéfalo (STF ADPF 54).',
+          'Art. 122 CP (alterado pela Lei 13.968/19 e 14.811/24): Induzir, instigar ou prestar auxílio material a suicídio ou AUTOMUTILAÇÃO já é crime formal consumado mesmo sem morte ou lesão grave (reclusão 6 meses a 2 anos), com pena duplicada se o motivo é egoístico, torpe ou fútil ou se a vítima é menor, e aumentada até o dobro se a conduta ocorre pela internet. Se a vítima tem menos de 14 anos ou não pode resistir e sofre lesão gravíssima ou morre, o agente responde por lesão gravíssima ou por homicídio. No aborto, são hipóteses legais (excludentes de ilicitude do Art. 128): aborto necessário (risco à vida da gestante), aborto humanitário/sentimental (gravidez resultante de estupro). Fora do Código, o STF afastou o crime na antecipação do parto de feto anencéfalo (ADPF 54).',
         pontosChave: [
           'Infanticídio (Art. 123 CP): Matar o próprio filho, sob a influência do estado puerperal, durante o parto ou logo após — crime próprio da mãe (comunicável a eventual coautor/partícipe segundo doutrina majoritária, Art. 30 CP).',
           'Homicídio culposo na direção de veículo automotor: responde pelo Art. 302 do CTB (lex specialis), não pelo Art. 121 § 3º do CP.',
@@ -37,7 +40,7 @@ export const TEORIA_APROFUNDAMENTO_PENAL: Record<string, ConteudoAprofundadoTopi
     },
     jurisprudenciaVinculada: [
       'Lei nº 14.994/2024 (Art. 121-A CP): Elevou o feminicídio a tipo autônomo com pena de 20 a 40 anos e vedou livramento condicional.',
-      'STF ADPF 54: Atipicidade/exclusão da punibilidade da antecipação terapêutica do parto de feto anencéfalo.',
+      'STF ADPF 54: atipicidade da antecipação terapêutica do parto de feto anencéfalo.',
     ],
     mnemonicos: [
       {
@@ -94,6 +97,8 @@ export const TEORIA_APROFUNDAMENTO_PENAL: Record<string, ConteudoAprofundadoTopi
           'Roubo Próprio (Art. 157, caput): violência/grave ameaça ANTES ou DURANTE a subtração. Roubo Impróprio (Art. 157, § 1º): agente subtrai sem violência e, LOGO DEPOIS, emprega violência/grave ameaça para assegurar a impunidade ou a detenção da coisa.',
           'Aumento de pena no Roubo pós-Pacote Anticrime: emprego de arma BRANCA = +1/3 até 1/2 (Art. 157, § 2º, VII); emprego de arma de fogo de USO PERMITIDO = +2/3 (§ 2º-A, I); emprego de arma de fogo de USO RESTRITO OU PROIBIDO = pena em DOBRO (§ 2º-B)!',
           'Furto mediante fraude (Art. 155 § 4º II) vs Estelionato (Art. 171): No furto com fraude, a fraude distrai a vítima para o agente SUBTRAIR sem ela perceber; no estelionato, a fraude engana a vítima para ELA MESMA ENTREGAR voluntariamente o bem.',
+          'Súmula 442 do STJ: não se aplica ao furto qualificado pelo concurso de agentes a majorante do roubo.',
+          'Súmula 443 do STJ: o aumento na terceira fase do roubo exige fundamentação concreta; não basta contar as majorantes.',
         ],
       },
       {
@@ -109,7 +114,7 @@ export const TEORIA_APROFUNDAMENTO_PENAL: Record<string, ConteudoAprofundadoTopi
       {
         titulo: '2. Extorsão (Art. 158), Estelionato Digital, Receptação e Latrocínio',
         conteudo:
-          'Extorsão (Art. 158) difere do Roubo pela exigência de COLABORAÇÃO DA VÍTIMA (fazer, tolerar ou deixar de fazer algo, ex: digitar senha no caixa eletrônico ou transferir via PIX sob coação). Pela Súmula 96 STJ, a extorsão consuma-se independentemente da obtenção da vantagem indevida (crime formal!). Latrocínio (Art. 157, § 3º, II): se houver morte + morte/subtração consumada ou tentada? Pela Súmula 610 STF, há latrocínio CONSUMADO quando o homicídio se consuma, AINDA QUE o agente não realize a subtração dos bens da vítima!',
+          'Extorsão (Art. 158) difere do Roubo pela exigência de COLABORAÇÃO DA VÍTIMA (fazer, tolerar ou deixar de fazer algo, ex: digitar senha no caixa eletrônico ou transferir via PIX sob coação). Pela Súmula 96 STJ, a extorsão consuma-se independentemente da obtenção da vantagem indevida (crime formal!). Latrocínio (Art. 157, § 3º, II): e se a morte se consuma, mas a subtração não? Pela Súmula 610 STF, há latrocínio CONSUMADO quando o homicídio se consuma, AINDA QUE o agente não realize a subtração dos bens da vítima!',
         pontosChave: [
           'Súmula 567 STJ: Sistema de vigilância eletrônica (câmeras/segurança de mercado) NÃO torna o crime de furto impossível.',
           'Estelionato: a Lei nº 15.397/2026 revogou o § 5º do art. 171, e a ação voltou a ser PÚBLICA INCONDICIONADA. A representação só continua exigida, como regra, para fatos anteriores (norma mais favorável ao réu).',
@@ -191,7 +196,7 @@ export const TEORIA_APROFUNDAMENTO_PENAL: Record<string, ConteudoAprofundadoTopi
           'O Art. 23 traz as quatro causas de exclusão da ilicitude (antijuridicidade): Estado de Necessidade (Art. 24), Legítima Defesa (Art. 25), Estrito Cumprimento de Dever Legal e Exercício Regular de Direito. Diferença vital entre Estado de Necessidade e Legítima Defesa: no Estado de Necessidade há CONFLITO DE BENS JURÍDICOS lícitos diante de perigo atual (não provocado voluntariamente pelo agente), podendo atingir bem de terceiro inocente; na Legítima Defesa há REAÇÃO contra INJUSTA AGRESSÃO humana atual ou iminente (nunca futura nem passada!), dirigida ao agressor.',
         pontosChave: [
           'Legítima Defesa (Parágrafo único Art. 25 — Pacote Anticrime): inclui expressamente o agente de segurança pública que repele agressão ou risco de agressão a vítima mantida refém durante a prática de crimes (é meramente declaratório dos requisitos gerais de moderação e necessidade!).',
-          'Ofendículos (cacos de vidro no muro, cerca elétrica sinalizada): enquanto desativados preventivamente são exercício regular de direito; no momento em que atuam contra invasor, configuram legítima defesa preordenada.',
+          'Ofendículos (cacos de vidro no muro, cerca elétrica sinalizada): enquanto apenas instalados, são exercício regular de direito; no momento em que atuam contra invasor, configuram legítima defesa preordenada.',
           'Excesso Punível (Art. 23, parágrafo único): O agente responde pelo excesso DOLOSO ou CULPOSO (nunca por responsabilidade objetiva!). Se houver excesso exculpante por medo/surpresa invencível, pode excluir a culpabilidade.',
         ],
       },
@@ -203,6 +208,7 @@ export const TEORIA_APROFUNDAMENTO_PENAL: Record<string, ConteudoAprofundadoTopi
           'Participação de menor importância (§ 1º Art. 29): diminui a pena de 1/6 a 1/3.',
           'Cooperação dolosamente distinta / Desvio subjetivo de condutas (§ 2º Art. 29): se um comparsa quis participar de crime MENOS grave (ex: combinou só um furto e o parceiro matou o vigia sem seu conhecimento), aplica-se a pena do crime menos grave — aumentada até metade caso o resultado mais grave fosse PREVISÍVEL.',
           'Art. 30 CP: NÃO se comunicam as circunstâncias/condições de caráter PESSOAL (subjetivas, ex: reincidência, motivo fútil), SALVO quando elementares do crime (ex: ser funcionário público no peculato!).',
+          'Exceções pluralísticas (cada um responde por um crime): gestante (art. 124) e terceiro que faz o aborto (art. 126); corrupção passiva (art. 317) e ativa (art. 333); descaminho ou contrabando (arts. 334 e 334-A) e facilitação (art. 318).',
         ],
       },
     ],
@@ -233,7 +239,7 @@ export const TEORIA_APROFUNDAMENTO_PENAL: Record<string, ConteudoAprofundadoTopi
       },
     ],
     dicasProva: [
-      'Não existe legítima defesa contra legítima defesa real (ex: A agride injustamente B -> B reage em legítima defesa -> A NÃO pode invocar legítima defesa contra a reação lícita de B!). Mas é possível legítima defesa REAL contra legítima defesa PUTATIVA.',
+      'Não existe legítima defesa contra legítima defesa real (ex: A agride injustamente B → B reage em legítima defesa → A NÃO pode invocar legítima defesa contra a reação lícita de B!). Mas é possível legítima defesa REAL contra legítima defesa PUTATIVA.',
       'Na legítima defesa de agressão de animal: se o animal atacou sozinho = Estado de Necessidade; se foi usado como arma pelo dono = Legítima Defesa contra o dono.',
     ],
     pegadinhasComparadas: [
@@ -278,8 +284,9 @@ export const TEORIA_APROFUNDAMENTO_PENAL: Record<string, ConteudoAprofundadoTopi
           'Anterioridade e Reserva Legal (Art. 1º CP e Art. 5º XXXIX CF): não há crime sem lei anterior em sentido estrito (MEDIDA PROVISÓRIA NÃO pode criar crimes ou agravar penas — Art. 62 § 1º I "b" CF). Para o TEMPO DO CRIME, o Código Penal adota a TEORIA DA ATIVIDADE (Art. 4º CP): considera-se praticado o crime no momento da ação ou omissão, ainda que outro seja o momento do resultado. Para o LUGAR DO CRIME, adota-se a TEORIA DA UBIQUIDADE (Art. 6º CP): tanto o local da ação quanto onde ocorreu ou deveria ocorrer o resultado.',
         pontosChave: [
           'Mnemônico LUTA: Lugar = Ubiquidade; Tempo = Atividade.',
-          'Súmula 711 STF (DESPENCA EM PROVAS!): A lei penal mais grave aplica-se ao crime CONTINUADO ou ao crime PERMANENTE (ex: extorsão mediante sequestro, tráfico em depósito), se a sua vigência é anterior à cessação da continuidade ou da permanência!',
+          'Súmula 711 STF: A lei penal mais grave aplica-se ao crime CONTINUADO ou ao crime PERMANENTE (ex: extorsão mediante sequestro, tráfico em depósito), se a sua vigência é anterior à cessação da continuidade ou da permanência!',
           'Leis excepcionais e temporárias (Art. 3º CP): possuem ULTRATIVIDADE (aplicam-se aos fatos praticados durante sua vigência mesmo depois de revogado ou encerrado o período!).',
+          'Exemplo: quem atira aos 17 anos responde pelo ECA, mesmo que a vítima morra depois que o autor fez 18. Vale o momento da ação (art. 4º).',
         ],
       },
       {
@@ -288,7 +295,7 @@ export const TEORIA_APROFUNDAMENTO_PENAL: Record<string, ConteudoAprofundadoTopi
           'Territorialidade temperada (Art. 5º CP): aplica-se a lei brasileira aos crimes cometidos no território nacional (incluindo embarcações e aeronaves brasileiras de natureza pública ou a serviço do governo onde quer que se encontrem, e mercantes/privadas em alto-mar ou espaço aéreo livre). Extraterritorialidade INCONDICIONADA (Art. 7º, I): crimes contra a vida/liberdade do Presidente; patrimônio/fé pública da União/Estados/Municípios/autarquias/estatais; administração pública por quem está a seu serviço; e genocídio por brasileiro ou domiciliado no Brasil (pune-se no Brasil mesmo absolvido ou condenado no estrangeiro — aplica-se Art. 8º descontando eventual pena já cumprida fora!).',
         pontosChave: [
           'Prazo Penal (Art. 10 CP): INCLUI o dia do começo e EXCLUI o dia do vencimento (meses e anos contam pelo calendário comum — fração de dia é desprezada). Diferente do prazo PROCESSUAL PENAL (Art. 798 § 1º CPP), que EXCLUI o dia do começo e inclui o do vencimento!',
-          'Vacatio legis de lei mais benéfica: STF/STJ entendem que a lei penal benéfica em período de vacatio legis não gera efeitos imediatos antes da entrada em vigor (regra predominante em provas objetivas).',
+          'Vacatio legis de lei mais benéfica: STF/STJ entendem que a lei penal benéfica em período de vacatio legis não gera efeitos imediatos antes da entrada em vigor.',
         ],
       },
     ],
@@ -363,8 +370,9 @@ export const TEORIA_APROFUNDAMENTO_PENAL: Record<string, ConteudoAprofundadoTopi
         conteudo:
           'Fases do Iter Criminis: Cogitação (impunível), Preparação (regra impunível, salvo crimes autônomos como associação criminosa ou posse de arma), Execução e Consumação. Tentativa (Art. 14, II): iniciada a execução, não se consuma por circunstâncias ALHEIAS à vontade do agente (reduz pena de 1/3 a 2/3). Na Desistência Voluntária ("Posso prosseguir, mas não quero") e no Arrependimento Eficaz ("Já executei, mas impeço voluntariamente o resultado"), o agente responde APENAS pelos atos já praticados (Ponte de Ouro — Art. 15 CP).',
         pontosChave: [
-          'Arrependimento Posterior (Art. 16 CP): Crime SEM violência ou grave ameaça, dano reparado ou coisa restituída até o RECEBIMENTO da denúncia/queixa -> NÃO exclui o crime, mas reduz a pena de 1/3 a 2/3!',
+          'Arrependimento Posterior (Art. 16 CP): Crime SEM violência ou grave ameaça, dano reparado ou coisa restituída até o RECEBIMENTO da denúncia/queixa → NÃO exclui o crime, mas reduz a pena de 1/3 a 2/3!',
           'Crime Impossível (Art. 17 CP): ineficácia ABSOLUTA do meio ou impropriedade ABSOLUTA do objeto (ex: arma quebrada sem percussor ou atirar em cadáver já morto). Se a ineficácia for RELATIVA (ex: câmera no mercado, revólver que falha na primeira tentativa), há crime TENTADO!',
+          'Desistência voluntária e arrependimento eficaz exigem voluntariedade, e não espontaneidade: vale a desistência a conselho de outra pessoa.',
         ],
       },
       {
@@ -374,6 +382,7 @@ export const TEORIA_APROFUNDAMENTO_PENAL: Record<string, ConteudoAprofundadoTopi
         pontosChave: [
           'Erro sobre a pessoa ("error in persona" — Art. 20 § 3º): considera as qualidades da vítima VIRTUAL (a quem queria atingir), e não da vítima real acertada.',
           'Aberratio Ictus (erro na execução — Art. 73 CP): por erro de pontaria, acerta pessoa diversa — aplicam-se também as qualidades da vítima pretendida! Se atingir ambas = concurso formal de crimes.',
+          'O erro acidental não exclui dolo nem culpa. No dolo geral (aberratio causae), o engano sobre a causa não muda o resultado pretendido.',
         ],
       },
     ],
@@ -400,7 +409,7 @@ export const TEORIA_APROFUNDAMENTO_PENAL: Record<string, ConteudoAprofundadoTopi
       {
         sigla: 'DESISTÊNCIA = "Posso, não quero" · TENTATIVA = "Quero, não posso"',
         significado: 'Fórmula de Frank para distinguir Art. 14 II de Art. 15 do CP',
-        aplicacao: 'Resolve instantaneamente questões de interrupção do iter criminis.',
+        aplicacao: 'Use nas questões de interrupção do iter criminis.',
       },
     ],
     dicasProva: [
@@ -429,7 +438,7 @@ export const TEORIA_APROFUNDAMENTO_PENAL: Record<string, ConteudoAprofundadoTopi
         explicacao: 'Após a consumação do furto sem violência, a restituição integral voluntária até o recebimento da denúncia gera arrependimento posterior (Art. 16 CP).',
       },
       {
-        pergunta: 'Caçador atira em arbusto à noite pensando ser um javali, mas acerta e mata seu colega acidentalmente. Esse erro clássico denomina-se:',
+        pergunta: 'Caçador atira em arbusto à noite pensando ser um javali, mas acerta e mata seu colega acidentalmente. Esse erro denomina-se:',
         opcoes: [
           'Erro de tipo essencial (exclui o dolo, permitindo culpa se vencível).',
           'Erro de proibição direto (exclui a culpabilidade).',
@@ -448,7 +457,7 @@ export const TEORIA_APROFUNDAMENTO_PENAL: Record<string, ConteudoAprofundadoTopi
         conteudo:
           'Pela Teoria Objetivo-Formal (tradicional), autor é quem pratica o núcleo do tipo; partícipe é quem auxilia moral ou materialmente fora do núcleo. Já pela Teoria do Domínio do Fato (Roxin, aplicável aos crimes dolosos comissivos), autor também é o "homem de trás" que controla o se e o como da execução (ex: chefe do cartel que ordena o homicídio — autoria intelectual/mediata). Na AUTORIA MEDIATA, o agente utiliza um terceiro sem culpabilidade ou sem dolo como instrumento (ex: médico que manda enfermeira inocente aplicar veneno achando ser remédio).',
         pontosChave: [
-          'Participação de somenos importância / Conivência (Participação Negativa): quem simplesmente assiste ao crime sem ter dever jurídico de agir (não é garante do Art. 13 § 2º) NÃO responde pelo delito!',
+          'Conivência (participação negativa): quem simplesmente assiste ao crime sem ter dever jurídico de agir (não é garante do Art. 13 § 2º) NÃO responde pelo delito!',
           'Crimes culposos NÃO admitem participação segundo jurisprudência predominante brasileira — todo concorrente em crime culposo é COAUTOR.',
         ],
       },
@@ -474,13 +483,13 @@ export const TEORIA_APROFUNDAMENTO_PENAL: Record<string, ConteudoAprofundadoTopi
     },
     jurisprudenciaVinculada: [
       'CP Art. 317 § 2º vs Art. 319: Se o servidor age para atender pedido alheio = Corrupção Passiva Privilegiada; se age por sentimento/interesse próprio sem pedido = Prevaricação.',
-      'STJ Jurisprudência: Crime de corrupção ativa (oferecer) e passiva (solicitar) não configuram exceção pluralista rígida — podem existir independentemente um do outro.',
+      'STJ Jurisprudência: Corrupção ativa e passiva são crimes autônomos (exceção à teoria monista): um pode existir sem o outro.',
     ],
     mnemonicos: [
       {
         sigla: 'CEDEU A PEDIDO = Corrupção Privilegiada · SENTIMENTO PRÓPRIO = Prevaricação · INDULGÊNCIA COM SUBORDINADO = Condescendência',
         significado: 'Tríade dos crimes omissivos funcionais do CP (Arts. 317 § 2º, 319 e 320)',
-        aplicacao: 'Elimina dúvidas recorrentes nas provas da PCMA, PF e PRF.',
+        aplicacao: 'Ajuda a separar os institutos na hora da prova.',
       },
     ],
     dicasProva: [
@@ -531,6 +540,7 @@ export const TEORIA_APROFUNDAMENTO_PENAL: Record<string, ConteudoAprofundadoTopi
           'Súmula 438 STJ: É inadmissível a extinção da punibilidade pela prescrição da pretensão punitiva com fundamento em pena hipotética (prescrição virtual/antecipada é PROIBIDA!).',
           'Súmula 497 STF: Quando se tratar de crime continuado, a prescrição regula-se pela pena imposta na sentença, NÃO se computando o acréscimo decorrente da continuação.',
           'Redução do prazo prescricional pela METADE (Art. 115 CP): criminoso menor de 21 anos NA DATA DO FATO ou maior de 70 anos NA DATA DA SENTENÇA.',
+          'O recebimento da denúncia e a publicação da sentença condenatória recorrível interrompem a prescrição: o prazo recomeça do zero.',
         ],
       },
       {

@@ -11,9 +11,11 @@ export const TEORIA_APROFUNDAMENTO_CPP: Record<string, ConteudoAprofundadoTopico
         conteudo:
           'A Ação Penal Pública (titular: Ministério Público — denúncia) divide-se em: Incondicionada (regra no silêncio da lei; regida por Obrigatoriedade, Oficialidade, Indisponibilidade, Intranscendência e Divisibilidade) e Condicionada à Representação do ofendido ou Requisição do Ministro da Justiça. A Ação Penal Privada (titular: ofendido — queixa-crime; regida por Oportunidade, Disponibilidade e INDIVISIBILIDADE) admite três espécies: Exclusiva (propriamente dita), Personalíssima (só o ofendido — ex: induzimento a erro essencial no casamento) e Subsidiária da Pública (Art. 5º, LIX CF e Art. 29 CPP — inércia do MP ao fim do prazo de 5 dias preso / 15 dias solto).',
         pontosChave: [
-          'Prazo para oferecer Representação ou Queixa-Crime: 6 MESES contados do dia em que o ofendido veio a saber quem é o autor do crime (prazo decadencial de direito material — inclui o 1º dia e não se interrompe!).',
+          'Prazo para oferecer Representação ou Queixa-Crime: 6 MESES contados do dia em que o ofendido veio a saber quem é o autor do crime (prazo decadencial de direito material — inclui o 1º dia e não se interrompe!). Exceção: na violência doméstica e familiar contra a mulher são 12 MESES (Art. 38, § 2º, CPP — Lei 15.438/2026).',
           'Prazo da queixa subsidiária da pública: 6 meses a contar do dia em que se esgotou o prazo legal do MP sem denúncia, arquivamento ou requisição de diligências.',
           'Arquivamento por falta de provas não faz coisa julgada material (Súmula 524 STF: novas provas autorizam desarquivamento pelo MP!); já arquivamento por ATIPICIDADE ou EXTINÇÃO DA PUNIBILIDADE faz coisa julgada material!',
+          'Pedido de arquivamento feito pelo MP não é inércia e impede a ação subsidiária.',
+          'Súmula 714 do STF: no crime contra a honra de servidor em razão da função, cabem a queixa do ofendido ou a ação do MP mediante representação.',
         ],
       },
       {
@@ -23,13 +25,14 @@ export const TEORIA_APROFUNDAMENTO_CPP: Record<string, ConteudoAprofundadoTopico
         pontosChave: [
           'Recusa do MP em propor ANPP: cabe recurso do investigado para a instância de revisão ministerial (Art. 28-A, § 14 CPP) — o juiz NÃO pode propor o ANPP de ofício.',
           'A execução do ANPP compete ao Juízo das Execuções Penais; cumprido integralmente o acordo, declara-se extinta a punibilidade sem constar na certidão de antecedentes criminais.',
+          'O delegado não propõe o acordo: a iniciativa é do Ministério Público, e o juiz homologa.',
         ],
       },
     ],
     exemploAplicado: {
       titulo: 'Casos Policiais — ANPP com Pena Mínima + Violência Doméstica & Súmula 524 STF',
       cenario:
-        'Motorista sem violência ameaça colega em situação sem gravidade? Não: motorista pratica furto simples (pena mínima 1 ano), confessa formalmente na delegacia e quer ANPP; no entanto, já assinou transação penal há 3 anos.',
+        'Motorista pratica furto simples (pena mínima 1 ano), confessa formalmente na delegacia e quer ANPP; no entanto, já assinou transação penal há 3 anos.',
       analisePassoAPasso: [
         '1º — Embora a pena mínima seja inferior a 4 anos e sem violência, quem recebeu transação penal ou suspensão condicional do processo nos 5 ANOS anteriores ao delito é PROIBIDO de celebrar ANPP (Art. 28-A, § 2º, III CPP).',
         '2º — Caso distinto: delegado NÃO pode celebrar ANPP — a titularidade exclusiva do ANPP é do Ministério Público.',
@@ -95,9 +98,9 @@ export const TEORIA_APROFUNDAMENTO_CPP: Record<string, ConteudoAprofundadoTopico
       {
         titulo: '1. Juiz das Garantias, Novo Arquivamento (Art. 28 CPP / ADIs STF) e Cadeia Decisória',
         conteudo:
-          'No julgamento conjunto das ADIs 6.298, 6.299, 6.300 e 6.305 (2023/2024), o STF validou a constitucionalidade do Juiz das Garantias (Arts. 3º-A a 3º-F CPP) e conferiu interpretação conforme ao novo Art. 28 do CPP sobre o arquivamento do inquérito policial: o órgão do Ministério Público ordena o arquivamento e deve SUBMETÊ-LO à instância de revisão ministerial competente E COMUNICAR a vítima, o investigado e a autoridade policial (o juiz continua exercendo apenas controle eventual em caso de ilegalidade patente, mas não ordena nem homologa o mérito do arquivamento no modelo acusatório puro).',
+          'No julgamento conjunto das ADIs 6.298, 6.299, 6.300 e 6.305 (2023/2024), o STF validou a constitucionalidade do Juiz das Garantias (Arts. 3º-A a 3º-F CPP) e conferiu interpretação conforme ao novo Art. 28 do CPP sobre o arquivamento do inquérito policial: ao se manifestar pelo arquivamento, o Ministério Público SUBMETE a manifestação ao JUIZ competente e COMUNICA a vítima, o investigado e a autoridade policial. A remessa ao Procurador-Geral ou à instância de revisão ministerial, para homologação, é uma POSSIBILIDADE (“podendo encaminhar”). Além da vítima, o juiz também pode levar o caso à revisão do MP, mas só se houver patente ilegalidade ou teratologia. Atenção ao comando: o texto do art. 28 na Lei 13.964/2019 fala em encaminhar os autos à instância de revisão; a leitura do STF é a que vale.',
         pontosChave: [
-          'O Juiz das Garantias atua na fase de INQUÉRITO até o OFFERECIMENTO da denúncia/queixa (pelo STF, sua competência cessa com o OFERECIMENTO — e não com o recebimento! — da denúncia, remetendo os autos ao juiz da instrução).',
+          'O Juiz das Garantias atua na fase de INQUÉRITO até o OFERECIMENTO da denúncia/queixa (pelo STF, sua competência cessa com o OFERECIMENTO — e não com o recebimento! — da denúncia, remetendo os autos ao juiz da instrução).',
           'Vítima inconformada com o arquivamento tem 30 dias do recebimento da comunicação para submeter a matéria à revisão pela instância superior do MP.',
         ],
       },
@@ -116,13 +119,13 @@ export const TEORIA_APROFUNDAMENTO_CPP: Record<string, ConteudoAprofundadoTopico
       cenario:
         'Indivíduo comete lesão corporal leve dolosa contra desconhecido em briga de rua (pena de 3 meses a 1 ano) e outro comete furto qualificado (pena de 2 a 8 anos).',
       analisePassoAPasso: [
-        '1º — Lesão corporal leve fora do âmbito doméstico: pena máxima de 1 ano (<= 2 anos) -> infração de menor potencial ofensivo -> cabe Transação Penal (e por isso não se aplica ANPP!).',
+        '1º — Lesão corporal leve fora do âmbito doméstico: pena máxima de 1 ano (<= 2 anos) → infração de menor potencial ofensivo → cabe Transação Penal (e por isso não se aplica ANPP!).',
         '2º — Furto qualificado (mínima de 2 anos, máxima de 8 anos): não cabe JECrim nem Sursis Processual (> 1 ano), mas cabe ANPP (mínima < 4 anos e sem violência à pessoa), se confessar.',
       ],
       conclusaoBanca: 'Pena máxima <= 2a = JECrim; mínima <= 1a = Sursis; mínima < 4a sem violência + confissão = ANPP.',
     },
     jurisprudenciaVinculada: [
-      'STF ADIs 6.298 / 6.305: Competência do Juiz das Garantias encerra-se com o oferecimento da denúncia; arquivamento do Art. 28 deve ser comunicado à vítima e revisado internamente no MP.',
+      'STF ADIs 6.298 / 6.305: Competência do Juiz das Garantias encerra-se com o oferecimento da denúncia; no arquivamento (Art. 28), o MP submete a manifestação ao juiz e comunica vítima, investigado e autoridade policial; a remessa à revisão ministerial é possível, e o juiz pode provocá-la em caso de patente ilegalidade ou teratologia.',
       'STJ Súmula 536 e Art. 41 Lei 11.340/06: Veda institutos despenalizadores da Lei 9.099/95 na violência doméstica contra a mulher.',
     ],
     mnemonicos: [
@@ -158,14 +161,14 @@ export const TEORIA_APROFUNDAMENTO_CPP: Record<string, ConteudoAprofundadoTopico
         explicacao: 'Apenas o ANPP impõe a confissão formal e circunstanciada como condição prévia indispensável.',
       },
       {
-        pergunta: 'No modelo do Art. 28 do CPP interpretado pelo STF nas ADIs do Juiz das Garantias, ao decidir arquivar o IP, o membro do MP:',
+        pergunta: 'No modelo do Art. 28 do CPP interpretado pelo STF nas ADIs do Juiz das Garantias, ao se manifestar pelo arquivamento do IP, o membro do MP:',
         opcoes: [
-          'Comunica a vítima, o investigado e a autoridade policial, submetendo o ato à instância de revisão ministerial.',
+          'Submete a manifestação ao juiz competente e comunica a vítima, o investigado e a autoridade policial.',
           'Remete ao Delegado de Polícia para homologação definitiva.',
           'Precisa obrigatoriamente de autorização prévia do Presidente da República.',
         ],
         corretaIndex: 0,
-        explicacao: 'O MP ordena o arquivamento, comunica os envolvidos e submete à instância de revisão interna competente.',
+        explicacao: 'O STF manteve o juiz no procedimento: o MP submete a ele a manifestação e comunica os envolvidos, podendo ainda enviar os autos à revisão ministerial.',
       },
     ],
   },
@@ -179,7 +182,8 @@ export const TEORIA_APROFUNDAMENTO_CPP: Record<string, ConteudoAprofundadoTopico
         pontosChave: [
           'ATENÇÃO (Art. 70 CPP vs Art. 6º CP): Para crimes à distância (Brasil x Exterior), o CP usa a UBIQUIDADE; para competência territorial INTERNA entre comarcas brasileiras (Art. 70 CPP), a regra é a TEORIA DO RESULTADO (local da consumação)! Exceção do JECrim (Art. 63 Lei 9.099/95): lugar da prática do ato (Teoria da ATIVIDADE).',
           'Estelionato (Lei 14.155/21 — novo Art. 70 § 4º CPP!): Nos crimes de estelionato mediante depósito, cheque sem fundos ou transferência bancária/PIX, a competência será definida pelo LOCAL DO DOMICÍLIO DA VÍTIMA!',
-          'Crimes dolosos contra a vida: Tribunal do Júri (Art. 5º XXXVIII CF). Latrocínio (crime contra patrimônio) e crime militar contra civil em serviço? Atenção: crime doloso contra a vida praticado por PM contra civil NÃO vai à Justiça Militar — vai para o Tribunal do JÚRI na Justiça Comum!',
+          'Crimes dolosos contra a vida: Tribunal do Júri (Art. 5º XXXVIII CF). Latrocínio é crime contra o patrimônio e vai ao juiz singular (Súmula 603 STF). Crime doloso contra a vida praticado por PM contra civil NÃO vai à Justiça Militar: vai para o Tribunal do JÚRI, na Justiça Comum!',
+          'Nos crimes dolosos contra a vida, o STJ admite o foro do local da conduta quando isso facilita a prova.',
         ],
       },
       {
@@ -211,7 +215,7 @@ export const TEORIA_APROFUNDAMENTO_CPP: Record<string, ConteudoAprofundadoTopico
     mnemonicos: [
       {
         sigla: 'COMPETÊNCIA INTERNA (Art. 70) = RESULTADO · JECrim = ATIVIDADE · PIX = VÍTIMA',
-        significado: 'Três regras de competência territorial mais cobradas nas provas',
+        significado: 'Três regras de competência territorial',
         aplicacao: 'Distingue de pronto o Código Penal (ubiquidade), CPP comum (resultado), JECrim (atividade) e Estelionato digital (domicílio da vítima).',
       },
     ],
@@ -258,7 +262,7 @@ export const TEORIA_APROFUNDAMENTO_CPP: Record<string, ConteudoAprofundadoTopico
       {
         titulo: '1. Provas Ilícitas (Art. 157 CPP), Frutos da Árvore Envenenada e Busca Pessoal/Domiciliar',
         conteudo:
-          'São inadmissíveis as provas ilícitas (violam norma constitucional ou legal material) e suas derivadas ("Teoria dos Frutos da Árvore Envenenada" — Art. 157 § 1º), SALVO duas exceções expressas no CPP: (1) Fonte Independente (quando não houver nexo de causalidade entre a prova ilícita e a nova prova); (2) Descoberta Inevitável (quando a prova seria inevitavelmente descoberta por atos típicos de investigação de rotina). Além disso, doutrina admite a ilicitude "pro reo" (exclusivamente em favor do réu inocente!).',
+          'São inadmissíveis as provas ilícitas (violam norma constitucional ou legal material) e suas derivadas ("Teoria dos Frutos da Árvore Envenenada" — Art. 157 § 1º), SALVO duas exceções expressas no CPP: (1) Fonte Independente (quando não houver nexo de causalidade entre a prova ilícita e a nova prova); (2) Descoberta Inevitável (quando a prova seria inevitavelmente descoberta por atos típicos de investigação de rotina). Além disso, a doutrina admite a prova ilícita “pro reo” (só em favor do réu, para provar a inocência).',
         pontosChave: [
           'Busca Pessoal / Revista sem mandado (Art. 244 CPP — Jurisprudência STJ): Exige FUNDADA SUSPEITA concreta e objetiva de ocultação de arma proibida ou objetos ilícitos — mero "nervosismo", "atitude suspeita" genérica ou denúncia anônima isolada NÃO legitima busca pessoal nem domiciliar!',
           'Ingresso em Domicílio por Flagrante (STF Tema 280 — RE 603.616): A entrada forçada em domicílio sem mandado judicial SÓ é lícita quando amparada em FUNDADAS RAZÕES prévias, devidamente justificadas a posteriori, sob pena de responsabilidade e nulidade de todas as provas apreendidas.',
@@ -272,6 +276,7 @@ export const TEORIA_APROFUNDAMENTO_CPP: Record<string, ConteudoAprofundadoTopico
         pontosChave: [
           'Reconhecimento fotográfico ou por WhatsApp SEM alinhamento com semelhantes é NULO como prova única de condenação e NÃO pode ser convalidado em juízo apenas pela confirmação da vítima (efeito indutivo da memória falsa!).',
           'Livre Convencimento Motivado (Art. 155 CPP): O juiz NÃO pode fundamentar condenação EXCLUSIVAMENTE nos elementos colhidos no inquérito policial, ressalvadas as provas cautelares, não repetíveis e antecipadas (ex: exame de corpo de delito necroscópico, interceptação telefônica).',
+          'Reconhecimento irregular também não basta para decretar a prisão preventiva.',
         ],
       },
     ],
@@ -288,7 +293,7 @@ export const TEORIA_APROFUNDAMENTO_CPP: Record<string, ConteudoAprofundadoTopico
     jurisprudenciaVinculada: [
       'STF Tema 280 (RE 603.616): Entrada forçada em domicílio sem mandado judicial só é lícita diante de fundadas razões objetivas prévias de flagrante delito.',
       'STJ HC 598.886 / Art. 226 CPP: Inobservância das formalidades do Art. 226 torna inválido o reconhecimento de pessoas, inclusive fotográfico.',
-      'STJ Súmula Vinculante 14 STF: É direito do defensor, no interesse do representado, ter acesso amplo aos elementos de prova já documentados em procedimento investigatório (não inclui diligências em andamento não documentadas!).',
+      'STF Súmula Vinculante 14: É direito do defensor, no interesse do representado, ter acesso amplo aos elementos de prova já documentados em procedimento investigatório (não inclui diligências em andamento não documentadas!).',
     ],
     mnemonicos: [
       {
@@ -348,18 +353,21 @@ export const TEORIA_APROFUNDAMENTO_CPP: Record<string, ConteudoAprofundadoTopico
           'O processo penal brasileiro é regido pelo princípio fundamental "Pas de nullité sans grief" (Art. 563 CPP): NENHUM ato será declarado nulo se da nulidade não resultar PREJUÍZO para a acusação ou para a defesa! Nulidade ABSOLUTA viola interesse público/garantia constitucional fundamental (pode ser reconhecida de ofício a qualquer tempo, mesmo após trânsito em julgado via revisão criminal/HC em favor do réu). Nulidade RELATIVA viola norma infraconstitucional de interesse preponderante das partes (exige arguição no momento oportuno sob pena de PRECLUSÃO e prova do prejuízo).',
         pontosChave: [
           'Súmula 160 STF: É NULA a decisão do Tribunal que acolhe, contra o réu, nulidade não arguida no recurso da acusação, ressalvados os casos de recurso de ofício.',
-          'Súmula 712 STF e Súmula 523 STF: A falta de defesa gera nulidade ABSOLUTA; a sua deficiência só o anulará se houver prova de prejuízo para o réu!',
+          'Súmula 523 STF: A falta de defesa gera nulidade ABSOLUTA; a sua deficiência só o anulará se houver prova de prejuízo para o réu!',
           'Nenhuma das partes poderá arguir nulidade a que haja dado causa, ou para que tenha concorrido (Art. 565 CPP — vedação ao comportamento contraditório / nemo auditur propriam turpitudinem allegans).',
         ],
       },
       {
         titulo: '2. Principais Recursos em Espécie & Habeas Corpus (Arts. 574 a 667 CPP)',
         conteudo:
-          'Prazos recursais essenciais: APELAÇÃO (Art. 593) = 5 dias para interpor (+ 8 dias para razões); no JECrim = 10 dias já com razões; RECURSO EM SENTIDO ESTRITO — RESE (Art. 581) = 5 dias para interpor (+ 2 dias para razões; cabe contra decisão que rejeita denúncia/queixa, pronuncia réu no Júri, concede/nega fiança ou liberdade provisória!); EMBARGOS DE DECLARAÇÃO = 2 dias no CPP comum e 5 dias no JECrim; EMBARGOS INFRINGENTES E DE NULIDADE = 10 dias, PRIVATIVOS DA DEFESA quando decisão de 2º grau não for unânime desfavorável ao réu!',
+          'Prazos recursais essenciais: APELAÇÃO (Art. 593) = 5 dias para interpor (+ 8 dias para razões); no JECrim = 10 dias já com razões; RECURSO EM SENTIDO ESTRITO — RESE (Art. 581) = 5 dias para interpor (+ 2 dias para razões; cabe contra decisão que rejeita denúncia/queixa, pronuncia réu no Júri, concede ou nega fiança, concede liberdade provisória!); EMBARGOS DE DECLARAÇÃO = 2 dias no CPP comum e 5 dias no JECrim; EMBARGOS INFRINGENTES E DE NULIDADE = 10 dias, PRIVATIVOS DA DEFESA quando decisão de 2º grau não for unânime desfavorável ao réu!',
         pontosChave: [
-          'Habeas Corpus (Art. 647 CPP / Art. 5º LXVIII CF): protege exclusivamente a LIBERDADE DE LOCOMOÇÃO (não cabe para pena de multa isolada, suspensão da CNH ou perda de cargo público — Súmula 693 e 695 STF!). Admite impetração sem advogado e por qualquer pessoa.',
+          'Habeas Corpus (Art. 647 CPP / Art. 5º LXVIII CF): protege exclusivamente a LIBERDADE DE LOCOMOÇÃO (não cabe para pena de multa isolada, suspensão da CNH ou perda de cargo público — Súmulas 693 e 694 do STF!). Admite impetração sem advogado e por qualquer pessoa.',
           'Princípio da Fungibilidade Recursal (Art. 579 CPP): salvo má-fé, a parte não será prejudicada pela interposição de um recurso por outro — desde que observado o prazo do recurso correto (jurisprudência majoritária exige ausência de erro grosseiro/tempestividade!).',
           'Vedação à "Reformatio in Pejus" (Art. 617 CPP): em recurso EXCLUSIVO da defesa, o tribunal NÃO pode agravar a situação do réu (nem mesmo para reconhecer nulidade absoluta desfavorável não recorrida pelo MP — Súmula 160 STF!).',
+          'Contra impronúncia e absolvição sumária no júri cabe apelação (art. 416), e não RESE.',
+          'Revisão criminal: ação exclusiva da defesa, sem prazo, cabível até depois da morte do condenado.',
+          'Punição disciplinar militar: o habeas corpus só examina a legalidade, e não o mérito (CF, art. 142, § 2º). Extinta a pena privativa de liberdade, não cabe habeas corpus (Súmula 695 do STF).',
         ],
       },
     ],
@@ -387,7 +395,7 @@ export const TEORIA_APROFUNDAMENTO_CPP: Record<string, ConteudoAprofundadoTopico
       {
         sigla: 'SÚMULA 523 STF: FALTA = ABSOLUTA · DEFICIÊNCIA = PREJUÍZO',
         significado: 'Regime de nulidades na atuação defensiva',
-        aplicacao: 'Cai repetidamente em provas do Cebraspe e FGV.',
+        aplicacao: 'Use para não trocar um conceito pelo outro.',
       },
     ],
     dicasProva: [

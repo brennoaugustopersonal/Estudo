@@ -86,7 +86,7 @@ const CADERNO_PCTO_BASE: CadernoCompletoOficial = {
       padraoCobranca: 'Compreensão global no padrão CEBRASPE (A–E)',
       padraoErroExplorado: 'Reducionismo ("resume-se"), suficiência indevida ("por si só") e flexibilização inexistente.',
       armadilhaIdentificada: 'A alternativa E tenta seduzir quem conhece hash ao afirmar que ele substitui o registro cronológico.',
-      estrategiaResolucao: 'Releia as frases iniciais dos três parágrafos do Texto I e elimine qualquer opção com termos absolutos.',
+      estrategiaResolucao: 'Releia as frases iniciais dos três parágrafos do Texto I e verifique em cada opção se o texto de fato afirma aquilo.',
       nivelDificuldade: 'Médio',
       statusLegislacao: 'VIGENTE',
       fonteOficialUrl: 'https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2023/lei/l14735.htm',
@@ -119,7 +119,7 @@ const CADERNO_PCTO_BASE: CadernoCompletoOficial = {
       gabaritoOficial: 'C',
       explicacao: '"Todavia" é conjunção coordenativa adversativa (ideia de contraste/ressalva). "Entretanto" pertence à mesma classe e preserva sentido e pontuação originais. "Porquanto" indica causa/explicação; "Consoante" indica conformidade; "Por conseguinte" indica conclusão; "Outrossim" indica adição.',
       conceitoChave: 'Valor semântico das conjunções adversativas',
-      padraoCobranca: 'Substituição lexical clássica da banca CEBRASPE',
+      padraoCobranca: 'Substituição lexical',
       padraoErroExplorado: 'Confundir "porquanto" (causal) com "contudo/todavia" (adversativo).',
       armadilhaIdentificada: 'Palavras formais como "outrossim" e "porquanto" costumam enganar em substituições de adversativas.',
       estrategiaResolucao: 'Substitua mentalmente por "mas/porém": apenas "entretanto" mantém o contraste argumentativo.',
@@ -192,7 +192,7 @@ const CADERNO_PCTO_BASE: CadernoCompletoOficial = {
       explicacao: 'A alternativa C integra os três pilares do caso: (1) geração de hash e lacre preservam a cadeia de custódia dos arts. 158-A a 158-F do CPP (hash é unidirecional, não reversível!); (2) segundo STJ e art. 5º, XII, CF/88, a apreensão do aparelho não autoriza devassar mensagens privadas sem autorização judicial (salvo consentimento válido ou situações excepcionais estritas); (3) o Estatuto vigente da PC-TO é a Lei Estadual nº 3.461/2019 (não confundir com a Lei 8.508/2006, que é do Maranhão!).',
       conceitoChave: 'Separação TO vs MA + cadeia de custódia digital + STJ celular',
       padraoCobranca: 'Questão interdisciplinar típica do bloco específico PC-TO',
-      padraoErroExplorado: 'Misturar lei estatual do MA (8.508/06) com a do TO (3.461/19) ou tratar hash como criptografia reversível.',
+      padraoErroExplorado: 'Misturar lei estadual do MA (8.508/06) com a do TO (3.461/19) ou tratar hash como criptografia reversível.',
       armadilhaIdentificada: 'A alternativa B testa diretamente se o candidato confunde PCMA (8.508/2006) com PC-TO (3.461/2019).',
       estrategiaResolucao: 'Marque mentalmente: no Tocantins, 3.461/2019 é o estatuto e 4.653/2025 é a unificação dos cargos; SHA-256 é unidirecional.',
       nivelDificuldade: 'Difícil',
@@ -216,6 +216,7 @@ function escolherExtrasParaCaderno(
     (q) =>
       q.formato === caderno.formato &&
       q.concursoAlvo.includes(caderno.concursoId) &&
+      (q.formato !== 'MULTIPLA_ESCOLHA' || q.alternativas?.length === 5) &&
       !idsJaNoCaderno.has(q.id) &&
       !idsUsadosGlobal.has(q.id)
   );

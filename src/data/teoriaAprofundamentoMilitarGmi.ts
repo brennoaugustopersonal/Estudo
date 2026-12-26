@@ -9,18 +9,20 @@ export const TEORIA_APROFUNDAMENTO_MILITAR_GMI: Record<string, ConteudoAprofunda
       {
         titulo: '1. Crimes Militares em Espécie (Arts. 149 a 354 CPM): Deserção, Desrespeito, Insubordinação e Abandono',
         conteudo:
-          'Os crimes propriamente militares (só podem ser praticados por militar) estruturam a hierarquia e a disciplina: (1) MOTIM (Art. 149 CPM): reunirem-se militares ou assemelhados agindo contra ordem de superior, recusando obediência ou praticando violência (se ESTIVEREM ARMADOS = REVOLTA, Art. 149 § único!); (2) DESERÇÃO (Art. 187 CPM): ausentar-se o militar, sem licença, da unidade onde serve ou do lugar em que deve permanecer, por MAIS DE 8 DIAS (conta-se da 0h do dia seguinte à verificação da ausência — a consumação ocorre no 9º dia! A praça sem estabilidade só pode ser denunciada depois de reincluída no serviço ativo — Súmula 12 do STM); (3) ABANDONO DE POSTO (Art. 195 CPM): abandonar, sem ordem superior, o posto ou lugar de serviço que lhe tenha sido designado (crime instantâneo — basta sair temporariamente!).',
+          'Os crimes propriamente militares (só podem ser praticados por militar) estruturam a hierarquia e a disciplina: (1) MOTIM (Art. 149 CPM): reunirem-se militares agindo contra ordem de superior, recusando obediência ou praticando violência (se ESTIVEREM ARMADOS = REVOLTA, Art. 149 § único!); (2) DESERÇÃO (Art. 187 CPM): ausentar-se o militar, sem licença, da unidade onde serve ou do lugar em que deve permanecer, por MAIS DE 8 DIAS (conta-se da 0h do dia seguinte à verificação da ausência — a consumação ocorre no 9º dia! A praça sem estabilidade só pode ser denunciada depois de reincluída no serviço ativo — Súmula 12 do STM); (3) ABANDONO DE POSTO (Art. 195 CPM): abandonar, sem ordem superior, o posto ou lugar de serviço que lhe tenha sido designado (crime instantâneo — basta sair temporariamente!).',
         pontosChave: [
           'Recusa de Obediência (Art. 163) vs Desobediência (Art. 301): na Recusa de Obediência há desrespeito direto a ordem de superior sobre assunto ou matéria de serviço militar (crime propriamente militar!); na Desobediência (Art. 301) trata-se de ordem legal de autoridade militar em geral (crime impropriamente militar, praticável até por civil contra Forças Armadas!).',
           'Embriaguez em serviço (Art. 202 CPM) vs Dormir em serviço (Art. 203 CPM): Dormir em serviço é punido mesmo sem resultado danoso, desde que em serviço de quarto/vigia/sentinela!',
+          'Conspiração (art. 152): exceção em que a lei pune o simples ajuste, que é ato preparatório.',
+          'Desrespeito a superior (art. 160) só existe diante de outro militar.',
         ],
       },
       {
         titulo: '2. Crimes Militares contra a Administração Militar e a Pessoa (Arts. 205–354 CPM)',
         conteudo:
-          'Com a Lei nº 13.491/2017, o Art. 9º, II do CPM ampliou os crimes militares impróprios para abranger TODOS os crimes previstos no Código Penal e na Legislação Penal Extravagante (como tortura, abuso de autoridade, tráfico, organização criminosa e Maria da Penha — atenção ao contexto militar!) quando praticados por militar da ativa nas hipóteses do Art. 9º! Peculato militar (Art. 303): admite modalidade culposa se concorrer culposamente para o crime de outrem (Art. 303 § 3º — se reparar antes da sentença irrevogável, extingue a punibilidade; se depois, reduz pela metade!).',
+          'Com a Lei nº 13.491/2017, o Art. 9º, II do CPM ampliou os crimes militares impróprios para abranger TODOS os crimes previstos no Código Penal e na Legislação Penal Extravagante (como tortura, abuso de autoridade, tráfico, organização criminosa e Maria da Penha — atenção ao contexto militar!) quando praticados por militar da ativa nas hipóteses do Art. 9º! Peculato militar (Art. 303): admite modalidade culposa se concorrer culposamente para o crime de outrem (art. 303, § 3º). A reparação do dano antes da sentença irrecorrível extingue a punibilidade; depois dela, reduz a pena à metade (§ 4º).',
         pontosChave: [
-          'Homicídio doloso praticado por militar estadual contra CIVIL em serviço: a competência constitucional é do TRIBUNAL DO JÚRI da Justiça Comum (Art. 125, § 4º CF/88)! Exceção: militar federal (Exército/Marinha/Aeronáutica) em missão de GLO/defesa nacional vai à Justiça Militar da União (Art. 9º, § 2º CPM — mas atenção à ADI 5901 pendente/critérios estritos!).',
+          'Homicídio doloso praticado por militar estadual contra CIVIL em serviço: a competência constitucional é do TRIBUNAL DO JÚRI da Justiça Comum (Art. 125, § 4º CF/88)! Exceção: militar federal (Exército/Marinha/Aeronáutica) em missão de GLO/defesa nacional vai à Justiça Militar da União (art. 9º, § 2º, do CPM). A regra é questionada no STF pela ADI 5901.',
           'Crimes dolosos contra a vida de MILITAR contra outro MILITAR DA ATIVA em situação do Art. 9º: competência da JUSTIÇA MILITAR (Conselho de Justiça, NÃO vai ao Tribunal do Júri!).',
         ],
       },
@@ -41,7 +43,7 @@ export const TEORIA_APROFUNDAMENTO_MILITAR_GMI: Record<string, ConteudoAprofunda
     ],
     mnemonicos: [
       {
-        sigla: 'DESERÇÃO = + DE 8 DIAS · MOTIM (Desarmado) -> REVOLTA (Armado)',
+        sigla: 'DESERÇÃO = + DE 8 DIAS · MOTIM (Desarmado) → REVOLTA (Armado)',
         significado: 'Art. 187 e Art. 149 do CPM',
         aplicacao: 'Contagem do prazo de graça da deserção começa à 0h do dia seguinte ao da ausência verificada.',
       },
@@ -79,22 +81,23 @@ export const TEORIA_APROFUNDAMENTO_MILITAR_GMI: Record<string, ConteudoAprofunda
   'cppm-ipm-prisao-militar': {
     secoesDoutrina: [
       {
-        titulo: '1. Inquérito Policial Militar — IPM (Arts. 9º a 28 CPPM): Prazos e Encarregado',
-        conteudo:
-          'O IPM é a apuração sumária de fato que, nos termos legais, configure crime militar e de sua autoria, presidido pelo ENCARREGADO DO IPM (oficial de posto superior ao do indiciado — nunca inferior ou mais moderno!). Prazos de conclusão do IPM (Art. 20 CPPM — MUITO COBRADO!): (1) Indiciado PRESO = 20 DIAS contados a partir do dia em que se executar a ordem de prisão (improrrogável!); (2) Indiciado SOLTO = 40 DIAS contados da data em que se instaurar o inquérito, PRORROGÁVEL por mais 20 DIAS pela autoridade militar superior em casos excepcionais!',
+        titulo: 'Inquérito Policial Militar (IPM — Arts. 9º–28 CPPM): Prazos e Autoridades',
+        conteudo: 'O Inquérito Policial Militar é a apuração sumária de fato que, nos termos legais, configure crime militar e de sua autoria. Atenção aos prazos (MUITO diferentes do CPP comum!): indiciado PRESO → 20 DIAS (improrrogáveis — art. 20 CPPM!); indiciado SOLTO → 40 DIAS (prorrogáveis por mais 20 dias pela autoridade militar superior, se houver exame ou perícia não concluídos ou diligência indispensável — art. 20, § 1º). Compare com o CPP comum (10 dias preso / 30 dias solto!). O IPM também é sigiloso (mas o advogado tem acesso às peças já documentadas — SV 14 STF), inquisitivo e dispensável se já houver justa causa. O encarregado do IPM deve ter posto superior ao do indiciado. Se não for possível, serve oficial do mesmo posto, desde que mais antigo (art. 7º, §§ 2º e 3º).',
         pontosChave: [
-          'Comparativo fatal de Prazos de Inquérito: CPP comum = 10 preso / 30 solto (+30); CPPM Militar = 20 preso / 40 solto (+20); Justiça Federal = 15 (+15) preso / 30 solto; Drogas = 30 (+30) preso / 90 (+90) solto!',
-          'Incomunicabilidade no IPM (Art. 17 CPPM): O texto original de 1969 previa incomunicabilidade do indiciado por até 3 dias — ATENÇÃO: segundo o STF, a incomunicabilidade de preso NÃO foi recepcionada pela CF/88 (veda incomunicabilidade até no estado de defesa!).',
-          'Independência para arquivamento (Art. 24 CPPM): A autoridade militar NÃO pode mandar arquivar os autos de inquérito, ainda que conclusivo pela inexistência de crime.',
+          'Prazos do IPM (art. 20 CPPM): 20 dias PRESO | 40 + 20 dias SOLTO (não confundir com CPP comum!).',
+          'Encarregado do IPM: oficial de posto superior (ou mais antigo, se mesmo posto) ao do investigado.',
+          'Arquivamento do IPM: exclusivo da autoridade JUDICIÁRIA (vedado ao comandante arquivar — art. 24 CPPM).',
+          'Compare os prazos do inquérito: CPP, 10 dias (preso) e 30 (solto); Justiça Federal, 15 + 15 e 30; Lei de Drogas, 30 + 30 e 90 + 90; IPM, 20 e 40 + 20.',
+          'Incomunicabilidade (art. 17 do CPPM): o texto de 1969 permitia até 3 dias. A Constituição veda a incomunicabilidade do preso até no estado de defesa (art. 136, § 3º, IV).',
         ],
       },
       {
         titulo: '2. Prisão em Flagrante Militar, Prisão Preventiva e Menagem (Arts. 243–269 CPPM)',
         conteudo:
-          'No CPPM, quem lavra o Auto de Prisão em Flagrante Delito (APFD) é a autoridade militar comandante/oficial de dia ou oficial encarregado — se o preso for oficial de posto superior, passa-se a condução a oficial mais antigo! Prazo da Nota de Culpa no CPPM: 24 horas (Art. 247 § 2º). Atenção à PRISÃO CAUTELAR DE OFICIAL: o oficial militar preso em flagrante ou preventivamente fica recolhido em quartel da corporação ou prisão especial adequada ao posto, sob comando de oficial de posto igual ou superior!',
+          'No CPPM, quem lavra o Auto de Prisão em Flagrante Delito (APFD) é a autoridade militar comandante/oficial de dia ou oficial encarregado — se o preso for oficial de posto superior, passa-se a condução a oficial mais antigo! Prazo da nota de culpa no CPPM: 24 horas após a prisão (art. 247). Atenção à PRISÃO CAUTELAR DE OFICIAL: o oficial militar preso em flagrante ou preventivamente fica recolhido em quartel da corporação ou prisão especial adequada ao posto, sob comando de oficial de posto igual ou superior!',
         pontosChave: [
           'Detenção de Indiciado pelo Encarregado do IPM (Art. 18 CPPM): O texto literal do Art. 18 previa detenção administrativa por até 30 dias (+20) pelo encarregado para averiguações — depois da CF/88 (art. 5º, LXI), prisão sem flagrante e sem ordem judicial só é admitida na transgressão militar e no crime PROPRIAMENTE militar. Fora disso, o encarregado precisa pedir a prisão ao juiz.',
-          'Deserção e Insubmissão na CPPM: são crimes em que NÃO cabe liberdade provisória? O STF superou vedações automáticas e exige fundamentação concreta dos requisitos cautelares.',
+          'Deserção e insubmissão: o STF não aceita a proibição automática de liberdade provisória. A prisão precisa de fundamentação concreta.',
         ],
       },
     ],
@@ -125,7 +128,7 @@ export const TEORIA_APROFUNDAMENTO_MILITAR_GMI: Record<string, ConteudoAprofunda
     ],
     pegadinhasComparadas: [
       {
-        certo: 'Na Justiça Militar, todas as infrações penais militares são processadas mediante ação penal pública incondicionada (salvo a subsidiária constitucional).',
+        certo: 'A ação penal militar é pública e, em regra, incondicionada. A exceção são os crimes dos arts. 136 a 141 do CPM, que dependem de requisição (art. 122 do CPM e art. 31 do CPPM).',
         pegadinha: 'Afirmar que o crime militar de lesão corporal leve ou calúnia exige queixa-crime privada ou representação no CPPM.',
       },
       {
@@ -162,19 +165,21 @@ export const TEORIA_APROFUNDAMENTO_MILITAR_GMI: Record<string, ConteudoAprofunda
       {
         titulo: '1. Violência contra Superior e Inferior (Arts. 157 a 176 CPM) & Rigor Excessivo',
         conteudo:
-          'Violência contra SUPERIOR (Art. 157 CPM): praticar violência contra superior (detenção de 3 meses a 2 anos; se superior for Comandante da unidade ou Oficial General = reclusão de 3 a 9 anos; se resultar lesão grave ou morte = agrava/soma penas!). Violência contra INFERIOR (Art. 175 CPM): praticar violência contra inferior (detenção de 3 meses a 1 ano). Rigor Excessivo (Art. 174 CPM): exceder a faculdade de punir o subordinado, fazendo-o com rigor NÃO permitido, ou ofendendo-o por palavra, ato ou escrito!',
+          'Violência contra SUPERIOR (Art. 157 CPM): praticar violência contra superior (detenção de 3 meses a 2 anos; se o superior for comandante da unidade do agente ou oficial-general, reclusão de 3 a 9 anos; se resultar lesão, soma-se a pena do crime contra a pessoa; se resultar morte, reclusão de 12 a 30 anos). Violência contra INFERIOR (art. 175): detenção de 3 meses a 2 anos, na redação da Lei nº 14.688/2023. Rigor excessivo (art. 174): exceder a faculdade de punir o subordinado, com rigor não permitido, ou ofendê-lo por palavra, ato ou escrito (detenção de 1 a 2 anos).',
         pontosChave: [
           'Oposição a ordem de sentinela (Art. 164 CPM) e Violência contra militar de serviço (Art. 158): protegem o militar que está em serviço de guarda/vigilância/policiamento mesmo contra superior hierárquico se a ordem da sentinela decorrer de consignação legal!',
-          'Desrespeito a superior (Art. 160): exige que o desrespeito aconteça DIANTE DE OUTRO MILITAR (elemento normativo obrigatório!). Se for a sós sem testemunha militar, é transgressão disciplinar ou desacato/injúria!',
+          'Desrespeito a superior (Art. 160): exige que o desrespeito aconteça DIANTE DE OUTRO MILITAR. Sem outro militar presente, o art. 160 não se aplica. O fato pode ser transgressão disciplinar, injúria ou desacato a superior (art. 298), conforme o caso.',
         ],
       },
       {
         titulo: '2. Deserção Especial (Art. 190), Insubmissão (Art. 183) e Concussão/Corrupção Militar',
         conteudo:
-          'Deserção Especial (Art. 190 CPM): deixar o militar de apresentar-se no momento da partida do navio ou aeronave de que é tripulante, ou do deslocamento da unidade em que serve (consuma-se INSTANTANEAMENTE sem os 8 dias de graça!). Insubmissão (Art. 183 CPM): deixar de apresentar-se o convocado à incorporação dentro do prazo marcado ou ausentar-se antes do ato oficial de incorporação — crime próprio de CIVIL/CONVOCADO (único crime propriamente militar que, em rigor técnico, tem por sujeito ativo o convocado ainda não incorporado — atenção à controvérsia doutrinária: para o CPM/STM, Insubmissão é crime militar praticado por convocado; antes da incorporação não é militar da ativa!).',
+          'Deserção Especial (Art. 190 CPM): deixar o militar de apresentar-se no momento da partida do navio ou aeronave de que é tripulante, ou do deslocamento da unidade em que serve (consuma-se INSTANTANEAMENTE sem os 8 dias de graça!). Insubmissão (Art. 183 CPM): deixar de apresentar-se o convocado à incorporação dentro do prazo marcado ou ausentar-se antes do ato oficial de incorporação — crime que só o CONVOCADO pratica, antes de se tornar militar da ativa. A doutrina diverge se ele é propriamente militar, justamente porque o autor ainda é civil.',
         pontosChave: [
           'Atenção à distinção INSUBMISSÃO (Art. 183 — convocado civil que não comparece para incorporação inicial) vs INSUBORDINAÇÃO (Arts. 163–166 — crimes contra a autoridade como recusa de obediência, oposição a sentinela, reunião ilícita)!',
           'Atenuante especial da Deserção (Art. 189): se o desertor se apresentar voluntariamente dentro de 8 dias após a consumação do crime, a pena é diminuída pela METADE; se entre o 9º e o 60º dia, diminui de 1/3!',
+          'A insubmissão é julgada na Justiça Militar da União e não ocorre na PM.',
+          'Crítica indevida (art. 166): criticar publicamente ato de superior ou assunto de disciplina militar.',
         ],
       },
     ],
@@ -200,7 +205,7 @@ export const TEORIA_APROFUNDAMENTO_MILITAR_GMI: Record<string, ConteudoAprofunda
       },
     ],
     dicasProva: [
-      'Na deserção comum (Art. 187), a consumação se dá ao término dos 8 dias (no 9º dia), e o prazo prescricional só começa a correr quando cessada a permanência ou aos 45 anos (praça) / 60 anos (oficial) — Art. 132 CPM!',
+      'Na deserção comum (art. 187), a consumação ocorre passados os 8 dias. Mesmo vencido o prazo da prescrição, a punibilidade do desertor só se extingue aos 45 anos de idade ou, se oficial, aos 60 (art. 132 do CPM).',
       'Concussão, corrupção passiva e prevaricação militares estão nos Arts. 305, 308 e 319 do CPM com estrutura similar ao Código Penal.',
     ],
     pegadinhasComparadas: [
@@ -228,7 +233,7 @@ export const TEORIA_APROFUNDAMENTO_MILITAR_GMI: Record<string, ConteudoAprofunda
         pergunta: 'Qual a diferença básica entre Insubmissão e Deserção no CPM?',
         opcoes: [
           'Na insubmissão o convocado deixa de se apresentar à incorporação; na deserção o já militar ausenta-se sem licença por mais de 8 dias.',
-          'Na insubmissão a pena é perpétua; na deserção é apenas multa.',
+          'A insubmissão é crime do militar da ativa; a deserção é crime do convocado.',
           'Ambas são praticadas exclusivamente por oficiais superiores.',
         ],
         corretaIndex: 0,
@@ -242,10 +247,10 @@ export const TEORIA_APROFUNDAMENTO_MILITAR_GMI: Record<string, ConteudoAprofunda
       {
         titulo: '1. Menagem (Arts. 263 a 269 CPPM) — Instituto Cautelar Típico da Justiça Militar',
         conteudo:
-          'A MENAGEM é medida cautelar alternativa à prisão provisória privativa de liberdade, concedida pelo JUIZ (Conselho de Justiça) em crimes cuja pena máxima privativa de liberdade NÃO exceda 4 ANOS! Consiste em permanecer o indiciado/acusado livre dentro de determinado local — podendo ser cumprida NO QUARTEL/ACAMPAMENTO (para militares) OU NA PRÓPRIA RESIDÊNCIA (para civis, militares da reserva ou casos especiais em que o juiz autorize!).',
+          'A MENAGEM é medida cautelar alternativa à prisão provisória privativa de liberdade, concedida pelo juiz, depois de ouvir o Ministério Público (art. 264, § 1º), em crimes cuja pena máxima privativa de liberdade NÃO exceda 4 ANOS! Consiste em permanecer o indiciado/acusado livre dentro de determinado local — para o militar, o lugar onde residia quando ocorreu o crime, a sede do juízo ou quartel, navio, acampamento ou estabelecimento militar; para o civil, a sede do juízo ou lugar sujeito à administração militar (CPPM, art. 264).',
         pontosChave: [
-          'DETRAÇÃO PENAL NA MENAGEM (Art. 268 CPPM — CAI MUITO!): A menagem cumprida em RESIDÊNCIA ou CIDADE NÃO É COMPUTADA na detração (não abate da pena final!); JÁ a menagem cumprida em RECINTO MILITAR / QUARTEL ou NAVIO É COMPUTADA PARA DETRAÇÃO na execução da pena!',
-          'Cessação/Revogação da Menagem: se o beneficiado retirar-se do lugar para o qual foi concedida a menagem ou não comparecer a ato judicial sem justa causa, a menagem é CASSADA (Art. 266) e não poderá mais ser concedida no mesmo processo!',
+          'DETRAÇÃO PENAL NA MENAGEM (Art. 268 CPPM): A menagem cumprida em RESIDÊNCIA ou CIDADE NÃO É COMPUTADA na detração (não abate da pena final!); JÁ a menagem cumprida em RECINTO MILITAR / QUARTEL ou NAVIO É COMPUTADA PARA DETRAÇÃO na execução da pena!',
+          'Cessação/Revogação da Menagem: se o beneficiado retirar-se do lugar para o qual foi concedida a menagem ou não comparecer a ato judicial sem justa causa, a menagem é cassada (art. 265) e a situação é comunicada ao juiz.',
         ],
       },
       {
@@ -253,7 +258,7 @@ export const TEORIA_APROFUNDAMENTO_MILITAR_GMI: Record<string, ConteudoAprofunda
         conteudo:
           'Na Justiça Militar Estadual (Art. 125 § 5º CF/88 — EC 45/2004): (1) Compete ao JUIZ DE DIREITO DO JUÍZO MILITAR julgar SINGULARMENTE (monocraticamente!) os crimes militares cometidos contra CIVIS e as ações judiciais contra atos disciplinares militares! (2) Compete ao CONSELHO DE JUSTIÇA (presidido pelo Juiz de Direito + 4 oficiais militares!) julgar os demais crimes militares (praticados contra outros militares ou contra instituições/patrimônio militar!).',
         pontosChave: [
-          'Conselho ESPECIAL de Justiça (Art. 16 LOJM/CPPM): constituído especificamente para julgar OFICIAIS (exceto oficiais-generais, julgados diretamente pelo STM na União e pelo TJ na Justiça Estadual de 1º/2º grau — atenção às regras de foro!). Dissolve-se ao fim de cada processo.',
+          'Conselho ESPECIAL de Justiça (Art. 16 LOJM/CPPM): constituído para julgar OFICIAIS e dissolvido ao fim de cada processo. Na Justiça Militar da União, os oficiais-generais são julgados pelo STM. Nos Estados não há oficial-general: o coronel também vai ao Conselho Especial.',
           'Conselho PERMANENTE de Justiça: constituído trimestralmente para julgar PRAÇAS (soldados, cabos, sargentos e subtenentes)!',
         ],
       },
@@ -286,7 +291,7 @@ export const TEORIA_APROFUNDAMENTO_MILITAR_GMI: Record<string, ConteudoAprofunda
     ],
     dicasProva: [
       'Nos Estados com efetivo da PM e CBM SUPERIOR a 20.000 integrantes, a CF faculta a criação de Tribunal de Justiça Militar (TJM) — apenas SP, MG e RS possuem TJM! Nos demais Estados (como o Maranhão), a 2ª instância militar é o próprio Tribunal de Justiça (TJMA)!',
-      'Não cabe menagem ao reincidente (salvo raras exceções) nem a crimes cuja pena máxima privativa de liberdade exceda 4 anos.',
+      'Não se concede menagem ao reincidente (art. 269 do CPPM) nem em crimes cuja pena máxima privativa de liberdade exceda 4 anos.',
     ],
     pegadinhasComparadas: [
       {
@@ -330,7 +335,7 @@ export const TEORIA_APROFUNDAMENTO_MILITAR_GMI: Record<string, ConteudoAprofunda
           'A Polícia Militar do Maranhão (PMMA) — regida pela Lei Estadual nº 6.513/1995 (Estatuto da PMMA) e subordinada ao Governador do Estado via SSP/MA — é força auxiliar e reserva do Exército Brasileiro, organizada com base na HIERARQUIA (ordenação da autoridade em níveis diferentes dentro da estrutura, por postos e graduações) e na DISCIPLINA (rigorosa observância e acatamento integral às leis, regulamentos e ordens)! Círculos Hierárquicos: (1) Oficiais Superiores (Coronel, Tenente-Coronel, Major); (2) Oficiais Intermediários (Capitão); (3) Oficiais Subalternos (1º Tenente, 2º Tenente); (4) Praças Especiais (Aspirante a Oficial e Aluno Oficial/Cadete); (5) Praças (Subtenente, 1º/2º/3º Sargentos, Cabos e Soldados).',
         pontosChave: [
           'POSTO = grau hierárquico do OFICIAL (conferido por ato do Governador do Estado — Carta Patente!); GRADUAÇÃO = grau hierárquico da PRAÇA (conferida pelo Comandante-Geral da PMMA)!',
-          'Estabilidade da Praça (Art. 48/50 Lei 6.513/95 c/c CF Art. 42 e Art. 142): praças adquirem estabilidade após 10 ANOS de tempo de efetivo serviço na corporação (atenção às leis estaduais/ECs locais e estatuto literal de 10 anos da praça vs vitaliciedade relativa do oficial por Tribunal competente Art. 142 § 3º VI!).',
+          'Estabilidade da praça: 5 anos de efetivo exercício no estatuto da PMMA (art. 62, III, a). A Lei nº 14.751/2023, nacional, fala em 3 anos. Veja qual lei o enunciado cita.',
           'Regra Constitucional das Forças Armadas/PM (Art. 142, § 3º, IV CF): Ao militar são PROIBIDAS a SINDICALIZAÇÃO e a GREVE! E enquanto em serviço ativo, NÃO pode estar filiado a partidos políticos (Art. 142, § 3º, V)!',
         ],
       },
@@ -339,8 +344,10 @@ export const TEORIA_APROFUNDAMENTO_MILITAR_GMI: Record<string, ConteudoAprofunda
         conteudo:
           'No regime disciplinar militar estadual: (1) O OFICIAL da PMMA só perde o posto e a patente se for julgado indigno do oficialato ou com ele incompatível por decisão do TRIBUNAL competente (TJMA, em caráter permanente!) mediante Conselho de Justificação — inclusive se condenado na Justiça comum ou militar a pena privativa de liberdade SUPERIOR A 2 ANOS (Art. 142, § 3º, VI e VII CF)! (2) A PRAÇA com estabilidade assegurada submete-se a Conselho de Disciplina (CD) antes da exclusão/licenciamento a bem da disciplina, garantida ampla defesa e contraditório (Súmula 673 STF: a perda da graduação das praças pode decorrer do processo judicial militar OU de processo administrativo regular — CD!).',
         pontosChave: [
-          'Princípio da Hierarquia x Devoção ao Serviço: A responsabilidade criminal, civil e administrativa militar são independentes entre si, mas sentença penal militar condenatória a > 2 anos deflagra procedimento específico de perda de posto/patente para oficiais no Tribunal.',
-          'Comportamento das Praças no RDPM: Excepcional, Ótimo, Bom, Insuficiente e Mau (ingressa no Bom comportamento ao ser incluído após formação).',
+          'Crime e transgressão: As responsabilidades penal, civil e disciplinar são independentes. Mas, se o mesmo fato for crime militar e transgressão, aplica-se somente a pena do crime (art. 55, § 2º, do estatuto).',
+          'O oficial submetido a Conselho de Justificação é afastado das funções automaticamente; a praça e o Aspirante submetidos a Conselho de Disciplina também são afastados das atividades (arts. 60, § 1º, e 61, § 1º).',
+          'Tema 1.200 do STF: a perda da graduação pode ser efeito secundário da condenação, por crime militar ou comum.',
+          'O habeas corpus contra punição disciplinar militar examina só a legalidade, e não o mérito.',
         ],
       },
     ],
@@ -361,13 +368,13 @@ export const TEORIA_APROFUNDAMENTO_MILITAR_GMI: Record<string, ConteudoAprofunda
     mnemonicos: [
       {
         sigla: 'OFICIAL tem POSTO (Governador) · PRAÇA tem GRADUAÇÃO (Comandante-Geral)',
-        significado: 'Distinção terminológica obrigatória do Estatuto da PMMA',
+        significado: 'Quem tem posto, quem tem graduação e quem confere cada um',
         aplicacao: 'Aspirante a Oficial e Cadete/Aluno-Oficial pertencem ao círculo das PRAÇAS ESPECIAIS!',
       },
     ],
     dicasProva: [
       'Alistamento e Candidatura Política do Militar (Art. 14 § 8º CF): Militar alistável é elegível; se tiver MENOS de 10 anos de serviço, afasta-se definitivamente da atividade ao registrar candidatura; se tiver MAIS de 10 anos, será agregado e, se eleito, passa automaticamente à inatividade no ato da diplomação!',
-      'Uso do uniforme na inatividade (reserva/reforma): é vedado comparecer fardado a manifestações de caráter político-partidário!',
+      'Uniforme: é proibido em reunião ou propaganda político-partidária. Na inatividade, só em solenidade militar e, com autorização, em cerimônia cívica, data nacional ou ato social solene (art. 103, § 1º).',
     ],
     pegadinhasComparadas: [
       {
@@ -375,7 +382,7 @@ export const TEORIA_APROFUNDAMENTO_MILITAR_GMI: Record<string, ConteudoAprofunda
         pegadinha: 'Afirmar que o juiz de 1ª instância pode decretar diretamente a perda imediata da patente do Capitão ou Coronel na própria sentença condenatória.',
       },
       {
-        certo: 'Os Aspirantes a Oficial e Alunos-Oficiais integram o círculo de Praças Especiais, e não o quadro de Oficiais Subalternos.',
+        certo: 'Os Aspirantes a Oficial e Alunos-Oficiais integram o círculo de Praças Especiais, e não o de Oficiais Subalternos.',
         pegadinha: 'Classificar o Aspirante a Oficial como Oficial Subalterno (Oficiais Subalternos são apenas 1º e 2º Tenentes!).',
       },
     ],
@@ -385,7 +392,7 @@ export const TEORIA_APROFUNDAMENTO_MILITAR_GMI: Record<string, ConteudoAprofunda
         opcoes: [
           'Posto e Graduação.',
           'Graduação e Posto.',
-          'Classe Especial e Patente.',
+          'Patente e Posto.',
         ],
         corretaIndex: 0,
         explicacao: 'Oficiais ocupam POSTOS (conferidos pelo Governador); Praças possuem GRADUAÇÕES (conferidas pelo Comandante-Geral).',
@@ -408,19 +415,22 @@ export const TEORIA_APROFUNDAMENTO_MILITAR_GMI: Record<string, ConteudoAprofunda
       {
         titulo: '1. Criação, Capacitação e Requisitos de Investidura (Arts. 6º a 12 Lei nº 13.022/2014)',
         conteudo:
-          'O Município pode criar por LEI sua Guarda Municipal, subordinada ao CHEFE DO PODER EXECUTIVO MUNICIPAL (Prefeito — jamais vinculada a comando militar!). Limites máximos de efetivo (Art. 7º): NÃO pode exceder: (a) 0,4% da população em Municípios com até 50.000 habitantes; (b) 0,3% da população entre 50.001 e 500.000 habitantes (faixa de Imperatriz/MA!); (c) 0,2% da população nos Municípios com mais de 500.000 habitantes (garantido nunca ser menor que 0,4% de 50.000 = 200 guardas na faixa média!).',
+          'O Município pode criar por LEI sua Guarda Municipal, subordinada ao CHEFE DO PODER EXECUTIVO MUNICIPAL (Prefeito — jamais vinculada a comando militar!). Limites máximos de efetivo (Art. 7º): NÃO pode exceder: (a) 0,4% da população em Municípios com até 50.000 habitantes; (b) 0,3% da população entre 50.001 e 500.000 habitantes (faixa de Imperatriz/MA!); (c) 0,2% da população nos Municípios com mais de 500.000 habitantes (em cada faixa, o teto nunca fica abaixo do teto da faixa anterior: na faixa média, pelo menos 200 guardas!).',
         pontosChave: [
-          'Requisitos BÁSICOS de investidura (Art. 10 — ROL MUITO COBRADO!): (I) Nacionalidade brasileira; (II) Gozo dos direitos políticos; (III) Quitação com obrigações militares e eleitorais; (IV) Nível MÉDIO completo de escolaridade; (V) Idade mínima de 18 ANOS; (VI) Aptidão física, mental e psicológica; (VII) Idoneidade moral comprovada por investigação social e certidões expedidas perante Poder Judiciário estadual, federal e distrital.',
-          'Cargo em comissão na GMI (Art. 15 e § 1º): Os cargos em comissão das guardas municipais deverão ser providos por MEMBROS EFETIVOS DO QUADRO DE CARREIRA do órgão ou entidade (regra constitucionalmente validada para assegurar liderança técnica de carreira — nos primeiros 4 anos de funcionamento podia haver exceção!). Deve haver progressão funcional com garantia de percentual mínimo para mulheres conforme lei local.',
+          'Requisitos BÁSICOS de investidura (Art. 10): (I) Nacionalidade brasileira; (II) Gozo dos direitos políticos; (III) Quitação com obrigações militares e eleitorais; (IV) Nível MÉDIO completo de escolaridade; (V) Idade mínima de 18 ANOS; (VI) Aptidão física, mental e psicológica; (VII) Idoneidade moral comprovada por investigação social e certidões expedidas perante Poder Judiciário estadual, federal e distrital.',
+          'Cargo em comissão na GMI (Art. 15 e § 1º): Os cargos em comissão das guardas municipais deverão ser providos por MEMBROS EFETIVOS DO QUADRO DE CARREIRA do órgão ou entidade (nos primeiros 4 anos de funcionamento, a guarda pode ser dirigida por profissional de fora do quadro, de preferência com experiência em segurança ou defesa social: § 1º). A lei municipal define percentual mínimo de ocupação dos cargos em todos os níveis da carreira para o sexo feminino (§ 2º) e deve garantir a progressão funcional em todos os níveis (§ 3º).',
+          'Acima de 500 mil habitantes, o teto nunca fica abaixo de 1.500 guardas, que é o da faixa anterior.',
         ],
       },
       {
         titulo: '2. Controle Interno/Externo, Capacitação e Prerrogativas (Arts. 11–18 Lei 13.022/14)',
         conteudo:
-          'Capacitação (Art. 11 e 12): É obrigatório o exercício das atribuições precedido de capacitação específica com matriz curricular compatível da Secretaria Nacional de Segurança Pública (SENASP), facultada formação compartilhada entre municípios via consórcio público (NÃO pode ser ministrada apenas por entidades privadas sem supervisão!). Controle Interno = CORREGEDORIA própria e autônoma (OBRIGATÓRIA em guardas com efetivo SUPERIOR A 50 guardas E em TODAS as que utilizarem arma de fogo, qualquer que seja o efetivo!). Controle Externo = OUVIDORIA independente com mandato!',
+          'Capacitação (Art. 11 e 12): O exercício das atribuições exige capacitação específica, com matriz curricular compatível; a matriz nacional da SENASP pode ser adaptada. Os municípios podem formar suas guardas por convênio ou consórcio. O Estado também pode manter órgão de formação por convênio, mas NÃO o mesmo que forma forças militares (Art. 12, § 3º)! Controle Interno = CORREGEDORIA própria e autônoma (OBRIGATÓRIA em guardas com efetivo SUPERIOR A 50 guardas E em TODAS as que utilizarem arma de fogo, qualquer que seja o efetivo!). Controle Externo = OUVIDORIA independente com mandato!',
         pontosChave: [
           'Prerrogativa do Art. 19: A estrutura hierárquica da Guarda Municipal NÃO pode utilizar denominação idêntica à das forças militares (proibido chamar cargos da GM de Coronel, Major, Cabo, Soldado!)!',
-          'Número telefônico nacional padronizado das Guardas Municipais (Art. 17): 153! E garantia de prisão especial em cela separada dos demais presos enquanto não houver trânsito em julgado!',
+          'Número telefônico nacional padronizado das Guardas Municipais (Art. 17): 153! E garantia de cela separada dos demais presos antes da condenação definitiva (Art. 18)!',
+          'Corregedor e ouvidor têm mandato. A perda depende de decisão da maioria absoluta da Câmara Municipal, por relevante razão de fato (art. 13, § 2º).',
+          'A guarda não pode ficar sujeita a regulamento disciplinar de natureza militar (art. 14, parágrafo único).',
         ],
       },
     ],
@@ -429,7 +439,7 @@ export const TEORIA_APROFUNDAMENTO_MILITAR_GMI: Record<string, ConteudoAprofunda
       cenario:
         'Projeto de lei municipal de cidade com 260 mil habitantes prevê guarda municipal com 30 guardas armados sem Corregedoria própria, chefiada por Coronel PM indicado livremente sem vínculo efetivo na guarda e usando patentes de Cabo e Sargento.',
       analisePassoAPasso: [
-        '1º — Art. 13, § 1º Lei 13.022/14: se a guarda utilizar ARMA DE FOGO, é OBRIGATÓRIA a criação de Corregedoria própria, mesmo com efetivo abaixo de 50 guardas!',
+        '1º — Art. 13, I, da Lei 13.022/14: se a guarda utilizar ARMA DE FOGO, é OBRIGATÓRIA a criação de Corregedoria própria, mesmo com efetivo abaixo de 50 guardas!',
         '2º — Art. 15: cargos de chefia/comissão devem ser providos por membros EFETIVOS do quadro da Guarda (salvo nos primeiros 4 anos de criação). Art. 19: é PROIBIDO usar denominações idênticas às patentes militares!',
       ],
       conclusaoBanca: 'Três ilegalidades diretas diante da Lei nº 13.022/2014 (falta de corregedoria com arma, chefia externa e patentes militares).',
@@ -446,7 +456,7 @@ export const TEORIA_APROFUNDAMENTO_MILITAR_GMI: Record<string, ConteudoAprofunda
       },
       {
         sigla: 'CORREGEDORIA OBRIGATÓRIA = > 50 GUARDAS OU ARMA DE FOGO',
-        significado: 'Art. 13, § 1º da Lei nº 13.022/14',
+        significado: 'Art. 13, I, da Lei nº 13.022/14',
         aplicacao: 'Guarda com apenas 15 guardas, se armada, já precisa obrigatoriamente de Corregedoria!',
       },
     ],
@@ -473,7 +483,7 @@ export const TEORIA_APROFUNDAMENTO_MILITAR_GMI: Record<string, ConteudoAprofunda
           'Somente quando a Guarda Municipal firmar convênio de trânsito com a PRF.',
         ],
         corretaIndex: 0,
-        explicacao: 'Art. 13, § 1º Lei 13.022/14: > 50 servidores OU qualquer efetivo que porte arma de fogo.',
+        explicacao: 'Art. 13, I, da Lei 13.022/14: > 50 servidores OU qualquer efetivo que porte arma de fogo.',
       },
       {
         pergunta: 'Qual é o número telefônico nacional padronizado pelo Art. 17 da Lei nº 13.022/2014 para atendimento das Guardas Municipais?',
@@ -487,12 +497,13 @@ export const TEORIA_APROFUNDAMENTO_MILITAR_GMI: Record<string, ConteudoAprofunda
   'porte-arma-susp-jurisprudencia-gmi': {
     secoesDoutrina: [
       {
-        titulo: '1. Porte de Arma das Guardas Municipais (STF ADC 38 / ADI 5538 & Lei 10.826/03)',
-        conteudo:
-          'DECISÃO HISTÓRICA DO STF (ADIs 5538, 5948 e ADC 38): O STF declarou INCONSTITUCIONAL a limitação do porte de arma das Guardas Municipais por critério populacional (> 50 mil ou 500 mil habitantes do Estatuto do Desarmamento antigo)! Hoje, TODOS os integrantes das Guardas Municipais do Brasil — independentemente do número de habitantes do Município e TANTO EM SERVIÇO QUANTO FORA DE SERVIÇO — possuem direito ao porte funcional de arma de fogo, desde que cumpridos os requisitos legais de capacitação técnica, avaliação psicológica e convênio/autorização com a Polícia Federal e criação de Corregedoria/Ouvidoria!',
+        titulo: 'Evolução do Porte de Arma das Guardas Municipais (ADC 38 / ADIs 5538 e 5948)',
+        conteudo: 'Historicamente, o art. 6º da Lei nº 10.826/2003 (Estatuto do Desarmamento) impunha restrições populacionais ao porte de arma de fogo de guardas municipais: cidades com mais de 500 mil habitantes teriam porte dentro e fora de serviço; entre 50 mil e 500 mil habitantes, apenas em serviço; abaixo de 50 mil habitantes, nenhum porte. Em fevereiro de 2021, o STF (ADI 5.538, ADI 5.948 e ADC 38, rel. Min. Alexandre de Moraes) declarou INCONSTITUCIONAL essa discriminação populacional, reconhecendo o direito ao porte de arma de fogo a TODOS os integrantes das guardas municipais, inclusive em municípios menores e fora de serviço, desde que atendidos os requisitos legais da Polícia Federal (capacitação técnica, aptidão psicológica, mecanismos de fiscalização e corregedoria/ouvidoria — art. 6º, §3º).',
         pontosChave: [
-          'Suspensão do porte (Art. 16 § único Lei 13.022/14): Suspende-se o direito ao porte de arma de fogo em razão de restrição médica, decisão judicial ou justificativa da adoção da medida pelo respectivo dirigente!',
-          'Autorização funcional nacional pela Polícia Federal (SINARM): o porte funcional de GM tem abrangência dentro dos limites do respectivo Estado (salvo deslocamento funcional ou convênio estadual interestadual previsto na regulamentação federal).',
+          'STF (2021): inconstitucional a limitação populacional (50 mil / 500 mil) para porte de arma de GM.',
+          'Porte não é automático: depende de convênio/requisitos técnicos, psicotécnico e órgãos de controle (PF/estatuto).',
+          'Limite territorial: válido nos limites do Estado da respectiva corporação, conforme regulamentação aplicável.',
+          'Suspensão do porte (Lei 13.022/2014, art. 16, parágrafo único): por restrição médica, por decisão judicial ou por medida justificada do dirigente.',
         ],
       },
       {
@@ -500,8 +511,10 @@ export const TEORIA_APROFUNDAMENTO_MILITAR_GMI: Record<string, ConteudoAprofunda
         conteudo:
           'Duas teses vinculantes fundamentais do STF solidificam a natureza policial-municipal da Guarda: (1) ADPF 995 (2023): O STF reconheceu expressamente que as Guardas Municipais integram o SISTEMA ÚNICO DE SEGURANÇA PÚBLICA (SUSP — Lei 13.675/18) e são ÓRGÃOS DE SEGURANÇA PÚBLICA (não são meros vigilantes patrimoniais!), devendo receber recursos do FNSP; (2) Tema 472 (RE 658.570): É constitucional a atribuição às Guardas Municipais do exercício de PODER DE POLÍCIA DE TRÂNSITO, inclusive para imposição de sanções administrativas (multas de trânsito), porque a fiscalização de trânsito não é exclusiva das polícias estaduais nem dos agentes de trânsito!',
         pontosChave: [
-          'Competência específica da GM (Art. 5º Lei 13.022/14): encarregada de proteger patrimônio/logradouros municipais, atuar preventivamente em grandes eventos, encaminhar à delegacia de polícia o autor de infração penal preso em flagrante (Art. 5º, XIV — flagrante facultativo ou em apoio às forças estaduais!) e integrar conselhos de segurança.',
-          'Atuação em violência doméstica (Patrulha Maria da Penha): expressamente legitimada pelo Art. 5º, XVIII c/c ações preventivas comunitárias e execução de medidas protetivas em cooperação com o Judiciário!',
+          'Competência específica da GM (Art. 5º Lei 13.022/14): encarregada de proteger patrimônio/logradouros municipais, atuar preventivamente em grandes eventos, encaminhar à delegacia de polícia o autor de infração penal preso em flagrante (Art. 5º, XIV) e integrar conselhos de segurança.',
+          'Atuação em violência doméstica (Patrulha Maria da Penha): apoia-se no Art. 5º, XVI (ações de prevenção primária à violência), em cooperação com os demais órgãos!',
+          'A guarda é integrante operacional do SUSP (Lei nº 13.675/2018, art. 9º, § 2º, VII), mas isso não a autoriza a investigar no lugar da Polícia Civil.',
+          'O guarda preso antes da condenação definitiva fica em cela separada (Lei nº 13.022/2014, art. 18).',
         ],
       },
     ],
@@ -523,7 +536,7 @@ export const TEORIA_APROFUNDAMENTO_MILITAR_GMI: Record<string, ConteudoAprofunda
     mnemonicos: [
       {
         sigla: 'ADC 38 (Porte sem limite de população) · ADPF 995 (GM é Segurança Pública) · TEMA 472 (Trânsito)',
-        significado: 'Tríade obrigatória de precedentes do STF para provas de Guarda Municipal',
+        significado: 'Três precedentes do STF sobre as Guardas Municipais',
         aplicacao: 'Qualquer alternativa citando esses 3 julgados merece atenção: são os julgados centrais do tema.',
       },
     ],
@@ -568,21 +581,24 @@ export const TEORIA_APROFUNDAMENTO_MILITAR_GMI: Record<string, ConteudoAprofunda
   'gmi-stf-re608588-poder-policia-2025': {
     secoesDoutrina: [
       {
-        titulo: '1. STF RE 608.588 / Tema 656 (Fevereiro/2025): Policiamento Ostensivo & Comunitário das Guardas!',
-        conteudo:
-          'SUPER ATUALIZAÇÃO CONSTITUCIONAL 2025/2026 (STF RE 608.588 — Tema 656 de Repercussão Geral): O Plenário do STF firmou tese vinculante definindo o alcance constitucional das Guardas Municipais (Art. 144, § 8º CF): "É constitucional, no âmbito dos municípios, o exercício de ações de segurança urbana pelas Guardas Municipais, INCLUSIVE POLICIAMENTO OSTENSIVO E COMUNITÁRIO, respeitadas as atribuições dos demais órgãos de segurança pública previstas no Art. 144 da CF e excluída qualquer atividade de polícia judiciária, sendo submetidas ao controle externo da atividade policial pelo Ministério Público, nos termos do Art. 129, VII, da CF!"',
+        titulo: 'STF RE 608.588 (Tema 656 — Fevereiro/2025): Tese Vinculante de Policiamento Urbano',
+        conteudo: 'Em 20 de fevereiro de 2025, o Plenário do STF julgou o RE 608.588 (Tema 656 da Repercussão Geral, rel. Min. Luiz Fux) e fixou tese histórica delimitando o poder de polícia das Guardas Municipais: "É constitucional, no âmbito dos municípios, o exercício de ações de segurança urbana pelas guardas municipais, inclusive policiamento ostensivo e comunitário, respeitadas as atribuições dos demais órgãos de segurança pública previstas no art. 144 da Constituição Federal e excluída qualquer atividade de polícia judiciária, sendo submetidas ao controle externo da atividade policial pelo Ministério Público, nos termos do art. 129, VII, da CF." A decisão superou a antiga visão restritiva que prendia a GM somente ao portão de prédios públicos, mas preservou rigorosamente duas travas: proibição de polícia judiciária e sujeição ao controle externo do Ministério Público.',
         pontosChave: [
-          'Pontos explosivos do RE 608.588 (Tema 656/2025): (1) GM PODE fazer policiamento ostensivo e comunitário urbano (desde que vinculado à segurança urbana/bens/serviços/instalações municipais e em cooperação com o SUSP!); (2) GM NÃO PODE exercer polícia judiciária nem investigação criminal (privativas da PC e PF); (3) GM submete-se ao CONTROLE EXTERNO DO MINISTÉRIO PÚBLICO (Art. 129, VII CF — igual às polícias estaduais e federais)!',
-          'Além disso, compete à legislação estadual e municipal estabelecer formas de cooperação operacional (sem subordinação hierárquica da GM à PM ou à PC)!',
+          'Autorizado: ações de segurança urbana e policiamento ostensivo COMUNITÁRIO nos limites do município.',
+          'Proibido: qualquer atividade de POLÍCIA JUDICIÁRIA (investigação/inquérito).',
+          'Controle externo expresso: Ministério Público (art. 129, VII, CF/88) — além da Ouvidoria municipal.',
+          'A lei estadual e a municipal podem definir formas de cooperação. A guarda não fica subordinada à PM nem à Polícia Civil.',
         ],
       },
       {
         titulo: '2. Busca Pessoal pela Guarda Municipal (Jurisprudência Recente STJ/STF)',
         conteudo:
-          'Tema conexo de altíssima incidência: A Guarda Municipal pode realizar busca pessoal (revista — Art. 244 CPP) em flagrante delito OU diante de FUNDADA SUSPEITA diretamente vinculada às suas finalidades institucionais de proteção de bens, serviços e instalações municipais e segurança urbana (RE 608.588)! Atenção: o STJ anteriormente restringia bastante a busca pessoal pela GM fora de flagrante/patrimônio municipal, mas após a consolidação da ADPF 995 e do RE 608.588 (2025) no STF, consolidou-se que a GM realiza policiamento preventivo e ostensivo urbano — porém, continua exigindo FUNDADA SUSPEITA OBJETIVA E CONCRETA (Art. 244 CPP) e jamais invasão de domicílio sem flagrante concreto!',
+          'Tema conexo: A Guarda Municipal pode realizar busca pessoal (revista — Art. 244 CPP) em flagrante delito OU diante de FUNDADA SUSPEITA diretamente vinculada às suas finalidades institucionais de proteção de bens, serviços e instalações municipais e segurança urbana (RE 608.588)! Atenção: o STJ anteriormente restringia bastante a busca pessoal pela GM fora de flagrante/patrimônio municipal, mas após a consolidação da ADPF 995 e do RE 608.588 (2025) no STF, consolidou-se que a GM realiza policiamento preventivo e ostensivo urbano — porém, continua exigindo FUNDADA SUSPEITA OBJETIVA E CONCRETA (Art. 244 CPP) e jamais invasão de domicílio sem flagrante concreto!',
         pontosChave: [
           'Mera intuição, "atitude suspeita" genérica ou denúncia anônima isolada NÃO autorizam busca pessoal nem pela PM nem pela GM!',
           'Na posse de situação clara de flagrante delito (Art. 301 CPP + RE 608.588), a GM efetua a prisão em flagrante e conduz imediatamente à Polícia Judiciária (PCMA/PF).',
+          'Nervosismo isolado também não autoriza a busca.',
+          'Entrada em domicílio sem mandado exige fundadas razões de flagrante, justificadas depois (Tema 280 do STF).',
         ],
       },
     ],
@@ -604,12 +620,12 @@ export const TEORIA_APROFUNDAMENTO_MILITAR_GMI: Record<string, ConteudoAprofunda
       {
         sigla: 'RE 608.588 (2025): PODE Policiamento Ostensivo · NÃO PODE Polícia Judiciária · CONTROLE pelo MP',
         significado: 'Os 3 pilares da tese do Tema 656 do STF',
-        aplicacao: 'Principal novidade jurisprudencial de 2025 para qualquer prova de Guarda Municipal!',
+        aplicacao: 'Decisão de 2025 que muda a resposta de prova antiga sobre Guarda Municipal.',
       },
     ],
     dicasProva: [
       'Atente à expressão da tese do STF: "ações de segurança urbana, inclusive policiamento ostensivo e comunitário, respeitadas as atribuições dos demais órgãos do Art. 144 e excluída atividade de polícia judiciária".',
-      'Se a questão falar em "Polícia Judiciária Municipal" criada por lei municipal de Imperatriz -> INCONSTITUCIONAL!',
+      'Se a questão falar em "Polícia Judiciária Municipal" criada por lei municipal de Imperatriz → INCONSTITUCIONAL!',
     ],
     pegadinhasComparadas: [
       {

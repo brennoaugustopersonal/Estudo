@@ -67,7 +67,7 @@ const DIPLOMAS_LEI_SECA_RAW: DiplomaLegal[] = [
           {
             trecho: 'investigação criminal ou instrução processual penal',
             tipo: 'PEGADINHA',
-            nota: 'Bancas trocam por "processo administrativo disciplinar ou cível". A interceptação só pode ser decretada na esfera penal (embora possa ser emprestada depois ao PAD — Súmula 591 STJ).',
+            nota: 'Não vale para processo administrativo disciplinar nem cível. A interceptação só pode ser decretada na esfera penal (embora possa ser emprestada depois ao PAD — Súmula 591 STJ).',
           },
         ],
         lacunas: ['ordem judicial', 'investigação criminal', 'instrução processual penal'],
@@ -85,7 +85,7 @@ const DIPLOMAS_LEI_SECA_RAW: DiplomaLegal[] = [
           {
             trecho: 'transgressão militar ou crime propriamente militar',
             tipo: 'EXCECAO',
-            nota: 'Exceção constitucional à reserva de jurisdição para prisão fora de flagrante (muito cobrada na PMMA).',
+            nota: 'Exceção constitucional à reserva de jurisdição para prisão fora de flagrante.',
           },
           {
             trecho: 'comunicados imediatamente',
@@ -175,7 +175,7 @@ const DIPLOMAS_LEI_SECA_RAW: DiplomaLegal[] = [
     esfera: 'FEDERAL',
     ultimaAtualizacao: 'Atualizado pela Lei nº 14.994/2024 (Pacote Antifeminicídio)',
     resumoEstrategico:
-      'Concentra as maiores pegadinhas de Direito Penal: dolo x culpa, excludentes de ilicitude, o novo crime autônomo de Feminicídio (art. 121-A, pena de 20 a 40 anos) e a distinção exata entre Peculato, Concussão, Corrupção Passiva e Prevaricação.',
+      'Pontos para dominar: dolo x culpa, excludentes de ilicitude, o novo crime autônomo de Feminicídio (art. 121-A, pena de 20 a 40 anos) e a distinção exata entre Peculato, Concussão, Corrupção Passiva e Prevaricação.',
     concursosAlvo: ['pcma-investigador', 'pf-agente', 'pmma-soldado', 'policia-penal', 'gmi-imperatriz'],
     artigos: [
       {
@@ -395,7 +395,7 @@ const DIPLOMAS_LEI_SECA_RAW: DiplomaLegal[] = [
     esfera: 'FEDERAL',
     ultimaAtualizacao: 'Atualizado pelas Leis nº 14.071/20, 14.229/21 e 14.599/23',
     resumoEstrategico:
-      'Lei de ouro para SETRAN Imperatriz, Agentes de Trânsito Estaduais/Municipais e PRF. Cobre 70% das questões específicas: divisão de competências (art. 24), alcoolemia (165/165-A/306), pontuação 20/30/40 (art. 261), advertência obrigatória (art. 267) e medidas administrativas (arts. 269–271).',
+      'Lei central para a SETRAN de Imperatriz, agentes de trânsito e PRF: divisão de competências (art. 24), alcoolemia (165/165-A/306), pontuação 20/30/40 (art. 261), advertência obrigatória (art. 267) e medidas administrativas (arts. 269–271).',
     concursosAlvo: ['transito-imperatriz', 'transito-nacional', 'gmi-imperatriz'],
     artigos: [
       {
@@ -531,7 +531,7 @@ const DIPLOMAS_LEI_SECA_RAW: DiplomaLegal[] = [
     esfera: 'NORMATIVO',
     ultimaAtualizacao: 'Vigentes 2023–2026',
     resumoEstrategico:
-      'As três resoluções mais cobradas em provas de Agentes de Trânsito e PRF: processo administrativo e dupla notificação (Res. 918/22), Manual Brasileiro de Fiscalização de Trânsito — infrações concorrentes x concomitantes (Res. 985/22) e classificação de ciclomotores, bicicletas elétricas e autopropelidos (Res. 996/23).',
+      'Três resoluções para estudar em provas de Agente de Trânsito e PRF: processo administrativo e dupla notificação (Res. 918/22), Manual Brasileiro de Fiscalização de Trânsito — infrações concorrentes x concomitantes (Res. 985/22) e classificação de ciclomotores, bicicletas elétricas e autopropelidos (Res. 996/23).',
     concursosAlvo: ['transito-imperatriz', 'transito-nacional'],
     artigos: [
       {
@@ -673,7 +673,7 @@ const DIPLOMAS_LEI_SECA_RAW: DiplomaLegal[] = [
           {
             trecho: '12 (doze) horas de frequência escolar divididas, no mínimo, em 3 (três) dias',
             tipo: 'PRAZO',
-            nota: 'Estudo = 12h em pelo menos 3 dias -> 1 dia remido (acréscimo de +1/3 se concluir nível escolar). Trabalho = 3 dias -> 1 dia remido.',
+            nota: 'Estudo = 12h em pelo menos 3 dias → 1 dia remido (acréscimo de +1/3 se concluir nível escolar). Trabalho = 3 dias → 1 dia remido.',
           },
           {
             trecho: 'revogar até 1/3 (um terço) do tempo remido',
@@ -709,7 +709,7 @@ const DIPLOMAS_LEI_SECA_RAW: DiplomaLegal[] = [
           {
             trecho: 'patrulhamento preventivo',
             tipo: 'PEGADINHA',
-            nota: 'Bancas FSADU trocam por "policiamento investigativo/repressivo judiciário". A GM atua preventivamente e encaminha flagrantes ao Delegado.',
+            nota: 'Bancas FSADU podem trocar por "policiamento investigativo/repressivo judiciário". A GM atua preventivamente e encaminha flagrantes ao Delegado.',
           },
           {
             trecho: 'uso progressivo da força',
@@ -730,14 +730,14 @@ const DIPLOMAS_LEI_SECA_RAW: DiplomaLegal[] = [
           'Art. 7º As guardas municipais não poderão ter efetivo superior a: I - 0,4% da população, em Municípios com até 50.000 habitantes; II - 0,3% da população, em Municípios com mais de 50.000 e menos de 500.000 habitantes; III - 0,2% da população, em Municípios com mais de 500.000 habitantes. Art. 10. Requisitos básicos para investidura: nacionalidade brasileira, gozo dos direitos políticos, quitação com obrigações militares e eleitorais, nível médio completo de escolaridade, idade mínima de 18 anos, aptidão física, mental e psicológica, e idoneidade moral. Art. 16. Aos guardas municipais é autorizado o porte de arma de fogo, conforme previsto em lei (STF ADC 38 / ADIs 5.538 e 5.948: assegurado a todos os municípios, sem limite populacional).',
         grifos: [
           {
-            trecho: '0,4% da população, em Municípios com até 50.000 habitantes; II - 0,3%',
+            trecho: '0,3%',
             tipo: 'PRAZO',
             nota: 'Imperatriz/MA (~273 mil hab.) enquadra-se na faixa II: limite de 0,3% da população!',
           },
           {
             trecho: 'nível médio completo de escolaridade, idade mínima de 18 anos',
             tipo: 'PEGADINHA',
-            nota: 'A lei federal exige NÍVEL MÉDIO e 18 ANOS (bancas costumam trocar por 21 anos ou nível superior obrigatório).',
+            nota: 'A lei federal exige NÍVEL MÉDIO e 18 ANOS (bancas podem trocar por 21 anos ou nível superior obrigatório).',
           },
           {
             trecho: 'sem limite populacional',
@@ -761,7 +761,7 @@ const DIPLOMAS_LEI_SECA_RAW: DiplomaLegal[] = [
     esfera: 'FEDERAL',
     ultimaAtualizacao: 'Vigente 2025',
     resumoEstrategico:
-      'Cobrada em quase todas as carreiras policiais. O ponto nº 1 de prova é o elemento subjetivo específico do art. 1º, § 1º (não existe abuso culposo nem crime de hermenêutica), seguido pelos crimes de horário de busca domiciliar (21h–5h), algemas indevidas e omissão na comunicação de prisão.',
+      'O primeiro ponto a fixar é o elemento subjetivo específico do art. 1º, § 1º (não existe abuso culposo nem crime de hermenêutica), seguido pelos crimes de horário de busca domiciliar (21h–5h), algemas indevidas e omissão na comunicação de prisão.',
     concursosAlvo: [
       'pcma-investigador',
       'pf-agente',
@@ -828,7 +828,7 @@ const DIPLOMAS_LEI_SECA_RAW: DiplomaLegal[] = [
     esfera: 'FEDERAL',
     ultimaAtualizacao: 'Atualizado Lei 14.478/22 (Ativos Virtuais) e RE 635.659 STF',
     resumoEstrategico:
-      'Tema obrigatório em Polícia Federal, PCMA, PMMA e Polícia Penal. Domine o tráfico privilegiado (art. 33 § 4º — não hediondo), os prazos do IP de drogas (30+30 preso / 90+90 solto), a descriminalização administrativa do porte de maconha até 40g (STF 2024) e a lavagem de 3ª geração com criptoativos.',
+      'Tema presente nos editais de Polícia Federal, PCMA, PMMA e Polícia Penal. Domine o tráfico privilegiado (art. 33 § 4º — não hediondo), os prazos do IP de drogas (30+30 preso / 90+90 solto), a descriminalização administrativa do porte de maconha até 40g (STF 2024) e a lavagem de 3ª geração com criptoativos.',
     concursosAlvo: ['pf-agente', 'pcma-investigador', 'pmma-soldado', 'policia-penal'],
     artigos: [
       {
@@ -869,7 +869,7 @@ const DIPLOMAS_LEI_SECA_RAW: DiplomaLegal[] = [
           {
             trecho: 'utilização de ativo virtual',
             tipo: 'EXCECAO',
-            nota: 'Incluído pela Lei nº 14.478/2022: usar criptomoedas/ativos virtuais aumenta a pena de 1/3 a 2/3! Tema predileto da Polícia Federal.',
+            nota: 'Incluído pela Lei nº 14.478/2022: usar criptomoedas/ativos virtuais aumenta a pena de 1/3 a 2/3!',
           },
         ],
         lacunas: ['infração penal', '3 a 10 anos', '1/3 (um terço) a 2/3 (dois terços)', 'ativo virtual'],
@@ -896,7 +896,7 @@ const DIPLOMAS_LEI_SECA_RAW: DiplomaLegal[] = [
         numero: 'Art. 9º, II e § 1º (CPM)',
         epigrafe: 'Crime Militar por Extensão e Ressalva do Tribunal do Júri',
         texto:
-          'Consideram-se crimes militares, em tempo de paz: II - os crimes previstos neste Código e os previstos na legislação penal, quando praticados por militar em situação de atividade ou assemelhado contra militar na mesma situação, ou em lugar sujeito à administração militar, ou durante o período de manobras ou exercício, ou ainda que fora do lugar sujeito à administração militar, em razão da função. § 1º Os crimes de que trata este artigo, quando dolosos contra a vida e cometidos por militares contra civil, serão da competência do Tribunal do Júri.',
+          'Consideram-se crimes militares, em tempo de paz: II - os crimes previstos neste Código e os previstos na legislação penal, quando praticados: a) por militar da ativa contra militar na mesma situação; b) por militar da ativa, em lugar sujeito à administração militar, contra militar da reserva ou reformado ou contra civil; c) por militar em serviço ou atuando em razão da função, em comissão de natureza militar, ou em formatura, ainda que fora do lugar sujeito à administração militar contra militar da reserva, ou reformado, ou civil; d) por militar, durante o período de manobras ou exercício, contra militar da reserva ou reformado ou contra civil; e) por militar da ativa contra o patrimônio sob a administração militar ou contra a ordem administrativa militar. § 1º Os crimes de que trata este artigo, quando dolosos contra a vida e cometidos por militares contra civil, serão da competência do Tribunal do Júri.',
         grifos: [
           {
             trecho: 'e os previstos na legislação penal',
@@ -913,7 +913,7 @@ const DIPLOMAS_LEI_SECA_RAW: DiplomaLegal[] = [
         disciplinaId: 'direito-penal-militar',
         topicoRelacionado: 'Crime Militar (Art. 9º CPM)',
         incidencia: 'ALTISSIMA',
-        atualizacao: 'Lei nº 13.491/2017',
+        atualizacao: 'Leis nº 13.491/2017 e 14.688/2023',
       },
       {
         id: 'cppm-art20-24-ipm',
@@ -953,42 +953,41 @@ const DIPLOMAS_LEI_SECA_RAW: DiplomaLegal[] = [
     artigos: [
       {
         id: 'ma-pcma-8508',
-        numero: 'Lei MA nº 8.508/06 c/c Lei nº 14.735/23',
-        epigrafe: 'Atribuições e Regime da Polícia Civil do Maranhão (OIP)',
+        numero: 'Lei MA nº 8.508/2006, arts. 1º, 6º e 7º',
+        epigrafe: 'Estatuto da Polícia Civil do Maranhão — natureza e direção',
         texto:
-          'A Polícia Civil do Estado do Maranhão, instituição permanente e essencial à justiça criminal, dirigida por Delegado de Polícia de carreira, exerce com exclusividade (ressalvada a competência da União) as funções de polícia judiciária e a apuração de infrações penais, exceto as militares. O cargo de Oficial Investigador de Polícia (Lei Orgânica Nacional nº 14.735/2023) unifica atribuições de investigação criminal, cumprimento de mandados, colheita de elementos informativos, diligências de campo e formalização de atos de polícia judiciária sob direção da autoridade policial.',
+          'Art. 1º Esta Lei reorganiza a Polícia Civil, unidade de execução programática da estrutura da Secretaria de Estado de Segurança Pública, essencial à justiça e indispensável à segurança pública, estruturada em carreira típica de Estado. Art. 6º A direção da Polícia Civil é exercida pelo Delegado Geral, diretamente subordinado ao Secretário de Estado de Segurança Pública. Art. 7º O Delegado-Geral será nomeado por livre escolha do Governador, dentre os integrantes ativos da carreira de Delegado de Polícia Civil, com 10 (dez) anos no efetivo exercício da atividade policial.',
         grifos: [
           {
-            trecho: 'dirigida por Delegado de Polícia de carreira',
+            trecho: 'essencial à justiça',
             tipo: 'PEGADINHA',
-            nota: 'Exigência constitucional (art. 144, § 4º, CF) repetida na Lei 8.508/06 e na Lei 14.735/23.',
+            nota: 'Ser essencial à justiça não põe a Polícia Civil no Poder Judiciário: ela integra o Executivo.',
           },
           {
-            trecho: 'exceto as militares',
-            tipo: 'EXCECAO',
-            nota: 'Infrações penais militares são apuradas mediante IPM pelas forças militares.',
+            trecho: '10 (dez) anos no efetivo exercício da atividade policial',
+            tipo: 'PEGADINHA',
+            nota: 'A lei nacional (Lei nº 14.735/2023) pede delegado da classe mais elevada. Veja qual lei o enunciado cita.',
           },
         ],
-        lacunas: ['Delegado de Polícia de carreira', 'polícia judiciária', 'exceto as militares', 'Oficial Investigador de Polícia'],
+        lacunas: ['carreira típica de Estado', 'Delegado Geral', 'livre escolha do Governador', '10 (dez) anos'],
         disciplinaId: 'legislacao-estadual',
-        topicoRelacionado: 'Estatuto da PCMA e Lei Orgânica Nacional',
+        topicoRelacionado: 'Estatuto da Polícia Civil do Maranhão (Lei 8.508/2006)',
         incidencia: 'ALTA',
-        atualizacao: 'Lei nº 14.735/2023',
       },
       {
         id: 'ma-pmma-6513',
-        numero: 'Lei MA nº 6.513/95 (Arts. 2º, 12 e 14)',
-        epigrafe: 'Estatuto dos Policiais Militares do Maranhão — Hierarquia e Disciplina',
+        numero: 'Lei MA nº 6.513/1995, arts. 17 e 20',
+        epigrafe: 'Estatuto dos Policiais Militares do Maranhão — hierarquia, disciplina e precedência',
         texto:
-          'A Polícia Militar do Maranhão, força auxiliar e reserva do Exército, organizada com base na hierarquia e disciplina, subordina-se ao Governador do Estado. A hierarquia policial-militar é a ordenação da autoridade em níveis diferentes, dentro da estrutura da Polícia Militar, por postos (oficiais) e graduações (praças). A disciplina é a rigorosa observância e o acatamento integral das leis, regulamentos, normas e disposições que fundamentam o organismo policial-militar.',
+          'Art. 17. A hierarquia e a disciplina são as bases institucionais da Polícia Militar, sendo que a autoridade e a responsabilidade crescem com o grau hierárquico. § 2º A disciplina é a rigorosa observância e o acatamento integral às leis, regulamentos, normas e disposições que fundamentem o organismo policial-militar e coordenam o seu funcionamento regular e harmônico, traduzido pelo perfeito cumprimento do dever por parte de todos e de cada um dos integrantes da Organização Policial-Militar. Art. 20. A precedência hierárquica é regulada: I - pelo posto ou graduação; II - pela antiguidade no posto ou graduação, salvo quando ocorrer precedência funcional, estabelecida em lei.',
         grifos: [
           {
-            trecho: 'postos (oficiais) e graduações (praças)',
-            tipo: 'PEGADINHA',
-            nota: 'Clássica de banca: POSTO é grau hierárquico do OFICIAL (conferido pelo Governador); GRADUAÇÃO é grau hierárquico da PRAÇA (conferido pelo Comandante-Geral).',
+            trecho: 'salvo quando ocorrer precedência funcional, estabelecida em lei',
+            tipo: 'EXCECAO',
+            nota: 'A prova da PMMA de 2026 cobrou esta ressalva: a precedência funcional prevalece sobre a antiguidade.',
           },
         ],
-        lacunas: ['força auxiliar e reserva do Exército', 'hierarquia e disciplina', 'postos (oficiais)', 'graduações (praças)'],
+        lacunas: ['hierarquia e a disciplina', 'rigorosa observância', 'posto ou graduação', 'precedência funcional'],
         disciplinaId: 'legislacao-estadual',
         topicoRelacionado: 'Estatuto da PMMA (Lei 6.513/95)',
         incidencia: 'ALTA',
@@ -1068,7 +1067,7 @@ const DIPLOMAS_LEI_SECA_RAW: DiplomaLegal[] = [
           {
             trecho: 'circulação, estacionamento e parada',
             tipo: 'PEGADINHA',
-            nota: 'Regra de ouro do Art. 24 do CTB (atualizada pela Lei 14.599/23): o Município fiscaliza circulação, estacionamento, parada e excesso de peso/dimensões em suas vias; já registro e licenciamento de veículos competem ao DETRAN (Estado)!',
+            nota: 'Regra do Art. 24 do CTB (Lei 14.599/23): o Município fiscaliza em suas vias as infrações do CTB, salvo as reservadas ao Estado (art. 22, § 2º); registro e licenciamento de veículos automotores competem ao DETRAN!',
           },
         ],
         lacunas: ['Sistema Nacional de Trânsito', 'circulação, estacionamento e parada', 'poder de polícia administrativa'],
@@ -1122,7 +1121,7 @@ const DIPLOMAS_LEI_SECA_RAW: DiplomaLegal[] = [
           {
             trecho: 'razoabilidade e proporcionalidade',
             tipo: 'PEGADINHA',
-            nota: 'A banca tenta excluir razoabilidade/proporcionalidade da atuação militar ou tratá-las como valores apenas civis.',
+            nota: 'Razoabilidade e proporcionalidade também valem na atuação militar; não são valores apenas civis.',
           },
           {
             trecho: 'participação e interação comunitária',
@@ -1192,7 +1191,7 @@ const DIPLOMAS_LEI_SECA_RAW: DiplomaLegal[] = [
           {
             trecho: 'controle interno, exercido por corregedoria',
             tipo: 'PEGADINHA',
-            nota: 'Corregedoria é interna; ouvidoria é externa. Inversão de rótulos é pegadinha recorrente.',
+            nota: 'Corregedoria é interna; ouvidoria é externa. Cuidado com a inversão dos rótulos.',
           },
           {
             trecho: 'ouvidoria independente em relação à direção',

@@ -110,7 +110,7 @@ test('TEORIA_COMPLETA_DATA tem 87 módulos, 680 tópicos aprofundados (nível ap
       for (const qId of topico.questoesRelacionadasIds) {
         assert.ok(
           idsValidos.has(qId),
-          `Referência quebrada em teoriaCompleta (${modulo.id} -> ${topico.id}): ${qId}`
+          `Referência quebrada em teoriaCompleta (${modulo.id} → ${topico.id}): ${qId}`
         );
       }
 
@@ -118,11 +118,12 @@ test('TEORIA_COMPLETA_DATA tem 87 módulos, 680 tópicos aprofundados (nível ap
       assert.equal(
         enriquecido.isAprofundamentoManual,
         true,
-        `Tópico sem curadoria manual: ${modulo.id} -> ${topico.id}`
+        `Tópico sem curadoria manual: ${modulo.id} → ${topico.id}`
       );
+      // Quem mede a profundidade é o tamanho do texto, logo abaixo. Exigir mais seções premiava repetição.
       assert.ok(
-        enriquecido.secoesDoutrina.length >= 4,
-        `Menos de 4 seções doutrinárias em ${topico.id}: ${enriquecido.secoesDoutrina.length}`
+        enriquecido.secoesDoutrina.length >= 2,
+        `Menos de 2 seções doutrinárias em ${topico.id}: ${enriquecido.secoesDoutrina.length}`
       );
       const tamanhoTotal = enriquecido.secoesDoutrina.reduce(
         (acc, sec) =>
@@ -139,12 +140,12 @@ test('TEORIA_COMPLETA_DATA tem 87 módulos, 680 tópicos aprofundados (nível ap
       );
       assert.ok(
         AULAS_SEM_OBJETIVA.has(topico.id) || banco.filter((q) => topicosDaAula(topico.id).includes(q.topicoId)).length >= 5,
-        `Aula com menos de 5 questões para treinar: ${modulo.id} -> ${topico.id}`
+        `Aula com menos de 5 questões para treinar: ${modulo.id} → ${topico.id}`
       );
       for (const qId of enriquecido.questoesRelacionadasIds) {
         assert.ok(
           idsValidos.has(qId),
-          `Referência quebrada após enriquecimento (${modulo.id} -> ${topico.id}): ${qId}`
+          `Referência quebrada após enriquecimento (${modulo.id} → ${topico.id}): ${qId}`
         );
       }
       assert.ok(enriquecido.mnemonicos.length >= 1, `Sem mnemônicos em ${topico.id}`);

@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { Target, Compass, Search, Check, ArrowRight, X } from 'lucide-react';
 import { CONCURSOS_DATA } from '../data/concursos';
+import { buscarCarreiras } from '../utils/buscaTexto';
 import type { ConcursoId } from '../types';
 
 interface OnboardingModalProps {
@@ -33,17 +34,7 @@ export const OnboardingModal: React.FC<OnboardingModalProps> = ({
   );
 
   const carreirasFiltradas = useMemo(() => {
-    const termo = busca.trim().toLowerCase();
-    const lista = termo
-      ? CONCURSOS_DATA.filter(
-          (c) =>
-            c.sigla.toLowerCase().includes(termo) ||
-            c.nome.toLowerCase().includes(termo) ||
-            c.cargo.toLowerCase().includes(termo) ||
-            (c.uf || '').toLowerCase().includes(termo)
-        )
-      : CONCURSOS_DATA;
-    return lista.slice(0, 36);
+    return buscarCarreiras(CONCURSOS_DATA, busca).slice(0, 36);
   }, [busca]);
 
   const carreiraSelecionada = useMemo(

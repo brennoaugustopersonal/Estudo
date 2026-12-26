@@ -1,7 +1,7 @@
 import type { TopicoTeoriaItem } from '../teoriaCompleta';
 
 /**
- * Formato compacto das aulas escritas a partir dos assuntos mais cobrados nas provas oficiais.
+ * Formato compacto das aulas escritas a partir dos assuntos presentes nas provas oficiais.
  * Cada campo vira o campo correspondente de `TopicoTeoriaItem`; nada é gerado automaticamente.
  */
 export interface RoteiroAula {

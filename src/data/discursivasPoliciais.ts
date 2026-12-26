@@ -48,7 +48,7 @@ export const CASOS_DISCURSIVOS_POLICIAIS: ProvaDiscursivaCaso[] = [
       ['o horário para cumprir mandado de busca domiciliar', 6, 'Citar o período diurno da Constituição e o crime de cumprir mandado após 21h ou antes das 5h (Lei nº 13.869/2019, art. 22).'],
     ],
     'A entrada seria ilícita. A Constituição admite o ingresso sem mandado em flagrante, a qualquer hora, mas o STF decidiu, no Tema 280, que isso exige fundadas razões, anteriores à entrada e justificadas depois. A denúncia anônima, sem nenhuma verificação, não basta, mesmo no crime permanente.\nEm consequência, as drogas apreendidas e as provas delas derivadas seriam ilícitas e deveriam ser retiradas do processo, segundo o art. 157 do CPP.\nO caminho correto é apurar a denúncia, reunir elementos e representar pelo mandado. A Constituição autoriza cumpri-lo durante o dia. A Lei nº 13.869/2019 pune como abuso de autoridade a busca domiciliar feita após as 21 horas ou antes das 5 horas. Respeitar o domicílio, portanto, também protege a investigação.',
-    ['Comece pela conclusão: “A entrada seria ilícita”. A banca corrige o conteúdo, e não o suspense.', DESCONTO]),
+    ['Comece pela conclusão: “A entrada seria ilícita”. O leitor precisa saber logo a sua resposta.', DESCONTO]),
   pcto('03', 'PC-TO: algemas, exposição do preso e processo disciplinar',
     'Em Gurupi, um oficial investigador algema um preso que não resistiu e o obriga, sob ameaça, a posar para fotos. Diante da repercussão, um superior propõe demitir o servidor de imediato.',
     [
@@ -93,7 +93,7 @@ export const CASOS_DISCURSIVOS_POLICIAIS: ProvaDiscursivaCaso[] = [
       ['as diligências que devem ser feitas', 5, 'Citar imagens, localização autorizada, testemunhas, bens subtraídos e álibi.'],
     ],
     'O art. 226 do CPP manda que a pessoa primeiro descreva quem viu. Depois, o suspeito é colocado, se possível, ao lado de outros com ele parecidos, e o ato é registrado em auto detalhado, com duas testemunhas. Mostrar uma única foto por mensagem não cumpre nada disso e ainda induz a resposta.\nPara o STJ, essas regras são obrigatórias. O reconhecimento irregular não sustenta condenação nem prisão, sobretudo quando é o único elemento e a vítima diz apenas que “parece ser ele”.\nA equipe deve buscar provas independentes: imagens de câmeras, testemunhas, destino dos objetos roubados, dados de localização obtidos com ordem judicial e verificação do álibi. Investigar melhor evita prender um inocente e deixar o autor do roubo solto.',
-    ['O erro comum é escrever só que “a foto é nula”. Mostre o procedimento certo e o que fazer agora.', DESCONTO]),
+    ['Não basta escrever que “a foto é nula”. Mostre o procedimento certo e o que fazer agora.', DESCONTO]),
   pcto('08', 'PC-TO: uso diferenciado da força e veículo que fura bloqueio',
     'Em bloqueio montado para cumprir mandado de prisão, um carro desobedece à ordem de parada e segue. Não há sinal de arma nem de atropelamento. Um policial pergunta se deve atirar nos pneus.',
     [
@@ -170,5 +170,5 @@ export const CASOS_DISCURSIVOS_POLICIAIS: ProvaDiscursivaCaso[] = [
       APRESENTACAO,
     ],
     'Criar uma mentira convincente ficou fácil. Ferramentas de inteligência artificial imitam vozes, trocam rostos em vídeos e escrevem textos em segundos. As redes sociais completam o serviço, porque dão mais alcance ao que provoca medo ou raiva, e não ao que é verdadeiro.\nAs consequências atingem a todos. Famílias perdem dinheiro com ligações que imitam a voz de um parente, e pessoas têm a imagem destruída por montagens. No serviço público, o boato de uma rebelião ou de uma vacina perigosa mobiliza equipes, assusta a população e enfraquece a confiança nas fontes oficiais.\nO combate não exige censura. A escola pode ensinar a verificar a origem de uma informação antes de compartilhá-la. As plataformas devem identificar conteúdo sintético e explicar como distribuem as publicações. Já quem usa a mentira para lesar alguém deve responder na Justiça, com direito de defesa. Liberdade de expressão protege a opinião; não protege a fraude.',
-    ['Evite listar ferramentas e marcas. A banca avalia o argumento.', 'O terceiro aspecto tem uma restrição: a solução precisa respeitar a liberdade de expressão.', DESCONTO_SEAP]),
+    ['Evite listar ferramentas e marcas. O texto pede argumento.', 'O terceiro aspecto tem uma restrição: a solução precisa respeitar a liberdade de expressão.', DESCONTO_SEAP]),
 ];

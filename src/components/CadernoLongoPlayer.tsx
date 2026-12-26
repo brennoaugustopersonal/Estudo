@@ -7,7 +7,7 @@ import {
   calcularDesempenhoPorDisciplina,
   ResultadoSimuladoCalculado,
 } from '../utils/scoring';
-import { AlternativasCorrigidas, EnunciadoQuestao } from './QuestaoConteudo';
+import { AlternativasCorrigidas, EnunciadoQuestao, TextoProva } from './QuestaoConteudo';
 import { BarraProvaMovel } from './BarraProvaMovel';
 import { useTopoDaQuestao } from '../hooks/useTopoDaQuestao';
 import { DialogoUI, acionadorDialogo } from './DialogoUI';
@@ -543,7 +543,7 @@ export const CadernoLongoPlayer: React.FC<CadernoLongoPlayerProps> = ({ cadernoI
                         {alt.letra}
                       </span>
                       <span className={`min-w-0 pt-0.5 leading-relaxed wrap-anywhere ${riscada ? 'line-through opacity-45' : ''}`}>
-                        {alt.texto}
+                        <TextoProva texto={alt.textoMarcado ?? alt.texto} />
                       </span>
                     </button>
 

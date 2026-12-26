@@ -81,7 +81,7 @@ export const AULAS_QUIMICA_AMBIENTAL = [
     titulo: 'Amostragem, Controle de Qualidade e Biossegurança no Laboratório',
     subtitulo: 'Coleta, preservação, cadeia de custódia, validação, exatidão, precisão, LD, LQ e riscos',
     disciplina: D,
-    base: ['ABNT NBR ISO/IEC 17025: competência de laboratórios', 'Standard Methods for the Examination of Water and Wastewater', 'Resolução CONAMA nº 430/2011, art. 26'],
+    base: ['ABNT NBR ISO/IEC 17025: competência de laboratórios', 'Standard Methods for the Examination of Water and Wastewater', 'Resolução CONAMA nº 520/2026, arts. 28 e 29'],
     resumo:
       'Um laudo começa no campo: amostra mal coletada não se conserta no laboratório. Exatidão é acertar o valor; precisão é repetir o resultado. Limite de detecção diz se há; limite de quantificação diz quanto há.',
     secoes: [

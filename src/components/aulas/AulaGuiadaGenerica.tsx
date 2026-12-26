@@ -115,7 +115,7 @@ export const AulaGuiadaGenerica: React.FC<Props> = ({ aula }) => {
               <div className="bg-amber-50/80 border border-amber-200 rounded-lg p-3 text-sm flex items-start gap-2 text-amber-950">
                 <AlertTriangle className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
                 <div>
-                  <span className="font-bold">Pegadinha de Banca: </span>
+                  <span className="font-bold">Pegadinha: </span>
                   {sec.pegadinha}
                 </div>
               </div>

@@ -28,12 +28,12 @@ export const TEORIA_NOVOS_MODULOS_COMPLETOS: ModuloDisciplinaTeoria[] = [
           'Distância total de parada: ΔS_total = ΔS_reacao + ΔS_frenagem = v₀·t_r + v₀²/(2·μ·g)',
         ],
         resumoDoutrinario:
-          'Na prova da PRF (CEBRASPE), Cinemática é cobrada quase sempre aplicada a acidentes, frenagem de emergência, distância de segurança e ultrapassagem de caminhões. O erro clássico de candidato é misturar km/h com m/s² ou esquecer que a distância de frenagem cresce com o QUADRADO da velocidade (dobrar a velocidade quadruplica a distância de frenagem, embora apenas dobre a distância de reação).',
+          'Na carreira da PRF, a Cinemática se aplica a acidentes, frenagem de emergência, distância de segurança e ultrapassagem de caminhões. O erro a evitar é misturar km/h com m/s² ou esquecer que a distância de frenagem cresce com o QUADRADO da velocidade (dobrar a velocidade quadruplica a distância de frenagem, embora apenas dobre a distância de reação).',
         secoesDoutrina: [
           {
             titulo: '1. Conversão de Unidades e Movimento Retilíneo Uniforme (MRU)',
             conteudo:
-              'A grande maioria das questões rodoviárias apresenta velocidades em km/h e aceleração gravitacional (g = 10 m/s²) ou tempo de reação em segundos. Antes de aplicar qualquer fórmula, converta km/h para m/s dividindo por 3,6. Memorize a tabuada do 3,6 para ganhar minutos preciosos: 18 km/h = 5 m/s; 36 km/h = 10 m/s; 54 km/h = 15 m/s; 72 km/h = 20 m/s; 90 km/h = 25 m/s; 108 km/h = 30 m/s; 126 km/h = 35 m/s. No MRU (velocidade constante, aceleração nula), aplica-se S = S₀ + v·t. Em problemas de ultrapassagem ou encontro de veículos, o segredo é a velocidade relativa: sentidos opostos SOMAM (v_rel = v₁ + v₂) e mesmo sentido SUBTRAEM (v_rel = |v₁ − v₂|). Lembre-se de somar o comprimento dos dois veículos (L_carro + L_caminhao) à distância relativa percorrida na ultrapassagem completa.',
+              'Problemas rodoviários podem trazer velocidades em km/h e aceleração gravitacional (g = 10 m/s²) ou tempo de reação em segundos. Antes de aplicar qualquer fórmula, converta km/h para m/s dividindo por 3,6. Memorize a tabuada do 3,6 para ganhar minutos preciosos: 18 km/h = 5 m/s; 36 km/h = 10 m/s; 54 km/h = 15 m/s; 72 km/h = 20 m/s; 90 km/h = 25 m/s; 108 km/h = 30 m/s; 126 km/h = 35 m/s. No MRU (velocidade constante, aceleração nula), aplica-se S = S₀ + v·t. Em problemas de ultrapassagem ou encontro de veículos, o segredo é a velocidade relativa: sentidos opostos SOMAM (v_rel = v₁ + v₂) e mesmo sentido SUBTRAEM (v_rel = |v₁ − v₂|). Lembre-se de somar o comprimento dos dois veículos (L_carro + L_caminhao) à distância relativa percorrida na ultrapassagem completa.',
             pontosChave: [
               'Na fase de reação (entre perceber o obstáculo e pisar no freio), o veículo mantém velocidade constante (MRU).',
               'Ultrapassagem em mesmo sentido: ΔS_rel = L₁ + L₂ + folga_segurança, com v_rel = v_maior − v_menor.',
@@ -51,16 +51,16 @@ export const TEORIA_NOVOS_MODULOS_COMPLETOS: ModuloDisciplinaTeoria[] = [
           {
             titulo: '3. Distância de Parada, Tempo de Reação e Efeito do Álcool/Sono',
             conteudo:
-              'A distância total de parada (ΔS_parada) soma duas parcelas de naturezas físicas distintas: ΔS_reação = v₀·t_r (linear com v₀) e ΔS_frenagem = v₀²/(2·μ·g) (quadrática com v₀). Se um motorista embriagado ou distraído ao celular tem seu tempo de reação aumentado de 0,6 s para 1,5 s a 108 km/h (30 m/s), apenas na fase de reação o carro percorre 27 m a mais antes mesmo de tocar o freio — quase dois ônibus urbanos! Por isso, o CEBRASPE costuma explorar a diferença entre afirmar que "a distância de parada é diretamente proporcional à velocidade" (ERRADO: apenas a parcela de reação é linear; a frenagem é quadrática).',
+              'A distância total de parada (ΔS_parada) soma duas parcelas de naturezas físicas distintas: ΔS_reação = v₀·t_r (linear com v₀) e ΔS_frenagem = v₀²/(2·μ·g) (quadrática com v₀). Se um motorista embriagado ou distraído ao celular tem seu tempo de reação aumentado de 0,6 s para 1,5 s a 108 km/h (30 m/s), apenas na fase de reação o carro percorre 27 m a mais antes mesmo de tocar o freio — mais que o comprimento de dois ônibus urbanos! Por isso, o CEBRASPE pode explorar a diferença entre afirmar que "a distância de parada é diretamente proporcional à velocidade" (ERRADO: apenas a parcela de reação é linear; a frenagem é quadrática).',
             pontosChave: [
               'Frenagem com travamento de rodas (atrito cinético μ_c) é MENOS eficiente que frenagem ABS (atrito estático μ_e > μ_c).',
               'Lombadas e radares de velocidade média operam com base na razão ΔS / Δt.',
             ],
           },
           {
-            titulo: '4. Armadilhas de Perícia, Declives e Aclives (Nuances CEBRASPE)',
+            titulo: '4. Armadilhas de Perícia, Declives e Aclives',
             conteudo:
-              'Em questões de nível difícil, a PRF acrescenta inclinação da pista (ângulo θ). Em um ACLIVE (subida), a componente do peso P·senθ ajuda a frear o veículo, somando-se ao atrito: |a| = g·(μ·cosθ + senθ), reduzindo a distância de frenagem. Em um DECLIVE (descida), P·senθ empurra o carro para baixo, subtraindo do atrito: |a| = g·(μ·cosθ − senθ), aumentando drasticamente a distância de frenagem (razão física da existência de áreas de escape em serras). Também atenção à palavra "velocidade escalar média" em trajetos com trechos de ida e volta de mesma distância D: NÃO se calcula pela média aritmética (v₁ + v₂)/2, e sim pela média harmônica: v_m = (2·v₁·v₂) / (v₁ + v₂)!',
+              'Quando o enunciado dá a inclinação da pista (ângulo θ), o cálculo muda. Em um ACLIVE (subida), a componente do peso P·senθ ajuda a frear o veículo, somando-se ao atrito: |a| = g·(μ·cosθ + senθ), reduzindo a distância de frenagem. Em um DECLIVE (descida), P·senθ empurra o carro para baixo, subtraindo do atrito: |a| = g·(μ·cosθ − senθ), aumentando drasticamente a distância de frenagem (razão física da existência de áreas de escape em serras). Também atenção à palavra "velocidade escalar média" em trajetos com trechos de ida e volta de mesma distância D: NÃO se calcula pela média aritmética (v₁ + v₂)/2, e sim pela média harmônica: v_m = (2·v₁·v₂) / (v₁ + v₂)!',
             pontosChave: [
               'Média aritmética de velocidades só vale se os TEMPOS forem iguais, nunca se as DISTÂNCIAS forem iguais.',
               'Queda livre e lançamento vertical seguem MRUV com |a| = g ≈ 10 m/s².',
@@ -92,13 +92,13 @@ export const TEORIA_NOVOS_MODULOS_COMPLETOS: ModuloDisciplinaTeoria[] = [
         },
         jurisprudenciaVinculada: [
           'Resolução CONTRAN nº 798/2020 (Requisitos técnicos de fiscalização eletrônica de velocidade)',
-          'Manual Técnico de Perícia de Acidentes de Trânsito — PRF',
+          'CTB, arts. 28 e 29: domínio do veículo e distância de segurança',
         ],
         mnemonicos: [
           {
             sigla: 'R-LINEAR / F-QUADRÁTICA',
             significado: 'Reação cresce linearmente com v₀; Frenagem cresce com o quadrado (v₀²)',
-            aplicacao: 'Derruba instantaneamente itens que dizem que dobrar a velocidade dobra a distância de frenagem.',
+            aplicacao: 'Afasta itens que dizem que dobrar a velocidade dobra a distância de frenagem.',
           },
           {
             sigla: 'SOVETÃO / VOVÔ ATÔ / TORRI',
@@ -190,7 +190,7 @@ export const TEORIA_NOVOS_MODULOS_COMPLETOS: ModuloDisciplinaTeoria[] = [
           {
             titulo: '4. Tombamento vs. Derrapagem em Veículos de Carga',
             conteudo:
-              'Caminhões altos e com centro de gravidade elevado podem tombar em curvas mesmo antes de derrapar lateralmente. Se o atrito for alto (pista seca com carga mal estivada), o torque da força de atrito em relação ao centro de massa pode superar o torque restaurador do peso, gerando capotamento/tombamento. Na pista escorregadia (atrito baixo), tende a ocorrer primeiro a derrapagem lateral. Nas provas CEBRASPE, esse raciocínio qualitativo aparece em itens de julgamento Certo/Errado.',
+              'Caminhões altos e com centro de gravidade elevado podem tombar em curvas mesmo antes de derrapar lateralmente. Se o atrito for alto (pista seca com carga mal estivada), o torque da força de atrito em relação ao centro de massa pode superar o torque restaurador do peso, gerando capotamento/tombamento. Na pista escorregadia (atrito baixo), tende a ocorrer primeiro a derrapagem lateral. A prova pode pedir só esse raciocínio qualitativo, sem conta.',
             pontosChave: [
               'Reduzir a altura do centro de gravidade aumenta a estabilidade contra tombamento.',
               'Aceleração centrípeta (a_cp = v²/R) altera a DIREÇÃO da velocidade, nunca o seu módulo.',
@@ -221,7 +221,7 @@ export const TEORIA_NOVOS_MODULOS_COMPLETOS: ModuloDisciplinaTeoria[] = [
             'Acima de 72 km/h ocorre perda de aderência lateral independentemente de ser um carro popular ou uma carreta.',
         },
         jurisprudenciaVinculada: [
-          'Resolução CONTRAN nº 798/2020 e Manual de Engenharia de Tráfego (DNIT — superelevação de curvas)',
+          'Resolução CONTRAN nº 798/2020 e Manual de Projeto Geométrico de Rodovias Rurais (DNER, 1999 — superelevação de curvas)',
         ],
         mnemonicos: [
           {
@@ -241,7 +241,7 @@ export const TEORIA_NOVOS_MODULOS_COMPLETOS: ModuloDisciplinaTeoria[] = [
             pegadinha: 'No choque entre um caminhão e uma moto, o caminhão aplica uma força muito maior sobre a moto.',
           },
           {
-            certo: 'Força centrípeta é uma resultante que aponta para o centro da trajetória, exercida pelo atrito (curva plana).',
+            certo: 'Em referencial inercial não há força centrífuga. Na curva plana, a resultante é a centrípeta: aponta para o centro e é exercida pelo atrito.',
             pegadinha: 'A força centrífuga é uma força real que empurra o carro para fora da curva em referenciais inerciais.',
           },
           {
@@ -314,7 +314,7 @@ export const TEORIA_NOVOS_MODULOS_COMPLETOS: ModuloDisciplinaTeoria[] = [
           {
             titulo: '4. Perícia de Colisão Frontal — Velocidade Após o Engate',
             conteudo:
-              'Um clássico do CEBRASPE: um carro de 1.000 kg a +20 m/s colide frontalmente com um utilitário de 2.000 kg a −10 m/s, permanecendo grudados. Qual a velocidade do conjunto logo após a colisão? Aplicando Q_antes = Q_depois: 1000·(+20) + 2000·(−10) = 20000 − 20000 = 0! O conjunto para exatamente no ponto de impacto, e 100% da energia cinética inicial é dissipada em deformação, calor e som.',
+              'Exemplo: um carro de 1.000 kg a +20 m/s colide frontalmente com um utilitário de 2.000 kg a −10 m/s, permanecendo grudados. Qual a velocidade do conjunto logo após a colisão? Aplicando Q_antes = Q_depois: 1000·(+20) + 2000·(−10) = 20000 − 20000 = 0! O conjunto para exatamente no ponto de impacto, e 100% da energia cinética inicial é dissipada em deformação, calor e som.',
             pontosChave: [
               'NUNCA some módulos de velocidade sem sinais em colisões frontais.',
               'A energia cinética dissipada é ΔE_dissipada = E_c,antes − E_c,depois.',
@@ -403,7 +403,7 @@ export const TEORIA_NOVOS_MODULOS_COMPLETOS: ModuloDisciplinaTeoria[] = [
           'Farol automotivo: espelho côncavo / parabólico com lâmpada no foco (raios refletidos paralelos)',
         ],
         resumoDoutrinario:
-          'Embora menos frequentes que Cinemática e Dinâmica, questões interdisciplinares de Estática (equilíbrio de cargas), Pascal (freios hidráulicos), Espelhos (retrovisor convexo) e Refração (ofuscamento e visibilidade sob chuva) aparecem periodicamente na PRF.',
+          'Além de Cinemática e Dinâmica, estude Estática (equilíbrio de cargas), Pascal (freios hidráulicos), Espelhos (retrovisor convexo) e Refração (ofuscamento e visibilidade sob chuva), que têm ligação direta com o trabalho na rodovia.',
         secoesDoutrina: [
           {
             titulo: '1. Princípio de Pascal e Sistemas de Freio Hidráulico',
@@ -429,13 +429,13 @@ export const TEORIA_NOVOS_MODULOS_COMPLETOS: ModuloDisciplinaTeoria[] = [
               'Para um caminhão ou ponte estar em equilíbrio estático, exige-se equilíbrio de translação (∑F = 0) e de rotação (∑τ = 0, onde torque τ = F · d · senθ). A fiscalização de peso por eixo (balança rodoviária PRF) evita que a concentração excessiva de carga no eixo traseiro eleve o momento fletor no asfalto e retire pressão de contato dos pneus dianteiros (direção), comprometendo a dirigibilidade.',
             pontosChave: [
               'Maior braço de alavanca (d) ⇒ maior torque para a mesma força (chave de roda longa).',
-              'Empurro para baixo no centro de gravidade melhora estabilidade longitudinal.',
+              'Centro de gravidade mais baixo melhora a estabilidade do veículo.',
             ],
           },
           {
             titulo: '4. Ondulatória: Efeito Doppler em Radares Móveis',
             conteudo:
-              'Radares do tipo pistola/Doppler utilizados por policiais rodoviários emitem ondas eletromagnéticas de frequência conhecida f₀ que refletem no veículo em movimento e retornam com frequência alterada f. Se o veículo se aproxima do radar, a frequência percebida aumenta (f > f₀); se se afasta, diminui (f < f₀). A diferença Δf permite calcular com precisão a velocidade radial do veículo. Lembre-se: ondas eletromagnéticas propagam-se no vácuo à velocidade c = 3 × 10⁸ m/s, mas sofrem atenuação ou espalhamento em neblina intensa (luz amarela/baixa penetra melhor que farol alto refletido nas gotículas).',
+              'Radares do tipo pistola/Doppler utilizados por policiais rodoviários emitem ondas eletromagnéticas de frequência conhecida f₀ que refletem no veículo em movimento e retornam com frequência alterada f. Se o veículo se aproxima do radar, a frequência percebida aumenta (f > f₀); se se afasta, diminui (f < f₀). A diferença Δf permite calcular com precisão a velocidade radial do veículo. Lembre-se: ondas eletromagnéticas propagam-se no vácuo à velocidade c = 3 × 10⁸ m/s, mas sofrem atenuação ou espalhamento em neblina intensa: o farol alto reflete nas gotículas e ofusca o próprio condutor.',
             pontosChave: [
               'Efeito Doppler: aproximação → maior frequência; afastamento → menor frequência.',
               'Em neblina densa, farol alto prejudica a visão devido ao espalhamento/reflexão difusa para os olhos do condutor.',
@@ -483,7 +483,7 @@ export const TEORIA_NOVOS_MODULOS_COMPLETOS: ModuloDisciplinaTeoria[] = [
             pegadinha: 'Os retrovisores externos utilizam espelhos côncavos para ampliar a imagem dos veículos que se aproximam.',
           },
           {
-            certo: 'No princípio de Pascal, a variação de pressão é transmitida integralmente, multiplicando a força na razão das áreas.',
+            certo: 'O freio hidráulico multiplica a força, mas conserva a energia: o êmbolo que recebe a força maior percorre distância menor.',
             pegadinha: 'O sistema de freio hidráulico viola a conservação de energia ao multiplicar a força em 10 vezes.',
           },
           {
@@ -493,10 +493,10 @@ export const TEORIA_NOVOS_MODULOS_COMPLETOS: ModuloDisciplinaTeoria[] = [
         ],
         miniQuizFixacao: [
           {
-            pergunta: 'Qual tipo de imagem é SEMPRE formada pelo espelho retrovisor externo convexo?',
-            opcoes: ['Real, invertida e maior', 'Virtual, direita e menor', 'Virtual, direita e igual', 'Real, direita e menor'],
+            pergunta: 'Um mergulhador está a 20 m de profundidade em água doce (densidade 1.000 kg/m³; g = 10 m/s²). Qual é a pressão exercida só pela coluna de água?',
+            opcoes: ['20.000 Pa', '200.000 Pa', '2.000.000 Pa', '2.000 Pa'],
             corretaIndex: 1,
-            explicacao: 'Espelho convexo sempre produz imagem virtual, direita e menor (amplo campo visual).',
+            explicacao: 'Pela lei de Stevin, p = ρ·g·h = 1.000 × 10 × 20 = 200.000 Pa, cerca de 2 atm. A pressão total soma ainda a atmosférica.',
           },
         ],
         armadilhaBanca: 'Trocar espelho convexo por côncavo no retrovisor ou confundir pressão com força no princípio de Pascal.',
@@ -528,7 +528,7 @@ export const TEORIA_NOVOS_MODULOS_COMPLETOS: ModuloDisciplinaTeoria[] = [
           'Distinção decisiva: servidor público para fins éticos abrange até quem presta serviço gratuito ou eventual',
         ],
         resumoDoutrinario:
-          'O Decreto nº 1.171/1994 é cobrado de forma literal pelo CEBRASPE em PRF, PF e concursos federais. Os pontos campeões de erro são: (1) a única pena aplicável pela Comissão de Ética é a CENSURA; (2) a remuneração do servidor é custeada pelos tributos pagos por todos; (3) deixar o cidadão esperando em fila configura grave dano moral.',
+          'O Decreto nº 1.171/1994 está nos editais de PRF, PF e outros concursos federais. Três pontos que confundem: (1) a única pena aplicável pela Comissão de Ética é a CENSURA; (2) a remuneração do servidor é custeada pelos tributos pagos por todos; (3) deixar o cidadão esperando em fila configura grave dano moral.',
         secoesDoutrina: [
           {
             titulo: '1. Alcance Conceitual e Primado do Bem Comum (Seção I)',
@@ -542,16 +542,16 @@ export const TEORIA_NOVOS_MODULOS_COMPLETOS: ModuloDisciplinaTeoria[] = [
           {
             titulo: '2. Principais Deveres vs. Principais Vedações (Seções II e III)',
             conteudo:
-              'Entre os deveres fundamentais destacam-se: desempenhar a tempo as atribuições; ser probo, reto, leal e justo; tratar cuidadosamente os usuários, aperfeiçoando o processo de comunicação; ter consciência de que seu trabalho é regido por princípios éticos que se materializam na adequada prestação dos serviços; comunicar imediatamente a superiores qualquer ato contrário ao interesse público; e ser assíduo e frequente. Entre as VEDAÇÕES mais cobradas em prova: usar o cargo para obter favorecimento para si ou outrem; prejudicar deliberadamente a reputação de outros servidores; ser conivente com erro ou infração; usar artifícios para procrastinar o exercício regular de direito; deixar de utilizar os avanços técnicos/científicos ao seu alcance; apresentar-se embriagado no serviço OU habitualmente fora dele; e exercer atividade profissional aética.',
+              'Entre os deveres fundamentais destacam-se: desempenhar a tempo as atribuições; ser probo, reto, leal e justo; tratar cuidadosamente os usuários, aperfeiçoando o processo de comunicação; ter consciência de que seu trabalho é regido por princípios éticos que se materializam na adequada prestação dos serviços; comunicar imediatamente a superiores qualquer ato contrário ao interesse público; e ser assíduo e frequente. Entre as VEDAÇÕES: usar o cargo para obter favorecimento para si ou outrem; prejudicar deliberadamente a reputação de outros servidores; ser conivente com erro ou infração; usar artifícios para procrastinar o exercício regular de direito; deixar de utilizar os avanços técnicos/científicos ao seu alcance; apresentar-se embriagado no serviço OU habitualmente fora dele; e exercer atividade profissional aética.',
             pontosChave: [
-              'Atenção: apresentar-se embriagado HABITUALMENTE fora do serviço também é vedação ética (item clássico CEBRASPE)!',
+              'Atenção: apresentar-se embriagado HABITUALMENTE fora do serviço também é vedação ética (item no estilo CEBRASPE)!',
               'Deixar o cidadão esperando em filas ou causar atraso injustificado é considerado grave dano moral.',
             ],
           },
           {
             titulo: '3. Comissão de Ética, Penalidade de Censura e Decreto nº 6.029/2007',
             conteudo:
-              'O item XXII é o mais cobrado de todo o decreto: a pena aplicável ao servidor público pela Comissão de Ética é EXCLUSIVAMENTE a CENSURA e sua fundamentação constará do respectivo parecer, assinado por todos os seus integrantes, com ciência do faltoso. A Comissão de Ética NÃO aplica advertência, suspensão, demissão ou cassação de aposentadoria (competências do PAD/Lei 8.112/90). Segundo o Decreto nº 6.029/2007 (Sistema de Gestão da Ética), cada comissão é integrada por 3 membros titulares e 3 suplentes, com mandatos não coincidentes de 3 anos.',
+              'Guarde o item XXII: a pena aplicável ao servidor público pela Comissão de Ética é EXCLUSIVAMENTE a CENSURA e sua fundamentação constará do respectivo parecer, assinado por todos os seus integrantes, com ciência do faltoso. A Comissão de Ética NÃO aplica advertência, suspensão, demissão ou cassação de aposentadoria (competências do PAD/Lei 8.112/90). Segundo o Decreto nº 6.029/2007 (Sistema de Gestão da Ética), cada comissão é integrada por 3 membros titulares e 3 suplentes, com mandatos não coincidentes de 3 anos.',
             pontosChave: [
               'Procedimento ético é reservado até conclusão final, depois torna-se público.',
               'O parecer da Comissão é encaminhado para ciência dos órgãos de gestão de pessoas (pode pesar em promoções/comissões), mas NÃO substitui processo disciplinar.',
@@ -597,7 +597,7 @@ export const TEORIA_NOVOS_MODULOS_COMPLETOS: ModuloDisciplinaTeoria[] = [
           {
             sigla: 'SÓ CENSURA',
             significado: 'Comissão de Ética só aplica Censura (parecer assinado por todos os membros)',
-            aplicacao: 'Derruba imediatamente qualquer alternativa citando advertência, suspensão ou demissão ética.',
+            aplicacao: 'Afasta qualquer alternativa que cite advertência, suspensão ou demissão ética.',
           },
         ],
         dicasProva: [
@@ -624,10 +624,10 @@ export const TEORIA_NOVOS_MODULOS_COMPLETOS: ModuloDisciplinaTeoria[] = [
         ],
         miniQuizFixacao: [
           {
-            pergunta: 'Qual é a única penalidade prevista no Decreto nº 1.171/1994 para aplicação pela Comissão de Ética?',
-            opcoes: ['Advertência', 'Censura', 'Suspensão de até 15 dias', 'Repreensão verbal'],
+            pergunta: 'Segundo o Decreto nº 1.171/1994, o servidor que deixa pessoas esperando solução em longas filas pratica:',
+            opcoes: ['apenas uma falha de organização do setor, sem reflexo ético', 'atitude contra a ética, ato de desumanidade e grave dano moral aos usuários', 'crime de prevaricação', 'ato de improbidade administrativa'],
             corretaIndex: 1,
-            explicacao: 'Nos termos do inciso XXII do Decreto 1.171/94, a pena aplicável pela Comissão de Ética é exclusivamente a censura.',
+            explicacao: 'Regra deontológica X do Decreto 1.171/94: deixar pessoas à espera, em longas filas ou outro atraso, não é só atitude contra a ética ou desumanidade, mas principalmente grave dano moral aos usuários.',
           },
         ],
         armadilhaBanca: 'Atribuir penalidades da Lei 8.112/90 (advertência/suspensão/demissão) à Comissão de Ética do Decreto 1.171/94.',
@@ -639,21 +639,21 @@ export const TEORIA_NOVOS_MODULOS_COMPLETOS: ModuloDisciplinaTeoria[] = [
         titulo: 'Lei nº 8.027/1990 & Integridade Pública no Serviço Policial Federal/PRF',
         subtitulo: 'Faltas Administrativas, Deveres de Sigilo, Conflito de Interesses (Lei 12.813/13) e LAI',
         artigosOuFundamentos: [
-          'Lei nº 8.027/90: faltas passíveis de advertência/suspensão (art. 4º) e faltas passíveis de demissão (art. 5º)',
+          'Lei nº 8.027/90: faltas puníveis com advertência (art. 3º), suspensão de até 90 dias (art. 4º) e demissão (art. 5º)',
           'Lei nº 12.813/2013: conflito de interesses (inclusive quarentena de 6 meses para altos cargos)',
           'Lei nº 12.527/2011 (LAI): publicidade como regra, sigilo como exceção (ultrassecreta 25a, secreta 15a, reservada 5a)',
           'Código de Conduta dos Funcionários Responsáveis pela Aplicação da Lei (ONU, 1979)',
         ],
         resumoDoutrinario:
-          'A integridade policial integra Decreto 1.171/94, Lei 8.027/90, Conflito de Interesses (12.813/13) e Lei de Acesso à Informação (12.527/11). Em provas federais, memorizar os prazos exatos de sigilo da LAI (25/15/5 anos) e o conceito objetivo de conflito de interesses (independe de lesão efetiva ao patrimônio) evita os erros mais comuns.',
+          'A integridade policial integra Decreto 1.171/94, Lei 8.027/90, Conflito de Interesses (12.813/13) e Lei de Acesso à Informação (12.527/11). Em provas federais, memorizar os prazos exatos de sigilo da LAI (25/15/5 anos) e o conceito objetivo de conflito de interesses (independe de lesão efetiva ao patrimônio) evita erros.',
         secoesDoutrina: [
           {
             titulo: '1. Lei nº 8.027/1990 — Condutas Puníveis e Dever de Urbanidade',
             conteudo:
-              'A Lei nº 8.027/1990 enumera deveres e faltas administrativas dos servidores civis da União. Constituem faltas passíveis de advertência ou suspensão (art. 4º): ausentar-se do serviço sem prévia autorização; recusar fé a documentos públicos; opor resistência injustificada ao andamento de documentos; cometer atribuição estranha ao cargo; e proceder de forma desidiosa. Já o art. 5º lista faltas gravíssimas puníveis com DEMISSÃO, como: valer-se do cargo para lograr proveito pessoal em detrimento da dignidade da função; revelar segredo apropriado em razão do cargo; e receber propina, comissão, presente ou vantagem de qualquer espécie em razão das atribuições.',
+              'A Lei nº 8.027/1990 enumera deveres e faltas administrativas dos servidores civis da União. Advertência por escrito (art. 3º): ausentar-se do serviço sem autorização, recusar fé a documentos públicos e delegar atribuição sua a pessoa estranha à repartição. Suspensão de até 90 dias (art. 4º): retirar documento ou objeto sem autorização, opor resistência ao andamento de documento ou processo, atuar como procurador junto a repartições, atribuir a outro servidor funções estranhas ao cargo e manter cônjuge ou parente até o segundo grau sob a sua chefia imediata. Demissão (art. 5º): valer-se do cargo para obter proveito pessoal, participar da gerência de empresa, usar pessoal ou recursos da repartição em serviço particular, abandono do cargo por mais de 30 dias, inassiduidade habitual e aceitar propina ou presente. O parágrafo único inclui improbidade, insubordinação grave, ofensa física em serviço, conduta desidiosa e revelação de segredo.',
             pontosChave: [
-              'Na Lei 8.027/90, "solicitar ou receber propina" gera DEMISSÃO (e crime de corrupção passiva no CP).',
-              'Presentes de valor meramente simbólico/institucional sem caráter de vantagem seguem regras específicas da Comissão de Ética Pública (limite histórico de R$ 100 em brindes sem valor comercial).',
+              'Desídia não é caso de advertência: o art. 5º, parágrafo único, a pune com demissão.',
+              'Aceitar propina ou presente, “de qualquer tipo ou valor”, leva à demissão. A propina também pode ser crime de corrupção passiva.',
             ],
           },
           {
@@ -712,7 +712,7 @@ export const TEORIA_NOVOS_MODULOS_COMPLETOS: ModuloDisciplinaTeoria[] = [
           {
             sigla: 'U-S-R = 25-15-5',
             significado: 'Ultrassecreta (25 anos), Secreta (15 anos), Reservada (5 anos)',
-            aplicacao: 'Prazos literais mais cobrados da LAI em carreiras federais.',
+            aplicacao: 'Prazos do art. 24 da LAI, do maior para o menor.',
           },
         ],
         dicasProva: [
@@ -751,7 +751,7 @@ export const TEORIA_NOVOS_MODULOS_COMPLETOS: ModuloDisciplinaTeoria[] = [
         subtitulo: 'Faixa de Fronteira (150 km), Arco Norte/Sul, Corredores Bioceânicos e Segurança Integrada',
         artigosOuFundamentos: [
           'Art. 20, §2º CF/88: Faixa de Fronteira de até 150 km de largura ao longo das fronteiras terrestres (16.886 km)',
-          'Brasil faz fronteira com 10 países sul-americanos (NÃO faz fronteira com Chile e Equador)',
+          'O Brasil tem 10 vizinhos: nove países sul-americanos e a Guiana Francesa, que é território da França (não faz fronteira com Chile e Equador)',
           'Matriz energética brasileira: alta participação de renováveis (~48–50%), sobretudo hidrelétrica, eólica, solar e biomassa',
           'Mercosul, Integração de Infraestrutura (IIRSA / Rotas de Integração) e Arco de Segurança de Fronteiras',
         ],
@@ -770,7 +770,7 @@ export const TEORIA_NOVOS_MODULOS_COMPLETOS: ModuloDisciplinaTeoria[] = [
           {
             titulo: '2. Matriz Energética, Elétrica e Transição Verde',
             conteudo:
-              'Atenção à distinção clássica de prova: MATRIZ ENERGÉTICA engloba TODA a energia usada (transportes, indústria, residências — petróleo ainda tem peso relevante, embora renováveis superem ~48%, quase 3× a média mundial). Já a MATRIZ ELÉTRICA refere-se apenas à geração de eletricidade, na qual o Brasil é potência verde (~85–90% renovável: hidrelétricas, crescente participação eólica no Nordeste e solar fotovoltaica distribuída, além de biomassa/etanol). O pré-sal posiciona o país entre os maiores produtores mundiais de petróleo em águas ultraprofundas.',
+              'Atenção à distinção: MATRIZ ENERGÉTICA engloba TODA a energia usada (transportes, indústria, residências — petróleo ainda tem peso relevante, embora renováveis superem ~48%, quase 3× a média mundial). Já a MATRIZ ELÉTRICA refere-se apenas à geração de eletricidade, na qual o Brasil é potência verde (~85–90% renovável: hidrelétricas, crescente participação eólica no Nordeste e solar fotovoltaica distribuída, além de biomassa/etanol). O pré-sal posiciona o país entre os maiores produtores mundiais de petróleo em águas ultraprofundas.',
             pontosChave: [
               'Matriz elétrica (≈88% renovável) ≠ Matriz energética (≈49% renovável).',
               'Etanol e biodiesel diferenciam o transporte rodoviário brasileiro.',
@@ -795,7 +795,7 @@ export const TEORIA_NOVOS_MODULOS_COMPLETOS: ModuloDisciplinaTeoria[] = [
           },
         ],
         tabelaComparativa: {
-          titulo: 'Matriz Energética vs. Matriz Elétrica Brasileira (Pegadinha Frequente)',
+          titulo: 'Matriz Energética vs. Matriz Elétrica Brasileira (Pegadinha)',
           colunas: ['Indicador', 'O que inclui', 'Participação Renovável Aprox.', 'Principal Fonte'],
           linhas: [
             ['Matriz Energética', 'Toda energia (combustíveis + eletricidade)', '~48% a 50%', 'Petróleo e derivados (ainda líder isolado)'],
@@ -820,7 +820,7 @@ export const TEORIA_NOVOS_MODULOS_COMPLETOS: ModuloDisciplinaTeoria[] = [
           {
             sigla: 'CH-E NÃO',
             significado: 'Chile e Equador são os únicos países da América do Sul sem fronteira com o Brasil',
-            aplicacao: 'Acerto imediato em qualquer questão de fronteiras sul-americanas.',
+            aplicacao: 'Use para conferir as fronteiras do Brasil na América do Sul.',
           },
         ],
         dicasProva: [
@@ -843,10 +843,10 @@ export const TEORIA_NOVOS_MODULOS_COMPLETOS: ModuloDisciplinaTeoria[] = [
         ],
         miniQuizFixacao: [
           {
-            pergunta: 'Qual a largura máxima da faixa de fronteira definida pelo art. 20, §2º da CF/88?',
-            opcoes: ['50 km', '100 km', '150 km', '200 km'],
+            pergunta: 'Quais países da América do Sul NÃO fazem fronteira com o Brasil?',
+            opcoes: ['Peru e Bolívia', 'Paraguai e Suriname', 'Chile e Equador', 'Colômbia e Guiana'],
             corretaIndex: 2,
-            explicacao: 'Art. 20, §2º da CF/88: faixa de até 150 km de largura ao longo das fronteiras terrestres.',
+            explicacao: 'Chile e Equador são os únicos países sul-americanos sem fronteira com o Brasil.',
           },
         ],
         armadilhaBanca: 'Confundir matriz energética com elétrica ou incluir Chile/Equador como vizinhos diretos do Brasil.',
@@ -865,32 +865,32 @@ export const TEORIA_NOVOS_MODULOS_COMPLETOS: ModuloDisciplinaTeoria[] = [
     sigla: 'LE-PRF',
     concursosAlvo: ['transito-nacional', 'pf-agente'],
     descricao:
-      'Leitura instrumental para provas do CEBRASPE: skimming, scanning, cognatos e falsos cognatos (inglês e espanhol), conectivos e referência pronominal.',
+      'Leitura instrumental: skimming, scanning, cognatos e falsos cognatos (inglês e espanhol), conectivos e referência pronominal.',
     topicos: [
       {
         id: 'le-ingles-instrumental-prf',
-        titulo: 'Inglês Instrumental: Cognatos, Falsos Cognatos e Conectivos CEBRASPE',
+        titulo: 'Inglês Instrumental: Cognatos, Falsos Cognatos e Conectivos',
         subtitulo: 'Skimming, Scanning, False Friends, Modal Verbs e Referência Pronominal',
         artigosOuFundamentos: [
           'Skimming (ideia central) × Scanning (busca pontual de datas, números, siglas e nomes próprios)',
-          'Falsos cognatos campeões: pretend (fingir), push (empurrar), actually (na verdade), resume (retomar), parents (pais)',
+          'Falsos cognatos importantes: pretend (fingir), push (empurrar), actually (na verdade), resume (retomar), parents (pais)',
           'Conectivos adversativos/concessivos: however, nevertheless, although, even though, despite, in spite of',
           'Modal verbs: must (obrigação/dedução forte), should (conselho/dever moral), may/might (possibilidade/permissão)',
         ],
         resumoDoutrinario:
-          'A prova de Inglês da PRF (e eventuais textos técnicos na PF) avalia compreensão leitora de artigos jornalísticos e relatórios sobre segurança viária, direitos humanos e tecnologia — NÃO cobra regras obscuras de gramática isolada. Dominar falsos cognatos, conectivos e verbos modais elimina quase todas as armadilhas de julgamento Certo/Errado.',
+          'Em inglês, o foco é compreender textos, como artigos e relatórios sobre segurança viária, direitos humanos e tecnologia. Dominar falsos cognatos, conectivos e verbos modais ajuda a não se enganar.',
         secoesDoutrina: [
           {
             titulo: '1. Técnicas de Leitura: Skimming, Scanning e Inferência Contextual',
             conteudo:
-              'Em vez de traduzir palavra por palavra, leia primeiro o título, o subtítulo e a primeira frase de cada parágrafo (skimming) para captar a tese central do texto. Em seguida, localize termos-chave do item (anos, percentuais, nomes próprios, siglas) com os olhos (scanning). O CEBRASPE adora substituir uma afirmação moderada do texto ("may reduce accidents") por uma absoluta no item ("will definitely eliminate accidents") — fique atento aos verbos modais!',
+              'Em vez de traduzir palavra por palavra, leia primeiro o título, o subtítulo e a primeira frase de cada parágrafo (skimming) para captar a tese central do texto. Em seguida, localize termos-chave do item (anos, percentuais, nomes próprios, siglas) com os olhos (scanning). Um item falso pode substituir uma afirmação moderada do texto ("may reduce accidents") por uma absoluta no item ("will definitely eliminate accidents") — fique atento aos verbos modais!',
             pontosChave: [
-              'Title + topic sentence + conclusão revelam 80% do sentido global do artigo.',
-              'Palavras-chave em negrito/itálico costumam ser alvo de referência pronominal ("it", "they", "which", "whose").',
+              'Title + topic sentence + conclusão mostram o sentido geral do artigo.',
+              'Para achar o referente de um pronome ("it", "they", "which", "whose"), volte ao substantivo anterior e confira número e sentido.',
             ],
           },
           {
-            titulo: '2. Falsos Cognatos (False Friends) Mais Cobrados',
+            titulo: '2. Falsos Cognatos (False Friends) para Decorar',
             conteudo:
               'Falsos cognatos são palavras parecidas com o português, mas com significado diferente: ACTUALLY = na verdade (não "atualmente", que é currently); PRETEND = fingir (não "pretender", que é intend); PUSH = empurrar (não "puxar", que é pull); PARENTS = pai e mãe (não "parentes", que são relatives); RESUME = retomar/reiniciar (não "resumir", que é summarize); ATTEND = comparecer/frequentar (não "atender", que é answer/assist); DATA = dados (plural de datum, não "data" de calendário, que é date); POLICY = política pública/diretriz (não "polícia", que é police); REALIZE = perceber (não "realizar", que é accomplish); SUPPORT = apoiar (não "suportar/tolerar", que é endure/stand).',
             pontosChave: [
@@ -901,7 +901,7 @@ export const TEORIA_NOVOS_MODULOS_COMPLETOS: ModuloDisciplinaTeoria[] = [
           {
             titulo: '3. Conectivos Lógicos e Mudanças de Sentido Argumentativo',
             conteudo:
-              'Conectivos de contraste viram a direção da frase e são a armadilha predileta do CEBRASPE: HOWEVER, NEVERTHELESS, NONETHELESS, YET (contudo/entretanto); ALTHOUGH, THOUGH, EVEN THOUGH (embora + oração com verbo); DESPITE, IN SPITE OF (apesar de + substantivo/verbo-ing). Conectivos conclusivos: THEREFORE, THUS, HENCE, CONSEQUENTLY (portanto). Aditivos: MOREOVER, FURTHERMORE, IN ADDITION (além disso). Causais: BECAUSE, SINCE, AS, DUE TO, OWING TO (devido a). Condicionais: UNLESS (= if not = a menos que) — atenção máxima ao sentido negativo de UNLESS!',
+              'Conectivos de contraste viram a direção da frase e mudam a resposta do item: HOWEVER, NEVERTHELESS, NONETHELESS, YET (contudo/entretanto); ALTHOUGH, THOUGH, EVEN THOUGH (embora + oração com verbo); DESPITE, IN SPITE OF (apesar de + substantivo/verbo-ing). Conectivos conclusivos: THEREFORE, THUS, HENCE, CONSEQUENTLY (portanto). Aditivos: MOREOVER, FURTHERMORE, IN ADDITION (além disso). Causais: BECAUSE, SINCE, AS, DUE TO, OWING TO (devido a). Condicionais: UNLESS (= if not = a menos que) — atenção máxima ao sentido negativo de UNLESS!',
             pontosChave: [
               'UNLESS = "a menos que / salvo se" (equivalente a IF... NOT).',
               'WHEREAS / WHILE indicam contraste ("ao passo que").',
@@ -910,7 +910,7 @@ export const TEORIA_NOVOS_MODULOS_COMPLETOS: ModuloDisciplinaTeoria[] = [
           {
             titulo: '4. Referência Pronominal e Voz Passiva Técnica',
             conteudo:
-              'Em textos oficiais, o CEBRASPE pergunta diretamente a que termo se refere "which", "that", "it", "them", "their" ou "those". Teste sempre a substituição semântica e a concordância de número (it/its = singular; they/their/them = plural; who/whom = pessoas; which = coisas/ideias anteriores). Na voz passiva (be + particípio), lembre que o sujeito sofre a ação: "The law was amended" = a lei foi alterada.',
+              'Em textos oficiais, a prova pode perguntar a que termo se refere "which", "that", "it", "them", "their" ou "those". Teste sempre a substituição semântica e a concordância de número (it/its = singular; they/their/them = plural; who/whom = pessoas; which = coisas/ideias anteriores). Na voz passiva (be + particípio), lembre que o sujeito sofre a ação: "The law was amended" = a lei foi alterada.',
             pontosChave: [
               'Prefixos negativos: un-, in-, im-, dis-, non-, il-, ir- invertem completamente o sentido da frase.',
               'Sufixo -less significa "sem" (reckless = imprudente; driverless = sem motorista).',
@@ -931,7 +931,7 @@ export const TEORIA_NOVOS_MODULOS_COMPLETOS: ModuloDisciplinaTeoria[] = [
         exemploAplicado: {
           titulo: 'Interpretação de Modal Verb em Texto de Trânsito',
           cenario:
-            'Trecho original: "Stricter speed enforcement may significantly decrease fatal crashes, although infrastructure improvements remain essential." Item CEBRASPE: "According to the text, stricter enforcement guarantees zero fatalities regardless of road quality."',
+            'Trecho original: "Stricter speed enforcement may significantly decrease fatal crashes, although infrastructure improvements remain essential." Item: "According to the text, stricter enforcement guarantees zero fatalities regardless of road quality."',
           analisePassoAPasso: [
             '1. "may" indica POSSIBILIDADE, jamais garantia ("guarantees").',
             '2. "although infrastructure improvements remain essential" nega que a fiscalização dispense qualidade da via ("regardless of road quality").',
@@ -939,9 +939,7 @@ export const TEORIA_NOVOS_MODULOS_COMPLETOS: ModuloDisciplinaTeoria[] = [
           conclusaoBanca:
             'ERRADO — o item distorce o modal verb de possibilidade e contradiz a oração concessiva com "although".',
         },
-        jurisprudenciaVinculada: [
-          'Padrão CEBRASPE PRF — Língua Estrangeira Moderna (compreensão textual)',
-        ],
+        jurisprudenciaVinculada: [],
         mnemonicos: [
           {
             sigla: 'UNLESS = IF NOT',
@@ -977,12 +975,12 @@ export const TEORIA_NOVOS_MODULOS_COMPLETOS: ModuloDisciplinaTeoria[] = [
         ],
         armadilhaBanca: 'Trocar falsos cognatos (actually/policy/pretend) e converter possibilidade (may/might) em certeza absoluta.',
         questoesRelacionadasIds: [],
-        questoesDisciplinaId: 'portugues',
+        questoesDisciplinaId: 'lingua-estrangeira',
       },
       {
         id: 'le-espanhol-instrumental-prf',
         titulo: 'Espanhol Instrumental: Heterossemânticos (Falsos Amigos) e Conectivos',
-        subtitulo: 'Heterogenéricos, Heterotônicos, Pronomes e Verbos de Alta Incidência no CEBRASPE',
+        subtitulo: 'Heterogenéricos, Heterotônicos, Pronomes e Verbos',
         artigosOuFundamentos: [
           'Falsos amigos clássicos: embarazada (grávida), exquisito (delicioso), oficina (escritório), borrar (apagar), largo (comprido)',
           'Conectivos de oposição: sin embargo, no obstante, aunque, a pesar de, pero',
@@ -990,15 +988,15 @@ export const TEORIA_NOVOS_MODULOS_COMPLETOS: ModuloDisciplinaTeoria[] = [
           'Artigo neutro "LO": nunca acompanha substantivo (substantiva adjetivos/advérbios: lo bueno, lo importante)',
         ],
         resumoDoutrinario:
-          'A proximidade entre o português e o espanhol cria uma falsa sensação de segurança que o CEBRASPE explora sem piedade com os HETEROSSEMÂNTICOS (falsos amigos) e expressões idiomáticas ("en cuanto", "todavía", "mientras tanto").',
+          'A proximidade entre o português e o espanhol cria uma falsa sensação de segurança, quebrada pelos HETEROSSEMÂNTICOS (falsos amigos) e expressões idiomáticas ("en cuanto", "todavía", "mientras tanto").',
         secoesDoutrina: [
           {
-            titulo: '1. Heterossemânticos (Falsos Amigos) Campeões de Prova',
+            titulo: '1. Heterossemânticos (Falsos Amigos)',
             conteudo:
               'Memorize os principais heterossemânticos: OFICINA = escritório (oficina mecânica é taller); LARGO = comprido (largo é ancho); EXQUISITO = refinado/delicioso; EMBARAZADA = grávida; BORRAR = apagar/deletar; ESCUCHAR = ouvir com atenção; RATO = momento/instante (rato roedor é ratón); TAZA = xícara (taça é copa); SALSA = molho (dança também); CUBIERTOS = talheres; CUELLO = pescoço; ESPALDA = costas; APELLIDO = sobrenome; FECHA = data; PRESUNTO = suposto/alegado (presunto alimentício é jamón); POLVO = poeira (molusco é pulpo); SÓTANO = porão; TALLER = oficina.',
             pontosChave: [
               'Na área policial: "presunto autor" = suposto autor! "Fecha" = data!',
-              '"Apeo/apego" vs. "apellido" = sobrenome.',
+              '"Apellido" = sobrenome; "apodo" = apelido.',
             ],
           },
           {
@@ -1006,7 +1004,7 @@ export const TEORIA_NOVOS_MODULOS_COMPLETOS: ModuloDisciplinaTeoria[] = [
             conteudo:
               'TODAVÍA = ainda (sinônimo de aún; NÃO é "todavia/entretanto"!); SIN EMBARGO / NO OBSTANTE = contudo/entretanto; AUNQUE = embora/ainda que; MIENTRAS = enquanto ("mientras tanto" = enquanto isso); EN CUANTO = assim que/logo que; PUESTO QUE / YA QUE = visto que/já que; POR LO TANTO = portanto; ADEMÁS = além disso; INCLUSO = inclusive; APENAS = mal/quase não.',
             pontosChave: [
-              'A maior pegadinha do espanhol de concurso: traduzir "todavía" como "mas/contudo" quando significa "ainda"!',
+              'Erro a evitar: traduzir "todavía" como "mas/contudo". O sentido é "ainda".',
               'Contraste real em espanhol é "sin embargo", "pero" ou "no obstante".',
             ],
           },
@@ -1021,7 +1019,7 @@ export const TEORIA_NOVOS_MODULOS_COMPLETOS: ModuloDisciplinaTeoria[] = [
           {
             titulo: '4. Interpretação Integrada de Textos Latino-Americanos',
             conteudo:
-              'A PRF cobra frequentemente textos sobre segurança viária da OPS/OMS, integração do Mercosul, migração e cooperação fronteiriça. Combine leitura global do título e dos conectivos com checagem rigorosa de pronomes ("cuyo", "su", "les") e falsos cognatos para evitar inversões de sentido.',
+              'Segurança viária, integração do Mercosul, migração e cooperação nas fronteiras são temas próximos do cargo e bons para treinar leitura. Combine leitura global do título e dos conectivos com checagem rigorosa de pronomes ("cuyo", "su", "les") e falsos cognatos para evitar inversões de sentido.',
             pontosChave: [
               '"Desempeño" = desempenho | "Carretera" = rodovia | "Peaje" = pedágio | "Cinturón de seguridad" = cinto.',
             ],
@@ -1050,13 +1048,13 @@ export const TEORIA_NOVOS_MODULOS_COMPLETOS: ModuloDisciplinaTeoria[] = [
             'ERRADO — a substituição altera completamente a classe gramatical e o sentido da frase.',
         },
         jurisprudenciaVinculada: [
-          'Padrão CEBRASPE PRF — Língua Espanhola (textos OPS/OMS e Mercosul)',
+          'Língua Espanhola no edital da PRF de 2021: compreensão de textos',
         ],
         mnemonicos: [
           {
             sigla: 'TODAVÍA = AINDA',
             significado: 'Todavía é advérbio de tempo (= aún = ainda), nunca oposição',
-            aplicacao: 'Neutraliza a pegadinha nº 1 do espanhol CEBRASPE.',
+            aplicacao: 'Neutraliza uma pegadinha do espanhol.',
           },
         ],
         dicasProva: [
@@ -1070,7 +1068,7 @@ export const TEORIA_NOVOS_MODULOS_COMPLETOS: ModuloDisciplinaTeoria[] = [
           },
           {
             certo: 'A expressão jurídica "presunto infractor" traduz-se por "suposto infrator".',
-            pegadinha: 'Em espanhol, "oficina" significa oficina mecânica de reparação de veículos.',
+            pegadinha: 'Traduzir "presunto" como "presunto" de comer, que em espanhol é "jamón".',
           },
           {
             certo: 'O artigo neutro "lo" nunca antecede substantivo masculino em espanhol.',
@@ -1087,7 +1085,7 @@ export const TEORIA_NOVOS_MODULOS_COMPLETOS: ModuloDisciplinaTeoria[] = [
         ],
         armadilhaBanca: 'Fazer tradução intuitiva por semelhança gráfica em heterossemânticos (todavía, oficina, fecha, largo, presunto).',
         questoesRelacionadasIds: [],
-        questoesDisciplinaId: 'portugues',
+        questoesDisciplinaId: 'lingua-estrangeira',
       },
       {
         id: 'le-textos-tecnicos-internacionais',
@@ -1100,7 +1098,7 @@ export const TEORIA_NOVOS_MODULOS_COMPLETOS: ModuloDisciplinaTeoria[] = [
           'Marcadores de citação/hedging: reportedly, allegedly, according to, estimates suggest',
         ],
         resumoDoutrinario:
-          'Tanto na PRF quanto na PF, textos estrangeiros frequentemente citam estatísticas da ONU, OMS, Interpol ou relatórios de cibersegurança. O segredo está em diferenciar fato confirmado de estimativa ("allegedly", "estimates suggest") e identificar extrapolações indevidas.',
+          'Tanto na PRF quanto na PF, textos estrangeiros podem citar estatísticas da ONU, OMS, Interpol ou relatórios de cibersegurança. O segredo está em diferenciar fato confirmado de estimativa ("allegedly", "estimates suggest") e identificar extrapolações indevidas.',
         secoesDoutrina: [
           {
             titulo: '1. Inferência Válida vs. Extrapolação Indevida',
@@ -1123,14 +1121,14 @@ export const TEORIA_NOVOS_MODULOS_COMPLETOS: ModuloDisciplinaTeoria[] = [
           {
             titulo: '3. Leitura de Dados Numéricos e Variações Percentuais',
             conteudo:
-              'Atenção máxima à diferença entre "decreased by 20%" (caiu EM 20%, restam 80%) e "decreased to 20%" (caiu PARA 20%, queda de 80%). Igualmente, "points" / "percentage points" (pontos percentuais) difere de variação percentual relativa! Esse tipo de pegadinha derruba candidatos fluentes que leem depressa demais.',
+              'Atenção máxima à diferença entre "decreased by 20%" (caiu EM 20%, restam 80%) e "decreased to 20%" (caiu PARA 20%, queda de 80%). Igualmente, "points" / "percentage points" (pontos percentuais) difere de variação percentual relativa! Essa pegadinha pega até quem é fluente e lê depressa.',
             pontosChave: [
               '"by" = magnitude da variação | "to" = novo valor final atingido.',
               '"almost / nearly / roughly / over" indicam aproximação, nunca número exato.',
             ],
           },
           {
-            titulo: '4. Reescrita e Equivalência Semântica no CEBRASPE',
+            titulo: '4. Reescrita e Equivalência Semântica',
             conteudo:
               'Nos itens de substituição lexical ("could be replaced by... without changing the meaning"), teste três níveis: sentido literal no contexto, registro formal e compatibilidade gramatical (preposição exigida após o verbo ou substantivo). Se mudar a preposição ou perder a nuance de cautela, a substituição é incorreta.',
             pontosChave: [
@@ -1140,7 +1138,7 @@ export const TEORIA_NOVOS_MODULOS_COMPLETOS: ModuloDisciplinaTeoria[] = [
         ],
         tabelaComparativa: {
           titulo: 'Diferenças Críticas de Preposição e Precisão em Dados',
-          colunas: ['Expressão', 'Significado Exato', 'Pegadinha Comum'],
+          colunas: ['Expressão', 'Significado Exato', 'Pegadinha a evitar'],
           linhas: [
             ['Dropped BY 30%', 'Caiu 30% (ex.: de 100 para 70)', 'Ler como "caiu para 30%"'],
             ['Dropped TO 30%', 'Caiu até o patamar de 30%', 'Ler como redução de apenas 30%'],
@@ -1160,7 +1158,7 @@ export const TEORIA_NOVOS_MODULOS_COMPLETOS: ModuloDisciplinaTeoria[] = [
             'ERRADO — preposição "to" indica patamar final, não percentual de redução.',
         },
         jurisprudenciaVinculada: [
-          'Relatórios Globais de Segurança Viária (WHO / OMS) e INTERPOL — textos-base recorrentes',
+          'Relatórios Globais de Segurança Viária (WHO / OMS) e INTERPOL — possíveis textos-base',
         ],
         mnemonicos: [
           {
@@ -1189,7 +1187,7 @@ export const TEORIA_NOVOS_MODULOS_COMPLETOS: ModuloDisciplinaTeoria[] = [
         ],
         miniQuizFixacao: [
           {
-            pergunta: 'Se acidentes passaram de 200 e "decreased by 25%", quantos restaram?',
+            pergunta: 'Eram 200 acidentes e o texto diz que o número "decreased by 25%". Quantos passaram a ser?',
             opcoes: ['50', '150', '175', '25'],
             corretaIndex: 1,
             explicacao: 'Queda de 25% de 200 = −50; restaram 150.',
@@ -1197,7 +1195,7 @@ export const TEORIA_NOVOS_MODULOS_COMPLETOS: ModuloDisciplinaTeoria[] = [
         ],
         armadilhaBanca: 'Trocar "by" por "to" em estatísticas e ignorar marcadores de incerteza como "allegedly" e "may".',
         questoesRelacionadasIds: [],
-        questoesDisciplinaId: 'portugues',
+        questoesDisciplinaId: 'lingua-estrangeira',
       },
     ],
   },
@@ -1233,7 +1231,7 @@ export const TEORIA_NOVOS_MODULOS_COMPLETOS: ModuloDisciplinaTeoria[] = [
           'Decreto nº 9.758/2019: "Senhor" como tratamento geral no Executivo Federal (ressalvados agentes/cargos previstos em lei)',
         ],
         resumoDoutrinario:
-          'A 3ª edição do Manual de Redação da Presidência da República (2018) promoveu mudanças históricas cobradas com insistência nas provas: aboliu a separação entre ofício, aviso e memorando (unificando tudo no Padrão Ofício), eliminou o uso de "Ilustríssimo Senhor" e "Digníssimo", manteve apenas dois fechos e consolidou o uso da vírgula após o fecho.',
+          'A 3ª edição do Manual de Redação da Presidência da República (2018) aboliu a separação entre ofício, aviso e memorando (tudo virou Padrão Ofício). Ela manteve o que já valia: apenas dois fechos, seguidos de vírgula, e nada de "Ilustríssimo" nem "Digníssimo".',
         secoesDoutrina: [
           {
             titulo: '1. Os Atributos da Redação Oficial (Sem Confundir com Redação Literária)',
@@ -1247,10 +1245,10 @@ export const TEORIA_NOVOS_MODULOS_COMPLETOS: ModuloDisciplinaTeoria[] = [
           {
             titulo: '2. O Padrão Ofício Único (Fim de Aviso e Memorando)',
             conteudo:
-              'Até a 2ª edição (2002), havia três expedientes distintos: Aviso (entre Ministros), Ofício (para fora do órgão) e Memorando (interno). A 3ª edição (2018) ABOLIU essa distinção: agora existe apenas o PADRÃO OFÍCIO. A estrutura obrigatória inclui: cabeçalho (apenas na primeira página), identificação do expediente (ex.: "Ofício nº 45/2026/DG"), local e data (ex.: "Palmas, 15 de maio de 2026." — SEM ponto final após a cidade e COM ponto final após o ano; mês minúsculo!), endereçamento, assunto (em negrito, conciso), vocativo (seguido de vírgula!), texto (introdução, desenvolvimento e conclusão com parágrafos numerados — exceção: primeiro parágrafo NÃO se numera se for único ou de introdução curta, e fecho não se numera), fecho, identificação do signatário (nome em caixa alta e negrito, sem linha de assinatura acima!).',
+              'Até a 2ª edição (2002), havia três expedientes distintos: Aviso (entre Ministros), Ofício (para fora do órgão) e Memorando (interno). A 3ª edição (2018) ABOLIU essa distinção: agora existe apenas o PADRÃO OFÍCIO. A estrutura obrigatória inclui: cabeçalho (apenas na primeira página), identificação do expediente (ex.: "Ofício nº 45/2026/DG"), local e data (ex.: "Palmas, 15 de maio de 2026." — cidade seguida de vírgula, sem a sigla do estado, e ponto final após o ano; mês minúsculo!), endereçamento, assunto (em negrito, conciso), vocativo (seguido de vírgula!), texto (introdução, desenvolvimento e conclusão; os parágrafos só são numerados quando há três ou mais, a partir do primeiro, e nunca se numeram vocativo e fecho), fecho, identificação do signatário (nome em letras maiúsculas, SEM negrito e sem linha de assinatura acima!).',
             pontosChave: [
               'Data: nome do mês em minúsculo, sem zero à esquerda em dias 1–9 (ex.: 2 de março de 2026.).',
-              'Não se usa mais linha acima do nome do signatário.',
+              'Não se coloca linha acima do nome do signatário.',
             ],
           },
           {
@@ -1277,10 +1275,10 @@ export const TEORIA_NOVOS_MODULOS_COMPLETOS: ModuloDisciplinaTeoria[] = [
           colunas: ['Elemento', 'Regra Antiga (2002)', 'Regra Atual (3ª ed. 2018)'],
           linhas: [
             ['Expedientes', 'Aviso, Ofício e Memorando separados', 'Padrão Ofício ÚNICO'],
-            ['Fechos', 'Variados', 'Apenas "Respeitosamente," e "Atenciosamente,"'],
-            ['Linha acima da assinatura', 'Utilizada', 'Abolida (não colocar traço/linha)'],
-            ['"Ilustríssimo / Digníssimo"', 'Comum em cartas', 'Expressamente abolidos'],
-            ['Número do parágrafo final (fecho)', 'Às vezes numerado', 'Fecho e identificação nunca são numerados'],
+            ['Fechos', 'Já eram só dois', 'Continuam só dois: "Respeitosamente," e "Atenciosamente,"'],
+            ['Linha acima da assinatura', 'Sem regra expressa', 'Não colocar traço/linha'],
+            ['"Ilustríssimo / Digníssimo"', 'Já dispensado / abolido', 'Continuam fora de uso'],
+            ['Numeração dos parágrafos', 'Numerados, salvo texto organizado em itens ou títulos', 'Só com três ou mais parágrafos; vocativo e fecho não se numeram'],
           ],
         },
         exemploAplicado: {
@@ -1335,10 +1333,10 @@ export const TEORIA_NOVOS_MODULOS_COMPLETOS: ModuloDisciplinaTeoria[] = [
         ],
         miniQuizFixacao: [
           {
-            pergunta: 'Qual fecho deve ser usado em um ofício encaminhado por um agente a um Ministro de Estado?',
-            opcoes: ['Atenciosamente,', 'Respeitosamente,', 'Cordialmente,', 'Sem mais,'],
+            pergunta: 'Pelo Manual de Redação da Presidência, o pronome de tratamento leva o verbo para:',
+            opcoes: ['a 2ª pessoa do plural, como em "Vossa Senhoria conheceis"', 'a 3ª pessoa, como em "Vossa Senhoria designará"', 'a 2ª pessoa do singular, por se dirigir ao destinatário', 'a 1ª pessoa do plural, por modéstia'],
             corretaIndex: 1,
-            explicacao: 'Para autoridade de hierarquia superior, utiliza-se exclusivamente "Respeitosamente,".',
+            explicacao: 'O pronome de tratamento se refere à pessoa com quem se fala, mas a concordância é sempre na 3ª pessoa: "Vossa Senhoria designará seu substituto".',
           },
         ],
         armadilhaBanca: 'Manter "memorando/aviso" separados, concordar pronome de tratamento na 2ª pessoa ou concordar adjetivo no feminino por causa da palavra "Excelência".',
@@ -1348,20 +1346,20 @@ export const TEORIA_NOVOS_MODULOS_COMPLETOS: ModuloDisciplinaTeoria[] = [
       {
         id: 'red-dissertacao-policial-cebraspe',
         titulo: 'Dissertação Policial: Estrutura, Tópicos do Espelho e Nota Máxima',
-        subtitulo: 'Fórmula de Cálculo CEBRASPE (NC − 2×NE/TL), Parágrafos de Desenvolvimento e Repertório',
+        subtitulo: 'Fórmula de Cálculo CEBRASPE (NC − 4×NE/TL), Parágrafos de Desenvolvimento e Repertório',
         artigosOuFundamentos: [
-          'Fórmula clássica CEBRASPE (discursiva de 30 linhas): NPD = NC − 2 × (NE ÷ TL) — cada erro pesa conforme o nº de linhas!',
+          'Fórmula CEBRASPE (PF 2025, PRF 2021, PC-MA 2026 e PC-TO 2026): NPD = NC − 4 × (NE ÷ TL). O multiplicador vem no edital: na SEAP-MA 2026 é 2',
           'Regra de ouro: responda TODOS os tópicos da coletânea na ordem exata, em parágrafos dedicados e claros',
           'Evite períodos excessivamente longos (máximo 3 linhas por período) e rasuras (risco simples horizontal)',
           'Não copie trechos literais dos textos motivadores (zero valor de autoria e possível desconto)',
         ],
         resumoDoutrinario:
-          'A prova discursiva costuma decidir a classificação final em PF, PRF, PCMA, PC-TO e Polícia Penal. No CEBRASPE, a nota de CONTEÚDO vale muito mais que a perfeição gramatical isolada — um texto com excelente estrutura e 100% dos tópicos atendidos supera facilmente um texto lindo que tangenciou um subitem!',
+          'A prova discursiva pode decidir a classificação final em PF, PRF, PCMA, PC-TO e Polícia Penal. No CEBRASPE, a nota de CONTEÚDO vale muito mais que a perfeição gramatical isolada — um texto com excelente estrutura e 100% dos tópicos atendidos supera facilmente um texto lindo que tangenciou um subitem!',
         secoesDoutrina: [
           {
             titulo: '1. Como Funciona a Correção do CEBRASPE e de bancas como a FGV',
             conteudo:
-              'Na fórmula do CEBRASPE, NPD = NC − 2 × (NE ÷ TL), onde NC é a Nota de Conteúdo (soma de apresentação + estrutura + desenvolvimento de cada tópico), NE é o número de erros gramaticais/microestruturais e TL é o total de linhas efetivamente escritas. Repare na matemática: se você escreve 30 linhas (TL = 30) e comete 6 erros, perde apenas 2×6/30 = 0,40 ponto! Mas se escreve apenas 15 linhas e comete os mesmos 6 erros, perde 0,80 ponto — o dobro! Além disso, deixar de responder um subitem de conteúdo que vale 4 ou 5 pontos custa 10× mais do que 6 erros de vírgula.',
+              'Na fórmula dos editais CEBRASPE da PF 2025, da PRF 2021 e da PC-MA 2026, NPD = NC − 4 × (NE ÷ TL), em que NC é a Nota de Conteúdo (soma de apresentação + estrutura + desenvolvimento de cada tópico), NE é o número de erros gramaticais/microestruturais e TL é o total de linhas efetivamente escritas. Repare na matemática: se você escreve 30 linhas (TL = 30) e comete 6 erros, perde 4×6/30 = 0,80 ponto. Se escreve apenas 15 linhas e comete os mesmos 6 erros, perde 1,60 ponto — o dobro! O multiplicador vem no edital: na SEAP-MA 2026 ele é 2, e os descontos caem pela metade. Além disso, deixar de responder um subitem de conteúdo que vale 4 ou 5 pontos custa bem mais do que 6 erros de vírgula.',
             pontosChave: [
               'Escrever perto do limite máximo (28–30 linhas em 30; 14–15 em 15) DILUI o desconto de cada erro gramatical.',
               'Jamais ultrapasse a linha limite (texto excedente é ignorado) nem assine/identifique a folha (eliminação!).',
@@ -1386,9 +1384,9 @@ export const TEORIA_NOVOS_MODULOS_COMPLETOS: ModuloDisciplinaTeoria[] = [
             ],
           },
           {
-            titulo: '4. Microestrutura: Erros Que Mais Descontam na Folha',
+            titulo: '4. Microestrutura: erros que descontam na folha',
             conteudo:
-              'Os cinco campeões de desconto na discursiva policial são: (1) separação do sujeito do verbo por vírgula; (2) uso indevido de crase (antes de verbo, masculino ou plural após "a" no singular); (3) translineação errada (hífen fora da linha ou divisão silábica equivocada); (4) ausência de acento gráfico e vírgula após adjunto adverbial deslocado longo; (5) uso de gerundismo/coloquialismos ("a gente", "através de" no sentido de "por meio de", "onde" sem ideia de lugar físico).',
+              'Cinco erros que custam pontos na discursiva policial: (1) separação do sujeito do verbo por vírgula; (2) uso indevido de crase (antes de verbo, masculino ou plural após "a" no singular); (3) translineação errada (hífen fora da linha ou divisão silábica equivocada); (4) ausência de acento gráfico e vírgula após adjunto adverbial deslocado longo; (5) uso de gerundismo/coloquialismos ("a gente", "através de" no sentido de "por meio de", "onde" sem ideia de lugar físico).',
             pontosChave: [
               'Em lugar de "onde" para ideias abstratas, use "em que" ou "no qual".',
               'Em caso de erro na folha definitiva, faça um único traço horizontal sobre a palavra e escreva ao lado (sem parênteses e sem rabiscos).',
@@ -1396,12 +1394,12 @@ export const TEORIA_NOVOS_MODULOS_COMPLETOS: ModuloDisciplinaTeoria[] = [
           },
         ],
         tabelaComparativa: {
-          titulo: 'Impacto de Escrever 15 vs. 30 Linhas no CEBRASPE (NE = 6 erros)',
-          colunas: ['Total de Linhas (TL)', 'Fórmula 2 × (NE ÷ TL)', 'Desconto Sofrido', 'Recomendação'],
+          titulo: 'Impacto de Escrever 15 ou 30 Linhas em Texto de até 30 (NE = 6 erros, multiplicador 4)',
+          colunas: ['Total de Linhas (TL)', 'Fórmula 4 × (NE ÷ TL)', 'Desconto Sofrido', 'Recomendação'],
           linhas: [
-            ['15 linhas', '2 × (6 ÷ 15)', '−0,80 ponto', 'Arriscado (alto peso por erro)'],
-            ['20 linhas', '2 × (6 ÷ 20)', '−0,60 ponto', 'Abaixo do ideal'],
-            ['30 linhas', '2 × (6 ÷ 30)', '−0,40 ponto', 'Ideal (dilui erros ao máximo)'],
+            ['15 linhas', '4 × (6 ÷ 15)', '−1,60 ponto', 'Arriscado (alto peso por erro)'],
+            ['20 linhas', '4 × (6 ÷ 20)', '−1,20 ponto', 'Abaixo do ideal'],
+            ['30 linhas', '4 × (6 ÷ 30)', '−0,80 ponto', 'Ideal (dilui erros ao máximo)'],
           ],
         },
         exemploAplicado: {
@@ -1422,7 +1420,7 @@ export const TEORIA_NOVOS_MODULOS_COMPLETOS: ModuloDisciplinaTeoria[] = [
           {
             sigla: 'T-F-C (Tópico · Fundamento · Consequência)',
             significado: 'Estrutura de cada parágrafo de desenvolvimento na discursiva policial',
-            aplicacao: 'Garante nota cheia em coesão, coerência e atendimento ao espelho.',
+            aplicacao: 'Ajuda em coesão, coerência e atendimento ao espelho.',
           },
         ],
         dicasProva: [
@@ -1446,10 +1444,10 @@ export const TEORIA_NOVOS_MODULOS_COMPLETOS: ModuloDisciplinaTeoria[] = [
         ],
         miniQuizFixacao: [
           {
-            pergunta: 'Na fórmula NPD = NC − 2×(NE/TL), com NC = 18, NE = 5 e TL = 25, qual é a nota final?',
+            pergunta: 'Na fórmula NPD = NC − 4×(NE/TL), com NC = 18, NE = 5 e TL = 25, qual é a nota final?',
             opcoes: ['17,60', '17,20', '16,50', '18,00'],
-            corretaIndex: 0,
-            explicacao: '2 × (5 ÷ 25) = 2 × 0,2 = 0,40; 18 − 0,40 = 17,60.',
+            corretaIndex: 1,
+            explicacao: '4 × (5 ÷ 25) = 4 × 0,2 = 0,80; 18 − 0,80 = 17,20.',
           },
         ],
         armadilhaBanca: 'Deixar um subitem do espelho sem resposta ou identificar a folha definitiva.',
@@ -1467,14 +1465,14 @@ export const TEORIA_NOVOS_MODULOS_COMPLETOS: ModuloDisciplinaTeoria[] = [
           'Mencionar súmulas vinculantes pertinentes (SV 11 algemas, SV 14 autos, Tema 280 domicílio)',
         ],
         resumoDoutrinario:
-          'Cada vez mais concursos policiais (PCMA, PC-TO, Polícia Penal, PF) substituem a dissertação genérica por um ESTUDO DE CASO prático com perguntas diretas ("a", "b", "c"). Usar o roteiro FIRAC adaptado assegura respostas técnicas, objetivas e alinhadas ao espelho oficial.',
+          'Parte dos concursos policiais substitui a dissertação genérica por um ESTUDO DE CASO prático com perguntas diretas ("a", "b", "c"). Usar o roteiro FIRAC adaptado ajuda a dar respostas técnicas, objetivas e no formato que o espelho pede.',
         secoesDoutrina: [
           {
             titulo: '1. Técnica de Leitura Ativa do Caso Concreto',
             conteudo:
               'Sublinhe quatro elementos no enunciado do caso: (1) horário e local (dia × noite? casa × rua? interior × capital? — essencial para art. 5º XI, posse vs. porte, art. 12-C Maria da Penha); (2) quem praticou o ato (policial civil, militar, guarda municipal, delegado, juiz?); (3) existência de consentimento, violência, grave ameaça ou arma; e (4) quais são as perguntas exatas do comando final.',
             pontosChave: [
-              'Um detalhe de horário ("22h30") costuma esconder a pegadinha da Lei 13.869/19 (cumprimento de mandado entre 21h e 5h).',
+              'Confira o horário do caso: cumprir mandado de busca domiciliar entre 21h e 5h é crime da Lei 13.869/19 (art. 22, § 1º, III). "22h30" está dentro da faixa.',
             ],
           },
           {
@@ -1487,9 +1485,9 @@ export const TEORIA_NOVOS_MODULOS_COMPLETOS: ModuloDisciplinaTeoria[] = [
             ],
           },
           {
-            titulo: '3. Pontos Que Mais Caem em Estudos de Caso Policiais (2024–2026)',
+            titulo: '3. Pontos para Treinar em Estudos de Caso Policiais',
             conteudo:
-              'Os temas favoritos das bancas em casos práticos são: (1) Ingresso domiciliar sem mandado (Tema 280 STF) + busca em celular; (2) Uso de algemas sem justificativa escrita (SV 11 STF — nulidade da prisão ou ato); (3) Cadeia de custódia (arts. 158-A a 158-F CPP); (4) Reconhecimento fotográfico irregular (art. 226 CPP — STJ exige observância formal); (5) Afastamento do agressor na Maria da Penha (art. 12-C); (6) Feminicídio autônomo (Lei nº 14.994/24); e (7) Saída temporária / exame criminológico (Lei nº 14.843/24).',
+              'Temas próprios para casos práticos: (1) Ingresso domiciliar sem mandado (Tema 280 STF) + busca em celular; (2) Uso de algemas sem justificativa escrita (SV 11 STF — nulidade da prisão ou ato); (3) Cadeia de custódia (arts. 158-A a 158-F CPP); (4) Reconhecimento fotográfico irregular (art. 226 CPP — STJ exige observância formal); (5) Afastamento do agressor na Maria da Penha (art. 12-C); (6) Feminicídio autônomo (Lei nº 14.994/24); e (7) Saída temporária / exame criminológico (Lei nº 14.843/24).',
             pontosChave: [
               'No art. 226 CPP, o STJ firmou que o reconhecimento fotográfico isolado não basta para condenação.',
             ],
@@ -1497,7 +1495,7 @@ export const TEORIA_NOVOS_MODULOS_COMPLETOS: ModuloDisciplinaTeoria[] = [
           {
             titulo: '4. Armadilha Fatal: Ficar em Cima do Muro ou Inventar Artigo',
             conteudo:
-              'Bancas penalizam severamente o candidato que escreve "pode ser lícito ou ilícito dependendo do caso" quando o enunciado já trouxe todos os dados para concluir pela ilicitude. Responda de forma assertiva, técnica e constitucional, mencionando eventual exceção apenas em frase acessória se realmente pertinente.',
+              'Perde ponto o candidato que escreve "pode ser lícito ou ilícito dependendo do caso" quando o enunciado já trouxe todos os dados para concluir pela ilicitude. Responda de forma assertiva, técnica e constitucional, mencionando eventual exceção apenas em frase acessória se realmente pertinente.',
             pontosChave: [
               'Use linguagem jurídica precisa: "prova ilícita" (viola direito material/constitucional) × "prova ilegítima" (viola norma processual).',
             ],
@@ -1530,7 +1528,7 @@ export const TEORIA_NOVOS_MODULOS_COMPLETOS: ModuloDisciplinaTeoria[] = [
           {
             sigla: 'R-B-E (Resposta · Base · Efeito)',
             significado: 'Responda diretamente, fundamente na lei/STF/STJ e indique o efeito processual',
-            aplicacao: 'Template infalível para qualquer subitem de estudo de caso.',
+            aplicacao: 'Roteiro para responder a cada subitem de estudo de caso.',
           },
         ],
         dicasProva: [
@@ -1547,7 +1545,7 @@ export const TEORIA_NOVOS_MODULOS_COMPLETOS: ModuloDisciplinaTeoria[] = [
             pegadinha: 'Qualquer erro policial culposo ou divergência de interpretação jurídica configura crime de abuso de autoridade.',
           },
           {
-            certo: 'A exposição indevida da imagem do preso e a ausência de justificativa escrita para algemas violam a SV 11 STF.',
+            certo: 'A falta de justificativa escrita para o uso de algemas viola a SV 11. Já a exposição indevida da imagem do preso é tratada na Lei 13.869/2019 (arts. 13 e 28).',
             pegadinha: 'A Súmula Vinculante 11 autoriza o uso obrigatório de algemas em toda audiência criminal como medida padrão.',
           },
         ],
@@ -1588,23 +1586,23 @@ export const TEORIA_NOVOS_MODULOS_COMPLETOS: ModuloDisciplinaTeoria[] = [
       {
         id: 'susp-lei-13675-2018',
         titulo: 'SUSP — Sistema Único de Segurança Pública (Lei nº 13.675/2018)',
-        subtitulo: 'Integrantes Operacionais vs. Estratégicos, Órgãos de Trânsito, Guardas Municipais e PNSP',
+        subtitulo: 'Integrantes Operacionais e Estratégicos, Agentes de Trânsito, Guardas Municipais e Plano Nacional',
         artigosOuFundamentos: [
           'Art. 9º: cria o SUSP, coordenado pelo Ministério da Justiça e Segurança Pública (MJSP)',
           'Integrantes OPERACIONAIS (§2º): PF, PRF, PC, PM, CBM, guardas municipais, órgãos do sistema penitenciário, institutos oficiais de perícia, Senasp, secretarias estaduais de segurança, defesa civil, agentes de trânsito, guarda portuária e polícia legislativa',
           'Integrantes ESTRATÉGICOS (§1º): União, Estados, DF e Municípios (por meio de seus órgãos de segurança) + Conselhos de Segurança Pública',
-          'Política Nacional de Segurança Pública e Defesa Social (PNSPDS) — duração do plano: 10 anos (art. 22)',
+          'Plano Nacional de Segurança Pública e Defesa Social: duração de 10 anos (art. 22, § 2º)',
         ],
         resumoDoutrinario:
-          'A Lei nº 13.675/2018 é cada vez mais cobrada em Guardas Municipais, Polícias Penais, PM, PC e PRF porque consagrou a integração operacional de TODO o sistema — incluindo expressamente Guardas Municipais e Órgãos Executivos de Trânsito como integrantes operacionais do SUSP!',
+          'A Lei nº 13.675/2018 interessa a Guardas Municipais, Polícias Penais, PM, PC e PRF porque consagrou a integração operacional de TODO o sistema — incluindo expressamente guardas municipais e agentes de trânsito como integrantes operacionais do SUSP!',
         secoesDoutrina: [
           {
             titulo: '1. Estrutura do SUSP: Estratégicos vs. Operacionais (Art. 9º)',
             conteudo:
-              'Inspirado no SUS (saúde), o SUSP busca integração, compartilhamento de dados (SINESP), inteligência policial e planejamento decenal. O art. 9º divide os integrantes em dois grupos: (a) ESTRATÉGICOS (§1º): a União, os Estados, o DF e os Municípios (por intermédio dos respectivos poderes executivos), bem como os Conselhos de Segurança Pública e Defesa Social; e (b) OPERACIONAIS (§2º): Polícia Federal, PRF, Polícias Civis, Polícias Militares, Corpos de Bombeiros Militares, Guardas Municipais, órgãos do sistema penitenciário (onde hoje estão as polícias penais), institutos oficiais de criminalística/medicina legal/identificação, Senasp, secretarias estaduais de segurança pública, Sedec, Senad, agentes de trânsito, guarda portuária e, desde 2023, a polícia legislativa. A Polícia Ferroviária Federal constava do inciso III do projeto, mas o inciso foi VETADO. A EC nº 142/2026 levou o SUSP para dentro da Constituição (art. 144-A), com diretrizes de força-tarefa, interoperabilidade e compartilhamento de informações. Atenção: a inclusão das Guardas Municipais e dos órgãos de trânsito no §2º é pegadinha clássica!',
+              'Inspirado no SUS (saúde), o SUSP busca integração, compartilhamento de dados (SINESP), inteligência policial e planejamento decenal. O art. 9º divide os integrantes em dois grupos: (a) ESTRATÉGICOS (§1º): a União, os Estados, o DF e os Municípios (por intermédio dos respectivos poderes executivos), bem como os Conselhos de Segurança Pública e Defesa Social; e (b) OPERACIONAIS (§2º): Polícia Federal, PRF, Polícias Civis, Polícias Militares, Corpos de Bombeiros Militares, Guardas Municipais, órgãos do sistema penitenciário (onde hoje estão as polícias penais), institutos oficiais de criminalística/medicina legal/identificação, Senasp, secretarias estaduais de segurança pública, Sedec, Senad, agentes de trânsito, guarda portuária e, desde 2023, a polícia legislativa. A Polícia Ferroviária Federal constava do inciso III do projeto, mas o inciso foi VETADO. A EC nº 142/2026 levou o SUSP para dentro da Constituição (art. 144-A), com diretrizes de força-tarefa, interoperabilidade e compartilhamento de informações. Atenção: o § 2º inclui as guardas municipais e os agentes de trânsito.',
             pontosChave: [
               'Forças Armadas NÃO são integrantes operacionais permanentes do SUSP (atuam apenas em hipóteses constitucionais excepcionais, como GLO).',
-              'Guardas Municipais e órgãos de trânsito SÃO integrantes operacionais do SUSP.',
+              'Guardas municipais e agentes de trânsito SÃO integrantes operacionais do SUSP.',
             ],
           },
           {
@@ -1638,7 +1636,7 @@ export const TEORIA_NOVOS_MODULOS_COMPLETOS: ModuloDisciplinaTeoria[] = [
           colunas: ['Categoria', 'Quem compõe', 'Atenção de Prova'],
           linhas: [
             ['Estratégicos (§1º)', 'União, Estados, DF, Municípios e Conselhos', 'Planejamento, diretrizes e controle social'],
-            ['Operacionais (§2º)', 'PF, PRF, PC, PM, CBM, GM, sistema penitenciário, perícia, agentes de trânsito, guarda portuária', 'Guarda Municipal e Órgãos de Trânsito INCLUÍDOS'],
+            ['Operacionais (§2º)', 'PF, PRF, PC, PM, CBM, GM, sistema penitenciário, perícia, agentes de trânsito, guarda portuária', 'Guarda municipal e agentes de trânsito INCLUÍDOS'],
             ['NÃO integram', 'Forças Armadas (Exército, Marinha, Aeronáutica)', 'Atuam apenas excepcionalmente (ex.: GLO)'],
           ],
         },
@@ -1659,7 +1657,7 @@ export const TEORIA_NOVOS_MODULOS_COMPLETOS: ModuloDisciplinaTeoria[] = [
         mnemonicos: [
           {
             sigla: 'GM + TRÂNSITO NO §2º',
-            significado: 'Guardas Municipais e órgãos de trânsito são integrantes OPERACIONAIS do SUSP',
+            significado: 'Guardas municipais e agentes de trânsito são integrantes OPERACIONAIS do SUSP',
             aplicacao: 'Neutraliza a pegadinha que exclui GMs ou agentes de trânsito da Lei 13.675/18.',
           },
         ],
@@ -1669,7 +1667,7 @@ export const TEORIA_NOVOS_MODULOS_COMPLETOS: ModuloDisciplinaTeoria[] = [
         ],
         pegadinhasComparadas: [
           {
-            certo: 'Guardas Municipais e agentes/órgãos de trânsito são integrantes operacionais do SUSP (art. 9º, §2º).',
+            certo: 'Guardas municipais e agentes de trânsito são integrantes operacionais do SUSP (art. 9º, § 2º).',
             pegadinha: 'Apenas as polícias listadas nos incisos do art. 144 integram operacionalmente o SUSP.',
           },
           {
@@ -1686,10 +1684,10 @@ export const TEORIA_NOVOS_MODULOS_COMPLETOS: ModuloDisciplinaTeoria[] = [
             pergunta: 'Qual é o prazo de vigência do Plano Nacional de Segurança Pública previsto na Lei nº 13.675/2018?',
             opcoes: ['4 anos', '5 anos', '10 anos', '20 anos'],
             corretaIndex: 2,
-            explicacao: 'A Política/Plano Nacional de Segurança Pública e Defesa Social tem vigência decenal (10 anos).',
+            explicacao: 'O Plano Nacional dura 10 anos, contados da publicação (art. 22, § 2º).',
           },
         ],
-        armadilhaBanca: 'Excluir Guardas Municipais/órgãos de trânsito do SUSP ou incluir as Forças Armadas como integrantes ordinários.',
+        armadilhaBanca: 'Excluir guardas municipais e agentes de trânsito do SUSP ou incluir as Forças Armadas como integrantes ordinários.',
         questoesRelacionadasIds: [],
         questoesDisciplinaId: 'estatuto-guardas-13022',
       },
@@ -1701,10 +1699,10 @@ export const TEORIA_NOVOS_MODULOS_COMPLETOS: ModuloDisciplinaTeoria[] = [
           'Criminologia é ciência EMPÍRICA (observação da realidade) e INTERDISCIPLINAR (Direito Penal é ciência normativa/dogmática)',
           '4 objetos da Criminologia moderna: delito, delinquente, vítima e controle social (formal e informal)',
           'Escola Clássica (livre-arbítrio, Beccaria/Carrara) × Escola Positiva (determinismo, Lombroso/Ferri/Garófalo)',
-          'Cifra negra (crimes não notificados/não resolvidos), cifra dourada (colarinho branco) e cifra cinza (resolvidos no juizado/mediação)',
+          'Cifra negra (crimes não notificados/não resolvidos), cifra dourada (colarinho branco) e cifra cinza (resolvidos na própria delegacia, por acordo)',
         ],
         resumoDoutrinario:
-          'Tema clássico em Polícia Civil (PCMA/PC-TO) e Polícia Penal: a Criminologia estuda o crime como fenômeno empírico real (não apenas como norma penal). As bancas adoram trocar a Escola Clássica pela Positiva e confundir as teorias de consenso (Ecologia, Anomia, Associação Diferencial, Subcultura) com as de conflito (Labeling Approach e Criminologia Crítica).',
+          'A Criminologia estuda o crime como fenômeno empírico real (não apenas como norma penal). Cuidado para não trocar a Escola Clássica pela Positiva nem confundir as teorias de consenso (Ecologia, Anomia, Associação Diferencial, Subcultura) com as de conflito (Labeling Approach e Criminologia Crítica).',
         secoesDoutrina: [
           {
             titulo: '1. Conceito, Método e os 4 Objetos da Criminologia',
@@ -1719,7 +1717,7 @@ export const TEORIA_NOVOS_MODULOS_COMPLETOS: ModuloDisciplinaTeoria[] = [
             conteudo:
               'A Escola Clássica (século XVIII — Beccaria, Bentham, Carrara) baseava-se no LIVRE-ARBÍTRIO racional: o criminoso escolhe delinquir, o crime é um ente jurídico e a pena tem caráter retributivo e preventivo proporcional (método dedutivo). A Escola Positiva (século XIX — Cesare Lombroso, Enrico Ferri e Raffaele Garófalo) rompeu com o livre-arbítrio adotando o DETERMINISMO (biológico em Lombroso — "criminoso nato"; sociológico/plurifatorial em Ferri; psicológico/moral em Garófalo): o crime é um fenômeno natural e social, estudado por método empírico-indutivo, e a sanção volta-se à periculosidade/defesa social.',
             pontosChave: [
-              'Lombroso: "O Homem Delinquente" (antropologia criminal) | Ferri: sociologia criminal | Garófalo: cunhou o termo "Criminologia".',
+              'Lombroso: "O Homem Delinquente" (antropologia criminal) | Ferri: sociologia criminal | Garófalo: difundiu o termo "Criminologia" com o livro de 1885.',
             ],
           },
           {
@@ -1767,14 +1765,14 @@ export const TEORIA_NOVOS_MODULOS_COMPLETOS: ModuloDisciplinaTeoria[] = [
         ],
         mnemonicos: [
           {
-            sigla: '4-D (Delito, Delinquente, Vítima, Controle)',
+            sigla: 'D-D-V-C (Delito, Delinquente, Vítima, Controle)',
             significado: 'Os quatro objetos da Criminologia contemporânea',
             aplicacao: 'Lembra que vítima e controle social integram o objeto criminológico.',
           },
           {
-            sigla: 'C-N-D-A (Negra / Dourada / Amarela)',
+            sigla: 'N-D-A (Negra / Dourada / Amarela)',
             significado: 'Negra = comum subnotificada; Dourada = colarinho branco; Amarela = violência institucional',
-            aplicacao: 'Resolve qualquer questão sobre cifras ocultas.',
+            aplicacao: 'Separa as cifras pelo tipo de crime que fica fora da estatística.',
           },
         ],
         dicasProva: [
@@ -1813,21 +1811,22 @@ export const TEORIA_NOVOS_MODULOS_COMPLETOS: ModuloDisciplinaTeoria[] = [
       },
       {
         id: 'uso-diferenciado-forca-portaria-4226',
-        titulo: 'Uso Diferenciado da Força: Lei nº 13.060/14, Portaria 4.226/10 e Decreto 12.341/24',
+        titulo: 'Uso Diferenciado da Força: Lei nº 13.060/14, Decreto 12.341/24 e Portaria MJSP 855/25',
         subtitulo: 'Princípios de Legalidade/Necessidade/Proporcionalidade e Vedação ao Uso de Arma de Fogo',
         artigosOuFundamentos: [
-          'Princípios universais (ONU / Código de Conduta / Princípios Básicos): legalidade, necessidade, proporcionalidade, moderação e conveniência',
+          'Lei nº 13.060/2014, art. 2º: legalidade, necessidade, razoabilidade e proporcionalidade',
+          'Decreto nº 12.341/2024, art. 2º, e Portaria MJSP nº 855/2025, art. 4º: os mesmos quatro, mais precaução, responsabilização e não discriminação',
           'Lei nº 13.060/2014: priorização de instrumentos de menor potencial ofensivo (IMPO)',
-          'Vedação expressa (art. 2º p. único da Lei 13.060/14): proibido disparar arma de fogo contra pessoa em fuga desarmada (sem risco imediato) e contra veículo que fure bloqueio (salvo risco imediato de morte/lesão grave)',
+          'Vedação expressa (art. 2º p. único da Lei 13.060/14): proibido disparar arma de fogo contra pessoa em fuga desarmada (sem risco imediato) e contra veículo que desrespeite bloqueio (salvo risco de morte ou lesão)',
           'Cuidado médico imediato + comunicação à família após uso de força que cause lesão ou morte',
         ],
         resumoDoutrinario:
-          'O uso seletivo/diferenciado da força é tema transversal nas carreiras policiais (PMMA, GMI, PCMA, PC-TO, Polícia Penal, PF e PRF). As bancas cobram a literalidade da Lei nº 13.060/2014 — sobretudo as duas proibições expressas de uso de arma de fogo — e o dever de socorro imediato após o emprego da força.',
+          'O uso seletivo/diferenciado da força é tema transversal nas carreiras policiais (PMMA, GMI, PCMA, PC-TO, Polícia Penal, PF e PRF). Leia o texto literal da Lei nº 13.060/2014 — sobretudo as duas proibições expressas de uso de arma de fogo — e o dever de socorro imediato após o emprego da força.',
         secoesDoutrina: [
           {
             titulo: '1. Os Princípios do Uso Diferenciado da Força',
             conteudo:
-              'Os Princípios Básicos sobre o Uso da Força e Armas de Fogo da ONU (1990) e a legislação brasileira estabelecem cinco balizas obrigatórias: (1) Legalidade (amparo em lei e objetivo lícito); (2) Necessidade (emprego apenas quando meios não violentos falharem); (3) Proporcionalidade (intensidade compatível com a gravidade da ameaça e o objetivo legítimo); (4) Moderação/Razoabilidade (menor dano possível); e (5) Conveniência (avaliar o risco a terceiros inocentes — ex.: evitar tiroteio em local lotado).',
+              'O Decreto nº 12.341/2024 (art. 2º) e a Portaria MJSP nº 855/2025 (art. 4º) listam sete princípios: (1) Legalidade (objetivo legal e limites da lei); (2) Precaução (planejar a ação para evitar ou reduzir o uso da força); (3) Necessidade (só subir o nível quando o menor não bastar); (4) Proporcionalidade (nível compatível com a gravidade da ameaça); (5) Razoabilidade (bom senso, prudência e equilíbrio); (6) Responsabilização (responder pelo uso inadequado, com devido processo); e (7) Não discriminação. A Lei nº 13.060/2014 (art. 2º) traz quatro: legalidade, necessidade, razoabilidade e proporcionalidade. Moderação e conveniência vinham da Portaria Interministerial nº 4.226/2010, revogada pela Portaria nº 855/2025 (art. 31).',
             pontosChave: [
               'O uso diferenciado NÃO exige "passar por todos os degraus" se a agressão for letal imediata (resposta proporcional à ameaça atual).',
             ],
@@ -1835,18 +1834,19 @@ export const TEORIA_NOVOS_MODULOS_COMPLETOS: ModuloDisciplinaTeoria[] = [
           {
             titulo: '2. Lei nº 13.060/2014 — IMPO e Vedações Expressas de Arma de Fogo',
             conteudo:
-              'A Lei nº 13.060/2014 disciplina o uso dos instrumentos de menor potencial ofensivo (IMPO) pelos agentes de segurança pública. O art. 5º obriga o poder público a fornecer esses instrumentos a todo agente. O número mínimo vem do Decreto nº 12.341/2024, art. 6º, III: pelo menos DOIS instrumentos (ex.: espargidor de pimenta e bastão) e equipamento de proteção individual para cada profissional em serviço. O parágrafo único do art. 2º proíbe EXPRESSAMENTE o uso de arma de fogo: (I) contra pessoa em fuga que esteja desarmada ou que não represente risco imediato de morte ou de lesão aos agentes ou a terceiros; e (II) contra veículo que desrespeite bloqueio policial em via pública, exceto quando o ato represente risco de morte ou lesão aos agentes ou a terceiros.',
+              'A Lei nº 13.060/2014 disciplina o uso dos instrumentos de menor potencial ofensivo (IMPO) pelos agentes de segurança pública. O art. 5º obriga o poder público a fornecer esses instrumentos a todo agente. O número mínimo vem do Decreto nº 12.341/2024, art. 6º, III: pelo menos DOIS instrumentos e equipamento de proteção individual para cada profissional em serviço. A Portaria MJSP nº 855/2025, art. 13, detalha: um de debilitação (ex.: espargidor de pimenta) e um de incapacitação (ex.: arma de condução elétrica). O parágrafo único do art. 2º proíbe EXPRESSAMENTE o uso de arma de fogo: (I) contra pessoa em fuga que esteja desarmada ou que não represente risco imediato de morte ou de lesão aos agentes ou a terceiros; e (II) contra veículo que desrespeite bloqueio policial em via pública, exceto quando o ato represente risco de morte ou lesão aos agentes ou a terceiros.',
             pontosChave: [
-              'Fura-bloqueio isolado SEM risco imediato = PROIBIDO atirar no veículo!',
+              'Fura-bloqueio isolado, sem risco de morte ou lesão = PROIBIDO atirar no veículo!',
               'Mínimo por profissional em serviço: 2 instrumentos, pelo Decreto nº 12.341/2024 (a lei não traz número).',
             ],
           },
           {
             titulo: '3. Deveres Pós-Confronto (Socorro, Preservação e Comunicação)',
             conteudo:
-              'Sempre que o emprego da força ocasionar ferimentos em pessoas, é obrigatório: (1) facilitar a prestação de socorro ou assistência médica imediata; (2) preservar o local (cadeia de custódia, arts. 158-A ss. CPP); (3) comunicar o fato imediatamente aos superiores e à família ou pessoa indicada pelo ferido; e (4) elaborar relatório detalhado individualizado (circunstâncias, justificativa, meios utilizados e consequências).',
+              'Sempre que o emprego da força ocasionar ferimentos em pessoas, é obrigatório: (1) facilitar a prestação de socorro ou assistência médica imediata; (2) preservar o local (cadeia de custódia, arts. 158-A ss. CPP); (3) chamar a polícia judiciária e os peritos; (4) comunicar a família ou a pessoa indicada pelo ferido; e (5) elaborar relatório circunstanciado e informar a corregedoria. Morte ou lesão corporal é comunicada de imediato ao Ministério Público (Portaria MJSP nº 855/2025, art. 20).',
             pontosChave: [
-              'Atenção à atualização normativa federal sobre uso da força (Portaria Interministerial 4.226/2010 e diretrizes nacionais de 2024/2025 — vedação de "tiro de advertência" como regra geral por risco a terceiros).',
+              'A Portaria MJSP nº 855/2025 revogou a nº 4.226/2010 e proíbe disparar a esmo ou a título de advertência (art. 10, III).',
+              'Ela vale para os órgãos federais. Estados e municípios a seguem nas iniciativas de uso da força pagas com verba federal (art. 3º).',
             ],
           },
           {
@@ -1881,17 +1881,17 @@ export const TEORIA_NOVOS_MODULOS_COMPLETOS: ModuloDisciplinaTeoria[] = [
             'Conduta IRREGULAR — contraria expressamente a Lei nº 13.060/2014.',
         },
         jurisprudenciaVinculada: [
-          'Lei nº 13.060/2014, Portaria Interministerial nº 4.226/2010 e Princípios Básicos da ONU sobre Uso da Força (1990)',
+          'Lei nº 13.060/2014, Decreto nº 12.341/2024, Portaria MJSP nº 855/2025 e Princípios Básicos da ONU sobre Uso da Força (1990)',
         ],
         mnemonicos: [
           {
-            sigla: 'L-N-P-M-C',
-            significado: 'Legalidade, Necessidade, Proporcionalidade, Moderação e Conveniência',
-            aplicacao: 'Cinco princípios que regem o uso diferenciado da força.',
+            sigla: 'LE-NE-PRO-RA + PRE-RES-NÃO',
+            significado: 'LEgalidade, NEcessidade, PROporcionalidade e RAzoabilidade (lei) + PREcaução, RESponsabilização e NÃO discriminação (decreto)',
+            aplicacao: 'Quatro princípios na Lei nº 13.060/2014 e sete no Decreto nº 12.341/2024.',
           },
         ],
         dicasProva: [
-          'Tiro de advertência não é prática recomendada (risco de bala perdida/ricochete).',
+          'Tiro de advertência é proibido pela Portaria MJSP nº 855/2025 (art. 10, III).',
           'Fuga desarmada sem risco imediato = proibido atirar.',
         ],
         pegadinhasComparadas: [
@@ -1910,13 +1910,13 @@ export const TEORIA_NOVOS_MODULOS_COMPLETOS: ModuloDisciplinaTeoria[] = [
         ],
         miniQuizFixacao: [
           {
-            pergunta: 'Conforme a Lei nº 13.060/2014, é lícito atirar contra pessoa em fuga que esteja desarmada?',
-            opcoes: ['Sim, em qualquer crime grave', 'Não, salvo se representar risco imediato de morte ou lesão', 'Sim, após gritar "parado"', 'Sim, se for reincidente'],
+            pergunta: 'Pela Lei nº 13.060/2014, se o uso da força ferir alguém, o agente deve garantir:',
+            opcoes: ['atendimento só depois da perícia no local', 'assistência e socorro médico imediatos ao ferido e aviso à família', 'socorro apenas se o ferido não resistiu à abordagem', 'transporte à delegacia antes do hospital'],
             corretaIndex: 1,
-            explicacao: 'Art. 2º, parágrafo único, I da Lei 13.060/2014: vedado contra pessoa em fuga desarmada sem risco imediato.',
+            explicacao: 'Art. 6º da Lei 13.060/2014: assistência e socorro médico imediatos aos feridos e comunicação do ocorrido à família ou à pessoa por eles indicada.',
           },
         ],
-        armadilhaBanca: 'Autorizar tiro em fura-bloqueio sem risco imediato ou exigir escalonamento rígido diante de ameaça letal iminente.',
+        armadilhaBanca: 'Autorizar tiro em fura-bloqueio sem risco de morte ou lesão ou exigir escalonamento rígido diante de ameaça letal iminente.',
         questoesRelacionadasIds: [],
         questoesDisciplinaId: 'direitos-humanos',
       },

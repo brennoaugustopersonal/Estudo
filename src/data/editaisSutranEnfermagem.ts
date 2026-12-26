@@ -26,7 +26,7 @@ export const EDITAIS_SUTRAN_ENFERMAGEM_DATA: Concurso[] = [
       pesoDiscursiva: 20,
     },
     resumoBanca:
-      'A banca avalia domínio literal do Código de Trânsito Brasileiro (Lei nº 9.503/97 e alterações 14.071/20, 14.229/21, 14.599/23), das Resoluções CONTRAN (918/22, 973/22, 985/22 MBFT, 996/23 e 1.031/26), competências entre DETRAN (Art. 22) e órgão municipal/SUTRAN (Art. 24), engenharia/sinalização viária, direção defensiva, primeiros socorros e redação técnica.',
+      'O programa reúne o texto do Código de Trânsito Brasileiro (Lei nº 9.503/97 e alterações 14.071/20, 14.229/21, 14.599/23), das Resoluções CONTRAN (918/22, 973/22, 985/22 MBFT, 996/23 e 1.031/26), competências entre DETRAN (Art. 22) e órgão municipal/SUTRAN (Art. 24), engenharia/sinalização viária, direção defensiva, primeiros socorros e redação técnica.',
     legislacaoPrincipal: [
       'Código de Trânsito Brasileiro — Lei nº 9.503/1997 (atualizado pelas Leis 14.071/20, 14.229/21 e 14.599/23)',
       'Resolução CONTRAN nº 985/2022 (Manual Brasileiro de Fiscalização de Trânsito — MBFT)',

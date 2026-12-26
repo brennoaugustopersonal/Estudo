@@ -1,5 +1,6 @@
 import { ConcursoId, NivelDificuldade, Questao } from '../types';
 import { DISCIPLINAS_CANONICAS_MAP } from '../data/disciplinasCanonicas';
+import { embaralharEstavel, hashStr } from './ordemEstavel';
 
 export const BANCAS_PADRAO = [
   'CEBRASPE / CESPE',
@@ -59,14 +60,7 @@ export const TODAS_CARREIRAS: ConcursoId[] = [
   'tec-enfermagem-imperatriz',
 ];
 
-export function hashStr(s: string): number {
-  let h = 2166136261;
-  for (let i = 0; i < s.length; i++) {
-    h ^= s.charCodeAt(i);
-    h = Math.imul(h, 16777619);
-  }
-  return Math.abs(h);
-}
+export { hashStr };
 
 const FMT_REAIS = new Intl.NumberFormat('pt-BR', {
   minimumFractionDigits: 2,
@@ -116,23 +110,14 @@ export interface ParamsMC {
 }
 
 export function criarMC(p: ParamsMC): Questao {
-  const itens = [
-    { texto: p.corretaTexto, just: `CORRETA. ${p.corretaJust}`, ehCorreta: true },
-    ...p.distratores.map((d) => ({ texto: d.texto, just: `INCORRETA. ${d.just}`, ehCorreta: false })),
-  ];
-  const n = itens.length;
-  let state = (hashStr(p.id) ^ 0x9e3779b9) >>> 0;
-  if (state === 0) state = 0x6d2b79f5;
-  for (let i = n - 1; i > 0; i--) {
-    state ^= state << 13;
-    state ^= state >>> 17;
-    state ^= state << 5;
-    const j = (state >>> 0) % (i + 1);
-    const tmp = itens[i];
-    itens[i] = itens[j];
-    itens[j] = tmp;
-  }
-  const letras = ['A', 'B', 'C', 'D', 'E'].slice(0, n);
+  const itens = embaralharEstavel(
+    [
+      { texto: p.corretaTexto, just: `CORRETA. ${p.corretaJust}`, ehCorreta: true },
+      ...p.distratores.map((d) => ({ texto: d.texto, just: `INCORRETA. ${d.just}`, ehCorreta: false })),
+    ],
+    p.id
+  );
+  const letras = ['A', 'B', 'C', 'D', 'E'].slice(0, itens.length);
   let gabarito = 'A';
   const justificativaAlternativas: Record<string, string> = {};
   const alternativas = itens.map((it, idx) => {

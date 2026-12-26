@@ -37,7 +37,7 @@ export const TEORIA_APROFUNDAMENTO_JURIDICO: Record<string, ConteudoAprofundadoT
       {
         titulo: '2. Crimes Permanentes, Fundadas Razões (Tema 280 STF) e Denúncia Anônima',
         conteudo:
-          'Em crimes permanentes (como tráfico ilícito de drogas na modalidade "ter em depósito" ou posse ilegal de arma de fogo), o estado de flagrância se prolonga no tempo. Contudo, o STF no Tema 280 (RE 603.616) fixou tese vinculante decisiva: a entrada forçada em domicílio sem mandado judicial só é lícita quando amparada em FUNDADAS RAZÕES prévias, devidamente justificadas a posteriori, que indiquem que dentro da casa ocorre situação de flagrante delito. Denúncia anônima isolada ou mero tirocínio policial subjetivo ("atitude suspeita", fuga ao ver a viatura) NÃO autorizam o ingresso forçado sem mandado — sob pena de nulidade de todas as provas colhidas (ilícitas por derivação).',
+          'Em crimes permanentes (como tráfico ilícito de drogas na modalidade "ter em depósito" ou posse ilegal de arma de fogo), o estado de flagrância se prolonga no tempo. Contudo, o STF no Tema 280 (RE 603.616) fixou tese vinculante decisiva: a entrada forçada em domicílio sem mandado judicial só é lícita quando amparada em FUNDADAS RAZÕES prévias, devidamente justificadas a posteriori, que indiquem que dentro da casa ocorre situação de flagrante delito. Denúncia anônima isolada ou mero tirocínio policial subjetivo ("atitude suspeita", nervosismo) NÃO autorizam o ingresso forçado sem mandado — sob pena de nulidade de todas as provas colhidas (ilícitas por derivação). A fuga para dentro de casa ao ver a viatura divide os tribunais: na PC-MA de 2026 a banca disse que ela, sem outra suspeita, não basta, mas há decisões do STF que aceitaram a entrada conforme o caso.',
         pontosChave: [
           'Denúncia anônima + campana/diligências prévias que confirmem movimentação atípica = legítima a entrada.',
           'Consentimento obtido após arrombamento ou sob coação armada = inválido (ônus da prova é do Estado, segundo o STJ).',
@@ -46,7 +46,7 @@ export const TEORIA_APROFUNDAMENTO_JURIDICO: Record<string, ConteudoAprofundadoT
       {
         titulo: '3. Sigilo das Comunicações, Dados Telefônicos e Remédios Constitucionais',
         conteudo:
-          'O Art. 5º, XII protege o sigilo da correspondência, das comunicações telegráficas, de dados e das comunicações telefônicas. Atenção à diferença cobrada pelo CEBRASPE: a interceptação telefônica (captação da conversa em tempo real) exige reserva absoluta de jurisdição, devendo ser autorizada por juiz competente exclusivamente para investigação criminal ou instrução processual penal (jamais para fins cíveis ou administrativos, embora a prova validamente colhida no crime possa ser compartilhada como prova emprestada em PAD — Súmula 591 STJ). Já o acesso aos registros de ligações passadas (quebra de sigilo de dados) pode ser determinado por CPI federal/estadual, mas o acesso ao conteúdo de WhatsApp/mensagens armazenadas no celular apreendido exige autorização judicial (ou senha fornecida voluntariamente).',
+          'O Art. 5º, XII protege o sigilo da correspondência, das comunicações telegráficas, de dados e das comunicações telefônicas. Atenção à diferença: a interceptação telefônica (captação da conversa em tempo real) exige reserva absoluta de jurisdição, devendo ser autorizada por juiz competente exclusivamente para investigação criminal ou instrução processual penal (jamais para fins cíveis ou administrativos, embora a prova validamente colhida no crime possa ser compartilhada como prova emprestada em PAD — Súmula 591 STJ). Já o acesso aos registros de ligações passadas (quebra de sigilo de dados) pode ser determinado por CPI federal/estadual, mas o acesso ao conteúdo de WhatsApp/mensagens armazenadas no celular apreendido exige autorização judicial (ou senha fornecida voluntariamente).',
         pontosChave: [
           'Habeas Corpus (Art. 5º, LXVIII): tutela liberdade de locomoção; gratuito e dispensa advogado.',
           'Mandado de Segurança (LXIX): tutela direito líquido e certo não amparado por HC ou HD; prazo decadencial de 120 dias.',
@@ -120,16 +120,18 @@ export const TEORIA_APROFUNDAMENTO_JURIDICO: Record<string, ConteudoAprofundadoT
           'PRF (§2º, redação da EC 142/2026): policiamento ostensivo das rodovias, ferrovias e hidrovias federais — NÃO exerce função de polícia judiciária!',
           'PM, CBM, polícias civis, polícias penais e órgãos do socioeducativo subordinam-se aos Governadores (§6º).',
           'Crimes militares estaduais são investigados pela própria polícia judiciária militar (IPM), nunca pela Polícia Civil.',
+          'Crime doloso contra a vida de civil praticado por policial militar estadual é julgado pelo Tribunal do Júri (art. 125, § 4º).',
         ],
       },
       {
         titulo: '3. Guardas e Polícias Municipais: § 8º, § 8º-A e a Evolução no STF (ADPF 995 e RE 608.588)',
         conteudo:
-          'Embora não constem nos incisos do Art. 144, as Guardas Municipais estão previstas no § 8º como órgãos que os municípios podem constituir para a proteção de seus bens, serviços e instalações. Em evoluções recentes de enorme cobrança em provas: (1) No Tema 472 (RE 658.570), o STF declarou constitucional a atribuição às Guardas Municipais de fiscalizar o trânsito e aplicar multas; (2) Na ADPF 995 (2023), o STF reconheceu que as Guardas Municipais são órgãos de segurança pública integrantes do SUSP (Lei nº 13.675/2018); (3) No RE 608.588 (2025 — Tema 656), o STF assentou a constitucionalidade de leis municipais que atribuem às Guardas Municipais ações de policiamento ostensivo e comunitário, cooperando com os demais órgãos de segurança pública, sem invadir atribuições investigativas de polícia judiciária. A EC nº 142/2026 foi além e criou a figura da polícia municipal (inciso VII e § 8º-A): órgão de natureza civil, organizado em carreira, para policiamento ostensivo e comunitário. Para criá-la, o Município precisa de receita própria compatível, formação nos parâmetros nacionais, cumprimento integral da lei das guardas (se já tiver guarda) e acreditação periódica pelo conselho estadual de segurança pública e defesa social. Guardas e polícias municipais respondem ao controle externo do Ministério Público (§ 8º-B).',
+          'Embora não constem nos incisos do Art. 144, as Guardas Municipais estão previstas no § 8º como órgãos que os municípios podem constituir para a proteção de seus bens, serviços e instalações. Evoluções recentes: (1) No Tema 472 (RE 658.570), o STF declarou constitucional a atribuição às Guardas Municipais de fiscalizar o trânsito e aplicar multas; (2) Na ADPF 995 (2023), o STF reconheceu que as Guardas Municipais são órgãos de segurança pública integrantes do SUSP (Lei nº 13.675/2018); (3) No RE 608.588 (2025 — Tema 656), o STF assentou a constitucionalidade de leis municipais que atribuem às Guardas Municipais ações de policiamento ostensivo e comunitário, cooperando com os demais órgãos de segurança pública, sem invadir atribuições investigativas de polícia judiciária. A EC nº 142/2026 foi além e criou a figura da polícia municipal (inciso VII e § 8º-A): órgão de natureza civil, organizado em carreira, para policiamento ostensivo e comunitário. Para criá-la, o Município precisa de receita própria compatível, formação nos parâmetros nacionais, cumprimento integral da lei das guardas (se já tiver guarda) e acreditação periódica pelo conselho estadual de segurança pública e defesa social. Guardas e polícias municipais respondem ao controle externo do Ministério Público (§ 8º-B).',
         pontosChave: [
           'Guarda Municipal pode efetuar prisão em flagrante (qualquer do povo — Art. 301 CPP) e realizar abordagem preventiva em espaços públicos municipais com fundada suspeita.',
           'Guarda Municipal e polícia municipal NÃO possuem função de polícia judiciária (não instauram inquérito policial nem presidem investigação criminal).',
           'A EC 142/2026 não transformou as guardas existentes em polícias: a mudança depende de o Município cumprir os requisitos do § 8º-A.',
+          'A EC 82/2014 incluiu a segurança viária (§ 10), exercida por agentes de trânsito estruturados em carreira.',
         ],
       },
     ],
@@ -211,15 +213,17 @@ export const TEORIA_APROFUNDAMENTO_JURIDICO: Record<string, ConteudoAprofundadoT
         pontosChave: [
           'Não podem ser delegados (CE-NO-RA): atos de competência exclusiva, edição de atos normativos e decisão de recursos administrativos.',
           'Poder de Polícia (Art. 78 CTN): atributos DAC (Discricionariedade, Autoexecutoriedade e Coercibilidade). Atos normativos e punitivos; multa de trânsito tem exigibilidade, mas NÃO tem autoexecutoriedade para cobrança direta sem execução fiscal (Súmula 127 STJ veda condicionar licenciamento ao pagamento sem notificação).',
+          'Exemplo de motivos determinantes: a exoneração de cargo em comissão não exige motivação. Se a autoridade motivar e o motivo for falso, o ato é nulo.',
         ],
       },
       {
         titulo: '3. Extinção dos Atos Administrativos: Anulação, Revogação, Cassação, Caducidade e Convalidação',
         conteudo:
-          'A extinção do ato administrativo varia conforme a causa: (1) ANULAÇÃO (Invalidação): recai sobre ato ILEGAL, pode ser feita pela própria Administração (autotutela) ou pelo Poder Judiciário (provocado), e produz efeitos retroativos EX TUNC; (2) REVOGAÇÃO: recai sobre ato VÁLIDO e DISCRICIONÁRIO que se tornou inconveniente ou inoportuno (mérito administrativo), é exclusiva da própria Administração Pública (Judiciário JAMAIS revoga ato administrativo alheio, apenas seus próprios atos administrativos internos), e produz efeitos prospectivos EX NUNC, respeitando direitos adquiridos; (3) CASSAÇÃO: extinção porque o beneficiário descumpriu condições para manutenção do ato (ex.: cassação de porte/alvará por desvio); (4) CADUCIDADE: superveniência de nova lei incompatível; (5) CONVALIDAÇÃO: saneamento de vícios sanáveis de Competência (desde que não exclusiva) ou Forma (desde que não essencial à validade) — mnemônico FO-CO!',
+          'A extinção do ato administrativo varia conforme a causa: (1) ANULAÇÃO (Invalidação): recai sobre ato ILEGAL, pode ser feita pela própria Administração (autotutela) ou pelo Poder Judiciário (provocado), e produz efeitos retroativos EX TUNC; (2) REVOGAÇÃO: recai sobre ato VÁLIDO e DISCRICIONÁRIO que se tornou inconveniente ou inoportuno (mérito administrativo), é exclusiva da própria Administração Pública (Judiciário JAMAIS revoga ato administrativo alheio, apenas seus próprios atos administrativos internos), e produz efeitos prospectivos EX NUNC, respeitando direitos adquiridos; (3) CASSAÇÃO: extinção porque o beneficiário descumpriu condições para manutenção do ato (ex.: cassação de porte/alvará por desvio); (4) CADUCIDADE: superveniência de nova lei incompatível. Já a CONVALIDAÇÃO não extingue o ato, ela o salva: é o saneamento de vícios sanáveis de Competência (desde que não exclusiva) ou Forma (desde que não essencial à validade) — mnemônico FO-CO!',
         pontosChave: [
-          'Atos que NÃO podem ser revogados: atos vinculados, atos consumados/exauridos, atos que geraram direito adquirido, meros atos administrativos (certidão) e atos complexos após aperfeiçoamento por um só órgão.',
+          'Atos que NÃO podem ser revogados: atos vinculados, atos consumados/exauridos, atos que geraram direito adquirido, meros atos administrativos (certidão) e atos que integram procedimento cuja etapa já se encerrou.',
           'Súmula 473 STF: "A administração pode anular seus próprios atos, quando eivados de vícios que os tornam ilegais, porque deles não se originam direitos; ou revogá-los, por motivo de conveniência ou oportunidade, respeitados os direitos adquiridos, e ressalvada, em todos os casos, a apreciação judicial."',
+          'A Administração tem 5 anos para anular ato que favoreceu destinatário de boa-fé (Lei 9.784/1999, art. 54).',
         ],
       },
     ],
@@ -284,7 +288,7 @@ export const TEORIA_APROFUNDAMENTO_JURIDICO: Record<string, ConteudoAprofundadoT
         conteudo:
           'O Código Penal adota a teoria da equivalência dos antecedentes causais (Art. 13, caput): considera-se causa a ação ou omissão sem a qual o resultado não teria ocorrido (método de eliminação hipotética de Thyrén). Contudo, para evitar regresso ao infinito, exige-se o dolo ou a culpa no agente. Nas concausas, atenção absoluta à regra de ouro: a causa superveniente RELATIVAMENTE independente que, por si só, produziu o resultado (não estando na linha normal de desdobramento físico da conduta anterior, ex.: ambulância que capota levando a vítima ferida à morte por traumatismo craniano) EXCLUI a imputação do resultado morte ao autor inicial, respondendo ele apenas pelos atos já praticados (lesão corporal ou tentativa)! Já nos crimes omissivos impróprios (comissivos por omissão — Art. 13, §2º), o agente garante (por lei, assunção voluntária ou ingerência anterior) responde pelo resultado se podia e devia agir para evitá-lo.',
         pontosChave: [
-          'Concausa preexistente ou concomitante relativamente independente (ex.: vítima hemofílica morre de pequeno corte): NÃO rompe o nexo; autor responde pelo resultado.',
+          'Concausa preexistente ou concomitante relativamente independente (ex.: vítima hemofílica morre de pequeno corte): NÃO rompe o nexo; o autor responde pelo resultado se conhecia a condição ou podia prevê-la.',
           'Policial que presencia agressão e tinha dever legal de agir responde pelo resultado em omissão imprópria se dolosamente se omitir.',
         ],
       },
@@ -299,7 +303,7 @@ export const TEORIA_APROFUNDAMENTO_JURIDICO: Record<string, ConteudoAprofundadoT
       },
     ],
     exemploAplicado: {
-      titulo: 'Estudo de Caso CEBRASPE — Concausa Superveniente e Excesso na Legítima Defesa',
+      titulo: 'Estudo de Caso — Concausa Superveniente e Excesso na Legítima Defesa',
       cenario:
         'A atira contra B com animus necandi, acertando-lhe o ombro. B é socorrido por ambulância que, no trajeto ao hospital, sofre abalroamento frontal causado por caminhão desgovernado, falecendo B instantaneamente por traumatismo craniano decorrente exclusivamente do acidente viário.',
       analisePassoAPasso: [
@@ -318,7 +322,7 @@ export const TEORIA_APROFUNDAMENTO_JURIDICO: Record<string, ConteudoAprofundadoT
     miniQuizFixacao: [
       {
         pergunta:
-          'Durante uma discussão, João desfere golpe de faca no braço de Pedro (hemofílico, condição desconhecida por João), levando Pedro à morte por hemorragia. João responderá por:',
+          'Durante uma discussão, João desfere golpe de faca no braço de Pedro (hemofílico, condição que João conhecia), levando Pedro à morte por hemorragia. João responderá por:',
         opcoes: [
           'Lesão corporal seguida de morte necessariamente, rompido o nexo.',
           'Homicídio (se havia dolo de matar) ou lesão seguida de morte (se dolo de lesionar), pois a concausa preexistente NÃO rompe o nexo causal.',
@@ -326,7 +330,7 @@ export const TEORIA_APROFUNDAMENTO_JURIDICO: Record<string, ConteudoAprofundadoT
         ],
         corretaIndex: 1,
         explicacao:
-          'A hemofilia é concausa preexistente relativamente independente: ela não exclui o nexo de causalidade (só a superveniente que por si só produz o resultado rompe o nexo pelo Art. 13 §1º CP).',
+          'A hemofilia é concausa preexistente relativamente independente: ela não exclui o nexo de causalidade (só a superveniente que por si só produz o resultado rompe o nexo pelo Art. 13 §1º CP). Como João sabia da doença, o resultado lhe é imputado a título de dolo ou culpa; sem conhecimento nem previsibilidade, ele responderia só pela lesão.',
       },
       {
         pergunta:
@@ -352,6 +356,7 @@ export const TEORIA_APROFUNDAMENTO_JURIDICO: Record<string, ConteudoAprofundadoT
         pontosChave: [
           'Art. 155 CPP: O juiz não pode fundamentar sua condenação EXCLUSIVAMENTE nos elementos informativos colhidos na investigação, ressalvadas as provas cautelares, não repetíveis e antecipadas.',
           'Súmula Vinculante 14 STF: O defensor tem direito amplo de acesso aos elementos de prova já documentados no IP que digam respeito ao direito de defesa — salvo diligências ainda em andamento/sigilosas (ex.: escuta em curso).',
+          'Vício no inquérito não contamina, por si só, a ação penal. A exceção é a prova ilícita.',
         ],
       },
       {
@@ -361,12 +366,13 @@ export const TEORIA_APROFUNDAMENTO_JURIDICO: Record<string, ConteudoAprofundadoT
         pontosChave: [
           'Denúncia anônima (delatio criminis inqualificada): NÃO permite a instauração imediata e direta de IP sem antes realizar diligências preliminares de verificação da procedência das informações (VPI — Art. 5º §3º CPP e STF).',
           'Do despacho que indefere requerimento de instauração do IP pela vítima cabe recurso administrativo ao Chefe de Polícia (Art. 5º, §2º CPP).',
+          'Crimes contra a economia popular (Lei 1.521/1951): 10 dias, preso ou solto.',
         ],
       },
       {
         titulo: '3. Novo Procedimento de Arquivamento (Art. 28 CPP — Pacote Anticrime e ADI 6298)',
         conteudo:
-          'O Art. 28 do CPP foi profundamente alterado pela Lei 13.964/19 e interpretado pelo STF nas ADIs 6298/6299/6300/6305 (2023). Pela redação atual e interpretação conforme do STF: ordenado o arquivamento do IP pelo Ministério Público, o órgão ministerial comunica a vítima, o investigado e a autoridade policial, e submete os autos à revisão pela instância competente do próprio Ministério Público (em 30 dias para a vítima requerer revisão, além da submissão ao juiz competente que verifica legalidade/ausência de flagrante ilegalidade conforme fixado pelo STF nas ADIs). Importante: o Delegado continua terminantemente PROIBIDO de arquivar IP (Art. 17 CPP), e o desarquivamento pelo MP só ocorre mediante notícia de NOVAS PROVAS (Art. 18 CPP e Súmula 524 STF), salvo se o arquivamento anterior se deu por atipicidade ou extinção da punibilidade (faz coisa julgada material!).',
+          'O Art. 28 do CPP foi profundamente alterado pela Lei 13.964/19 e interpretado pelo STF nas ADIs 6298/6299/6300/6305 (2023). Pela redação atual e interpretação conforme do STF: ao se manifestar pelo arquivamento do IP, o Ministério Público submete a manifestação ao juiz competente e comunica a vítima, o investigado e a autoridade policial, podendo encaminhar os autos ao Procurador-Geral ou à instância de revisão ministerial para homologação. A vítima tem 30 dias para pedir a revisão, e o juiz também pode provocá-la se houver patente ilegalidade ou teratologia. Importante: o Delegado continua terminantemente PROIBIDO de arquivar IP (Art. 17 CPP), e o desarquivamento pelo MP só ocorre mediante notícia de NOVAS PROVAS (Art. 18 CPP e Súmula 524 STF), salvo se o arquivamento anterior se deu por atipicidade ou extinção da punibilidade (faz coisa julgada material!).',
         pontosChave: [
           'Arquivamento por falta de base probatória (insuficiência de provas): faz coisa julgada formal — permite desarquivamento se surgirem novas provas (Súmula 524 STF).',
           'Arquivamento por atipicidade do fato ou extinção da punibilidade: faz coisa julgada material — IMPOSSÍVEL desarquivar!',
@@ -388,7 +394,7 @@ export const TEORIA_APROFUNDAMENTO_JURIDICO: Record<string, ConteudoAprofundadoT
     jurisprudenciaVinculada: [
       'STF Súmula Vinculante 14: É direito do defensor ter acesso amplo aos elementos de prova já documentados em procedimento investigatório.',
       'STF Súmula 524: Arquivado o inquérito policial, por despacho do juiz (ou promoção ministerial conforme nova sistemática), a requerimento do promotor, não pode a ação penal ser iniciada, sem novas provas.',
-      'STF ADIs 6298/6299/6300/6305: Juiz das Garantias obrigatório no prazo fixado e controle de arquivamento do Art. 28 submetido à instância revisional ministerial e comunicação judicial.',
+      'STF ADIs 6298/6299/6300/6305: Juiz das Garantias obrigatório no prazo fixado e arquivamento do Art. 28 submetido ao juiz competente, com comunicação à vítima, ao investigado e à polícia e possível remessa à revisão ministerial.',
     ],
     miniQuizFixacao: [
       {
@@ -423,7 +429,7 @@ export const TEORIA_APROFUNDAMENTO_JURIDICO: Record<string, ConteudoAprofundadoT
       {
         titulo: '1. Conceito Penal de Funcionário Público (Art. 327 CP) e Espécies de Peculato (Art. 312)',
         conteudo:
-          'Para fins penais (Art. 327), considera-se funcionário público quem, embora transitoriamente ou sem remuneração, exerce cargo, emprego ou função pública (incluindo jurados, mesários, estagiários de órgãos públicos e empregados de empresas públicas/sociedades de economia mista). O §2º prevê aumento de pena da TERÇA PARTE quando os crimes funcionais forem praticados por ocupantes de cargos em comissão ou de função de direção/assessoramento. No Peculato (Art. 312), temos 5 modalidades cobradas: (1) Peculato-apropriação (tem a posse lícita prévia e se assenhora do bem); (2) Peculato-desvio (dá destino diverso em proveito próprio ou alheio); (3) Peculato-furto / impróprio (Art. 312 §1º: NÃO tem a posse, mas subtrai ou concorre para subtração valendo-se das facilidades do cargo); (4) Peculato culposo (Art. 312 §2º: por negligência/imprudência facilita que outrem cometa crime doloso — se reparar o dano ANTES da sentença irrecorrível, EXTINGUE a punibilidade; se DEPOIS, reduz a pena pela metade!); (5) Peculato mediante erro de outrem / estelionato funcional (Art. 313).',
+          'Para fins penais (Art. 327), considera-se funcionário público quem, embora transitoriamente ou sem remuneração, exerce cargo, emprego ou função pública (incluindo jurados, mesários, estagiários de órgãos públicos e empregados de empresas públicas/sociedades de economia mista). O §2º prevê aumento de pena da TERÇA PARTE quando os crimes funcionais forem praticados por ocupantes de cargos em comissão ou de função de direção/assessoramento. No Peculato (Art. 312), temos 5 modalidades: (1) Peculato-apropriação (tem a posse lícita prévia e se assenhora do bem); (2) Peculato-desvio (dá destino diverso em proveito próprio ou alheio); (3) Peculato-furto / impróprio (Art. 312 §1º: NÃO tem a posse, mas subtrai ou concorre para subtração valendo-se das facilidades do cargo); (4) Peculato culposo (Art. 312 §2º: por negligência/imprudência facilita que outrem cometa crime doloso — se reparar o dano ANTES da sentença irrecorrível, EXTINGUE a punibilidade; se DEPOIS, reduz a pena pela metade!); (5) Peculato mediante erro de outrem / estelionato funcional (Art. 313).',
         pontosChave: [
           'Peculato de uso de bem fungível (ex.: dinheiro público): é crime consumado; de bem infungível com devolução imediata íntegra sem dano significativo pode ensejar atipicidade segundo o STJ (salvo uso reiterado de viatura/combustível público).',
           'Reparação do dano no peculato DOLOSO não extingue a punibilidade — atua apenas como arrependimento posterior (Art. 16 CP) se feita até o recebimento da denúncia!',
@@ -432,7 +438,7 @@ export const TEORIA_APROFUNDAMENTO_JURIDICO: Record<string, ConteudoAprofundadoT
       {
         titulo: '2. Concussão (Art. 316) vs Corrupção Passiva (Art. 317) vs Corrupção Ativa (Art. 333)',
         conteudo:
-          'O divisor clássico das carreiras policiais está nos verbos nucleares: na CONCUSSÃO (Art. 316), o agente EXIGE vantagem indevida (há imposição, constrangimento, medo da represália estatal — crime FORMAL, consuma-se com a mera exigência, ainda que a vantagem não seja paga!). Na CORRUPÇÃO PASSIVA (Art. 317), o agente SOLICITA, RECEBE ou ACEITA PROMESSA de vantagem indevida em razão da função — também crime FORMAL nos verbos "solicitar" e "aceitar promessa". Atenção à Corrupção Passiva Privilegiada (Art. 317 §2º): agente cede a pedido ou influência de outrem (não há vantagem financeira, apenas favorecimento por pedido — pena de detenção de 3m a 1a!). Já na Prevaricação (Art. 319), o funcionário retarda, deixa de praticar ou pratica ato contra lei para satisfazer INTERESSE OU SENTIMENTO PESSOAL (não há pedido externo de ninguém, ao contrário da privilegiada!).',
+          'O divisor está nos verbos nucleares: na CONCUSSÃO (Art. 316), o agente EXIGE vantagem indevida (há imposição, constrangimento, medo da represália estatal — crime FORMAL, consuma-se com a mera exigência, ainda que a vantagem não seja paga!). Na CORRUPÇÃO PASSIVA (Art. 317), o agente SOLICITA, RECEBE ou ACEITA PROMESSA de vantagem indevida em razão da função — também crime FORMAL nos verbos "solicitar" e "aceitar promessa". Atenção à Corrupção Passiva Privilegiada (Art. 317 §2º): agente cede a pedido ou influência de outrem (não há vantagem financeira, apenas favorecimento por pedido — pena de detenção de 3m a 1a!). Já na Prevaricação (Art. 319), o funcionário retarda, deixa de praticar ou pratica ato contra lei para satisfazer INTERESSE OU SENTIMENTO PESSOAL (não há pedido externo de ninguém, ao contrário da privilegiada!).',
         pontosChave: [
           'Particular que paga diante de EXIGÊNCIA do servidor (Concussão): NÃO comete Corrupção Ativa (é vítima da extorsão funcional)!',
           'Corrupção Ativa (Art. 333) tem verbos OFERECER ou PROMETER (não existe o verbo "dar" na corrupção ativa se não houver oferta prévia — embora quem entrega atendendo solicitação cometa fato atípico se não ofereceu antes!).',
@@ -441,7 +447,7 @@ export const TEORIA_APROFUNDAMENTO_JURIDICO: Record<string, ConteudoAprofundadoT
       {
         titulo: '3. Peculato Digital (313-A/B), Advocacia Administrativa, Resistência e Desacato',
         conteudo:
-          'Nos crimes funcionais eletrônicos, o Art. 313-A (inserção de dados falsos em sistema de informações) visa vantagem indevida para si/outrem ou causar dano (reclusão 2 a 12 anos), enquanto o Art. 313-B pune modificação/alteração não autorizada de sistemas sem autorização da autoridade competente. Entre os crimes praticados por particular contra a Administração: Resistência (Art. 329 — opor-se à execução de ato LEGAL mediante VIOLÊNCIA ou AMEAÇA; se o ato for ilegal, o fato é atípico!); Desobediência (Art. 330 — descumprir ordem legal SEM violência/ameaça — atenção: se houver sanção civil/administrativa específica sem ressalva de cumulação penal, como recusar bafômetro ou sair sem multa, em regra não há desobediência); Desacato (Art. 331 — ofender servidor no exercício da função ou em razão dela; STJ manteve a constitucionalidade e compatibilidade convencional do desacato).',
+          'Nos crimes funcionais eletrônicos, o Art. 313-A (inserção de dados falsos em sistema de informações) visa vantagem indevida para si/outrem ou causar dano (reclusão 2 a 12 anos), enquanto o Art. 313-B pune modificação/alteração não autorizada de sistemas sem autorização da autoridade competente. Entre os crimes praticados por particular contra a Administração: Resistência (Art. 329 — opor-se à execução de ato LEGAL mediante VIOLÊNCIA ou AMEAÇA; se o ato for ilegal, o fato é atípico!); Desobediência (Art. 330 — descumprir ordem legal SEM violência/ameaça — atenção: se houver sanção civil/administrativa específica sem ressalva de cumulação penal, como recusar o bafômetro, em regra não há desobediência); Desacato (Art. 331 — ofender servidor no exercício da função ou em razão dela; STJ manteve a constitucionalidade e compatibilidade convencional do desacato).',
         pontosChave: [
           'Preso que foge sem usar violência ou ameaça contra agentes NÃO comete crime de resistência nem de evasão punível (Art. 352 só pune se houver violência contra pessoa).',
         ],
@@ -498,14 +504,15 @@ export const TEORIA_APROFUNDAMENTO_JURIDICO: Record<string, ConteudoAprofundadoT
         conteudo:
           'A LEP adota o Princípio da Reserva Legal disciplinar: não há falta nem sanção sem prévia cominação legal ou regulamentar, proibidas sanções coletivas e celas escuras (Art. 45). Enquanto as faltas leves e médias são definidas pela legislação local estadual/distrital, o rol das FALTAS GRAVES do condenado à pena privativa de liberdade (Art. 50) e do preso provisório é previsto exclusivamente em lei federal (LEP). São faltas graves clássicas: incitar ou participar de movimento para subverter a ordem/disciplina; fugir; possuir instrumento capaz de ofender integridade física; provocar acidente de trabalho; descumprir condições do regime aberto; inobservar deveres de obediência/execução do trabalho; ter em posse, utilizar ou fornecer aparelho telefônico, de rádio ou similar que permita comunicação (inclusive chip/bateria isolados, conforme STJ!); recusar submissão ao procedimento de identificação de perfil genético (DNA — Art. 50, VIII).',
         pontosChave: [
-          'Súmula 533 STJ: Para o reconhecimento da falta grave no âmbito da execução penal, é IMPRESCINDÍVEL a instauração de procedimento administrativo disciplinar (PAD), assegurado o direito de defesa, realizado por advogado constituído ou defensor público nomeado.',
+          'Súmula 533 do STJ: o reconhecimento da falta grave exige processo administrativo disciplinar, com defesa por advogado ou defensor público. Atenção ao Tema 941 do STF: a audiência de justificação em juízo, com defensor e Ministério Público, supre a falta ou o defeito desse processo.',
           'Súmula 526 STJ: O reconhecimento de falta grave decorrente de fato definido como crime doloso prescinde do trânsito em julgado da sentença penal condenatória no processo de conhecimento.',
+          'Tentativa de falta: pune-se com a sanção da falta consumada (LEP, art. 49, parágrafo único).',
         ],
       },
       {
         titulo: '2. Competência Sancionatória: Diretor do Presídio vs Juiz da Execução Penal',
         conteudo:
-          'Regra de competência que derruba metade dos candidatos no CEBRASPE: o Diretor do estabelecimento penal aplica as 4 sanções disciplinares ordinárias — advertência verbal, repreensão, suspensão ou restrição de direitos (até 30 dias) e isolamento na própria cela ou local adequado (até 30 dias) — e pode decretar, em caráter cautelar administrativo, o ISOLAMENTO PREVENTIVO do faltoso por até 10 DIAS no interesse da disciplina (Art. 60), computando-se esse tempo no prazo final de isolamento ou RDD. Por outro lado, o Regime Disciplinar Diferenciado (RDD — Art. 52) SÓ PODE SER APLICADO POR DECISÃO FUNDAMENTADA DO JUIZ DA EXECUÇÃO PENAL (jamais pelo diretor!), mediante requerimento circunstanciado do diretor ou autoridade administrativa, ouvidos o Ministério Público e a defesa (decisão em 15 dias).',
+          'Regra de competência que confunde: o Diretor do estabelecimento penal aplica as 4 sanções disciplinares ordinárias — advertência verbal, repreensão, suspensão ou restrição de direitos (até 30 dias) e isolamento na própria cela ou local adequado (até 30 dias) — e pode decretar, em caráter cautelar administrativo, o ISOLAMENTO PREVENTIVO do faltoso por até 10 DIAS no interesse da disciplina (Art. 60), computando-se esse tempo no prazo final de isolamento ou RDD. Por outro lado, o Regime Disciplinar Diferenciado (RDD — Art. 52) SÓ PODE SER APLICADO POR DECISÃO FUNDAMENTADA DO JUIZ DA EXECUÇÃO PENAL (jamais pelo diretor!), mediante requerimento circunstanciado do diretor ou autoridade administrativa, ouvidos o Ministério Público e a defesa (decisão em 15 dias).',
         pontosChave: [
           'Súmula 534 STJ: A prática de falta grave INTERROMPE a contagem do prazo para a progressão de regime, recomeçando a contagem com base no remanescente da pena.',
           'Súmula 535 STJ: A prática de falta grave NÃO interrompe o prazo para fim de comutação de pena ou indulto (e também NÃO interrompe o prazo para Livramento Condicional — Súmula 441 STJ!).',
@@ -514,10 +521,12 @@ export const TEORIA_APROFUNDAMENTO_JURIDICO: Record<string, ConteudoAprofundadoT
       {
         titulo: '3. Regime Disciplinar Diferenciado (RDD) Pós-Pacote Anticrime (Lei nº 13.964/2019)',
         conteudo:
-          'O RDD passou por endurecimento severo com o Pacote Anticrime. Cabe inclusão no RDD quando preso provisório ou condenado pratica fato previsto como crime doloso que ocasione subversão da ordem/disciplina interna, ou quando apresentar alto risco para a ordem e segurança do estabelecimento/sociedade, ou sob fundadas suspeitas de envolvimento em organização criminosa, associação criminosa ou milícia privada (mesmo sem falta disciplinar interna!). Características atuais obrigatórias: (1) Duração máxima de até 2 ANOS, sem prejuízo de repetição da sanção por nova falta grave de mesma espécie, ou prorrogação sucessiva por períodos de 1 ANO enquanto persistirem indícios de liderança/atuação em ORCRIM; (2) Recolhimento em cela individual; (3) Visitas QUINZENAIS de até 2 pessoas (sem contar crianças), com duração de 2 HORAS, em instalações sem contato físico (vidro/interfone — vedadas visitas se houver risco de continuidade criminosa, salvo após 6 meses autorização judicial); (4) Banho de sol de 2 horas diárias em grupos de até 4 presos (desde que sem vínculo com mesma organização); (5) Entrevistas sempre monitoradas (exceto com advogado!) e fiscalização de correspondência.',
+          'O RDD passou por endurecimento severo com o Pacote Anticrime. Cabe inclusão no RDD quando preso provisório ou condenado pratica fato previsto como crime doloso que ocasione subversão da ordem/disciplina interna, ou quando apresentar alto risco para a ordem e segurança do estabelecimento/sociedade, ou sob fundadas suspeitas de envolvimento em organização criminosa, associação criminosa ou milícia privada (mesmo sem falta disciplinar interna!). Características atuais obrigatórias: (1) Duração máxima de até 2 ANOS, sem prejuízo de repetição da sanção por nova falta grave de mesma espécie, ou prorrogação sucessiva por períodos de 1 ANO enquanto persistirem indícios de liderança/atuação em ORCRIM; (2) Recolhimento em cela individual; (3) Visitas QUINZENAIS de 2 pessoas por vez, com duração de 2 HORAS, em instalações sem contato físico, por familiar ou por terceiro autorizado pelo juiz. Quem não receber visita nos primeiros 6 meses pode ter contato telefônico gravado com familiar, 2 vezes por mês, por 10 minutos (§ 7º); (4) Banho de sol de 2 horas diárias em grupos de até 4 presos (desde que sem vínculo com mesma organização); (5) Entrevistas sempre monitoradas (exceto com advogado!) e fiscalização de correspondência.',
         pontosChave: [
           'Cuidado: em regra o RDD dura até 2 anos (NÃO mais 360 dias como na redação original de 2003!).',
-          'Se o preso permanecer no RDD por risco/liderança em ORCRIM (Art. 52 §1º), a prorrogação ocorre por períodos sucessivos de 1 ano (não há limite absoluto de vezes enquanto persistir o risco).',
+          'Se o preso continuar a oferecer alto risco ou mantiver vínculo com organização criminosa (Art. 52, § 4º), a prorrogação ocorre por períodos sucessivos de 1 ano (não há limite absoluto de vezes enquanto persistir o risco).',
+          'O RDD alcança o preso provisório e o condenado, nacional ou estrangeiro.',
+          'No RDD, a participação em audiências é preferencialmente por videoconferência.',
         ],
       },
     ],
@@ -528,13 +537,13 @@ export const TEORIA_APROFUNDAMENTO_JURIDICO: Record<string, ConteudoAprofundadoT
       analisePassoAPasso: [
         '1º — Falta grave caracterizada: segundo o STJ, posse de componentes essenciais (bateria, chip ou placa) ao funcionamento de celular configura a falta grave do Art. 50, VII.',
         '2º — Isolamento preventivo de até 10 dias: lícito pelo Diretor (Art. 60 LEP).',
-        '3º — Inclusão no RDD pelo Diretor sem defesa prévia e por 360 dias: TRIPLAMENTE ERRADO (RDD é exclusivo do Juiz, exige PAD/oitiva de MP e defesa conforme SV/Súmula 533 STJ, e o prazo máximo atual é de até 2 anos).',
+        '3º — Inclusão no RDD pelo Diretor sem defesa prévia e por 360 dias: TRIPLAMENTE ERRADO (RDD é exclusivo do Juiz, exige manifestação prévia do MP e da defesa, pelo art. 54, § 2º, da LEP, e o prazo máximo atual é de até 2 anos).',
       ],
       conclusaoBanca:
         'A posse de chip/componente é falta grave, o isolamento preventivo de 10 dias pelo diretor é válido, mas a decretação do RDD cabe exclusivamente ao Juiz após oitiva do MP e da defesa.',
     },
     jurisprudenciaVinculada: [
-      'STJ Súmula 533: Reconhecimento de falta grave exige PAD com defesa técnica obrigatória.',
+      'STJ, Súmula 533: o reconhecimento de falta grave exige PAD com defesa técnica. STF, Tema 941: a audiência de justificação, com defensor e Ministério Público, supre a falta do PAD.',
       'STJ Súmula 534: Falta grave interrompe prazo de progressão de regime.',
       'STJ Súmula 441: Falta grave NÃO interrompe prazo para Livramento Condicional.',
       'STJ Súmula 535: Falta grave NÃO interrompe prazo para indulto ou comutação.',
@@ -545,7 +554,7 @@ export const TEORIA_APROFUNDAMENTO_JURIDICO: Record<string, ConteudoAprofundadoT
           'Qual é a duração máxima inicial do Regime Disciplinar Diferenciado (RDD) prevista atualmente no Art. 52 da LEP e quem tem competência para decretá-lo?',
         opcoes: [
           '360 dias, decretado pelo Diretor do estabelecimento prisional.',
-          'Até 2 anos (prorrogável por períodos de 1 ano em casos de ORCRIM), decretado exclusivamente pelo Juiz.',
+          'Até 2 anos, por decisão do juiz. Cabe prorrogar por períodos de 1 ano se o preso continuar de alto risco ou ligado a organização criminosa.',
           '180 dias, decretado pelo Secretário de Administração Penitenciária.',
         ],
         corretaIndex: 1,
@@ -577,6 +586,7 @@ export const TEORIA_APROFUNDAMENTO_JURIDICO: Record<string, ConteudoAprofundadoT
         pontosChave: [
           'A nomenclatura oficial pode ser "Guarda Civil", "Guarda Civil Municipal", "Guarda Metropolitana" ou "Guarda Civil Metropolitana" — mas NUNCA pode usar graus hierárquicos militares idênticos (coronel, major, cabo, soldado — proibição do Art. 19)!',
           'O efetivo da Guarda Municipal NÃO pode ser superior a percentuais populacionais previstos em lei (0,4% em municípios até 50 mil hab.; 0,3% entre 50 mil e 500 mil; 0,2% acima de 500 mil — salvo reduções populacionais posteriores).',
+          'A Lei 13.022/2014 é norma geral nacional, editada com base no art. 144, § 8º, da Constituição.',
         ],
       },
       {
@@ -599,11 +609,11 @@ export const TEORIA_APROFUNDAMENTO_JURIDICO: Record<string, ConteudoAprofundadoT
       },
     ],
     exemploAplicado: {
-      titulo: 'Caso Prático FSADU — Corregedoria, Porte de Arma e Flagro em Via Municipal',
+      titulo: 'Caso prático — Corregedoria, Porte de Arma e Flagrante em Via Municipal',
       cenario:
         'Um município de 45 mil habitantes possui Guarda Municipal armada composta por 32 servidores. Em patrulhamento preventivo numa praça pública municipal, a guarnição flagra indivíduo vendendo drogas e realiza abordagem pessoal e condução à Delegacia da Polícia Civil.',
       analisePassoAPasso: [
-        '1º — Exigência de Corregedoria: embora o efetivo seja de apenas 32 guardas (< 50), a guarda utiliza ARMA DE FOGO — logo, a Corregedoria é OBRIGATÓRIA (Art. 13, parágrafo único).',
+        '1º — Exigência de Corregedoria: embora o efetivo seja de apenas 32 guardas (< 50), a guarda utiliza ARMA DE FOGO — logo, a Corregedoria é OBRIGATÓRIA (Art. 13, I).',
         '2º — Porte de arma pelo município de 45 mil hab.: plenamente constitucional (STF na ADC 38 / ADI 5538 derrubou o corte populacional de 50 mil habitantes do Estatuto do Desarmamento).',
         '3º — Abordagem e condução em flagrante na praça: legítima nos termos do Art. 5º, II e XIV da Lei 13.022/14, ADPF 995 e RE 608.588 (2025), desde que encaminhado imediatamente ao Delegado sem conduzir investigação autônoma.',
       ],
@@ -626,7 +636,7 @@ export const TEORIA_APROFUNDAMENTO_JURIDICO: Record<string, ConteudoAprofundadoT
         ],
         corretaIndex: 1,
         explicacao:
-          'Art. 13, parágrafo único da Lei 13.022/14: Corregedoria é obrigatória nas guardas com efetivo superior a 50 servidores OU em todas aquelas que utilizarem arma de fogo.',
+          'Art. 13, I, da Lei 13.022/14: Corregedoria é obrigatória nas guardas com efetivo superior a 50 servidores OU em todas aquelas que utilizarem arma de fogo.',
       },
       {
         pergunta:

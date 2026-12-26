@@ -21,7 +21,7 @@ import {
   Zap,
 } from 'lucide-react';
 import type { GrauConfiancaUsuario, Questao, TipoErroClassificacao } from '../types';
-import { EnunciadoQuestao, ProcedenciaQuestao } from './QuestaoConteudo';
+import { EnunciadoQuestao, ProcedenciaQuestao, TextoProva } from './QuestaoConteudo';
 import { QuestionExplanation } from './QuestionExplanation';
 import {
   META_SEGUNDOS_POR_QUESTAO,
@@ -747,7 +747,7 @@ export const ImmersiveQuestionMode: React.FC<ImmersiveQuestionModeProps> = ({
                       >
                         {alt.letra}
                       </span>
-                      <span className="min-w-0 pt-0.5 wrap-anywhere">{alt.texto}</span>
+                      <span className="min-w-0 pt-0.5 wrap-anywhere"><TextoProva texto={alt.textoMarcado ?? alt.texto} /></span>
                     </button>
                   );
                 })}

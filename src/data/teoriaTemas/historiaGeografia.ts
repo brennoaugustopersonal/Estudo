@@ -22,7 +22,7 @@ export const MODULO_HISTORIA_GEOGRAFIA: ModuloDisciplinaTeoria = {
         'Leis Eusébio de Queirós (1850), do Ventre Livre (1871), dos Sexagenários (1885) e Áurea (1888)',
       ],
       resumo:
-        'As questões pedem causa e consequência, mais que datas soltas. Organize por ciclo econômico (açúcar, ouro, café) e por conflito (quem lutava, onde e por quê). As revoltas regenciais e a sequência das leis abolicionistas aparecem com frequência em provas militares e estaduais.',
+        'Estude causa e consequência, mais que datas soltas. Organize por ciclo econômico (açúcar, ouro, café) e por conflito (quem lutava, onde e por quê). As revoltas regenciais e a sequência das leis abolicionistas merecem um quadro de datas.',
       secoes: [
         [
           'Colônia: economia e sociedade',
@@ -180,7 +180,7 @@ export const MODULO_HISTORIA_GEOGRAFIA: ModuloDisciplinaTeoria = {
         'Domínios morfoclimáticos de Aziz Ab’Sáber: Amazônico, Cerrado, Caatinga, Mares de Morros, Araucárias e Pradarias',
       ],
       resumo:
-        'O Brasil é tropical, urbano, envelhece e depende das rodovias. As provas unem mapa e atualidade: por que a carga vai de caminhão, por que a cidade cresceu tão rápido, o que muda quando nasce menos gente.',
+        'O Brasil é tropical, urbano, envelhece e depende das rodovias. Una mapa e atualidade: por que a carga vai de caminhão, por que a cidade cresceu tão rápido, o que muda quando nasce menos gente.',
       secoes: [
         [
           'Natureza',
@@ -309,7 +309,7 @@ export const MODULO_HISTORIA_GEOGRAFIA: ModuloDisciplinaTeoria = {
         ['Refugiado tem proteção específica.', 'Tratar todo migrante como refugiado.'],
         ['Montreal trata do ozônio.', 'Confundir com o aquecimento global.'],
       ],
-      armadilha: 'A Suíça não é da União Europeia; a Turquia é da OTAN, mas não da União Europeia. As bancas exploram quem participa do quê.',
+      armadilha: 'A Suíça não é da União Europeia; a Turquia é da OTAN, mas não da União Europeia. Confira quem participa do quê.',
       exemplo: {
         titulo: 'Guerra distante, preço perto',
         cenario: 'O enunciado pergunta por que a guerra na Ucrânia afetou o preço dos alimentos no Brasil.',

@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import {
   Search,
   Star,
@@ -12,8 +12,9 @@ import { CONCURSOS_DATA } from '../data/concursos';
 import type { CategoriaCarreira, Concurso, ConcursoId, RegiaoBrasil } from '../types';
 
 import { useApp } from '../context/AppContext';
+import { buscarCarreiras } from '../utils/buscaTexto';
 import { grupoDaCarreira } from '../utils/gruposCarreira';
-import { chaveAluno } from '../utils/studentStorage';
+import { gravarAreasSincronizadas, lerAreasSincronizadas, ouvirAreas } from '../utils/studentStorage';
 
 interface CarreiraSelectorModalProps {
   aberto: boolean;
@@ -49,25 +50,6 @@ const ORGAOS_MA = [
   ...new Set(CONCURSOS_DATA.filter((c) => c.categoria === 'GOVERNO_MA').map((c) => c.subcategoria ?? '')),
 ].sort((a, b) => a.localeCompare(b, 'pt-BR'));
 
-function normalizar(texto: string): string {
-  return texto
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .toLowerCase()
-    .trim();
-}
-
-function carregarFavoritos(chave: string): ConcursoId[] {
-  try {
-    const raw = localStorage.getItem(chave);
-    if (!raw) return [];
-    const parsed = JSON.parse(raw);
-    return Array.isArray(parsed) ? parsed.filter((x): x is ConcursoId => typeof x === 'string') : [];
-  } catch {
-    return [];
-  }
-}
-
 export const CarreiraSelectorModal: React.FC<CarreiraSelectorModalProps> = ({
   aberto,
   concursoAtivoId,
@@ -79,8 +61,8 @@ export const CarreiraSelectorModal: React.FC<CarreiraSelectorModalProps> = ({
   const [categoria, setCategoria] = useState<'TODAS' | CategoriaCarreira>('TODAS');
   const [orgao, setOrgao] = useState('TODOS');
   const [somenteFavoritos, setSomenteFavoritos] = useState(false);
-  const STORAGE_FAVORITOS_KEY = chaveAluno(useApp().uid, 'carreiras');
-  const [favoritos, setFavoritos] = useState<ConcursoId[]>(() => carregarFavoritos(STORAGE_FAVORITOS_KEY));
+  const { uid } = useApp();
+  const { carreiras: favoritos } = useSyncExternalStore(ouvirAreas, () => lerAreasSincronizadas(uid));
   const inputRef = useRef<HTMLInputElement>(null);
 
   const favoritosSet = useMemo(() => new Set<string>(favoritos), [favoritos]);
@@ -100,15 +82,8 @@ export const CarreiraSelectorModal: React.FC<CarreiraSelectorModalProps> = ({
 
   const alternarFavorito = (id: ConcursoId, e: React.MouseEvent) => {
     e.stopPropagation();
-    setFavoritos((prev) => {
-      const existe = prev.includes(id);
-      const next = existe ? prev.filter((item) => item !== id) : [id, ...prev];
-      try {
-        localStorage.setItem(STORAGE_FAVORITOS_KEY, JSON.stringify(next));
-      } catch {
-        // Ignora erro de quota
-      }
-      return next;
+    gravarAreasSincronizadas(uid, {
+      carreiras: favoritos.includes(id) ? favoritos.filter((item) => item !== id) : [id, ...favoritos],
     });
   };
 
@@ -121,19 +96,14 @@ export const CarreiraSelectorModal: React.FC<CarreiraSelectorModalProps> = ({
   };
 
   const filtrados = useMemo(() => {
-    const termo = normalizar(busca);
-
-    const match = CONCURSOS_DATA.filter((c) => {
+    const match = buscarCarreiras(CONCURSOS_DATA, busca).filter((c) => {
       if (somenteFavoritos && !favoritosSet.has(c.id)) return false;
       if (regiao !== 'TODAS' && c.regiao !== regiao) return false;
       if (categoria !== 'TODAS' && c.categoria !== categoria && grupoDaCarreira(c) !== categoria) return false;
       if (categoria === 'GOVERNO_MA' && orgao !== 'TODOS' && c.subcategoria !== orgao) return false;
-      if (!termo) return true;
-      const haystack = normalizar(
-        `${c.sigla} ${c.nome} ${c.cargo} ${c.orgao} ${c.banca} ${c.uf || ''} ${c.regiao || ''} ${c.subcategoria || ''}`
-      );
-      return haystack.includes(termo);
+      return true;
     });
+    if (busca.trim()) return match;
 
     // Ordenação: Ativa → Favoritas → Destaque → Forças Armadas/PF_PRF → Sigla
     return match.sort((a, b) => {

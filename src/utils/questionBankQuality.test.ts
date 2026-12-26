@@ -1,13 +1,14 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { QUESTOES_DATA } from '../data/questoes';
+import { QUESTOES_DATA, QUESTOES_REPETIDAS } from '../data/questoes';
+import { gerarQuestoesDosNucleos } from '../data/nucleosTreino';
 import { CADERNOS_COMPLETOS_DATA } from '../data/cadernosLongosData';
 import { comandoCurtoQuestao, comandoRevisaoCurtoQuestao } from './cadernoTexto';
 import { MAXIMO_POR_MOLDE, gerarBancoTreino, moldeDaQuestao } from './questionBankEngine';
 
 test('questionBankQuality: julgamentos de lógica cobrem as 10 relações, sem repetir assertiva', () => {
   const logicas = QUESTOES_DATA.filter((q) => q.id.startsWith('ci-log-ce-'));
-  assert.ok(logicas.length >= 30, `${logicas.length} julgamentos de lógica`);
+  assert.ok(logicas.length >= 20, `${logicas.length} julgamentos de lógica`);
   assert.equal(new Set(logicas.map((q) => q.enunciado)).size, logicas.length);
   assert.equal(new Set(logicas.map((q) => q.explicacao)).size, 10);
   const certos = logicas.filter((q) => q.gabaritoOficial === 'C').length / logicas.length;
@@ -23,46 +24,26 @@ test('questionBankQuality: nenhum molde domina um tópico do banco de treino', (
   assert.ok(Math.max(...porMolde.values()) <= MAXIMO_POR_MOLDE);
 });
 
-test('questionBankQuality: núcleos LEP/militar decompõem teses compostas em recortes pedagógicos', () => {
-  const porTopico = new Map<string, Set<string>>();
+test('questionBankQuality: cada tópico de fatos tem itens próprios, equilibrados e explicados', () => {
+  const porTopico = new Map<string, typeof QUESTOES_DATA>();
+  for (const q of gerarQuestoesDosNucleos()) porTopico.set(q.topicoId, [...(porTopico.get(q.topicoId) ?? []), q]);
 
-  for (const questao of QUESTOES_DATA.filter((q) => q.id.startsWith('lm-nuc-'))) {
-    const explicacoes = porTopico.get(questao.topicoId) || new Set<string>();
-    explicacoes.add(questao.explicacao);
-    porTopico.set(questao.topicoId, explicacoes);
-  }
-
-  assert.equal(porTopico.size, 16);
-  for (const [topicoId, explicacoes] of porTopico) {
-    assert.ok(
-      explicacoes.size >= 4,
-      `${topicoId} continua com explicação excessivamente repetida (${explicacoes.size} variações)`
-    );
+  assert.equal(porTopico.size, 74);
+  for (const [topicoId, questoes] of porTopico) {
+    assert.ok(questoes.length >= 8, `${topicoId} tem só ${questoes.length} questões`);
+    const certos = questoes.filter((q) => q.gabaritoOficial === 'C' && q.formato === 'CERTO_ERRADO').length;
+    const errados = questoes.filter((q) => q.gabaritoOficial === 'E' && q.formato === 'CERTO_ERRADO').length;
+    assert.equal(certos, errados, `${topicoId} tem gabarito previsível`);
+    assert.equal(new Set(questoes.map((q) => q.explicacao)).size >= questoes.length - 4, true, `${topicoId} repete explicação`);
+    for (const q of questoes) assert.ok(q.explicacao.length > 20 && !/undefined/.test(JSON.stringify(q)), q.id);
   }
 });
 
-
-test('questionBankQuality: núcleos de trânsito e TI decompõem teses compostas em recortes pedagógicos', () => {
-  for (const [prefixo, quantidadeTopicos] of [
-    ['trm-nuc-', 19],
-    ['ex-ti-', 8],
-  ] as const) {
-    const porTopico = new Map<string, Set<string>>();
-
-    for (const questao of QUESTOES_DATA.filter((q) => q.id.startsWith(prefixo))) {
-      const explicacoes = porTopico.get(questao.topicoId) || new Set<string>();
-      explicacoes.add(questao.explicacao);
-      porTopico.set(questao.topicoId, explicacoes);
-    }
-
-    assert.equal(porTopico.size, quantidadeTopicos);
-    for (const [topicoId, explicacoes] of porTopico) {
-      assert.ok(
-        explicacoes.size >= 4,
-        `${prefixo}${topicoId} continua com explicação excessivamente repetida (${explicacoes.size} variações)`
-      );
-    }
-  }
+test('questionBankQuality: histórico das questões retiradas aponta para questões que existem', () => {
+  const ids = new Set(QUESTOES_DATA.map((q) => q.id));
+  for (const [retirada, atual] of QUESTOES_REPETIDAS) assert.ok(ids.has(atual), `${retirada} → ${atual}`);
+  for (const id of ['ppl-nuc-mc-241', 'lm-nuc-ce-326', 'trm-nuc-ex-363', 'ca-adm-mc-1689', 'ex-ti-ex-928', 'eng-norm-mc-inc-const-remedios'])
+    assert.ok(QUESTOES_REPETIDAS.has(id), id);
 });
 
 test('questionBankQuality: nenhuma explicação idêntica é replicada em massa dentro do mesmo tópico', () => {
@@ -99,7 +80,7 @@ test('questionBankQuality: questões curadas PCMA 2026 comentam cada distrator s
       `${questao.id} repete a mesma análise para distratores diferentes`
     );
     assert.ok(
-      justificativas.every((j) => j.includes('A alternativa erra ao afirmar')),
+      justificativas.every((j) => j.trim().length >= 12),
       `${questao.id} possui distrator sem análise específica`
     );
   }

@@ -17,7 +17,7 @@ Tudo aqui foi conferido na base do app em 22/12/2026. Se algum número mudar, at
 | Dá para refazer uma prova oficial inteira, na ordem do caderno | "refaça a prova inteira" |
 | 680 aulas em 87 módulos (quadro comparativo, macetes, pegadinhas, questões no fim) | "680 aulas, com quadro comparativo e macete" |
 | 119 temas de discursiva com padrão de resposta | "119 temas de discursiva" |
-| 4.141 flashcards com revisão espaçada | "mais de 4 mil flashcards" |
+| 4.106 flashcards com revisão espaçada | "mais de 4 mil flashcards" |
 | Simulado com cronômetro, cartão-resposta e conferência antes de entregar | descrever o que aparece na tela |
 | Painel com acerto, tempo por questão, evolução e resumo semanal | descrever o painel, sem prometer resultado |
 | Edital verticalizado, 130 leis para ler com grifo, caderno de erros, cronograma | mostrar na tela |

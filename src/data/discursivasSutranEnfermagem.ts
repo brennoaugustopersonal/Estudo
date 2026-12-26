@@ -10,7 +10,7 @@ export const CASOS_DISCURSIVOS_SUTRAN_ENFERMAGEM: ProvaDiscursivaCaso[] = [
     perguntaComando:
       'Na condição de Agente e Fiscal de Trânsito, elabore parecer técnico fundamentado respondendo:\n1. A ordem do agente sobrepõe-se ao semáforo (Art. 89 CTB)? A recusa de assinatura invalida o AIT?\n2. Qual é o efeito jurídico da expedição da Notificação de Autuação após 42 dias (Art. 281 CTB / Res. 918/22)?\n3. O município/SUTRAN pode suspender CNH e emitir CRLV sem o DETRAN (Art. 22 vs Art. 24 CTB + Lei 14.599/23)?',
     padraoRespostaOficial:
-      '1. Hierarquia da Sinalização e Recusa de Assinatura: Conforme o Art. 89 do CTB, as ordens do agente de trânsito ocupam o topo da hierarquia viária, prevalecendo sobre as indicações do semáforo, placas e normas gerais. A recusa do infrator em assinar o AIT não invalida o auto (Art. 280 CTB), bastando ao agente consignar o fato; quando presente, a assinatura vale apenas como ciência (não confissão).\n\n2. Decadência do AIT: Nos termos do Art. 281, § 1º, II do CTB e da Resolução CONTRAN nº 918/2022, não sendo expedida a Notificação de Autuação no prazo máximo de 30 dias da infração, o auto deve ser arquivado e seu registro julgado insubsistente (nulidade formal por decadência).\n\n3. Art. 22 vs Art. 24 CTB: Embora a SUTRAN tenha plena competência para engenharia/sinalização urbana (faixa de pedestres) e fiscalização concorrente de infrações de circulação/segurança viária (Lei nº 14.599/2023), permanecem sob competência do DETRAN (Art. 22) o registro, licenciamento (CRLV), vistoria, formação de condutores e a imposição das penalidades de suspensão e cassação da CNH.',
+      '1. Hierarquia da Sinalização e Recusa de Assinatura: Conforme o Art. 89 do CTB, as ordens do agente de trânsito ocupam o topo da hierarquia viária, prevalecendo sobre as indicações do semáforo, placas e normas gerais. A recusa do infrator em assinar o AIT não invalida o auto (Art. 280 CTB), bastando ao agente consignar o fato; quando presente, a assinatura vale apenas como ciência (não confissão).\n\n2. Decadência do AIT: Nos termos do Art. 281, § 1º, II do CTB e da Resolução CONTRAN nº 918/2022, não sendo expedida a Notificação de Autuação no prazo máximo de 30 dias da infração, o auto deve ser arquivado e seu registro julgado insubsistente (nulidade formal por decadência).\n\n3. Art. 22 vs Art. 24 CTB: Embora a SUTRAN tenha plena competência para engenharia/sinalização urbana (faixa de pedestres) e fiscalização concorrente de infrações de circulação/segurança viária (Lei nº 14.599/2023), permanecem sob competência do DETRAN (Art. 22) o registro, licenciamento (CRLV), vistoria, formação de condutores, suspensão por acúmulo de pontos e cassação da CNH. O Município só pode aplicar a suspensão quando ela é prevista de forma específica para a infração que autuou (Art. 24, XXII, e Art. 261, § 10).',
     criteriosAvaliacao: [
       { criterio: 'Hierarquia Art. 89 e Requisitos do AIT (Art. 280)', pesoMaximo: 6, descricao: 'Explicar prevalência do agente e efeitos da assinatura/recusa.' },
       { criterio: 'Decadência de 30 dias (Art. 281 / Res. 918/22)', pesoMaximo: 7, descricao: 'Identificar obrigatoriedade de expedição da NA em até 30 dias e arquivamento.' },
@@ -39,7 +39,7 @@ export const CASOS_DISCURSIVOS_SUTRAN_ENFERMAGEM: ProvaDiscursivaCaso[] = [
       { criterio: 'Clareza Clínica e Norma Culta', pesoMaximo: 2, descricao: 'Redação técnica objetiva e organizada em parágrafos.' },
     ],
     dicasRedacaoBanca: [
-      'Mostre passo a passo a fórmula V ÷ (T × 3) para assegurar pontuação integral no cálculo.',
+      'Mostre passo a passo a fórmula V ÷ (T × 3), a substituição dos valores e a unidade do resultado.',
       'Nunca escreva que o Técnico descarta vacinas sozinho — sempre segregar, identificar e notificar o Enfermeiro/Coordenação!',
     ],
   },
@@ -82,7 +82,7 @@ export const CASOS_DISCURSIVOS_SUTRAN_ENFERMAGEM: ProvaDiscursivaCaso[] = [
     ],
     dicasRedacaoBanca: [
       'Mostre a conta: 100 UI estão em 1 mL, então 30 UI estão em 0,3 mL.',
-      'Separe quem está consciente de quem não engole: a conduta muda, e o examinador procura essa diferença.',
+      'Separe quem está consciente de quem não engole: a conduta muda, e a resposta precisa mostrar essa diferença.',
     ],
   },
 ];

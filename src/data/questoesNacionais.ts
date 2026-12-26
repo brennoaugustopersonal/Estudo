@@ -1,5 +1,5 @@
 import type { Questao, ConcursoId } from '../types';
-import { ligadaPeloEdital, carreirasQueCobram } from '../utils/vinculoEdital';
+import { ligadaPeloEdital, carreirasQueCobram, soOndeVale } from '../utils/vinculoEdital';
 import { ESTADOS_BRASIL_META } from './brasilEstados';
 
 const TODOS_PM: ConcursoId[] = ESTADOS_BRASIL_META.map(
@@ -72,6 +72,12 @@ export const QUESTOES_NACIONAIS: Questao[] = [
       { letra: 'E', texto: 'A precedência entre militares da ativa do mesmo grau hierárquico é definida exclusivamente pela idade cronológica do militar.' },
     ],
     gabaritoOficial: 'B',
+    justificativaAlternativas: {
+      A: 'Os dois conceitos estão trocados.',
+      C: 'Autoridade e responsabilidade crescem com o grau.',
+      D: 'O militar cumpre as ordens; só não cumpre a manifestamente criminosa.',
+      E: 'A precedência segue a antiguidade no posto ou na graduação.',
+    },
     explicacao:
       'A letra B reproduz com precisão o art. 14, § 1º, da Lei nº 6.880/1980 (Estatuto dos Militares). Hierarquia é a ordenação da autoridade em níveis diferentes dentro da estrutura das Forças Armadas, feita por postos (oficiais) e graduações (praças). Já a disciplina (art. 14, § 2º) é a rigorosa observância e o acatamento integral das leis, regulamentos, normas e disposições que fundamentam o organismo militar. A letra A inverte os dois conceitos clássicos. A letra C erra porque autoridade e responsabilidade crescem com o grau hierárquico (art. 14, § 1º). A letra D viola o dever de obediência (salvo ordem manifestamente criminosa). A letra E erra porque a precedência no mesmo grau se dá pela antiguidade no posto ou graduação (art. 17).',
     conceitoChave: 'Diferença legal entre Hierarquia (ordenação da autoridade) e Disciplina (acatamento às normas) no art. 14 da Lei 6.880/80.',
@@ -108,6 +114,12 @@ export const QUESTOES_NACIONAIS: Questao[] = [
       { letra: 'E', texto: 'Advertência e repreensão são as únicas punições previstas no RDE para praças com mais de dois anos de serviço.' },
     ],
     gabaritoOficial: 'B',
+    justificativaAlternativas: {
+      A: 'A lei tratava de policiais e bombeiros militares, e o STF a declarou inconstitucional.',
+      C: 'Transgressão é falta disciplinar, e não crime automático.',
+      D: 'A defesa é garantida mesmo com testemunho do comandante.',
+      E: 'Há outras punições, como detenção e prisão disciplinar.',
+    },
     explicacao:
       'A alternativa B descreve o regime disciplinar militar. O RDE (Decreto nº 4.346/2002) prevê advertência, impedimento, repreensão, detenção e prisão disciplinar, entre outras punições. Não se deve aplicar às Forças Armadas uma regra editada para as corporações estaduais. Na ADI 6.595, o STF declarou a Lei nº 13.967/2019 inconstitucional por vícios formais e materiais.',
     conceitoChave: 'O regime disciplinar do Exército não se confunde com o das PMs e dos CBMs.',
@@ -146,6 +158,12 @@ export const QUESTOES_NACIONAIS: Questao[] = [
       { letra: 'E', texto: 'x = 6' },
     ],
     gabaritoOficial: 'B',
+    justificativaAlternativas: {
+      A: 'Dá log₂ 2 + log₂ 6, que fica abaixo de 5.',
+      C: 'É raiz da equação, mas está fora do domínio (x > 3).',
+      D: 'Dá log₂ 6 + log₂ 10, que passa de 5.',
+      E: 'Dá log₂ 3 + log₂ 7, que fica abaixo de 5.',
+    },
     explicacao:
       'Primeiro verificamos a condição de existência (domínio) dos logaritmos: x - 3 > 0 e x + 1 > 0, logo x > 3. Em seguida, aplicamos a propriedade do logaritmo do produto: log₂[(x - 3)(x + 1)] = 5. Convertendo para a forma exponencial: (x - 3)(x + 1) = 2⁵ = 32. Desenvolvendo: x² - 2x - 3 = 32 ⇒ x² - 2x - 35 = 0. Fatorando: (x - 7)(x + 5) = 0. As raízes algébricas são x = 7 e x = -5. Como a condição de existência exige x > 3, descartamos x = -5 e concluímos que a única solução válida é x = 7. Substituindo para conferir: log₂(4) + log₂(8) = 2 + 3 = 5. Gabarito: B.',
     conceitoChave: 'Propriedade log(a) + log(b) = log(a·b) combinada com checagem obrigatória da condição de existência (logaritmando > 0).',
@@ -182,10 +200,16 @@ export const QUESTOES_NACIONAIS: Questao[] = [
       { letra: 'E', texto: '648 m' },
     ],
     gabaritoOficial: 'C',
+    justificativaAlternativas: {
+      A: 'É metade do valor correto.',
+      B: 'Não satisfaz v² = 2 · a · ΔS com v = 20 m/s.',
+      D: 'Esquece o fator 2 da equação.',
+      E: 'Usa a velocidade em km/h, sem converter.',
+    },
     explicacao:
       'O primeiro passo obrigatório é converter a velocidade inicial para o Sistema Internacional (SI): 72 km/h ÷ 3,6 = 20 m/s. Como a viatura para completamente, a velocidade final é v = 0 m/s e a aceleração é a = -4 m/s². Aplicando a equação de Torricelli: v² = v₀² + 2·a·ΔS ⇒ 0² = 20² + 2·(-4)·ΔS ⇒ 0 = 400 - 8·ΔS ⇒ 8·ΔS = 400 ⇒ ΔS = 50 metros. Note que se o candidato esquecesse de converter km/h para m/s chegaria a 72²/8 = 648 m (armadilha da letra E). Se esquecesse o fator 2 em Torricelli, marcaria 100 m (armadilha da letra D). Gabarito: C.',
     conceitoChave: 'Conversão km/h → m/s (dividir por 3,6) e aplicação direta da Equação de Torricelli (v² = v₀² + 2aΔS).',
-    padraoCobranca: 'Problema clássico de frenagem cobrado em EEAR, EsPCEx e PRF (cinemática de sinistros).',
+    padraoCobranca: 'Problema de frenagem com a equação de Torricelli.',
     padraoErroExplorado: 'Misturar unidades (km/h com m/s²) ou esquecer o fator 2 da equação de Torricelli.',
     armadilhaIdentificada: 'A alternativa E (648 m) resulta de substituir 72 diretamente sem dividir por 3,6; a alternativa D (100 m) esquece o 2 de 2aΔS.',
     estrategiaResolucao: 'Regra de ouro em cinemática militar/PRF: converta toda velocidade para m/s antes de escrever a primeira fórmula.',
@@ -218,8 +242,14 @@ export const QUESTOES_NACIONAIS: Questao[] = [
       { letra: 'E', texto: 'A fuligem formada corresponde a nitrogênio líquido condensado pela alta pressão do local.' },
     ],
     gabaritoOficial: 'B',
+    justificativaAlternativas: {
+      A: 'Formam-se também monóxido de carbono e fuligem.',
+      C: 'A combustão libera calor.',
+      D: 'A entrada súbita de oxigênio pode provocar o backdraft.',
+      E: 'Fuligem é carbono, e não nitrogênio.',
+    },
     explicacao:
-      'A combustão completa de hidrocarbonetos gera CO₂ + H₂O com liberação máxima de calor. Quando há insuficiência de comburente (O₂), típico de incêndios em compartimentos fechados, ocorre combustão incompleta formando monóxido de carbono (CO) e/ou carbono elementar (fuligem), além de H₂O. O CO é altamente perigoso por dois motivos clássicos de prova de EsPCEx e CBM: (1) é tóxico, pois se liga à hemoglobina com afinidade muito superior à do O₂, formando carboxi-hemoglobina e impedindo o transporte de oxigênio; e (2) é inflamável, podendo causar explosão ambiental (backdraft) se houver entrada súbita de oxigênio (razão pela qual a letra D está perigosamente errada). Toda combustão é exotérmica (ΔH < 0).',
+      'A combustão completa de hidrocarbonetos gera CO₂ + H₂O com liberação máxima de calor. Quando há insuficiência de comburente (O₂), típico de incêndios em compartimentos fechados, ocorre combustão incompleta formando monóxido de carbono (CO) e/ou carbono elementar (fuligem), além de H₂O. O CO é altamente perigoso por dois motivos: (1) é tóxico, pois se liga à hemoglobina com afinidade muito superior à do O₂, formando carboxi-hemoglobina e impedindo o transporte de oxigênio; e (2) é inflamável, podendo causar explosão ambiental (backdraft) se houver entrada súbita de oxigênio (razão pela qual a letra D está perigosamente errada). Toda combustão é exotérmica (ΔH < 0).',
     conceitoChave: 'Combustão incompleta em ambiente confinado gera CO (tóxico + inflamável) e risco de backdraft.',
     padraoCobranca: 'Integração entre estequiometria/termoquímica e segurança operacional de bombeiros.',
     padraoErroExplorado: 'Confundir combustão completa (CO₂) com incompleta (CO/C) e sinal de entalpia (exotérmica).',
@@ -240,8 +270,8 @@ export const QUESTOES_NACIONAIS: Questao[] = [
     cargoOrigem: 'Sargento / Cadete / PRF',
     ano: 2026,
     numeroOriginal: 6,
-    disciplinaId: 'direito-militar',
-    disciplinaNome: 'Língua Inglesa & Base Militar',
+    disciplinaId: 'lingua-estrangeira',
+    disciplinaNome: 'Língua Estrangeira',
     topicoId: 'ingles-modal-false-cognate',
     topicoNome: 'Inglês Instrumental (Modal Verbs & Cognatos)',
     enunciado:
@@ -254,13 +284,19 @@ export const QUESTOES_NACIONAIS: Questao[] = [
       { letra: 'E', texto: 'should not / de fato atual' },
     ],
     gabaritoOficial: 'B',
+    justificativaAlternativas: {
+      A: 'O modal serve, mas “actually” é falso cognato.',
+      C: 'O sentido pede obrigação, e “actually” não é “atualmente”.',
+      D: '“Used to” indica hábito passado, e a tradução está errada.',
+      E: '“Should not” inverte o sentido da frase.',
+    },
     explicacao:
-      'A questão cobra dois tópicos clássicos das provas de Inglês da ESA, EEAR e EsPCEx: (1) Modal Verbs de obrigação/dever: o contexto de segurança operacional exige "must" (devem obrigatoriamente verificar se o perímetro está seguro antes de entrar); (2) False Cognates (falsos cognatos): "actually" NÃO significa "atualmente" (que em inglês é "currently" ou "nowadays"), mas sim "na verdade / de fato / realmente". Portanto, "must / na verdade" (letra B) é a única resposta correta.',
+      'A questão cobra dois tópicos de gramática: (1) Modal Verbs de obrigação/dever: o contexto de segurança operacional exige "must" (devem obrigatoriamente verificar se o perímetro está seguro antes de entrar); (2) False Cognates (falsos cognatos): "actually" NÃO significa "atualmente" (que em inglês é "currently" ou "nowadays"), mas sim "na verdade / de fato / realmente". Portanto, "must / na verdade" (letra B) é a única resposta correta.',
     conceitoChave: 'Modal verb de obrigação ("must") e falso cognato clássico ("actually" = na verdade vs "currently" = atualmente).',
     padraoCobranca: 'Lacuna com modal verb combinada com vocabulário de falso cognato.',
     padraoErroExplorado: 'Traduzir "actually" como "atualmente" por semelhança gráfica com o português.',
     armadilhaIdentificada: 'A alternativa A acerta o modal verb "must", mas captura quem cai no falso cognato "actually = atualmente".',
-    estrategiaResolucao: 'Revise a lista de ouro de false friends militares: actually (na verdade), pretend (fingir), push (empurrar), parents (pais).',
+    estrategiaResolucao: 'Revise os falsos cognatos: actually (na verdade), pretend (fingir), push (empurrar), parents (pais).',
     nivelDificuldade: 'Fácil',
     statusLegislacao: 'VIGENTE',
     fonteOficialUrl: 'https://ingresso.eear.aer.mil.br',
@@ -290,10 +326,16 @@ export const QUESTOES_NACIONAIS: Questao[] = [
       { letra: 'E', texto: 'Desembarque principal na Normandia (Dia D) sob comando britânico em junho de 1944.' },
     ],
     gabaritoOficial: 'B',
+    justificativaAlternativas: {
+      A: 'O Brasil lutou contra o Eixo, do qual o Japão fazia parte.',
+      C: 'Houve tropa combatente e aviação de caça.',
+      D: 'O Brasil declarou guerra em 1942 e combateu na Itália.',
+      E: 'A tropa brasileira combateu na Itália.',
+    },
     explicacao:
-      'A Força Expedicionária Brasileira (FEB), comandada pelo Marechal Mascarenhas de Moraes, foi enviada em 1944 para combater na Itália, integrada ao V Exército norte-americano (general Mark Clark). Sua vitória mais emblemática ocorreu em 21 de fevereiro de 1945, com a conquista de Monte Castello, além das tomadas de Castelnuovo, Montese e a rendição da 148ª Divisão Alemã em Fornovo di Taro. A Força Aérea Brasileira (FAB) também atuou bravamente com o 1º Grupo de Aviação de Caça ("Senta a Pua!"). A atuação brasileira na Europa evidenciou a contradição de lutar contra o fascismo enquanto o país vivia a ditadura do Estado Novo, contribuindo para o fim do regime em 1945.',
+      'A Força Expedicionária Brasileira (FEB), comandada pelo General (depois Marechal) Mascarenhas de Moraes, foi enviada em 1944 para combater na Itália, integrada ao V Exército norte-americano (general Mark Clark). Sua vitória mais emblemática ocorreu em 21 de fevereiro de 1945, com a conquista de Monte Castello, além das tomadas de Castelnuovo, Montese e a rendição da 148ª Divisão Alemã em Fornovo di Taro. A Força Aérea Brasileira (FAB) também atuou bravamente com o 1º Grupo de Aviação de Caça ("Senta a Pua!"). A atuação brasileira na Europa evidenciou a contradição de lutar contra o fascismo enquanto o país vivia a ditadura do Estado Novo, contribuindo para o fim do regime em 1945.',
     conceitoChave: 'FEB (1944–1945) na Itália, integrada ao V Exército dos EUA, vitória em Monte Castello e impacto no fim do Estado Novo.',
-    padraoCobranca: 'Marco histórico-militar obrigatório nas provas da ESA e EsPCEx.',
+    padraoCobranca: 'Participação do Brasil na Segunda Guerra.',
     padraoErroExplorado: 'Confundir a campanha da Itália com o Dia D (Normandia) ou Pacífico.',
     armadilhaIdentificada: 'A alternativa E parece plausível pela data (junho de 1944), mas os brasileiros desembarcaram em Nápoles (Itália) em julho de 1944.',
     estrategiaResolucao: 'Fixe o trinômio da FEB: Itália (Monte Castello / Montese) + Mascarenhas de Moraes + V Exército dos EUA.',
@@ -330,7 +372,7 @@ export const QUESTOES_NACIONAIS: Questao[] = [
     conceitoChave: 'Art. 165-A CTB (recusa = infração autônoma constitucional — Tema 1.079 STF) vs Art. 306 CTB (crime exige prova de alteração).',
     padraoCobranca: 'Julgamento C/E padrão Cebraspe combinando texto do CTB e jurisprudência do STF.',
     padraoErroExplorado: 'Confundir a esfera administrativa (recusa basta) com a penal (exige alteração comprovada).',
-    armadilhaIdentificada: 'Candidatos que invocam genericamente o nemo tenetur se detegere costumam marcar Errado ignorando o Tema 1.079 do STF.',
+    armadilhaIdentificada: 'Candidatos que invocam genericamente o nemo tenetur se detegere podem marcar Errado ignorando o Tema 1.079 do STF.',
     estrategiaResolucao: 'Separe sempre: Infração 165-A = recusou, autuou (mesmo sem sinais); Crime 306 = precisa comprovar alteração psicomotora.',
     nivelDificuldade: 'Fácil',
     statusLegislacao: 'VIGENTE',
@@ -364,7 +406,7 @@ export const QUESTOES_NACIONAIS: Questao[] = [
     padraoCobranca: 'Mistura de premissa verdadeira com atribuição de outro órgão do art. 144 CF.',
     padraoErroExplorado: 'Ignorar a cláusula de exclusividade da Polícia Federal na função de polícia judiciária da União.',
     armadilhaIdentificada: 'A assertiva copia literalmente o § 2º no início para induzir o candidato a marcar Certo sem ler o final.',
-    estrategiaResolucao: 'Em itens longos do Cebraspe, leia o núcleo do verbo final e cheque se a competência pertence exatamente ao órgão citado no sujeito.',
+    estrategiaResolucao: 'Em itens longos, leia o núcleo do verbo final e cheque se a competência pertence exatamente ao órgão citado no sujeito.',
     nivelDificuldade: 'Fácil',
     statusLegislacao: 'VIGENTE',
     fonteOficialUrl: 'https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm',
@@ -396,10 +438,16 @@ export const QUESTOES_NACIONAIS: Questao[] = [
       { letra: 'E', texto: 'Administração de oxigênio em alto fluxo em todas as vítimas conscientes.' },
     ],
     gabaritoOficial: 'B',
+    justificativaAlternativas: {
+      A: 'A exposição é a etapa E, a última.',
+      C: 'Exame de imagem não é etapa da avaliação na cena.',
+      D: 'A avaliação neurológica é a etapa D.',
+      E: 'A oxigenação faz parte das etapas A e B, conforme a necessidade.',
+    },
     explicacao:
       'No protocolo XABCDE (PHTLS), a letra "X" representa "eXsanguinating hemorrhage" (hemorragia externa grave/exsanguinante). Como um sangramento arterial massivo pode levar ao óbito em poucos minutos, ele passou a ter prioridade absoluta sobre as vias aéreas (A). As medidas imediatas incluem pressão direta, curativo compressivo, preenchimento de ferida e uso de torniquete em extremidades quando indicado. Os demais itens permanecem: A (Airway + restrição de movimento cervical), B (Breathing/ventilação), C (Circulation/perfusão e demais sangramentos), D (Disability/neurológico) e E (Exposure + prevenção de hipotermia).',
     conceitoChave: 'Sequência XABCDE: X = Hemorragia exsanguinante vem ANTES de A (Vias aéreas).',
-    padraoCobranca: 'Atualização de protocolo PHTLS exigida em praticamente todos os editais de CBM.',
+    padraoCobranca: 'Atualização de protocolo PHTLS aplicada ao atendimento do CBM.',
     padraoErroExplorado: 'Confundir X (exsanguinante) com E (exposição) ou exame de imagem.',
     armadilhaIdentificada: 'A alternativa A descreve corretamente a etapa E (Exposição), tentando confundir pelo som parecido com "X".',
     estrategiaResolucao: 'Lembre-se da ordem vital: primeiro estanca o sangue jorrando (X), depois abre a boca/via aérea (A).',
@@ -432,6 +480,12 @@ export const QUESTOES_NACIONAIS: Questao[] = [
       { letra: 'E', texto: 'Classe K — Sabão neutro líquido.' },
     ],
     gabaritoOficial: 'C',
+    justificativaAlternativas: {
+      A: 'Classe A é de sólidos, e o jato de água causa choque.',
+      B: 'Classe B é de líquidos inflamáveis, e a espuma conduz eletricidade.',
+      D: 'Classe D é de metais combustíveis, e água conduz eletricidade.',
+      E: 'Classe K é de óleos e gorduras de cozinha.',
+    },
     explicacao:
       'Incêndios em equipamentos elétricos energizados pertencem à Classe C (cuidado: se a energia for desligada, o material residual geralmente passa a ser Classe A ou B). Como a água e a espuma mecânica conduzem eletricidade, seu uso em equipamento energizado expõe o combatente a risco grave de choque elétrico. Os agentes extintores recomendados para Classe C são não condutores: Gás Carbônico (CO₂), que atua por abafamento e leve resfriamento sem deixar resíduos (ideal para eletrônicos), e Pó Químico Seco (PQS). Resumo: A = sólidos fibrosos; B = líquidos/gases inflamáveis; C = elétricos energizados; D = metais pirofóricos; K = óleos e gorduras de cozinha.',
     conceitoChave: 'Classe C = equipamentos elétricos energizados → CO₂ ou Pó Químico (nunca água ou espuma).',
@@ -470,13 +524,19 @@ export const QUESTOES_NACIONAIS: Questao[] = [
       { letra: 'E', texto: 'Durante o RDD, o preso fica privado do direito ao banho de sol diário por todo o período de cumprimento.' },
     ],
     gabaritoOficial: 'B',
+    justificativaAlternativas: {
+      A: 'O limite passou a ser de até 2 anos.',
+      C: 'A inclusão depende de decisão judicial (art. 54).',
+      D: 'O regime alcança também o preso provisório.',
+      E: 'Há 2 horas diárias de saída para banho de sol.',
+    },
     explicacao:
-      'A Lei nº 13.964/2019 (Pacote Anticrime) endureceu substancialmente o art. 52 da LEP. O prazo máximo do RDD passou de 360 dias para até 2 (dois) anos, admitida repetição por nova falta grave de mesma espécie (e prorrogações sucessivas por 1 ano se persistir liderança de organização criminosa). Características obrigatórias: recolhimento em cela individual; visitas quinzenais de 2 pessoas (com gravação e sem contato físico); direito à saída da cela por 2 horas diárias para banho de sol (em grupos de até 4 presos sem vínculo com a mesma facção); entrevistas com advogado monitoradas salvo autorização judicial diversa. Exige decisão judicial (art. 54 LEP) — nunca ato unilateral do diretor — e alcança tanto preso condenado quanto provisório.',
+      'A Lei nº 13.964/2019 (Pacote Anticrime) endureceu substancialmente o art. 52 da LEP. O prazo máximo do RDD passou de 360 dias para até 2 (dois) anos, admitida repetição por nova falta grave de mesma espécie (e prorrogações sucessivas por 1 ano se persistirem o alto risco ou o vínculo com o grupo criminoso). Características obrigatórias: recolhimento em cela individual; visitas quinzenais de 2 pessoas (sem contato físico, gravadas com autorização judicial e acompanhadas por policial penal); direito à saída da cela por 2 horas diárias para banho de sol (em grupos de até 4 presos sem vínculo com a mesma facção); entrevistas sempre monitoradas, exceto as do preso com o seu defensor. Exige decisão judicial (art. 54 LEP) — nunca ato unilateral do diretor — e alcança tanto preso condenado quanto provisório.',
     conceitoChave: 'RDD pós-Pacote Anticrime: até 2 anos, cela individual, banho de sol 2h/dia, decisão judicial, aplica-se a preso provisório e condenado.',
     padraoCobranca: 'Pegadinha de prazo antigo (360 dias) vs prazo atual (2 anos) e competência judicial.',
     padraoErroExplorado: 'Marcar o prazo pré-2019 (360 dias) ou atribuir inclusão definitiva ao diretor do presídio.',
     armadilhaIdentificada: 'A alternativa A traz exatamente o texto revogado antes da Lei 13.964/2019.',
-    estrategiaResolucao: 'Atualize seu checklist mental da LEP: RDD = 2 anos · cela individual · 2h banho de sol · Juiz decide (diretor apenas inclui preventivamente por 10 dias em urgência, se previsto? Não — art. 60 prevê isolamento preventivo de até 10 dias pela autoridade administrativa).',
+    estrategiaResolucao: 'Atualize seu checklist mental da LEP: RDD = 2 anos · cela individual · 2h banho de sol · Juiz decide. A autoridade administrativa só pode decretar o isolamento preventivo de até 10 dias (art. 60).',
     nivelDificuldade: 'Médio',
     statusLegislacao: 'ADAPTADA_LEGISLACAO_VIGENTE',
     fonteOficialUrl: 'https://www.planalto.gov.br/ccivil_03/leis/l7210.htm',
@@ -506,12 +566,18 @@ export const QUESTOES_NACIONAIS: Questao[] = [
       { letra: 'E', texto: 'A defesa civil, prevenção e combate a incêndios em edificações públicas.' },
     ],
     gabaritoOficial: 'C',
+    justificativaAlternativas: {
+      A: 'É atribuição da Polícia Militar.',
+      B: 'É atribuição da Polícia Civil.',
+      D: 'É atribuição da Polícia Rodoviária Federal.',
+      E: 'É atribuição do Corpo de Bombeiros Militar.',
+    },
     explicacao:
-      'A EC nº 104/2019 criou as Polícias Penais federal, estaduais e distrital, incluindo o inciso VI e o § 5º-A ao art. 144 da Constituição Federal. Sua atribuição específica é a segurança dos estabelecimentos penais, à qual a EC nº 142/2026 somou a custódia, a ordem e a disciplina, ficando vinculadas ao órgão administrador do sistema penal da respectiva unidade federativa (no âmbito federal, estadual ou distrital). O preenchimento do quadro ocorre exclusivamente por meio de concurso público e pela transformação dos cargos isolados/carreiras dos antigos agentes penitenciários equivalentes. As demais alternativas correspondem à PM (A), Polícia Civil (B), PRF (D) e CBM (E).',
+      'A EC nº 104/2019 criou as Polícias Penais federal, estaduais e distrital, incluindo o inciso VI e o § 5º-A ao art. 144 da Constituição Federal. Sua atribuição específica é a segurança dos estabelecimentos penais, à qual a EC nº 142/2026 somou a custódia, a ordem e a disciplina, ficando vinculadas ao órgão administrador do sistema penal da respectiva unidade federativa (no âmbito federal, estadual ou distrital). O preenchimento do quadro ocorre exclusivamente por meio de concurso público e pela transformação dos cargos isolados/carreiras dos antigos agentes penitenciários equivalentes. As demais alternativas correspondem à PM, à Polícia Civil, à PRF e ao CBM.',
     conceitoChave: 'Art. 144, § 5º-A, da CF: custódia, ordem, disciplina e segurança dos estabelecimentos penais (EC 104/2019 e EC 142/2026).',
     padraoCobranca: 'Diferenciação literal das atribuições de cada órgão do art. 144 da CF/88.',
     padraoErroExplorado: 'Trocar o órgão de subordinação (órgão administrador do sistema penal, não necessariamente Polícia Civil).',
-    armadilhaIdentificada: 'A alternativa B e A descrevem atribuições típicas das polícias civis e militares.',
+    armadilhaIdentificada: 'As alternativas A e B descrevem atribuições típicas das polícias civis e militares.',
     estrategiaResolucao: 'Ligue cada órgão ao verbo-chave do art. 144: PF (judiciária União), PRF (rodovias federais), PC (judiciária estadual), PM (ostensiva), CBM (defesa civil), PP (estabelecimentos penais).',
     nivelDificuldade: 'Fácil',
     statusLegislacao: 'VIGENTE',
@@ -544,10 +610,16 @@ export const QUESTOES_NACIONAIS: Questao[] = [
       { letra: 'E', texto: 'A garantia de livre porte de arma de fogo do militar estadual restringe-se apenas ao horário de serviço fardado.' },
     ],
     gabaritoOficial: 'C',
+    justificativaAlternativas: {
+      A: 'O comando é de oficial da própria corporação, do último posto.',
+      B: 'A lei mantém a condição de forças auxiliares e reserva do Exército.',
+      D: 'A lei não fixa essa pena automática.',
+      E: 'A lei não limita o porte ao horário de serviço.',
+    },
     explicacao:
-      'A alternativa C reproduz os requisitos do art. 2º da Lei nº 14.751/2023: oficial da ativa, último posto e QOEM da própria instituição. O dispositivo mantém a condição de forças auxiliares e reserva do Exército. Não estabelece a pena automática sugerida em D.',
+      'A alternativa C reproduz os requisitos do art. 2º da Lei nº 14.751/2023: oficial da ativa, último posto e QOEM da própria instituição. O dispositivo mantém a condição de forças auxiliares e reserva do Exército. Não estabelece a pena automática sugerida na letra D.',
     conceitoChave: 'Comando: oficial da ativa do último posto, integrante do QOEM da respectiva instituição.',
-    padraoCobranca: 'Norma federal unificadora com cobrança crescente em todas as 27 UFs.',
+    padraoCobranca: 'Norma federal unificadora aplicável em todas as 27 UFs.',
     padraoErroExplorado: 'Trocar os requisitos de comando por livre escolha do governador.',
     armadilhaIdentificada: 'A alternativa D inventa uma punição nacional automática.',
     estrategiaResolucao: 'Confira no art. 2º a situação funcional, o posto e o quadro do comandante.',
@@ -580,6 +652,12 @@ export const QUESTOES_NACIONAIS: Questao[] = [
       { letra: 'E', texto: 'Apenas as transgressões disciplinares de natureza grave.' },
     ],
     gabaritoOficial: 'B',
+    justificativaAlternativas: {
+      A: 'Desde 2017, a legislação penal comum também conta.',
+      C: 'O crime doloso contra a vida de civil continua no Tribunal do Júri.',
+      D: 'O policial militar estadual também comete crime militar.',
+      E: 'Transgressão disciplinar não é crime.',
+    },
     explicacao:
       'A Lei nº 13.491/2017 ampliou o conceito de crime militar em tempo de paz (art. 9º, II, do CPM), passando a abranger não apenas os delitos tipificados no próprio CPM, mas também aqueles previstos na legislação penal comum (Código Penal e leis extravagantes como Abuso de Autoridade, Tortura e Drogas), quando presentes os nexos militares do inciso II (militar contra militar, em lugar sujeito à administração militar, em serviço etc.). Ponto de ouro da letra C: crime DOLOSO contra a vida de civil praticado por policial militar ESTADUAL continua sendo julgado pelo Tribunal do Júri comum (art. 125, § 4º, CF e art. 9º, § 1º, CPM)!',
     conceitoChave: 'Lei 13.491/17 criou os crimes militares por extensão (leis penais comuns), preservando o Tribunal do Júri para doloso contra vida de civil (PM/BM).',
@@ -617,6 +695,12 @@ export const QUESTOES_NACIONAIS: Questao[] = [
       { letra: 'E', texto: 'Os militares estaduais perdem a condição de servidores estaduais ao cooperarem em operações conjuntas.' },
     ],
     gabaritoOficial: 'B',
+    justificativaAlternativas: {
+      A: 'A polícia de fronteiras é função da Polícia Federal.',
+      C: 'A integração é a base do SUSP.',
+      D: 'O policiamento ambiental ostensivo é feito também pela Polícia Militar.',
+      E: 'Eles continuam vinculados ao Estado.',
+    },
     explicacao:
       'O Sistema Único de Segurança Pública — SUSP (Lei nº 13.675/2018) tem como princípio central a integração e a cooperação operacional entre os órgãos federais, estaduais, distritais e municipais, respeitadas as competências constitucionais do art. 144 da CF/88. Na Região Norte, onde há extensas fronteiras terrestres e bacias hidrográficas, a PM realiza policiamento ostensivo, preservação da ordem e policiamento ambiental estadual em apoio mútuo com PF (polícia marítima/aeroportuária/fronteiras), PRF (rodovias federais) e Forças Armadas (faixa de fronteira — LC 97/99).',
     conceitoChave: 'SUSP (Lei 13.675/18): cooperação operacional sem supressão das competências constitucionais do art. 144.',
@@ -653,8 +737,14 @@ export const QUESTOES_NACIONAIS: Questao[] = [
       { letra: 'E', texto: 'A perda do posto e da patente é decisão exclusiva do Comandante-Geral da Corporação após sindicância.' },
     ],
     gabaritoOficial: 'B',
+    justificativaAlternativas: {
+      A: 'É preciso novo julgamento, por tribunal.',
+      C: 'O Governador não decreta a perda diretamente.',
+      D: 'O limite que leva ao julgamento é de mais de 2 anos.',
+      E: 'A decisão é de tribunal, e não do comando.',
+    },
     explicacao:
-      'Garantia clássica cobrada em todas as PMs e CFOs do Nordeste (BA, PE, CE, MA, PI, PB, RN, AL, SE): nos termos do art. 142, § 3º, VI e VII, aplicável aos militares estaduais por força do art. 42, § 1º, da CF/88, o oficial condenado à pena privativa de liberdade superior a 2 (dois) anos será submetido a julgamento específico quanto à indignidade ou incompatibilidade para o oficialato perante Tribunal Militar permanente (nos estados com TJM — SP, MG e RS) ou Tribunal de Justiça estadual (nos demais estados). Não há perda automática por decreto do Governador nem por ato do Comandante-Geral!',
+      'Garantia constitucional: nos termos do art. 142, § 3º, VI e VII, aplicável aos militares estaduais por força do art. 42, § 1º, da CF/88, o oficial condenado à pena privativa de liberdade superior a 2 (dois) anos será submetido a julgamento específico quanto à indignidade ou incompatibilidade para o oficialato perante Tribunal Militar permanente (nos estados com TJM — SP, MG e RS) ou Tribunal de Justiça estadual (nos demais estados). Não há perda automática por decreto do Governador nem por ato do Comandante-Geral!',
     conceitoChave: 'Oficial condenado a > 2 anos: perda de posto/patente exige decisão de Tribunal (TJ ou TJM), nunca ato administrativo.',
     padraoCobranca: 'Diferenciação entre garantia de oficial (TJ/TJM) e praça.',
     padraoErroExplorado: 'Achar que condenação > 2 anos gera perda automática ou ato do Governador.',
@@ -689,10 +779,16 @@ export const QUESTOES_NACIONAIS: Questao[] = [
       { letra: 'E', texto: 'Nos estados de MS e MT, compete à Justiça Federal julgar os crimes militares estaduais.' },
     ],
     gabaritoOficial: 'A',
+    justificativaAlternativas: {
+      B: 'Só as forças do Distrito Federal são mantidas pela União.',
+      C: 'A subordinação é ao Governador do Distrito Federal.',
+      D: 'A organização e os vencimentos dependem de lei federal (Súmula Vinculante 39).',
+      E: 'Crimes militares estaduais são da Justiça Militar estadual.',
+    },
     explicacao:
-      'Tema campeoníssimo em concursos do Centro-Oeste (especialmente PMDF, CBMDF, CFO-PMDF e PMGO)! Por força do art. 21, XIV, da CF/88, compete à UNIÃO organizar e manter a Polícia Civil, a Polícia Militar e o Corpo de Bombeiros Militar do Distrito Federal (e prestar assistência financeira via Fundo Constitucional). Porém, nos termos do art. 144, § 6º, da CF/88, a PMDF e o CBMDF subordinam-se operacional e administrativamente ao Governador do Distrito Federal! Já as forças estaduais de GO, MS e MT são organizadas, mantidas e subordinadas aos respectivos Estados.',
+      'Por força do art. 21, XIV, da CF/88, compete à UNIÃO organizar e manter a Polícia Civil, a Polícia Militar e o Corpo de Bombeiros Militar do Distrito Federal (e prestar assistência financeira via Fundo Constitucional). Porém, nos termos do art. 144, § 6º, da CF/88, a PMDF e o CBMDF subordinam-se operacional e administrativamente ao Governador do Distrito Federal! Já as forças estaduais de GO, MS e MT são organizadas, mantidas e subordinadas aos respectivos Estados.',
     conceitoChave: 'PMDF/CBMDF: União organiza e mantém (art. 21, XIV) + Governador do DF comanda/subordina (art. 144, § 6º).',
-    padraoCobranca: 'Pegadinha recorrente da Súmula Vinculante 39 do STF e art. 21 XIV CF.',
+    padraoCobranca: 'Pegadinha da Súmula Vinculante 39 do STF e art. 21 XIV CF.',
     padraoErroExplorado: 'Confundir quem paga/legisla (União) com quem subordina (Governador do DF).',
     armadilhaIdentificada: 'A alternativa D contraria a Súmula Vinculante 39 do STF (compete privativamente à União legislar sobre vencimentos da PMDF).',
     estrategiaResolucao: 'Memorize o binômio PMDF/CBMDF: Bolso e Lei = União; Subordinação operacional = Governador do DF.',
@@ -725,6 +821,12 @@ export const QUESTOES_NACIONAIS: Questao[] = [
       { letra: 'E', texto: '50.000 (cinquenta mil) integrantes.' },
     ],
     gabaritoOficial: 'C',
+    justificativaAlternativas: {
+      A: 'É a metade do número constitucional.',
+      B: 'Fica abaixo do número constitucional.',
+      D: 'O número é maior que o do texto constitucional.',
+      E: 'O número é maior que o do texto constitucional.',
+    },
     explicacao:
       'Nos termos do art. 125, § 3º, da Constituição Federal, a criação de Tribunal de Justiça Militar (TJM) como órgão de 2º grau exige efetivo militar estadual superior a 20.000 (vinte mil) integrantes. Atualmente, apenas três estados brasileiros possuem Tribunal de Justiça Militar instalado: São Paulo (TJM-SP), Minas Gerais (TJM-MG) e Rio Grande do Sul (TJM-RS). Nos demais estados (inclusive RJ e ES), o 2º grau da Justiça Militar estadual é exercido pelo próprio Tribunal de Justiça (TJ). Atenção ao detalhe: embora o requisito constitucional seja > 20.000, a criação depende de proposta do TJ e lei estadual.',
     conceitoChave: 'TJM (2º grau): efetivo > 20.000 militares (atualmente apenas SP, MG e RS possuem TJM).',
@@ -756,17 +858,23 @@ export const QUESTOES_NACIONAIS: Questao[] = [
     alternativas: [
       { letra: 'A', texto: '10 dias se o indiciado estiver preso; 30 dias se estiver solto.' },
       { letra: 'B', texto: '15 dias se preso; 30 dias prorrogáveis por mais 15 se solto.' },
-      { letra: 'C', texto: '20 dias se o indiciado estiver preso (contados da execução da prisão); 40 dias se estiver solto, prorrogáveis por mais 20 dias.' },
+      { letra: 'C', texto: '20 dias se preso; 40 dias, prorrogáveis por mais 20, se solto.' },
       { letra: 'D', texto: '30 dias se preso; 60 dias improrrogáveis se solto.' },
       { letra: 'E', texto: '5 dias se preso; 15 dias se solto.' },
     ],
     gabaritoOficial: 'C',
+    justificativaAlternativas: {
+      A: 'São os prazos do inquérito comum (CPP, art. 10).',
+      B: 'Não são os prazos do IPM.',
+      D: 'Os números não são os do art. 20.',
+      E: 'São prazos menores que os do art. 20.',
+    },
     explicacao:
-      'Pegadinha clássica entre CPP comum e CPPM militar! No Código de Processo Penal comum (art. 10), o prazo do IP é 10 dias (preso) e 30 dias (solto). Já no Código de Processo Penal Militar (art. 20 do DL 1.002/1969), os prazos do IPM são exatamente o dobro no preso: 20 dias se o indiciado estiver preso (contados da execução da prisão) e 40 dias se estiver solto (contados da instauração), prorrogáveis por mais 20 dias pela autoridade militar superior em caso de necessidade (não havendo indiciado preso). Essa distinção é cobrada reiteradamente por Fundatec, IBFC, NC/UFPR e Cebraspe.',
+      'Não confunda o prazo comum com o militar. No Código de Processo Penal comum (art. 10), o prazo do IP é 10 dias (preso) e 30 dias (solto). Já no Código de Processo Penal Militar (art. 20 do DL 1.002/1969), os prazos do IPM são exatamente o dobro no preso: 20 dias se o indiciado estiver preso (contados da execução da prisão) e 40 dias se estiver solto (contados da instauração), prorrogáveis por mais 20 dias pela autoridade militar superior em caso de necessidade (não havendo indiciado preso).',
     conceitoChave: 'Prazo do IPM (CPPM art. 20): 20 dias preso / 40 + 20 dias solto (diferente do IP comum: 10 / 30 dias).',
     padraoCobranca: 'Comparação direta entre prazos do CPP comum (10/30) e CPPM militar (20/40+20).',
     padraoErroExplorado: 'Marcar automaticamente 10 e 30 dias lembrando apenas do Inquérito Policial Civil.',
-    armadilhaIdentificada: 'A alternativa A reproduz fielmente o art. 10 do CPP comum, armadilha número 1 em provas de PM.',
+    armadilhaIdentificada: 'A alternativa A reproduz fielmente o art. 10 do CPP comum, que não se aplica ao IPM.',
     estrategiaResolucao: 'Regra de memorização: Civil (CPP) = 10/30; Militar (CPPM) = 20/40 (+20); Federal (Lei 5.010) = 15+15/30.',
     nivelDificuldade: 'Fácil',
     statusLegislacao: 'VIGENTE',
@@ -810,6 +918,6 @@ export function aplicarVinculoMatrizNacional(questoes: Questao[]): Questao[] {
     if (TREINO_POLICIA_PENAL.has(d)) for (const id of TODOS_PP) alvos.add(id);
     if (TREINO_PC_AGENTE.has(d)) alvos.add('pc-agente');
     if (TREINO_PC_DELEGADO.has(d)) alvos.add('pc-delegado');
-    return { ...q, concursoAlvo: Array.from(alvos) };
+    return { ...q, concursoAlvo: soOndeVale(q.topicoId, Array.from(alvos)) };
   });
 }

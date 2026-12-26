@@ -21,7 +21,7 @@ export const CURADORIA_DIREITO_A: Record<string, CuradoriaTopicoTeoria> = {
     dicasProva: [
       'A EC nº 142/2026 mudou o rol: saiu a Polícia Ferroviária Federal (inciso III revogado) e entraram as polícias municipais (inciso VII). Se o seu edital foi publicado antes de dezembro de 2026, responda pelo rol anterior.',
       'O STF trata o rol de órgãos do art. 144 como taxativo: o Estado não pode criar nova "polícia" fora dele por lei ou constituição estadual.',
-      'Polícia Civil não apura crime militar nem infração de competência da União — a ressalva do § 4º é cobrada literalmente.',
+      'Polícia Civil não apura crime militar nem infração de competência da União — a ressalva está no § 4º do art. 144.',
       'PMs e CBMs são forças auxiliares e reserva do Exército (§ 6º), mas se subordinam aos Governadores, junto com as polícias civis, as polícias penais e os órgãos do socioeducativo; a Polícia Penal só entrou no texto com a EC 104/2019.',
       'Guarda não vira polícia por decreto: a polícia municipal depende de lei, receita própria, formação no padrão nacional e acreditação; onde ela existir, não pode haver outro órgão municipal com a mesma atribuição.',
     ],
@@ -69,7 +69,7 @@ export const CURADORIA_DIREITO_A: Record<string, CuradoriaTopicoTeoria> = {
       colunas: ['Tema', 'Regra', 'Atenção na prova'],
       linhas: [
         ['Concurso público (art. 37, II e III)', 'Provas ou provas e títulos para cargo efetivo; validade de até 2 anos, prorrogável uma vez por igual período', 'Cargo em comissão é de livre nomeação e só para direção, chefia e assessoramento (V)'],
-        ['Acumulação (art. 37, XVI)', 'Vedada, salvo com compatibilidade de horários: dois de professor; um de professor e outro técnico ou científico; dois de saúde com profissão regulamentada', 'Na acumulação lícita, o teto incide sobre cada cargo isoladamente (STF, Temas 377 e 384)'],
+        ['Acumulação (art. 37, XVI)', 'Vedada, salvo com compatibilidade de horários: dois de professor; um de professor com outro de qualquer natureza (EC 138/2025); dois de saúde com profissão regulamentada', 'Na acumulação lícita, o teto incide sobre cada cargo isoladamente (STF, Temas 377 e 384)'],
         ['Estabilidade (art. 41)', '3 anos de efetivo exercício e avaliação especial de desempenho por comissão', 'Perda: sentença transitada em julgado, PAD com ampla defesa, avaliação periódica (lei complementar) e excesso de despesa com pessoal (art. 169, § 4º)'],
         ['Greve (art. 37, VII)', 'Nos termos de lei específica; até ela, aplica-se a Lei 7.783/89 por analogia (MI 670, 708 e 712)', 'Policiais civis e demais servidores da segurança pública não podem fazer greve (STF, Tema 541); militares têm vedação expressa (art. 142, § 3º, IV)'],
       ],
@@ -118,10 +118,10 @@ export const CURADORIA_DIREITO_A: Record<string, CuradoriaTopicoTeoria> = {
       titulo: 'Repartição de Competências (Arts. 21 a 24)',
       colunas: ['Competência', 'Natureza', 'Exemplos'],
       linhas: [
-        ['Exclusiva da União (art. 21)', 'Material (administrativa) e indelegável', 'Emitir moeda; manter o serviço postal; organizar e manter a PF, a PRF e a PFF; organizar e manter a PCDF, a PMDF e o CBMDF'],
+        ['Exclusiva da União (art. 21)', 'Material (administrativa) e indelegável', 'Emitir moeda; manter o serviço postal; organizar e manter a polícia civil, a polícia penal, a PM e os bombeiros do DF'],
         ['Privativa da União (art. 22)', 'Legislativa; delegável aos Estados por lei complementar sobre questões específicas (parágrafo único)', 'Direito penal, processual, civil e do trabalho; trânsito e transporte; normas gerais de licitação'],
         ['Comum (art. 23)', 'Material, de todos os entes', 'Saúde e assistência pública; proteção do meio ambiente; combate à pobreza; patrimônio histórico'],
-        ['Concorrente (art. 24)', 'Legislativa: a União edita normas gerais e Estados/DF suplementam; o Município não consta, mas suplementa pelo art. 30, II', 'Direito tributário, financeiro, penitenciário, econômico e urbanístico; organização das polícias civis (XVI)'],
+        ['Concorrente (art. 24)', 'Legislativa: a União edita normas gerais e Estados/DF suplementam; o Município não consta, mas suplementa pelo art. 30, II', 'Direito tributário, financeiro, penitenciário, econômico e urbanístico; organização das polícias civis (XVI) e, desde a EC 142/2026, normas sobre polícias e guardas municipais (XIX)'],
       ],
     },
   },
@@ -219,7 +219,7 @@ export const CURADORIA_DIREITO_A: Record<string, CuradoriaTopicoTeoria> = {
       linhas: [
         ['Desistência voluntária (art. 15)', 'O agente interrompe voluntariamente a execução', 'Responde só pelos atos já praticados'],
         ['Arrependimento eficaz (art. 15)', 'Execução esgotada; o agente impede o resultado', 'Responde só pelos atos já praticados'],
-        ['Arrependimento posterior (art. 16)', 'Crime sem violência ou grave ameaça; reparação ou restituição voluntária até o recebimento da denúncia', 'Pena reduzida de 1 a 2/3'],
+        ['Arrependimento posterior (art. 16)', 'Crime sem violência ou grave ameaça; reparação ou restituição voluntária até o recebimento da denúncia', 'Pena reduzida de 1/3 a 2/3'],
         ['Erro de tipo essencial (art. 20)', 'Falsa percepção sobre elementar do tipo', 'Inevitável: exclui dolo e culpa · Evitável: exclui o dolo e permite punir a culpa, se prevista'],
         ['Erro de proibição (art. 21)', 'Desconhecimento da ilicitude do fato', 'Inevitável: isenta de pena · Evitável: reduz de 1/6 a 1/3'],
         ['Crime impossível (art. 17)', 'Ineficácia absoluta do meio ou impropriedade absoluta do objeto', 'Não se pune a tentativa'],
@@ -330,7 +330,7 @@ export const CURADORIA_DIREITO_A: Record<string, CuradoriaTopicoTeoria> = {
       colunas: ['Espécie', 'Titular e condição', 'Exemplo'],
       linhas: [
         ['Pública incondicionada', 'Ministério Público, sem condição', 'Regra geral: homicídio, roubo, tráfico'],
-        ['Pública condicionada à representação', 'MP, mediante representação da vítima em até 6 meses', 'Ameaça (art. 147), lesão corporal leve ou culposa e, para fatos anteriores à Lei 15.397/2026, estelionato (regra)'],
+        ['Pública condicionada à representação', 'MP, mediante representação da vítima em até 6 meses', 'Ameaça (art. 147, salvo contra a mulher por razões do sexo feminino), lesão corporal leve ou culposa e, para fatos anteriores à Lei 15.397/2026, estelionato (regra)'],
         ['Pública condicionada à requisição', 'MP, mediante requisição do Ministro da Justiça (sem prazo decadencial)', 'Crime contra a honra do Presidente da República'],
         ['Privada exclusiva', 'Ofendido, por queixa em até 6 meses', 'Calúnia, difamação e injúria (regra)'],
         ['Privada subsidiária da pública', 'Ofendido, se o MP ficar inerte no prazo legal', 'Art. 29 do CPP e art. 5º, LIX, da CF'],
@@ -491,7 +491,7 @@ export const CURADORIA_DIREITO_A: Record<string, CuradoriaTopicoTeoria> = {
         ['Homicídio qualificado e homicídio em atividade típica de grupo de extermínio', 'Hediondo', 'Art. 1º, I'],
         ['Feminicídio (art. 121-A do CP)', 'Hediondo; crime autônomo desde a Lei 14.994/2024, com pena de 20 a 40 anos', 'Art. 1º da Lei 8.072 (redação da Lei 14.994/2024)'],
         ['Roubo com restrição de liberdade, com arma de fogo ou qualificado por lesão grave ou morte (latrocínio)', 'Hediondo', 'Art. 1º, II (Lei 13.964/2019)'],
-        ['Extorsão qualificada pela restrição de liberdade com lesão grave ou morte; extorsão mediante sequestro', 'Hediondo', 'Art. 1º, III e IV'],
+        ['Extorsão qualificada pela restrição da liberdade da vítima, ocorrência de lesão corporal ou morte; extorsão mediante sequestro', 'Hediondo', 'Art. 1º, III e IV'],
         ['Estupro, estupro de vulnerável e favorecimento da prostituição de vulnerável', 'Hediondo', 'Art. 1º, V, VI e VIII'],
         ['Crimes contra crianças e adolescentes incluídos em 2024 (ex.: sequestro de menor de 18 anos e tráfico de pessoas contra criança ou adolescente)', 'Hediondos', 'Lei 14.811/2024'],
         ['Vicaricídio (art. 121-B do CP): matar filho, familiar ou pessoa próxima da mulher para fazê-la sofrer', 'Hediondo; pena de 20 a 40 anos', 'Lei 15.384/2026'],

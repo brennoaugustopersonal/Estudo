@@ -13,6 +13,7 @@ export function gerarQuestoesContabilidadeEstatistica(): Questao[] {
   // 4A. Equação Patrimonial (A = P + PL & Situação Líquida) — 120 × 2 = 240
   const ativosBase = [120000, 150000, 180000, 210000, 240000, 275000, 320000, 360000, 400000, 450000, 520000, 600000];
   const passivosPerc = [0.3, 0.45, 0.6, 0.75, 0.9, 1.0, 1.15, 1.25, 1.35, 1.5];
+  const nomeSit = (v: number) => (v > 0 ? 'situação líquida positiva' : v === 0 ? 'situação líquida nula' : 'passivo a descoberto');
   for (let ai = 0; ai < ativosBase.length; ai++) {
     const ativo = ativosBase[ai];
     for (let pi = 0; pi < passivosPerc.length; pi++) {
@@ -39,12 +40,17 @@ export function gerarQuestoesContabilidadeEstatistica(): Questao[] {
           topicoId: 'contab-patrimonio-equacao',
           topicoNome: 'Equação Fundamental do Patrimônio e Situações Líquidas',
           enunciado: `Em perícia contábil policial, apurou-se que determinada empresa possui Ativo Total de R$ ${formatarReais(ativo)} e Passivo Exigível de R$ ${formatarReais(passivo)}. Pela Equação Fundamental do Patrimônio (A = P + PL), o valor do Patrimônio Líquido (PL) e a respectiva Situação Líquida são:`,
-          corretaTexto: `PL = R$ ${formatarReais(pl)} — ${situacao}.`,
+          corretaTexto: `R$ ${formatarReais(pl)}, com ${nomeSit(pl)}.`,
           corretaJust: `PL = Ativo − Passivo = R$ ${formatarReais(ativo)} − R$ ${formatarReais(passivo)} = R$ ${formatarReais(pl)} (${situacao}).`,
           distratores: [
-            { texto: `PL = R$ ${formatarReais(ativo + passivo)} — Situação Líquida Positiva.`, just: 'Somou Ativo e Passivo em vez de subtrair (PL = A − P).' },
-            { texto: `PL = R$ ${formatarReais(-pl)} — ${pl > 0 ? 'Passivo a Descoberto' : 'Situação Líquida Positiva'}.`, just: 'Inverteu o sinal da diferença (calculou P − A em vez de A − P).' },
-            { texto: `PL = R$ ${formatarReais(Math.round(ativo * 0.5))} — Situação Líquida Compensada.`, just: 'Valor incorreto frente à equação patrimonial.' },
+            { texto: `R$ ${formatarReais(ativo + passivo)}, com situação líquida positiva.`, just: 'Somou ativo e passivo. O certo é subtrair: PL = A − P.' },
+            {
+              texto: `R$ ${formatarReais(Math.abs(pl))}, com ${pl > 0 ? 'passivo a descoberto' : 'situação líquida positiva'}.`,
+              just: `O saldo de A − P é R$ ${formatarReais(pl)}: ${nomeSit(pl)}.`,
+            },
+            pl === 0
+              ? { texto: `R$ ${formatarReais(passivo)}, com situação líquida positiva.`, just: 'Tomou o valor do passivo como se fosse o PL.' }
+              : { texto: `R$ ${formatarReais(-pl)}, com ${pl > 0 ? 'passivo a descoberto' : 'situação líquida nula'}.`, just: 'Calculou P − A. O certo é A − P.' },
           ],
           explicacao: `Equação Fundamental: A = P + PL -> PL = A − P = ${formatarReais(ativo)} − ${formatarReais(passivo)} = R$ ${formatarReais(pl)}.\nSe PL > 0: Positiva; PL = 0: Nula; PL < 0: Passivo a Descoberto.`,
           conceitoChave: 'A = P + PL; quando P > A, ocorre Passivo a Descoberto (PL negativo).',
@@ -77,7 +83,7 @@ export function gerarQuestoesContabilidadeEstatistica(): Questao[] {
           gabarito: certo ? 'C' : 'E',
           explicacao: `${certo ? 'CERTO' : 'ERRADO'}. PL = ${formatarReais(ativo)} − ${formatarReais(passivo)} = R$ ${formatarReais(pl)} -> ${situacao}.`,
           justC: certo ? `CORRETA. ${situacao}.` : `INCORRETA. Trata-se de ${situacao}.`,
-          justE: certo ? 'INCORRETA. Valor e classificação estão exatos.' : `CORRETA. A classificação correta é ${situacao}.`,
+          justE: certo ? `INCORRETA. PL de R$ ${formatarReais(pl)} é mesmo ${nomeSit(pl)}.` : `CORRETA. A classificação correta é ${situacao}.`,
           conceitoChave: 'PL = A − P (Positiva, Nula ou Passivo a Descoberto).',
           armadilha: 'Inverter o nome da situação líquida.',
           estrategia: 'A > P (positiva) | A = P (nula) | A < P (passivo a descoberto).',
@@ -145,11 +151,11 @@ export function gerarQuestoesContabilidadeEstatistica(): Questao[] {
           disciplinaId: 'contabilidade-pf',
           topicoId: 'contab-estoques-cmv',
           topicoNome: 'Apuração de CMV na DRE',
-          enunciado: `Com Estoque Inicial de R$ ${formatarReais(ei)}, Compras Líquidas de R$ ${formatarReais(compras)} e Estoque Final de R$ ${formatarReais(ef)}, o Custo das Mercadorias Vendidas (CMV) da entidade totalizou exatamente R$ ${formatarReais(cmvMostrado)}.`,
+          enunciado: `Com Estoque Inicial de R$ ${formatarReais(ei)}, Compras Líquidas de R$ ${formatarReais(compras)} e Estoque Final de R$ ${formatarReais(ef)}, o Custo das Mercadorias Vendidas (CMV) da entidade foi de R$ ${formatarReais(cmvMostrado)}.`,
           gabarito: ehCerto ? 'C' : 'E',
-          explicacao: `${ehCerto ? 'CERTO' : 'ERRADO'}. Pela equação contábil fundamental dos estoques (CPC 16), CMV = Estoque Inicial (${formatarReais(ei)}) + Compras Líquidas (${formatarReais(compras)}) − Estoque Final (${formatarReais(ef)}) = R$ ${formatarReais(cmv)}. Pegadinha clássica: o Estoque Final sempre é subtraído, jamais somado.`,
+          explicacao: `${ehCerto ? 'CERTO' : 'ERRADO'}. CMV = Estoque Inicial (${formatarReais(ei)}) + Compras Líquidas (${formatarReais(compras)}) − Estoque Final (${formatarReais(ef)}) = R$ ${formatarReais(cmv)}. O estoque final é sempre subtraído, porque ainda não foi vendido.`,
           justC: ehCerto ? `CORRETA. CMV = R$ ${formatarReais(cmv)}.` : `INCORRETA. O CMV correto é R$ ${formatarReais(cmv)} (o item somou EF em vez de subtrair).`,
-          justE: ehCerto ? 'INCORRETA. Cálculo exato.' : `CORRETA. CMV correto = R$ ${formatarReais(cmv)}.`,
+          justE: ehCerto ? `INCORRETA. A conta do item está certa: CMV = R$ ${formatarReais(cmv)}.` : `CORRETA. CMV correto = R$ ${formatarReais(cmv)}.`,
           conceitoChave: 'CMV = EI + C − EF.',
           armadilha: 'Somar o Estoque Final.',
           estrategia: 'Estoque Final sempre SUBTRAI na fórmula do CMV.',
@@ -175,6 +181,7 @@ export function gerarQuestoesContabilidadeEstatistica(): Questao[] {
         const depAcum = depAnual * anosDec;
         const vcl = custo - depAcum;
         const semResidualAnual = custo / vida;
+        const tempo = anosDec === 1 ? '1 ano' : `${anosDec} anos`;
         const banca = bancas[(ci + vi + anosDec) % bancas.length];
 
         out.push(
@@ -187,19 +194,19 @@ export function gerarQuestoesContabilidadeEstatistica(): Questao[] {
             ano: 2025,
             numeroOriginal: ++seq,
             disciplinaId: 'contabilidade-pf',
-            topicoId: 'contab-balanco-dre-dfc',
+            topicoId: 'contab-estoques-depreciacao-provisoes',
             topicoNome: 'Depreciação Linear e Valor Contábil Líquido (CPC 27)',
-            enunciado: `Uma viatura operacional foi adquirida por R$ ${formatarReais(custo)}, com valor residual estimado de R$ ${formatarReais(residual)} e vida útil econômica de ${vida} anos (método linear). Ao final de exatamente ${anosDec} ano(s) de uso, a Depreciação Acumulada e o Valor Contábil Líquido (VCL) no Balanço Patrimonial serão, respectivamente:`,
+            enunciado: `Uma viatura operacional foi adquirida por R$ ${formatarReais(custo)}, com valor residual estimado de R$ ${formatarReais(residual)} e vida útil econômica de ${vida} anos (método linear). Ao final do ${anosDec}º ano de uso, a Depreciação Acumulada e o Valor Contábil Líquido (VCL) no Balanço Patrimonial serão, respectivamente:`,
             corretaTexto: `Depreciação Acumulada = R$ ${formatarReais(depAcum)} e VCL = R$ ${formatarReais(vcl)}.`,
-            corretaJust: `Valor depreciável = ${formatarReais(custo)} − ${formatarReais(residual)} = R$ ${formatarReais(valorDepreciavel)}; anual = R$ ${formatarReais(depAnual)}; em ${anosDec} ano(s) = R$ ${formatarReais(depAcum)}; VCL = Custo − Dep. Acum. = R$ ${formatarReais(vcl)}.`,
+            corretaJust: `Valor depreciável = ${formatarReais(custo)} − ${formatarReais(residual)} = R$ ${formatarReais(valorDepreciavel)}; anual = R$ ${formatarReais(depAnual)}; em ${tempo} = R$ ${formatarReais(depAcum)}; VCL = Custo − Dep. Acum. = R$ ${formatarReais(vcl)}.`,
             distratores: [
-              { texto: `Depreciação Acumulada = R$ ${formatarReais(semResidualAnual * anosDec)} e VCL = R$ ${formatarReais(custo - semResidualAnual * anosDec)}.`, just: 'Esqueceu de subtrair o valor residual antes de dividir pela vida útil!' },
-              { texto: `Depreciação Acumulada = R$ ${formatarReais(depAcum)} e VCL = R$ ${formatarReais(valorDepreciavel - depAcum)}.`, just: 'Pegadinha clássica: VCL é Custo Original − Depreciação Acumulada (e NÃO Valor Depreciável − Depreciação Acumulada)!' },
+              { texto: `Depreciação Acumulada = R$ ${formatarReais(semResidualAnual * anosDec)} e VCL = R$ ${formatarReais(custo - semResidualAnual * anosDec)}.`, just: 'Faltou subtrair o valor residual antes de dividir pela vida útil.' },
+              { texto: `Depreciação Acumulada = R$ ${formatarReais(depAcum)} e VCL = R$ ${formatarReais(valorDepreciavel - depAcum)}.`, just: 'Descontou o residual duas vezes: o VCL sai do custo original, e não do valor depreciável.' },
               anosDec === 1
                 ? { texto: `Depreciação Acumulada = R$ ${formatarReais(depAnual * 2)} e VCL = R$ ${formatarReais(custo - depAnual * 2)}.`, just: 'Acumulou 2 anos de depreciação quando decorreu apenas 1 ano.' }
                 : { texto: `Depreciação Acumulada = R$ ${formatarReais(depAnual)} e VCL = R$ ${formatarReais(custo - depAnual)}.`, just: 'Considerou apenas 1 ano de depreciação em vez de acumular os anos decorridos.' },
             ],
-            explicacao: `CPC 27:\n1) Valor Depreciável = Custo − Valor Residual = ${formatarReais(custo)} − ${formatarReais(residual)} = R$ ${formatarReais(valorDepreciavel)}.\n2) Depreciação Anual = ${formatarReais(valorDepreciavel)} ÷ ${vida} = R$ ${formatarReais(depAnual)}.\n3) Depreciação Acumulada (${anosDec} anos) = R$ ${formatarReais(depAcum)}.\n4) Valor Contábil Líquido = Custo (${formatarReais(custo)}) − Dep. Acumulada (${formatarReais(depAcum)}) = R$ ${formatarReais(vcl)}.`,
+            explicacao: `CPC 27:\n1) Valor Depreciável = Custo − Valor Residual = ${formatarReais(custo)} − ${formatarReais(residual)} = R$ ${formatarReais(valorDepreciavel)}.\n2) Depreciação Anual = ${formatarReais(valorDepreciavel)} ÷ ${vida} = R$ ${formatarReais(depAnual)}.\n3) Depreciação Acumulada (${tempo}) = R$ ${formatarReais(depAcum)}.\n4) Valor Contábil Líquido = Custo (${formatarReais(custo)}) − Dep. Acumulada (${formatarReais(depAcum)}) = R$ ${formatarReais(vcl)}.`,
             conceitoChave: 'Depreciação = (Custo − Residual) / Vida Útil; VCL = Custo Original − Depreciação Acumulada.',
             armadilha: 'Esquecer de abater o valor residual ou subtrair a depreciação do valor depreciável em vez do custo original.',
             estrategia: 'Passo 1: Custo − Residual. Passo 2: ÷ Vida × Anos. Passo 3: VCL = Custo Original − Dep. Acumulada.',
@@ -220,13 +227,13 @@ export function gerarQuestoesContabilidadeEstatistica(): Questao[] {
             ano: 2025,
             numeroOriginal: ++seq,
             disciplinaId: 'contabilidade-pf',
-            topicoId: 'contab-balanco-dre-dfc',
+            topicoId: 'contab-estoques-depreciacao-provisoes',
             topicoNome: 'Depreciação Linear (CPC 27)',
-            enunciado: `Equipamento adquirido por R$ ${formatarReais(custo)}, com valor residual de R$ ${formatarReais(residual)} e vida útil de ${vida} anos pelo método linear, apresentará Valor Contábil Líquido de R$ ${formatarReais(vclExibido)} após ${anosDec} ano(s) completos de uso.`,
+            enunciado: `Equipamento adquirido por R$ ${formatarReais(custo)}, com valor residual de R$ ${formatarReais(residual)} e vida útil de ${vida} anos pelo método linear, apresentará Valor Contábil Líquido de R$ ${formatarReais(vclExibido)} ao final do ${anosDec}º ano de uso.`,
             gabarito: ehCerto ? 'C' : 'E',
-            explicacao: `${ehCerto ? 'CERTO' : 'ERRADO'}. Depreciação anual = R$ ${formatarReais(depAnual)}; acumulada em ${anosDec}a = R$ ${formatarReais(depAcum)}; VCL = Custo − Dep. Acum. = R$ ${formatarReais(vcl)}.`,
-            justC: ehCerto ? `CORRETA. VCL exato = R$ ${formatarReais(vcl)}.` : `INCORRETA. O VCL correto é R$ ${formatarReais(vcl)} (o item descontou o residual duas vezes).`,
-            justE: ehCerto ? 'INCORRETA. VCL está exato.' : `CORRETA. VCL = Custo Original − Dep. Acumulada = R$ ${formatarReais(vcl)}.`,
+            explicacao: `${ehCerto ? 'CERTO' : 'ERRADO'}. Depreciação anual = R$ ${formatarReais(depAnual)}; acumulada em ${tempo} = R$ ${formatarReais(depAcum)}; VCL = Custo − Dep. Acum. = R$ ${formatarReais(vcl)}.`,
+            justC: ehCerto ? `CORRETA. VCL = R$ ${formatarReais(vcl)}.` : `INCORRETA. O VCL correto é R$ ${formatarReais(vcl)} (o item descontou o residual duas vezes).`,
+            justE: ehCerto ? `INCORRETA. O VCL é mesmo R$ ${formatarReais(vcl)}.` : `CORRETA. VCL = Custo Original − Dep. Acumulada = R$ ${formatarReais(vcl)}.`,
             conceitoChave: 'VCL = Custo Original − Depreciação Acumulada (jamais desconte o residual duas vezes!).',
             armadilha: 'Subtrair depreciação acumulada de (Custo − Residual) em vez de Custo.',
             estrategia: 'Ao fim da vida útil total, o VCL deve ser exatamente igual ao Valor Residual!',
@@ -305,9 +312,11 @@ export function gerarQuestoesContabilidadeEstatistica(): Questao[] {
       const a = (si % 4) + 2; // 2..5
       const b = (bi % 5) * 3 + 5; // 5..17
       const novaMedia = a * media + b;
-      const novaVar = a * a * varPop;
+      // Parte do valor já arredondado do enunciado, para a conta do aluno fechar.
+      const varX = Number(varPop.toFixed(2));
+      const novaVar = a * a * varX;
       const ehCerto = (bi + si) % 2 === 0;
-      const varExibida = ehCerto ? novaVar : a * varPop + b;
+      const varExibida = ehCerto ? novaVar : a * varX + b;
 
       out.push(
         criarCE({
@@ -324,7 +333,7 @@ export function gerarQuestoesContabilidadeEstatistica(): Questao[] {
           gabarito: ehCerto ? 'C' : 'E',
           explicacao: `${ehCerto ? 'CERTO' : 'ERRADO'}. E(${a}X + ${b}) = ${a}·${formatarNum(media, 2)} + ${b} = ${formatarNum(novaMedia, 2)}. Já a variância ignora a constante somada (+${b}) e multiplica pelo QUADRADO de ${a}: Var(Y) = ${a}² · Var(X) = ${a * a} · ${formatarNum(varPop, 2)} = ${formatarNum(novaVar, 2)}.`,
           justC: ehCerto ? `CORRETA. E(Y) = ${formatarNum(novaMedia, 2)} e Var(Y) = ${a}²·Var(X) = ${formatarNum(novaVar, 2)}.` : `INCORRETA. Var(Y) = ${a}²·Var(X) = ${formatarNum(novaVar, 2)} (constante aditiva não entra na variância e o fator multiplicativo vai ao quadrado!).`,
-          justE: ehCerto ? 'INCORRETA. Ambas as propriedades lineares foram aplicadas com exatidão.' : `CORRETA. O valor correto de Var(Y) é ${formatarNum(novaVar, 2)}.`,
+          justE: ehCerto ? `INCORRETA. As contas do item estão certas: a média e a variância de Y são mesmo ${formatarNum(novaMedia, 2)} e ${formatarNum(novaVar, 2)}.` : `CORRETA. O valor correto de Var(Y) é ${formatarNum(novaVar, 2)}.`,
           conceitoChave: 'E(aX+b) = aE(X)+b | Var(aX+b) = a²Var(X) | DP(aX+b) = |a|DP(X).',
           armadilha: 'Somar b na variância ou multiplicar a variância por a em vez de a².',
           estrategia: 'Na variância: soma/subtração morre (0); multiplicação entra AO QUADRADO!',
@@ -345,7 +354,8 @@ export function gerarQuestoesContabilidadeEstatistica(): Questao[] {
       const p = psBin[pi];
       const q = Number((1 - p).toFixed(2));
       const esp = Number((n * p).toFixed(2));
-      const vari = Number((n * p * q).toFixed(2));
+      // Quatro casas: a variância precisa sair exata (ex.: 1,875), porque o item Certo/Errado a afirma sem "aproximadamente".
+      const vari = Number((n * p * q).toFixed(4));
       const dp = Number(Math.sqrt(vari).toFixed(2));
       const banca = bancas[(ni + pi) % bancas.length];
 
@@ -362,16 +372,16 @@ export function gerarQuestoesContabilidadeEstatistica(): Questao[] {
           topicoId: 'estat-probabilidade-distribuicoes',
           topicoNome: 'Distribuição Binomial — Esperança, Variância e Desvio Padrão',
           enunciado: `Em auditoria de ${n} processos independentes (n = ${n}), cada processo possui probabilidade constante p = ${formatarNum(p, 2)} de conter inconsistência fiscal (X ~ Binomial(n=${n}, p=${formatarNum(p, 2)})). A Esperança E(X) e a Variância Var(X) dessa variável aleatória são, respectivamente:`,
-          corretaTexto: `E(X) = ${formatarNum(esp, 2)} e Var(X) = ${formatarNum(vari, 2)} (DP ≈ ${formatarNum(dp, 2)}).`,
-          corretaJust: `Binomial: E(X) = n·p = ${n}·${formatarNum(p, 2)} = ${formatarNum(esp, 2)}; Var(X) = n·p·(1−p) = ${n}·${formatarNum(p, 2)}·${formatarNum(q, 2)} = ${formatarNum(vari, 2)}.`,
+          corretaTexto: `E(X) = ${formatarNum(esp, 2)} e Var(X) = ${formatarNum(vari, 4)}.`,
+          corretaJust: `Binomial: E(X) = n·p = ${n}·${formatarNum(p, 2)} = ${formatarNum(esp, 2)}; Var(X) = n·p·(1−p) = ${n}·${formatarNum(p, 2)}·${formatarNum(q, 2)} = ${formatarNum(vari, 4)}.`,
           distratores: [
             { texto: `E(X) = ${formatarNum(esp, 2)} e Var(X) = ${formatarNum(esp, 2)}.`, just: 'E(X) = Var(X) é propriedade da distribuição de POISSON, não da Binomial (onde Var = npq < np).' },
             p === 0.5
-              ? { texto: `E(X) = ${formatarNum(Number((n * 0.4).toFixed(2)), 2)} e Var(X) = ${formatarNum(vari, 2)}.`, just: 'Calculou a Esperança com probabilidade diferente de p = 0,5.' }
-              : { texto: `E(X) = ${formatarNum(Number((n * q).toFixed(2)), 2)} e Var(X) = ${formatarNum(vari, 2)}.`, just: 'Calculou n·(1−p) em vez de n·p para a Esperança.' },
-            { texto: `E(X) = ${formatarNum(esp, 2)} e Var(X) = ${formatarNum(Number((vari * 1.5).toFixed(2)), 2)}.`, just: 'Fórmula incorreta da variância binomial (que é exatamente n·p·(1−p)).' },
+              ? { texto: `E(X) = ${formatarNum(Number((n * 0.4).toFixed(2)), 2)} e Var(X) = ${formatarNum(vari, 4)}.`, just: 'Calculou a Esperança com probabilidade diferente de p = 0,5.' }
+              : { texto: `E(X) = ${formatarNum(Number((n * q).toFixed(2)), 2)} e Var(X) = ${formatarNum(vari, 4)}.`, just: 'Calculou n·(1−p) em vez de n·p para a Esperança.' },
+            { texto: `E(X) = ${formatarNum(esp, 2)} e Var(X) = ${formatarNum(Number((vari * 1.5).toFixed(4)), 4)}.`, just: `A variância é n·p·(1−p) = ${formatarNum(vari, 4)}. Aqui ela foi multiplicada por 1,5.` },
           ],
-          explicacao: `Na distribuição Binomial X ~ Bin(n=${n}, p=${formatarNum(p, 2)}), a Esperança vale E(X) = n·p = ${formatarNum(esp, 2)} e a Variância vale Var(X) = n·p·(1−p) = ${n}·${formatarNum(p, 2)}·${formatarNum(q, 2)} = ${formatarNum(vari, 2)}. Cuidado para não confundir com a Poisson (onde Média = Variância = λ).`,
+          explicacao: `Na distribuição Binomial X ~ Bin(n=${n}, p=${formatarNum(p, 2)}), a Esperança vale E(X) = n·p = ${formatarNum(esp, 2)} e a Variância vale Var(X) = n·p·(1−p) = ${n}·${formatarNum(p, 2)}·${formatarNum(q, 2)} = ${formatarNum(vari, 4)}. Cuidado para não confundir com a Poisson (onde Média = Variância = λ).`,
           conceitoChave: 'Binomial: E(X)=np; Var(X)=np(1−p). Poisson: E(X)=Var(X)=λ.',
           armadilha: 'Igualar variância à média (confundindo Binomial com Poisson).',
           estrategia: 'Multiplique E(X) por (1 − p) para obter Var(X) em um segundo.',
@@ -394,11 +404,11 @@ export function gerarQuestoesContabilidadeEstatistica(): Questao[] {
           disciplinaId: 'estatistica-pf',
           topicoId: 'estat-probabilidade-distribuicoes',
           topicoNome: 'Distribuição Binomial',
-          enunciado: `Se X segue distribuição Binomial com parâmetros n = ${n} e p = ${formatarNum(p, 2)}, então sua esperança é E(X) = ${formatarNum(esp, 2)} e sua variância é Var(X) = ${formatarNum(varMostrada, 2)}.`,
+          enunciado: `Se X segue distribuição Binomial com parâmetros n = ${n} e p = ${formatarNum(p, 2)}, então sua esperança é E(X) = ${formatarNum(esp, 2)} e sua variância é Var(X) = ${formatarNum(varMostrada, 4)}.`,
           gabarito: certo ? 'C' : 'E',
-          explicacao: `${certo ? 'CERTO' : 'ERRADO'}. Na distribuição Binomial(n=${n}, p=${formatarNum(p, 2)}), temos E(X) = n·p = ${formatarNum(esp, 2)} e Var(X) = n·p·(1−p) = ${formatarNum(vari, 2)}. Como (1−p) < 1, a variância binomial é sempre estritamente menor que a esperança — diferente da distribuição de Poisson.`,
-          justC: certo ? `CORRETA. E(X)=${formatarNum(esp, 2)} e Var(X)=${formatarNum(vari, 2)}.` : `INCORRETA. Na Binomial, Var(X) = npq = ${formatarNum(vari, 2)}, sempre menor que E(X) = ${formatarNum(esp, 2)}.`,
-          justE: certo ? 'INCORRETA. Valores exatos.' : `CORRETA. A assertiva igualou Var(X) a E(X), erro típico de confusão com Poisson.`,
+          explicacao: `${certo ? 'CERTO' : 'ERRADO'}. Na distribuição Binomial(n=${n}, p=${formatarNum(p, 2)}), temos E(X) = n·p = ${formatarNum(esp, 2)} e Var(X) = n·p·(1−p) = ${formatarNum(vari, 4)}. Como (1−p) < 1, a variância binomial é sempre menor que a esperança. Na Poisson, as duas são iguais.`,
+          justC: certo ? `CORRETA. E(X)=${formatarNum(esp, 2)} e Var(X)=${formatarNum(vari, 4)}.` : `INCORRETA. Na Binomial, Var(X) = npq = ${formatarNum(vari, 4)}, sempre menor que E(X) = ${formatarNum(esp, 2)}.`,
+          justE: certo ? `INCORRETA. Os dois valores estão certos: ${formatarNum(esp, 2)} e ${formatarNum(vari, 4)}.` : `CORRETA. A assertiva igualou Var(X) a E(X), erro típico de confusão com Poisson.`,
           conceitoChave: 'Binomial: Var(X) = np(1−p) < E(X).',
           armadilha: 'Confundir propriedades de Binomial com Poisson.',
           estrategia: 'Se p > 0 e p < 1, na Binomial Var(X) é SEMPRE menor que E(X).',
@@ -438,7 +448,7 @@ export function gerarQuestoesContabilidadeEstatistica(): Questao[] {
         distratores: lam === 1
           ? [
               { texto: 'Var(X) = 2; σ = 1,41; CV = 1,41.', just: 'Na Poisson, Var(X) = λ = 1 (e não 2λ).' },
-              { texto: 'Var(X) = 4; σ = 2; CV = 2.', just: 'Incorreto: a variância da Poisson é igual à própria média λ = 1.' },
+              { texto: 'Var(X) = 4; σ = 2; CV = 2.', just: 'A variância da Poisson é igual à própria média λ = 1.' },
               { texto: 'Var(X) = 0,5; σ = 0,71; CV = 0,5.', just: 'Na Poisson a variância é sempre igual à média λ.' },
             ]
           : [
@@ -475,20 +485,13 @@ export function gerarQuestoesContabilidadeEstatistica(): Questao[] {
           disciplinaId: 'estatistica-pf',
           topicoId: 'estat-inferencia-regressao',
           topicoNome: 'Teste de Hipóteses — Decisão pelo p-valor',
-          enunciado: `Em um teste de hipóteses bilateral ao nível de significância α = ${formatarNum(alfa * 100, 0)}% (${formatarNum(alfa, 2)}), o software estatístico retornou p-valor = ${formatarNum(pv, 3)}. Qual deve ser a decisão estatística rigorosa quanto à hipótese nula H0?`,
-          corretaTexto: rejeita
-            ? `Rejeita-se H0 ao nível de significância de ${formatarNum(alfa * 100, 0)}% (pois p-valor = ${formatarNum(pv, 3)} <= α = ${formatarNum(alfa, 2)}).`
-            : `NÃO se rejeita H0 ao nível de significância de ${formatarNum(alfa * 100, 0)}% (pois p-valor = ${formatarNum(pv, 3)} > α = ${formatarNum(alfa, 2)}).`,
-          corretaJust: `Regra universal: p-valor <= α -> rejeita H0; p-valor > α -> não rejeita H0.`,
+          enunciado: `Em um teste de hipóteses bilateral ao nível de significância α = ${formatarNum(alfa * 100, 0)}% (${formatarNum(alfa, 2)}), o software estatístico retornou p-valor = ${formatarNum(pv, 3)}. Qual é a decisão correta sobre a hipótese nula H0?`,
+          corretaTexto: `${rejeita ? 'Rejeitar H0' : 'Não rejeitar H0'}, pois o p-valor é ${rejeita ? 'menor' : 'maior'} que α.`,
+          corretaJust: `O p-valor ${formatarNum(pv, 3)} é ${rejeita ? 'menor' : 'maior'} que α = ${formatarNum(alfa, 2)}. Rejeita-se H0 quando o p-valor não passa de α.`,
           distratores: [
-            {
-              texto: rejeita
-                ? `Não se rejeita H0, pois o p-valor foi menor que α.`
-                : `Rejeita-se H0, pois o p-valor superou o nível α.`,
-              just: 'Inverteu a regra de decisão do p-valor.',
-            },
-            { texto: 'Comprova-se com 100% de certeza matemática que H0 é verdadeira.', just: 'Testes estatísticos jamais provam certeza absoluta (100%); apenas rejeitam ou deixam de rejeitar H0.' },
-            { texto: 'O resultado indica que o nível de confiança do teste é igual ao p-valor.', just: 'Nível de confiança é 1 − α, não o p-valor.' },
+            { texto: `${rejeita ? 'Não rejeitar H0' : 'Rejeitar H0'}, pois o p-valor é ${rejeita ? 'menor' : 'maior'} que α.`, just: 'A comparação está certa, mas a decisão foi invertida.' },
+            { texto: `Rejeitar H0, pois o p-valor é ${rejeita ? 'maior' : 'menor'} que α.`, just: `O p-valor ${formatarNum(pv, 3)} é ${rejeita ? 'menor' : 'maior'} que ${formatarNum(alfa, 2)}.` },
+            { texto: `Não rejeitar H0, pois o p-valor é ${rejeita ? 'maior' : 'menor'} que α.`, just: `O p-valor ${formatarNum(pv, 3)} é ${rejeita ? 'menor' : 'maior'} que ${formatarNum(alfa, 2)}.` },
           ],
           explicacao: `Regra do p-valor: compara-se p-valor (${formatarNum(pv, 3)}) com α (${formatarNum(alfa, 2)}). Como ${formatarNum(pv, 3)} ${rejeita ? '<=' : '>'} ${formatarNum(alfa, 2)}, ${rejeita ? 'REJEITA-SE H0' : 'NÃO SE REJEITA H0'}.`,
           conceitoChave: 'p-valor <= α -> Rejeita H0 | p-valor > α -> Não rejeita H0.',
@@ -523,8 +526,8 @@ export function gerarQuestoesContabilidadeEstatistica(): Questao[] {
           }`,
           gabarito: certo ? 'C' : 'E',
           explicacao: `${certo ? 'CERTO' : 'ERRADO'}. Regra decisória em Testes de Hipóteses: rejeita-se H0 sempre que p-valor <= α (nível de significância). Como p-valor (${formatarNum(pv, 3)}) ${rejeita ? '<=' : '>'} α (${formatarNum(alfa, 2)}), a decisão correta é ${rejeita ? 'REJEITAR a hipótese nula H0' : 'NÃO rejeitar H0 (evidência insuficiente contra H0)'}.`,
-          justC: certo ? 'CORRETA. Decisão perfeitamente aderente à regra p <= α.' : `INCORRETA. Como ${formatarNum(pv, 3)} ${rejeita ? '<=' : '>'} ${formatarNum(alfa, 2)}, a decisão é ${rejeita ? 'rejeitar H0' : 'não rejeitar H0'}.`,
-          justE: certo ? 'INCORRETA. Decisão estatística exata.' : 'CORRETA. A assertiva inverteu o critério do p-valor.',
+          justC: certo ? `CORRETA. ${formatarNum(pv, 3)} ${rejeita ? 'não passa de' : 'é maior que'} ${formatarNum(alfa, 2)}: ${rejeita ? 'rejeita-se' : 'não se rejeita'} H0.` : `INCORRETA. Como ${formatarNum(pv, 3)} ${rejeita ? '<=' : '>'} ${formatarNum(alfa, 2)}, a decisão é ${rejeita ? 'rejeitar H0' : 'não rejeitar H0'}.`,
+          justE: certo ? `INCORRETA. A decisão do item está certa: ${formatarNum(pv, 3)} ${rejeita ? 'não passa de' : 'é maior que'} ${formatarNum(alfa, 2)}.` : `CORRETA. O item inverteu a regra: com p-valor ${formatarNum(pv, 3)} e α ${formatarNum(alfa, 2)}, ${rejeita ? 'rejeita-se' : 'não se rejeita'} H0.`,
           conceitoChave: 'Rejeita H0 <=> p-valor <= α.',
           armadilha: 'Inverter p <= α.',
           estrategia: 'p pequeno (<= α) -> rejeita H0.',

@@ -16,7 +16,7 @@ export const AULAS_LEGISLACAO_ESPECIAL: TopicoTeoriaItem[] = [
       'Art. 63: competência do lugar em que foi praticada a infração',
     ],
     resumo:
-      'Três institutos evitam o processo ou a pena, e a banca troca os requisitos deles. A composição civil repara o dano e, na ação privada ou condicionada, extingue o direito de queixa ou representação. A transação penal é pena restritiva ou multa antes da denúncia. O sursis processual suspende o processo depois da denúncia e olha para a pena mínima, não a máxima.',
+      'Três institutos evitam o processo ou a pena, e cada um tem os seus requisitos. A composição civil repara o dano e, na ação privada ou condicionada, extingue o direito de queixa ou representação. A transação penal é pena restritiva ou multa antes da denúncia. O sursis processual suspende o processo depois da denúncia e olha para a pena mínima, não a máxima.',
     secoes: [
       [
         'Quem vai para o Juizado',
@@ -55,7 +55,7 @@ export const AULAS_LEGISLACAO_ESPECIAL: TopicoTeoriaItem[] = [
       ],
     },
     mnemonicos: [
-      ['TRANSA MÁX 2, SUSPENDE MÍN 1', 'Transação: pena máxima até 2 anos. Suspensão: pena mínima até 1 ano', 'O erro mais comum da matéria.'],
+      ['TRANSA MÁX 2, SUSPENDE MÍN 1', 'Transação: pena máxima até 2 anos. Suspensão: pena mínima até 1 ano', 'Um erro a evitar.'],
       ['COSEI', 'Celeridade, Oralidade, Simplicidade, Economia processual e Informalidade', 'Critérios do art. 62.'],
     ],
     dicas: [
@@ -68,7 +68,7 @@ export const AULAS_LEGISLACAO_ESPECIAL: TopicoTeoriaItem[] = [
       ['Descumprida a transação, o MP pode oferecer denúncia.', 'Converter a pena restritiva em prisão.'],
       ['A competência é do lugar em que a infração foi praticada.', 'Aplicar a regra do domicílio da vítima.'],
     ],
-    armadilha: 'A banca descreve furto simples (1 a 6 anos desde a Lei 15.397/2026; antes, 1 a 4) e pergunta sobre transação. Não cabe, porque a máxima passa de 2 anos, mas cabe a suspensão condicional do processo, porque a mínima é de 1 ano.',
+    armadilha: 'A banca pode descrever furto simples (1 a 6 anos desde a Lei 15.397/2026; antes, 1 a 4) e perguntar sobre transação. Não cabe, porque a máxima passa de 2 anos, mas cabe a suspensão condicional do processo, porque a mínima é de 1 ano.',
     exemplo: {
       titulo: 'Desacato em abordagem',
       cenario: 'Uma pessoa desacata agente em fiscalização (detenção de 6 meses a 2 anos). Levada à delegacia, aceita comparecer ao Juizado. Ela usou a transação penal há 3 anos.',
@@ -125,13 +125,13 @@ export const AULAS_LEGISLACAO_ESPECIAL: TopicoTeoriaItem[] = [
         ['Remissão é perdão que evita ou encerra o processo; remição é desconto de pena na LEP.'],
       ],
       [
-        'Crimes do ECA mais cobrados',
+        'Crimes do ECA mais importantes',
         'Produzir conteúdo de violência sexual (art. 240): 4 a 10 anos. Vender (241): 4 a 10. Compartilhar ou publicar (241-A): 4 a 10. Adquirir, possuir, armazenar, solicitar ou visualizar com fim lascivo (241-B): 3 a 6. Simular com montagem ou inteligência artificial (241-C): 3 a 5. Aliciar menor de 14 anos (241-D): 3 a 5, com aumento por perfil falso, deepfake ou uso de jogos on-line. Fornecer bebida alcoólica a menor (243): 2 a 4 anos. Corromper menor de 18 anos, com ele praticando infração penal (244-B): 1 a 4 anos, crime formal (Súmula 500 do STJ). Privar de liberdade fora do flagrante ou da ordem judicial (230): 6 meses a 2 anos. Todos são de ação pública incondicionada, e a Lei 9.099 não se aplica a crime contra criança ou adolescente.',
         ['São hediondos os arts. 240, 241, 241-A, 241-B, 241-D e 244-A, nas formas que a Lei 8.072 indica.', 'A infiltração de agentes na internet depende de ordem judicial e é medida subsidiária.', 'Vítima fictícia gerada por inteligência artificial também entra no conceito do art. 241-E.'],
       ],
     ],
     tabela: {
-      titulo: 'Prazos que caem',
+      titulo: 'Prazos do ECA',
       colunas: ['Situação', 'Prazo'],
       linhas: [
         ['Internação provisória, antes da sentença', 'Até 45 dias'],
@@ -155,9 +155,9 @@ export const AULAS_LEGISLACAO_ESPECIAL: TopicoTeoriaItem[] = [
       ['Criança não recebe medida socioeducativa.', 'Aplicar advertência a uma criança de 11 anos.'],
       ['A corrupção de menores do art. 244-B é crime formal.', 'Exigir prova de que o adolescente foi efetivamente corrompido.'],
       ['A internação não tem prazo fixo na sentença.', 'Afirmar que o juiz fixa "dois anos de internação".'],
-      ['Conta a idade na data do fato.', 'Aplicar o Código Penal porque a pessoa fez 18 anos durante a apuração.'],
+      ['No ato infracional, conta a idade na data do fato.', 'Aplicar o Código Penal porque a pessoa fez 18 anos durante a apuração.'],
     ],
-    armadilha: 'A banca afirma que o tráfico leva "obrigatoriamente" à internação por ser equiparado a hediondo. O rol do art. 122 é taxativo, e tráfico não tem violência; só cabe por reiteração ou descumprimento.',
+    armadilha: 'A banca pode afirmar que o tráfico leva "obrigatoriamente" à internação por ser equiparado a hediondo. O rol do art. 122 é taxativo, e tráfico não tem violência; só cabe por reiteração ou descumprimento.',
     exemplo: {
       titulo: 'Roubo por adulto e adolescente',
       cenario: 'Um adulto e um adolescente de 17 anos são detidos logo após um roubo com ameaça. A cidade tem delegacia especializada do adolescente.',
@@ -271,11 +271,11 @@ export const AULAS_LEGISLACAO_ESPECIAL: TopicoTeoriaItem[] = [
       'Art. 21-A: aumento de dois terços quando ligado ao tráfico de drogas',
     ],
     resumo:
-      'Registro é para ter; porte é para andar com a arma. Posse irregular ocorre em casa ou no trabalho de que a pessoa é dona ou responsável; fora disso, é porte. São crimes de perigo abstrato: não precisa haver vítima nem risco concreto. A banca explora arma desmuniciada, munição isolada, numeração raspada e o que é hediondo.',
+      'Registro é para ter; porte é para andar com a arma. Posse irregular ocorre em casa ou no trabalho de que a pessoa é dona ou responsável; fora disso, é porte. São crimes de perigo abstrato: não precisa haver vítima nem risco concreto. Atenção à arma desmuniciada, à munição isolada, à numeração raspada e ao que é hediondo.',
     secoes: [
       [
         'Registro, porte e órgãos',
-        'O Sinarm, na Polícia Federal, cadastra as armas em geral; o Sigma, no Exército, as das Forças Armadas, dos militares e dos colecionadores, atiradores e caçadores. Para comprar arma de uso permitido: 25 anos ou mais, salvo exceções legais, efetiva necessidade, idoneidade, ocupação lícita, residência certa, capacidade técnica e aptidão psicológica. O porte funcional é dado aos órgãos de segurança do art. 144 e a outros listados no art. 6º. O STF (ADI 5.948 e ADC 38) afastou o critério populacional para guardas municipais: todas podem ter porte, atendidos os requisitos.',
+        'O Sinarm, na Polícia Federal, cadastra as armas em geral; o Sigma, no Exército, as das Forças Armadas e dos militares. Desde 1º/7/2025, o registro de colecionadores, atiradores e caçadores (CAC) passou do Exército para a Polícia Federal, no Sinarm-CAC. Para comprar arma de uso permitido: 25 anos ou mais, salvo exceções legais, efetiva necessidade, idoneidade, ocupação lícita, residência certa, capacidade técnica e aptidão psicológica. O porte funcional é dado aos órgãos de segurança do art. 144 e a outros listados no art. 6º. O STF (ADI 5.948 e ADC 38) afastou o critério populacional para guardas municipais: todas podem ter porte, atendidos os requisitos.',
         ['O registro não autoriza andar com a arma.', 'Porte perde a eficácia se a pessoa é flagrada embriagada ou drogada com a arma.'],
       ],
       [
@@ -296,7 +296,7 @@ export const AULAS_LEGISLACAO_ESPECIAL: TopicoTeoriaItem[] = [
       [
         'Perigo abstrato, munição e concurso com tráfico',
         'Arma desmuniciada, desmontada ou munição sem arma configuram crime, porque o perigo é presumido. Laudo não é indispensável, mas arma comprovadamente ineficaz para disparo torna o fato atípico. Os tribunais admitem a insignificância para pouca munição sem arma, conforme o caso. Várias armas no mesmo contexto: crime único, se do mesmo tipo penal. A Lei 15.358/2026 criou o art. 21-A: aumento de dois terços nos arts. 12, 14 e 16 se ligado ao tráfico de drogas ou para assegurar a venda.',
-        ['Simulacro não é arma: não há crime do Estatuto, mas serve para ameaçar no roubo.', 'Se a arma serve só para o tráfico, a banca pergunta se há aumento do art. 40, IV, da Lei de Drogas ou crime autônomo (Tema 1.259 do STJ).'],
+        ['Simulacro não é arma: não há crime do Estatuto, mas serve para ameaçar no roubo.', 'Se a arma serve só para o tráfico, a banca pode perguntar se há aumento do art. 40, IV, da Lei de Drogas ou crime autônomo (Tema 1.259 do STJ).'],
       ],
     ],
     tabela: {
@@ -410,7 +410,7 @@ export const AULAS_LEGISLACAO_ESPECIAL: TopicoTeoriaItem[] = [
       ['Mero inadimplemento de tributo próprio não é crime.', 'Transformar toda dívida fiscal em sonegação.'],
       ['A Súmula Vinculante 24 alcança os incisos I a IV do art. 1º.', 'Estendê-la ao art. 2º e ao inciso V.'],
     ],
-    armadilha: 'A banca narra a apreensão de notas falsas e pede a consumação do art. 1º "no momento da emissão da nota". Só há consumação com a constituição definitiva do crédito, quando se prova a supressão ou redução.',
+    armadilha: 'A banca pode narrar a apreensão de notas falsas e pedir a consumação do art. 1º "no momento da emissão da nota". Só há consumação com a constituição definitiva do crédito, quando se prova a supressão ou redução.',
     exemplo: {
       titulo: 'Notas frias e recurso administrativo',
       cenario: 'Uma empresa usou notas frias para reduzir ICMS. A Fazenda autuou, mas o recurso administrativo ainda não foi julgado. O Ministério Público denuncia pelo art. 1º.',

@@ -8,7 +8,7 @@ export const AULA_MA_PROVINCIA = aula({
   disciplina: 'geohistoria-imperatriz',
   base: ['Conteúdo programático dos editais 01 e 02/2026 do Governo do Maranhão (FCC)', 'Companhia Geral de Comércio do Grão-Pará e Maranhão (1755–1778)', 'Adesão do Maranhão à Independência: 28 de julho de 1823'],
   resumo:
-    'Entre Bequimão (1684) e a Balaiada (1838) há um século e meio que a banca cobra pouco a pouco: Pombal cria uma companhia de comércio, o algodão enriquece São Luís à custa do trabalho escravizado e a província só adere à Independência em 28 de julho de 1823.',
+    'Entre Bequimão (1684) e a Balaiada (1838) passa um século e meio: Pombal cria uma companhia de comércio, o algodão enriquece São Luís à custa do trabalho escravizado e a província só adere à Independência em 28 de julho de 1823.',
   secoes: [
     [
       'Da pobreza ao algodão',
@@ -18,7 +18,7 @@ export const AULA_MA_PROVINCIA = aula({
     [
       'Reforma pombalina e indígenas',
       'Pombal proibiu a escravização dos indígenas, tirou dos missionários o governo das aldeias e expulsou os jesuítas do Império português em 1759. As aldeias passaram a ser administradas pelo Diretório dos Índios, que impôs a língua portuguesa e o trabalho para os colonos. Na prática, a liberdade foi vigiada, e a substituição por africanos escravizados se acelerou. Hoje vivem no estado, entre outros povos, os Guajajara (Tenetehara), Ka’apor, Awá, Canela, Krikati e Gavião.',
-      ['Liberdade no papel, tutela na prática: é assim que a banca descreve o Diretório.'],
+      ['Diretório dos Índios: liberdade no papel, tutela na prática.'],
     ],
     [
       'Sociedade escravista e resistência',
@@ -40,7 +40,7 @@ export const AULA_MA_PROVINCIA = aula({
     titulo: 'Duas companhias, dois resultados',
     colunas: ['Ponto', 'Companhia do Maranhão (1682)', 'Companhia do Grão-Pará e Maranhão (1755)'],
     linhas: [
-      ['Quem criou', 'Coroa, no reinado de D. Pedro II de Portugal', 'Marquês de Pombal'],
+      ['Quem criou', 'Coroa, na regência de D. Pedro, futuro Pedro II de Portugal', 'Marquês de Pombal'],
       ['Produto que marcou', 'Nenhum: faltaram navios e mercadorias', 'Algodão e arroz'],
       ['Mão de obra', 'Prometeu africanos e entregou poucos', 'Trouxe africanos em grande número'],
       ['Efeito', 'Revolta de Bequimão (1684)', 'Enriquecimento da elite de São Luís'],
@@ -48,7 +48,7 @@ export const AULA_MA_PROVINCIA = aula({
   },
   mnemonicos: [
     ['55-23-31-38', 'Companhia, Adesão, Setembrada, Balaiada', '1755, 1823, 1831 e 1838: a linha do tempo entre Pombal e a Regência.'],
-    ['28/7', 'Vinte e oito de julho', 'A data da adesão à Independência. É a que mais cai.'],
+    ['28/7', 'Vinte e oito de julho', 'A data da adesão à Independência.'],
   ],
   dicas: ['Se o enunciado fala em algodão e Inglaterra, o século é o XVIII.', 'Se fala em bem-te-vis e cabanos, já é a Regência.'],
   pegadinhas: [
@@ -76,7 +76,7 @@ export const AULA_MA_CULTURA = aula({
   disciplina: 'geohistoria-imperatriz',
   base: ['Conteúdo programático dos editais 01 e 02/2026 do Governo do Maranhão (FCC)', 'Lista do Patrimônio Mundial e lista do Patrimônio Imaterial da Unesco', 'Lei nº 14.668/2023: São Luís, Capital Nacional do Reggae'],
   resumo:
-    'Separe três coisas: patrimônio material (prédios e cidades), imaterial (festas, danças e saberes) e natural (paisagens). Depois ligue cada autor à sua obra. A banca troca pares: tambor de crioula por tambor de mina, Aluísio por Artur Azevedo.',
+    'Separe três coisas: patrimônio material (prédios e cidades), imaterial (festas, danças e saberes) e natural (paisagens). Depois ligue cada autor à sua obra. Não troque os pares: tambor de crioula por tambor de mina, Aluísio por Artur Azevedo.',
   secoes: [
     [
       'Material, imaterial e natural',
@@ -105,7 +105,7 @@ export const AULA_MA_CULTURA = aula({
     ],
   ],
   tabela: {
-    titulo: 'Reconhecimentos que caem em prova',
+    titulo: 'Bens reconhecidos',
     colunas: ['Bem', 'Tipo', 'Órgão e ano'],
     linhas: [
       ['Centro histórico de São Luís', 'Material', 'Unesco, 1997'],
@@ -224,7 +224,7 @@ export const AULA_GOVERNO_DIGITAL = aula({
     ],
     [
       'Vale para os Estados?',
-      'A lei se aplica diretamente à administração federal. Para Estados, Distrito Federal e Municípios, vale desde que adotem seus comandos por ato normativo próprio. É o detalhe mais cobrado. Empresas estatais só entram se prestarem serviço público. A lei convive com a Lei de Acesso à Informação, com a Lei nº 13.460/2017, que protege o usuário de serviços públicos, e com a LGPD.',
+      'A lei se aplica diretamente à administração federal. Para Estados, Distrito Federal e Municípios, vale desde que adotem seus comandos por ato normativo próprio. É o detalhe mais importante. Empresas estatais só entram se prestarem serviço público. A lei convive com a Lei de Acesso à Informação, com a Lei nº 13.460/2017, que protege o usuário de serviços públicos, e com a LGPD.',
       ['Estado e Município: só com ato próprio de adesão.'],
     ],
     [
@@ -286,12 +286,12 @@ export const AULA_REDACAO_FCC = aula({
   secoes: [
     [
       'Como os 10 pontos se dividem',
-      'Tema, até 7 pontos: recorte temático (2), interpretação crítica dos textos de apoio (2) e progressão textual (3). Norma-padrão, até 3 pontos: coesão (1,60), propriedade vocabular (0,80) e morfossintaxe (0,60). A banca avisa que os itens são avaliados em conjunto. Se a abordagem for tangencial, a nota cai em todos os critérios. A aprovação exige 6,00.',
+      'Tema, até 7 pontos: recorte temático (2), interpretação crítica dos textos de apoio (2) e progressão textual (3). Norma-padrão, até 3 pontos: coesão (1,60), propriedade vocabular (0,80) e morfossintaxe (0,60). A banca avisa que os itens são avaliados em conjunto. Se a abordagem for tangencial, a nota diminui em todos os critérios. A aprovação exige 6,00.',
       ['Progressão textual é o item de maior peso: 3 pontos.', 'Coesão vale mais que ortografia, crase e concordância juntas.'],
     ],
     [
       'Ler a proposta',
-      'A proposta traz um ou mais textos curtos e uma frase de comando. Sublinhe o assunto, o recorte (que parte dele) e o conflito (o que está em disputa). Escreva sua resposta em uma frase: é a tese. O texto de apoio deve ser discutido, e não copiado nem só parafraseado. Citar muitos autores também prejudica: a banca quer argumento seu.',
+      'A proposta traz um ou mais textos curtos e uma frase de comando. Sublinhe o assunto, o recorte (que parte dele) e o conflito (o que está em disputa). Escreva sua resposta em uma frase: é a tese. O texto de apoio deve ser discutido, e não copiado nem só parafraseado. Citar muitos autores também prejudica: o texto precisa de argumento seu.',
       ['Copiar trecho da prova prejudica a nota em todos os critérios.', 'Tese é posição, e não anúncio do assunto.'],
     ],
     [

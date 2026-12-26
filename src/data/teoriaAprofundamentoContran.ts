@@ -9,18 +9,20 @@ export const TEORIA_APROFUNDAMENTO_CONTRAN: Record<string, ConteudoAprofundadoTo
       {
         titulo: '1. Manual Brasileiro de Fiscalização de Trânsito — MBFT (Resolução CONTRAN nº 985/2022)',
         conteudo:
-          'A Resolução CONTRAN nº 985/2022 aprovou o atual Manual Brasileiro de Fiscalização de Trânsito (MBFT — Volumes I e II unificados!), revogando as antigas Resoluções 371/2010 e 561/2014. Diretrizes centrais do MBFT para o agente de trânsito (PRF, órgão municipal, PM): (1) A regra geral é a ABORDAGEM sempre que possível, mas infrações que não exijam abordagem para constatação visual inequívoca podem ser autuadas SEM ABORDAGEM (registrando-se no campo de observações o motivo operacional ou situação observada!); (2) Na dupla/múltipla infração: o agente lavrará UM auto de infração PARA CADA infração verificada — SALVO quando uma infração for pressuposto/meio obrigatório de outra ou configurar bis in idem específico vedado nas fichas do MBFT (ex: dirigir sem CNH + não portar CNH = lavra-se apenas dirigir sem CNH — Art. 162 I!); (3) Campo de OBSERVAÇÕES do AIT: é OBRIGATÓRIO sempre que a ficha do MBFT exigir (ex: descrever qual equipamento obrigatório faltava, qual manobra perigosa ocorreu, sinais de embriaguez no termo de constatação!).',
+          'A Resolução CONTRAN nº 985/2022 aprovou o atual Manual Brasileiro de Fiscalização de Trânsito (MBFT), num texto único. Ela substituiu a Resolução nº 925/2022, que já tinha revogado as antigas 371/2010 (Volume I) e 561/2015 (Volume II). Diretrizes centrais do MBFT para o agente de trânsito (PRF, órgão municipal, PM): (1) A regra geral é a ABORDAGEM sempre que possível, mas infrações que não exijam abordagem para constatação visual inequívoca podem ser autuadas SEM ABORDAGEM (registrando-se no campo de observações o motivo operacional ou situação observada!); (2) Na dupla/múltipla infração: o agente lavrará UM auto de infração PARA CADA infração verificada — SALVO quando uma infração for pressuposto/meio obrigatório de outra ou configurar bis in idem específico vedado nas fichas do MBFT (ex: dirigir sem CNH + não portar CNH = lavra-se apenas dirigir sem CNH — Art. 162 I!); (3) Campo de OBSERVAÇÕES do AIT: é OBRIGATÓRIO sempre que a ficha do MBFT exigir (ex: descrever qual equipamento obrigatório faltava, qual manobra perigosa ocorreu, sinais de embriaguez no termo de constatação!).',
         pontosChave: [
-          'ATENÇÃO À ATUALIZAÇÃO DE RESOLUÇÃO: Antigas provas falavam na Res. 371/10 (Volume I) e 561/14 (Volume II) — ambas foram UNIFICADAS E REVOGADAS pela Resolução CONTRAN nº 985/2022!',
-          'Regra de autuação múltipla no MBFT: Se o condutor NÃO usa cinto E fala ao celular segurando o aparelho -> DUAS autuações distintas (Art. 167 + Art. 252 § único)! Já se estiver sem placa dianteira E sem placa traseira -> APENAS UM AIT (Art. 230, IV), especificando no campo observações!',
+          'ATENÇÃO À ATUALIZAÇÃO DE RESOLUÇÃO: Provas antigas falavam na Res. 371/2010 (Volume I) e na 561/2015 (Volume II). As duas foram revogadas em 2022; o manual atual é o da Resolução CONTRAN nº 985/2022.',
+          'Regra de autuação múltipla no MBFT: Se o condutor NÃO usa cinto E fala ao celular segurando o aparelho → DUAS autuações distintas (Art. 167 + Art. 252 § único)! Já se estiver sem placa dianteira E sem placa traseira → APENAS UM AIT (Art. 230, IV), especificando no campo observações!',
+          'Cada ficha traz enquadramento, amparo legal, gravidade, medida administrativa, infrator, competência e os campos "Quando autuar" e "Quando não autuar".',
+          'Se há infração específica, não se usa o enquadramento genérico.',
         ],
       },
       {
         titulo: '2. Manual Brasileiro de Sinalização de Trânsito — Resoluções CONTRAN nº 973/2022 e 965/2022',
         conteudo:
-          'A Resolução CONTRAN nº 973/2022 instituiu o novo Regulamento da Sinalização Viária (incorporando os Volumes I a IX do MBST — Vertical de Regulamentação, Advertência, Indicação, Horizontal, Semafórica, Temporária/Obras, Ciclista, Pedestres). Já a Resolução CONTRAN nº 965/2022 trata especificamente das vagas de estacionamento especial para IDOSOS (5% das vagas públicas, assegurada no mínimo 1 vaga!) e PESSOAS COM DEFICIÊNCIA — PCD (2% das vagas públicas, assegurada no mínimo 1 vaga!), exigindo credencial nacional emitida pelo órgão executivo municipal de residência do beneficiário!',
+          'A Resolução CONTRAN nº 973/2022 instituiu o novo Regulamento da Sinalização Viária (com os volumes I a IX do MBST: regulamentação, advertência, indicação, horizontal, semafórica, dispositivos auxiliares, temporária, cicloviária e cruzamento rodoferroviário). Já a Resolução CONTRAN nº 965/2022 cuida da sinalização e da credencial das vagas reservadas a PESSOAS IDOSAS e a PESSOAS COM DEFICIÊNCIA. A credencial é emitida pelo órgão de trânsito do município de domicílio, vale em todo o país e dura cinco anos (na deficiência temporária, o prazo que o médico indicar, até um ano). Os percentuais vêm das leis: 5% para idosos (Estatuto da Pessoa Idosa, art. 41, nos termos da lei local) e 2%, com no mínimo uma vaga, para pessoas com deficiência (Lei 13.146/2015, art. 47, § 1º).',
         pontosChave: [
-          'Percentuais mínimos de vagas reservadas (Res. CONTRAN 965/22): 5% para IDOSOS (>= 60 anos) e 2% para PCDs (sempre arredondado para cima com garantia mínima de 1 vaga de cada!).',
+          'Vagas reservadas: 5% para pessoas idosas, com 60 anos ou mais (Lei 10.741/2003, art. 41), e 2% para pessoas com deficiência, com no mínimo uma vaga (Lei 13.146/2015, art. 47, § 1º). A Res. CONTRAN 965/2022 trata da sinalização e da credencial, não dos percentuais.',
           'Uso da credencial: DEVE ser colocada sobre o painel do veículo com a frente voltada para cima em local visível durante o estacionamento (estacionar sem a credencial visível no painel caracteriza infração gravíssima do Art. 181 XX, mesmo que o condutor seja idoso/PCD!).',
         ],
       },
@@ -37,18 +39,18 @@ export const TEORIA_APROFUNDAMENTO_CONTRAN: Record<string, ConteudoAprofundadoTo
     },
     jurisprudenciaVinculada: [
       'Resolução CONTRAN nº 985/2022: Unificou o MBFT como norma nacional obrigatória aos agentes de fiscalização.',
-      'Resolução CONTRAN nº 965/2022: Define critérios uniformes de vagas especiais de idosos (5%) e PCDs (2%) e obrigatoriedade da credencial visível.',
+      'Resolução CONTRAN nº 965/2022: Padroniza a sinalização das vagas de pessoas idosas e com deficiência e torna obrigatória a credencial visível no painel (arts. 11 e 14).',
     ],
     mnemonicos: [
       {
-        sigla: '985 = MBFT (Fiscalização) · 973 = Sinalização · 965 = Vagas Especiais (5% Idoso / 2% PCD)',
+        sigla: '985 = MBFT (Fiscalização) · 973 = Sinalização · 965 = Vagas Especiais e credencial',
         significado: 'Numeração das resoluções consolidadoras de 2022',
         aplicacao: 'Resolva de imediato questões sobre qual resolução regula cada matéria após a consolidação do CONTRAN.',
       },
     ],
     dicasProva: [
-      'Quando o veículo tiver dois passageiros sem cinto (motorista + carona) ou ambos sem capacete em motocicleta -> lavra-se APENAS UM AIT de Art. 167 (ou Art. 244 I/II) especificando na observação quem estava sem cinto/capacete (para não gerar duas multas pelo mesmo fato na mesma autuação de cinto!).',
-      'Faltar preenchimento do campo obrigatório previsto na ficha do MBFT ou erro formal essencial (como placa trocada/tipificação incoerente) impõe o cancelamento/inconsistência do AIT pela autoridade (Art. 281 § único I CTB)!',
+      'Condutor e passageiro sem cinto ao mesmo tempo: lavra-se um único auto pelo art. 167 do CTB, e o agente anota nas observações quem estava sem o cinto.',
+      'Faltar preenchimento do campo obrigatório previsto na ficha do MBFT ou erro formal essencial (como placa trocada/tipificação incoerente) impõe o cancelamento/inconsistência do AIT pela autoridade (art. 281, § 1º, I, do CTB)!',
     ],
     pegadinhasComparadas: [
       {
@@ -62,14 +64,14 @@ export const TEORIA_APROFUNDAMENTO_CONTRAN: Record<string, ConteudoAprofundadoTo
     ],
     miniQuizFixacao: [
       {
-        pergunta: 'Conforme a Resolução CONTRAN nº 965/2022, os percentuais mínimos de vagas reservadas em vias e estacionamentos públicos são de:',
+        pergunta: 'Pelo Estatuto da Pessoa Idosa e pela Lei Brasileira de Inclusão, a reserva de vagas de estacionamento é de:',
         opcoes: [
-          '5% para idosos e 2% para pessoas com deficiência (mínimo de 1 vaga cada).',
+          '5% para idosos e 2% para pessoas com deficiência.',
           '10% para idosos e 5% para pessoas com deficiência.',
           '2% para idosos e 2% para pessoas com deficiência.',
         ],
         corretaIndex: 0,
-        explicacao: 'Estatuto da Pessoa Idosa (5%) + LBI/PCD (2%) padronizados nacionalmente pela Resolução CONTRAN nº 965/2022.',
+        explicacao: 'Lei 10.741/2003, art. 41: 5% para pessoas idosas, nos termos da lei local. Lei 13.146/2015, art. 47, § 1º: 2% para pessoas com deficiência, com no mínimo uma vaga. A Resolução CONTRAN nº 965/2022 cuida da sinalização e da credencial.',
       },
       {
         pergunta: 'Em abordagem de fiscalização pelo MBFT (Res. CONTRAN 985/22), se o condutor trafegar com o veículo sem a placa dianteira E sem a placa traseira:',
@@ -89,7 +91,7 @@ export const TEORIA_APROFUNDAMENTO_CONTRAN: Record<string, ConteudoAprofundadoTo
       {
         titulo: '1. Resolução CONTRAN nº 996/2023 (Ciclomotores, Bicicletas Elétricas e Autopropelidos)',
         conteudo:
-          'NORMA CAMPEÃ DE PROVAS EM 2024–2026 (Resolução CONTRAN nº 996/2023): Definiu as regras exatas entre BICICLETA, BICICLETA ELÉTRICA, AUTOPROPELIDO (patinete/monociclo elétrico) e CICLOMOTOR! (1) CICLOMOTOR: veículo de 2 ou 3 rodas com motor à combustão até 50cm³ OU elétrico até 4 kW cuja velocidade máxima de fabricação NÃO exceda 50 km/h -> EXIGE REGISTRO/EMPLACAMENTO no DETRAN, habilitação ACC ou CNH A, e uso de capacete! (Prazo final para proprietários de ciclomotores antigos regularizarem emplacamento encerrou em 31/12/2025 — a partir de 2026, todos os ciclomotores precisam estar emplacados!); (2) BICICLETA ELÉTRICA: assistência elétrica de até 1.000 W, SEM acelerador manual (o motor só ajuda quando o ciclista PEDALA — pedal assistido!), limitada a 32 km/h -> NÃO exige placa nem CNH/ACC! (3) EQUIPAMENTO DE MOBILIDADE INDIVIDUAL AUTOPROPELIDO (patinetes, monociclos e também “bicicletas” com acelerador): até 1.000 W, velocidade até 32 km/h, largura <= 70 cm e distância entre eixos <= 130 cm -> NÃO exige placa nem CNH/ACC!',
+          'Resolução CONTRAN nº 996/2023: Definiu as regras exatas entre BICICLETA, BICICLETA ELÉTRICA, AUTOPROPELIDO (patinete/monociclo elétrico) e CICLOMOTOR! (1) CICLOMOTOR: veículo de 2 ou 3 rodas com motor à combustão até 50cm³ OU elétrico até 4 kW cuja velocidade máxima de fabricação NÃO exceda 50 km/h → EXIGE REGISTRO/EMPLACAMENTO no DETRAN, habilitação ACC ou CNH A, e uso de capacete! (Prazo final para proprietários de ciclomotores antigos regularizarem emplacamento encerrou em 31/12/2025 — a partir de 2026, todos os ciclomotores precisam estar emplacados!); (2) BICICLETA ELÉTRICA: assistência elétrica de até 1.000 W, SEM acelerador manual (o motor só ajuda quando o ciclista PEDALA — pedal assistido!), limitada a 32 km/h → NÃO exige placa nem CNH/ACC! (3) EQUIPAMENTO DE MOBILIDADE INDIVIDUAL AUTOPROPELIDO (patinetes, monociclos e também “bicicletas” com acelerador): até 1.000 W, velocidade até 32 km/h, largura <= 70 cm e distância entre eixos <= 130 cm → NÃO exige placa nem CNH/ACC!',
         pontosChave: [
           'Acelerador de punho tira o veículo da categoria de bicicleta elétrica, mas não o torna ciclomotor por si só. Se ele respeitar 1.000 W, 32 km/h, 70 cm de largura e 130 cm entre eixos, é autopropelido e dispensa placa e habilitação. O art. 2º, § 5º, fala dos autopropelidos “que se assemelham a bicicletas com acelerador”.',
           'Acima de qualquer limite do autopropelido, é ciclomotor (até 4 kW e 50 km/h: placa, capacete e ACC ou CNH A). Acima dos limites do ciclomotor, é motocicleta ou motoneta (art. 2º, §§ 6º e 7º).',
@@ -99,11 +101,13 @@ export const TEORIA_APROFUNDAMENTO_CONTRAN: Record<string, ConteudoAprofundadoTo
       {
         titulo: '2. Alcoolemia (Resolução CONTRAN nº 1.031/2026 e Margem do Etilômetro)',
         conteudo:
-          'No CTB vigora a "Tolerância Zero" administrativa (qualquer concentração de álcool comprova a infração do Art. 165!), MAS o etilômetro possui ERRO MÁXIMO ADMISSÍVEL (margem metrológica do Inmetro, na tabela do Anexo I da Resolução nº 1.031/2026, que revogou a nº 432/2013): (1) Medição de 0,00 a 0,04 mg/L no ar alveolar -> descontando a margem de 0,04 mg/L, resultado considerado ZERO (NÃO autua por teste de etilômetro se der 0,04 mg/L — atenção se não houver outros sinais!); (2) Medição entre 0,05 mg/L e 0,33 mg/L (valor considerado >= 0,01 após desconto!) -> INFRAÇÃO ADMINISTRATIVA GRAVÍSSIMA x10 + suspensão 12 meses (Art. 165); (3) Medição IGUAL OU SUPERIOR A 0,34 mg/L no etilômetro (ou >= 6 dg/L no exame de sangue!) -> CONFIGURA CRIME DO ART. 306 DO CTB + Infração Administrativa!',
+          'No CTB vigora a "Tolerância Zero" administrativa (qualquer concentração de álcool comprova a infração do Art. 165!), MAS o etilômetro possui ERRO MÁXIMO ADMISSÍVEL (margem metrológica do Inmetro, na tabela do Anexo I da Resolução nº 1.031/2026, que revogou a nº 432/2013): (1) Medição de 0,00 a 0,04 mg/L no ar alveolar → descontando a margem de 0,04 mg/L, resultado considerado ZERO (NÃO autua por teste de etilômetro se der 0,04 mg/L — atenção se não houver outros sinais!); (2) Medição entre 0,05 mg/L e 0,33 mg/L (valor considerado >= 0,01 após desconto!) → INFRAÇÃO ADMINISTRATIVA GRAVÍSSIMA x10 + suspensão 12 meses (Art. 165); (3) Medição IGUAL OU SUPERIOR A 0,34 mg/L no etilômetro (ou >= 6 dg/L no exame de sangue!) → CONFIGURA CRIME DO ART. 306 DO CTB + Infração Administrativa!',
         pontosChave: [
           'Cuidado com o valor exato: 0,34 mg/L na leitura do bafômetro já configura CRIME (pois descontando 0,04 mg/L resta 0,30 mg/L — o patamar legal do Art. 306 § 1º I do CTB)! E entre 0,05 mg/L e 0,33 mg/L na leitura = apenas infração administrativa!',
           'Sinais de alteração (art. 7º e Anexo II): com pelo menos DOIS sinais em conjunto (odor de álcool, olhos vermelhos, fala alterada, desequilíbrio), a autuação é pelo Art. 165, mesmo se houve recusa, e cabe o crime do Art. 306. Recusa sem dois sinais: Art. 165-A (art. 8º, §§ 1º e 2º).',
           'Novidades de 2026: pré-teste passivo só para triagem (art. 4º); aparelho para detectar outras drogas, certificado (art. 6º); o agente não recolhe a habilitação (art. 12); se o veículo voltar às mãos do condutor já autuado, vai ao depósito (art. 11, § 4º).',
+          'O odor de álcool sozinho não basta: são pelo menos dois sinais em conjunto (art. 7º, § 1º).',
+          'Exame de sangue, exame clínico e laboratório são suplementares, a critério da autoridade policial (art. 9º, § 3º). Não se colhe sangue à força.',
         ],
       },
     ],
@@ -180,16 +184,19 @@ export const TEORIA_APROFUNDAMENTO_CONTRAN: Record<string, ConteudoAprofundadoTo
         pontosChave: [
           'AQUAPLANAGEM / HIDROPLANAGEM (acontece quando camada de água impede contato do pneu com o asfalto): NUNCA pisar bruscamente no freio nem girar o volante com força! Deve-se TIRAR O PÉ DO ACELERADOR suavemente, segurar firme o volante reto e aguardar os pneus retomarem aderência!',
           'Regra dos 2 Segundos (Distância de Seguimento em condições normais): marque um ponto fixo à frente; quando o veículo da frente passar por ele, conte "mil e um, mil e dois" (sob chuva, neblina ou pista escorregadia, dobre para 4 a 6 segundos!).',
-          'Tipos de colisão: Colisão frontal (mais letal!), colisão com o veículo da frente (falta de distância de seguimento), colisão com o veículo de trás (frear bruscamente sem sinalizar/observar retrovisor — lembre-se da "dica": acelere levemente se possível ou libere espaço se perceber colisão traseira iminente!), colisão nos cruzamentos.',
+          'Tipos de colisão: Colisão frontal (mais letal!), colisão com o veículo da frente (falta de distância de seguimento), colisão com o veículo de trás (frear bruscamente, sem sinalizar nem olhar o retrovisor), colisão nos cruzamentos.',
+          'Condições adversas: luz, tempo, via, trânsito, veículo e condutor.',
+          'Com ABS, pise fundo e mantenha a pressão, sem bombear o pedal.',
         ],
       },
       {
         titulo: '2. Primeiros Socorros no Trânsito: Sinalização do Local, O Que NÃO Fazer & Ordem de Atendimento',
         conteudo:
-          'Regra absoluta dos Primeiros Socorros em sinistros de trânsito: (1) PRIMEIRO garantir a própria segurança e SINALIZAR O LOCAL (triângulo a no mínimo 30 metros ou 1 passo largo por km/h da via — ex: via de 80 km/h = 80 passos; sob chuva/curva/neblina DOBRA a distância para 160 passos! — desligar a chave de ignição e acionar freio de estacionamento do veículo sinistrado!); (2) CHAMAR SOCORRO ESPECIALIZADO (SAMU 192 / Bombeiros 193 / PM 190 / PRF 191); (3) PROTEGER AS VÍTIMAS mantendo a respiração e imobilização cervical!',
+          'Regra absoluta dos Primeiros Socorros em sinistros de trânsito: (1) PRIMEIRO garantir a própria segurança e SINALIZAR O LOCAL (triângulo a no mínimo 30 metros ou 1 passo largo por km/h da via — ex: via de 80 km/h = 80 passos; à noite, sob chuva ou neblina, DOBRA para 160 passos; se houver curva ou lombada no caminho, vá até o fim dela e recomece a contar — desligar a chave de ignição e acionar freio de estacionamento do veículo sinistrado!); (2) CHAMAR SOCORRO ESPECIALIZADO (SAMU 192 / Bombeiros 193 / PM 190 / PRF 191); (3) PROTEGER AS VÍTIMAS mantendo a respiração e imobilização cervical!',
         pontosChave: [
-          'O QUE É EXPRESSAMENTE PROIBIDO NOS PRIMEIROS SOCORROS (CAI MUITO!): (a) NUNCA retirar o capacete de motociclista acidentado (risco de lesão raquimedular cervical fatal!); (b) NUNCA dar água, alimento ou remédio a vítima de trauma ou inconsciente; (c) NUNCA aplicar torniquete de rotina sem treinamento ou mover a vítima sem risco iminente de incêndio/explosão/afogamento; (d) NUNCA tentar recolocar osso fraturado no lugar nem puxar objeto encravado no corpo!',
+          'O QUE É EXPRESSAMENTE PROIBIDO NOS PRIMEIROS SOCORROS: (a) NUNCA retirar o capacete de motociclista acidentado (risco de lesão raquimedular cervical fatal!); (b) NUNCA dar água, alimento ou remédio a vítima de trauma ou inconsciente; (c) NUNCA aplicar torniquete de rotina sem treinamento ou mover a vítima sem risco iminente de incêndio/explosão/afogamento; (d) NUNCA tentar recolocar osso fraturado no lugar nem puxar objeto encravado no corpo!',
           'Controle de hemorragia externa: COMPRESSÃO DIRETA sobre o ferimento com pano limpo ou gaze estéril e elevação do membro se não houver suspeita de fratura.',
+          'Depois de sinalizar e chamar o socorro, veja se a vítima responde e respira, sem mover o corpo.',
         ],
       },
     ],
@@ -198,7 +205,7 @@ export const TEORIA_APROFUNDAMENTO_CONTRAN: Record<string, ConteudoAprofundadoTo
       cenario:
         'Durante tempestade em rodovia de 100 km/h, carro entra em lâmina d’água perdendo contato dos pneus (aquaplanagem) e colide na traseira de motocicleta; um popular corre para tirar o capacete do motociclista desacordado e dar-lhe água.',
       analisePassoAPasso: [
-        '1º — Na aquaplanagem, o erro clássico fatal é frear bruscamente; a manobra defensiva correta é desacelerar suavemente mantendo o volante firme em linha reta.',
+        '1º — Na aquaplanagem, o erro grave é frear bruscamente; a manobra defensiva correta é desacelerar suavemente mantendo o volante firme em linha reta.',
         '2º — Em primeiros socorros, NUNCA se retira capacete de motociclista nem se oferece água a ferido (risco de lesão medular definitiva e broncoaspiração!); primeiro sinaliza-se a via (dobrada na chuva!), aciona-se 192/193/191 e estabiliza-se a cena.',
       ],
       conclusaoBanca: 'Desacelerar sem frear na aquaplanagem; proibido tirar capacete e dar líquidos.',
@@ -211,12 +218,12 @@ export const TEORIA_APROFUNDAMENTO_CONTRAN: Record<string, ConteudoAprofundadoTo
       {
         sigla: 'C-A-P-D-H (5 Elementos Direção Defensiva)',
         significado: 'Conhecimento · Atenção · Previsão · Decisão · Habilidade',
-        aplicacao: 'Derruba questões que colocam "velocidade" ou "sorte" como elemento da direção defensiva.',
+        aplicacao: 'Afasta itens que colocam "velocidade" ou "sorte" como elemento da direção defensiva.',
       },
       {
-        sigla: 'SINALIZAÇÃO DE SINISTRO = 1 Passo/km·h (DOBRA na chuva, noite ou curva!)',
+        sigla: 'SINALIZAÇÃO DE SINISTRO = 1 Passo/km·h (DOBRA na chuva, na neblina e à noite)',
         significado: 'Distância prática para posicionar triângulo/ramos antes do acidente',
-        aplicacao: 'Via de 60 km/h = 60 passos em tempo bom; 120 passos sob chuva ou antes de uma curva!',
+        aplicacao: 'Via de 60 km/h = 60 passos em tempo bom; 120 passos à noite ou sob chuva. Se houver curva ou lombada no caminho, vá até o fim dela e recomece a contar do zero.',
       },
     ],
     dicasProva: [
@@ -262,19 +269,23 @@ export const TEORIA_APROFUNDAMENTO_CONTRAN: Record<string, ConteudoAprofundadoTo
       {
         titulo: '1. Sinalização Vertical (Regulamentação, Advertência e Indicação) na Res. CONTRAN 973/22',
         conteudo:
-          'A Resolução CONTRAN nº 973/2022 padroniza todos os sinais viários brasileiros. Regras críticas que caem nas provas: (1) REGULAMENTAÇÃO (Série "R"): informa obrigações, limitações, proibições ou restrições — sua violação constitui INFRAÇÃO DO CTB! Exemplos críticos de diferença de placas: R-6a ("Proibido Estacionar" — 1 faixa diagonal vermelha = PODE PARAR para embarque/desembarque, só não pode estacionar!); R-6c ("Proibido Parar e Estacionar" — 2 faixas em X vermelho = NÃO pode nem parar nem estacionar!); R-15 ("Altura Máxima Permitida"); R-16 ("Largura Máxima"); R-17 ("Peso Bruto Total Máximo Permitido"); R-18 ("Comprimento Máximo")! (2) ADVERTÊNCIA (Série "A"): adverte sobre condições potencialmente perigosas na via, indicando sua natureza (fundo amarelo) — atenção a placas de ponte móvel, projeção de cascalho, pistas divididas e curva acentuada vs curva simples!',
+          'A Resolução CONTRAN nº 973/2022 padroniza todos os sinais viários brasileiros. Regras centrais: (1) REGULAMENTAÇÃO (Série "R"): informa obrigações, limitações, proibições ou restrições — sua violação constitui INFRAÇÃO DO CTB! Exemplos críticos de diferença de placas: R-6a ("Proibido Estacionar" — 1 faixa diagonal vermelha = PODE PARAR para embarque/desembarque, só não pode estacionar!); R-6c ("Proibido Parar e Estacionar" — 2 faixas em X vermelho = NÃO pode nem parar nem estacionar!); R-14 ("Peso Bruto Total Máximo Permitido"); R-15 ("Altura Máxima Permitida"); R-16 ("Largura Máxima Permitida"); R-17 ("Peso Máximo Permitido por Eixo"); R-18 ("Comprimento Máximo Permitido")! (2) ADVERTÊNCIA (Série "A"): adverte sobre condições potencialmente perigosas na via, indicando sua natureza (fundo amarelo) — atenção a placas de ponte móvel, projeção de cascalho, pistas divididas e curva acentuada vs curva simples!',
         pontosChave: [
           'ATENÇÃO À DIFERENÇA ENTRE R-6a (1 traço) E R-6c (X): R-6a proíbe apenas ESTACIONAR (permite parada rápida de embarque/desembarque de passageiros); R-6c proíbe PARAR E ESTACIONAR!',
-          'Placas de Obras / Sinalização Temporária (Anexo IX da Res. 973/22): possuem fundo LARANJA! (Não confunda com Advertência permanente, que é AMARELA!).',
+          'Placas de Obras / Sinalização Temporária (Volume VII do Manual, Anexo VII da Res. 973/22): possuem fundo LARANJA! (Não confunda com Advertência permanente, que é AMARELA!).',
+          'Letra E sem faixa (R-6b): estacionamento regulamentado, muitas vezes com horário no complemento.',
         ],
       },
       {
         titulo: '2. Sinalização Horizontal (Cores, Dimensões) e Dispositivos Auxiliares / Semafóricos',
         conteudo:
-          'Na Sinalização Horizontal (pintura no pavimento): (1) AMARELA: regula fluxos de sentidos opostos, delimita espaços proibidos para estacionamento/parada e marca obstáculos; (2) BRANCA: regula fluxos de mesmo sentido, delimita trechos de pista/acostamento, faixas de travessia de pedestres e inscrições no pavimento ("PARE", setas direcionais); (3) VERMELHA: demarca ciclovias/ciclofaixas e símbolos de cruz/pronto-socorro; (4) AZUL: demarca áreas especiais de estacionamento (idoso/PCD); (5) PRETA: usada para dar contraste entre o pavimento claro (concreto) e a pintura branca/amarela! Dispositivos auxiliares: tachas ("olho de gato"), tachões, balizadores, cones, cavaletes, barreiras, defensas metálicas!',
+          'Na Sinalização Horizontal (pintura no pavimento): (1) AMARELA: regula fluxos de sentidos opostos, delimita espaços proibidos para estacionamento/parada e marca obstáculos; (2) BRANCA: regula fluxos de mesmo sentido, delimita trechos de pista/acostamento, faixas de travessia de pedestres e inscrições no pavimento ("PARE", setas direcionais); (3) VERMELHA: demarca ciclovias/ciclofaixas e símbolos de cruz/pronto-socorro; (4) AZUL: símbolo das vagas reservadas a pessoas com deficiência; (5) PRETA: usada para dar contraste entre o pavimento claro (concreto) e a pintura branca/amarela! Dispositivos auxiliares: tachas ("olho de gato"), tachões, balizadores, cones, cavaletes, barreiras, defensas metálicas!',
         pontosChave: [
-          'Tachas refletivas bidirecionais no eixo: refletivo AMARELO = pista dupla mão / sentidos opostos; refletivo BRANCO = mesmo sentido; refletivo VERMELHO = borda direita ou indicação de contramão/perigo!',
+          'Tachas refletivas bidirecionais no eixo: refletivo AMARELO = pista dupla mão / sentidos opostos; refletivo BRANCO = mesmo sentido; refletivo VERMELHO = em pista simples de mão dupla, junto à linha de bordo do sentido oposto!',
           'Semáforo com luz AMARELA INTERMITENTE (piscando): indica CUIDADO / ATENÇÃO (não é falha obrigatória que manda parar — o condutor reduz a velocidade e respeita a preferência das normas gerais!). Luz VERMELHA INTERMITENTE = Parada Obrigatória (comum em cruzamento rodoferroviário)!',
+          'Marcas longitudinais separam fluxos; transversais incluem a linha de retenção e a faixa de pedestres; a área zebrada de canalização não pode ser usada para circular.',
+          'Linha dupla contínua e seccionada: só ultrapassa quem está do lado tracejado.',
+          'Tachas e tachões não podem ser usados como redutores de velocidade no lugar da ondulação transversal.',
         ],
       },
     ],
@@ -295,7 +306,7 @@ export const TEORIA_APROFUNDAMENTO_CONTRAN: Record<string, ConteudoAprofundadoTo
     mnemonicos: [
       {
         sigla: 'R-6a (1 Corte = Só Estacionar) · R-6c (X = Parar E Estacionar)',
-        significado: 'Símbolos das duas placas de estacionamento/parada mais cobradas',
+        significado: 'Símbolos das duas placas de estacionamento/parada mais importantes',
         aplicacao: 'Com apenas 1 risco vermelho ainda pode parar rapidamente para deixar passageiro!',
       },
       {
@@ -345,22 +356,25 @@ export const TEORIA_APROFUNDAMENTO_CONTRAN: Record<string, ConteudoAprofundadoTo
   'contran-equipamentos-peso-dimensoes': {
     secoesDoutrina: [
       {
-        titulo: '1. Pesos e Dimensões de Veículos (Resolução CONTRAN nº 882/2021) — Campeã na PRF!',
+        titulo: '1. Pesos e Dimensões de Veículos (Resolução CONTRAN nº 882/2021)',
         conteudo:
           'A Resolução CONTRAN nº 882/2021 unificou as normas de limites de dimensões, pesos e Combinações de Veículos de Carga (CVC — substituta das antigas Res. 210 e 211!). DIMENSÕES MÁXIMAS GERAIS sem Autorização Especial de Trânsito (AET): (1) LARGURA máxima = 2,60 metros; (2) ALTURA máxima = 4,40 metros; (3) COMPRIMENTO máximo: Veículos NÃO articulados (simples, ex: caminhão toco/truck) = 14,00 metros (ônibus urbano/rodoviário de características específicas até 15,00m); Veículos ARTICULADOS com 2 unidades (caminhão-trator + semirreboque) = 18,60 metros; Veículos com REBOQUE ("Romeu e Julieta") = 19,80 metros!',
         pontosChave: [
           'Combinação com mais de duas unidades e mais de 57 t ou mais de 19,80 m só circula com AET, a autorização especial de trânsito (Res. 882/2021, art. 18). Com AET, o peso pode chegar a 74 t e o comprimento a 30 m (art. 19).',
           'O peso máximo sem AET muda com a combinação (art. 6º): 29 t no veículo não articulado; 45 t no caminhão-trator com semirreboque de menos de 16 m; até 57 t com mais de duas unidades. Por eixo: 6 t com dois pneus, 10 t com quatro pneus e 17 t no conjunto de dois eixos em tandem.',
           'TOLERÂNCIA DE BALANÇA RODOVIÁRIA (Lei 14.229/21 + Res. 882/21 — ATUALIZADA!): 5% sobre os limites regulamentares de PESO BRUTO TOTAL (PBT/PBTC) e 12,5% sobre o limite de PESO POR EIXO (antes era 10% — subiu para 12,5% no peso por eixo, desde que respeitado o PBT + 5%!)!',
+          'Veículo ou combinação com PBT ou PBTC de até 50 t é fiscalizado só pelo peso total. Tandem triplo: 25,5 t.',
+          'Excesso de peso: a medida administrativa é o transbordo da carga (CTB, art. 269, VIII).',
         ],
       },
       {
-        titulo: '2. Equipamentos Obrigatórios (Res. 993/23 & 912/22) e Transporte de Cargas Indivisíveis',
-        conteudo:
-          'Equipamentos obrigatórios básicos dos automóveis (Art. 105 CTB + Res. 912/22 & 993/23): para-choques, espelhos retrovisores (interno e externos), limpador de para-brisa, lavador de para-brisa, pala interna de proteção solar, faróis principais, lanternas, velocímetro, buzina, cinto de segurança para todos os ocupantes, extintor de incêndio (OPCIONAL para carros de passeio/utilitários/camionetas desde 2015, MAS OBRIGATÓRIO para caminhões, ônibus, micro-ônibus, veículos de carga inflamável/explosiva e táxis/escolares!), estepe/macaco/chave de roda e TRIÂNGULO de sinalização, além de registrador instantâneo de velocidade e tempo (TACÓGRAFO) para transporte de escolares, passageiros > 10 lugares e carga com PBT > 4.536 kg (CTB, art. 105, II)!',
+        titulo: 'Equipamentos Obrigatórios (Res. CONTRAN 993/2023) e Responsabilidade',
+        conteudo: 'A Resolução CONTRAN nº 993/2023 (que revogou a 912/2022) lista os equipamentos obrigatórios dos veículos automotores (cinto de segurança, encosto de cabeça, espelhos retrovisores, limpador/lavador de para-brisa, buzina, macaco, chave de roda, triângulo, pneu sobressalente/estepe — exceto veículos com run-flat ou kit de reparo aprovado!, tacógrafo obrigatório para transporte de escolares, passageiros >10 lugares e carga com PBT >4.536 kg). ATENÇÃO: o extintor de incêndio (ABC) tornou-se FACULTATIVO para automóveis, utilitários, camionetas e caminhonetes desde 2015, permanecendo OBRIGATÓRIO para caminhões, caminhões-tratores, ônibus, micro-ônibus e transporte coletivo de passageiros (Res. CONTRAN nº 919/2022, art. 2º)!',
         pontosChave: [
-          'Cuidado com o EXTINTOR DE INCÊNDIO: É FACULTATIVO em automóveis particulares comuns (desde a Res. 556/15 consolidada na 993/23), mas CONTINUA OBRIGATÓRIO em caminhões, caminhão-trator, micro-ônibus, ônibus, veículos destinados a produtos inflamáveis e transporte coletivo/escolar!',
-          'Transporte de carga excedendo as dimensões laterais/traseiras em caminhonete ou caminhão (Res. 955/22): admite excesso traseiro limitado apenas mediante sinalização luminosa/refletora e autorização nas regras da resolução, nunca podendo exceder a largura máxima do veículo sem AET.',
+          'Extintor ABC: FACULTATIVO em automóveis de passeio; OBRIGATÓRIO em caminhões, ônibus, micro-ônibus e transporte coletivo.',
+          'Tacógrafo: obrigatório em veículos escolares, passageiros (>10 lugares) e carga (PBT >4.536 kg).',
+          'Excesso de peso (CTB, art. 257, §§ 4º a 6º): responde o embarcador se for o único remetente e declarar peso menor que o aferido; o transportador, se a carga de vários embarcadores passar do PBT; os dois, se o peso declarado já superar o limite legal.',
+          'Carga em caminhonete, camioneta, utilitário ou automóvel (Res. 955/2022): não pode passar dos limites de peso e dimensões do CONTRAN. Se a carga encobrir a sinalização ou a placa traseira, o veículo precisa de régua de sinalização e de segunda placa.',
         ],
       },
     ],
@@ -371,7 +385,7 @@ export const TEORIA_APROFUNDAMENTO_CONTRAN: Record<string, ConteudoAprofundadoTo
       analisePassoAPasso: [
         '1º — As dimensões (<= 2,60m larg., <= 4,40m alt., <= 14,00m comp.) estão todas DENTRO dos limites da Res. 882/21.',
         '2º — Caminhão com peso regulamentar de até 50 t é fiscalizado, em regra, só pelo peso bruto total (Res. 882/2021, art. 50, § 1º). Dentro da tolerância de 5% no total, os 11% no eixo não geram autuação.',
-        '3º — Carro particular de passeio não é obrigado a portar extintor de incêndio (obrigatório apenas para comerciais/pesados/escolares/inflamáveis)!',
+        '3º — Carro particular de passeio não é obrigado a portar extintor de incêndio (obrigatório para caminhão, caminhão-trator, micro-ônibus, ônibus e transporte coletivo de passageiros)!',
       ],
       conclusaoBanca: 'Dimensões regulares, 11% <= 12,5% de tolerância no eixo sem multa, e carro de passeio dispensa extintor.',
     },
@@ -401,7 +415,7 @@ export const TEORIA_APROFUNDAMENTO_CONTRAN: Record<string, ConteudoAprofundadoTo
         pegadinha: 'Dizer que a tolerância por eixo continua sendo de 7,5% ou 10% (atualizada para 12,5% pela Lei nº 14.229/21!).',
       },
       {
-        certo: 'O extintor de incêndio é facultativo para automóveis comuns de passeio, sendo obrigatório para ônibus, micro-ônibus, caminhões, escolares e veículos de carga perigosa.',
+        certo: 'O extintor de incêndio é facultativo para automóveis comuns de passeio, sendo obrigatório para ônibus, micro-ônibus, caminhões, caminhões-tratores e veículos de transporte coletivo de passageiros.',
         pegadinha: 'Autuar condutor de carro de passeio particular pelo Art. 230 IX por ausência de extintor de incêndio.',
       },
     ],
@@ -431,16 +445,19 @@ export const TEORIA_APROFUNDAMENTO_CONTRAN: Record<string, ConteudoAprofundadoTo
           'FRATURA EXPOSTA (osso perfurou a pele): NUNCA tentar empurrar o osso de volta para dentro nem lavar agressivamente! Cobrir com gaze/pano limpo umedecido em soro fisiológico e imobilizar na posição encontrada!',
           'CRISE CONVULSIVA: NUNCA colocar objeto, dedo ou pano entre os dentes da vítima nem tentar segurar seus braços/pernas à força! Afastar objetos perigosos ao redor, proteger a cabeça com algo macio e, após a crise, colocar a vítima em posição lateral de segurança!',
           'OBJETO ENCRAVADO (barra de ferro, faca, vidro): NUNCA retirar o objeto do corpo da vítima — o próprio objeto pode estar tamponando um vaso arterial! Estabilizá-lo no local com curativo volumoso até chegar o hospital!',
+          'Queimadura: só água corrente limpa em temperatura ambiente. Nada de gelo, pomada caseira ou furar bolhas.',
         ],
       },
       {
         titulo: '2. Mecânica Básica Preventiva, Sistemas do Veículo e Meio Ambiente (CTB / DENATRAN)',
         conteudo:
-          'Conhecimentos mecânicos frequentemente cobrados em provas de Agente de Trânsito e Motorista/Guarda: (1) SISTEMA DE ARREFECIMENTO (radiador, bomba d’água, válvula termostática, aditivo/etilenoglicol): mantém o motor na temperatura ideal (~90°C) — NUNCA abrir a tampa do reservatório/radiador com o motor quente sob risco de queimadura grave por jato de vapor sob pressão!; (2) SISTEMA DE LUBRIFICAÇÃO (óleo do cárter, bomba de óleo, filtro): reduz o atrito e auxilia no resfriamento interno — verificar nível com carro nivelado e motor frio/desligado; (3) SISTEMA DE FREIOS (hidráulico a disco/tambor, cilindro mestre, fluido DOT 3/4/5.1 higroscópico — absorve água com o tempo baixando o ponto de ebulição e causando "fading", perda de frenagem na serra!); (4) SISTEMA ELÉTRICO (bateria armazena energia química; ALTERNADOR recarrega a bateria e alimenta o veículo com o motor ligado — atenção: se acender luz da bateria no painel rodando = falha no alternador/correia!).',
+          'Conhecimentos mecânicos úteis para Agente de Trânsito e Motorista/Guarda: (1) SISTEMA DE ARREFECIMENTO (radiador, bomba d’água, válvula termostática, aditivo/etilenoglicol): mantém o motor na temperatura ideal (~90°C) — NUNCA abrir a tampa do reservatório/radiador com o motor quente sob risco de queimadura grave por jato de vapor sob pressão!; (2) SISTEMA DE LUBRIFICAÇÃO (óleo do cárter, bomba de óleo, filtro): reduz o atrito e auxilia no resfriamento interno — verificar nível com carro nivelado e motor frio/desligado; (3) SISTEMA DE FREIOS (hidráulico a disco/tambor, cilindro mestre, fluido DOT 3/4/5.1 higroscópico — absorve água com o tempo baixando o ponto de ebulição e causando "fading", perda de frenagem na serra!); (4) SISTEMA ELÉTRICO (bateria armazena energia química; ALTERNADOR recarrega a bateria e alimenta o veículo com o motor ligado — atenção: se acender luz da bateria no painel rodando = falha no alternador/correia!).',
         pontosChave: [
           'Sulco mínimo legal dos pneus (TWI — Art. 230, XVIII c/c Res. CONTRAN): 1,6 mm de profundidade mínima! Abaixo de 1,6 mm ("pneu careca") = Infração GRAVE + medida administrativa de RETENÇÃO do veículo para regularização!',
           'Catalisador e Sonda Lambda (controle de emissões): convertem gases tóxicos (CO, HC, NOx) em gases inofensivos (CO2, H2O, N2) — defeito aumenta poluição atmosférica e consumo de combustível!',
-          'Motor de 4 tempos (Ciclo Otto — gasolina/etanol/flex): 1) Admissão -> 2) Compressão -> 3) Combustão/Explosão (ignição por faísca da vela!) -> 4) Escape! (No motor Diesel não há vela de ignição — a queima ocorre por alta compressão e temperatura!).',
+          'Motor de 4 tempos (Ciclo Otto — gasolina/etanol/flex): 1) Admissão → 2) Compressão → 3) Combustão/Explosão (ignição por faísca da vela!) → 4) Escape! (No motor Diesel não há vela de ignição — a queima ocorre por alta compressão e temperatura!).',
+          'Complete o fluido de freio só depois de procurar vazamento. Calibre os pneus frios.',
+          'Luz vermelha no painel pede parada em segurança; amarela pede manutenção; verde e azul mostram sistema ligado.',
         ],
       },
     ],
@@ -462,7 +479,7 @@ export const TEORIA_APROFUNDAMENTO_CONTRAN: Record<string, ConteudoAprofundadoTo
     mnemonicos: [
       {
         sigla: 'SULCO MÍNIMO PNEU (TWI) = 1,6 mm · CICLO 4 TEMPOS = A-C-E-E (Admissão, Compressão, Explosão, Escape)',
-        significado: 'Referências mecânicas diretas de prova',
+        significado: 'Sulco mínimo do pneu e ordem dos quatro tempos do motor',
         aplicacao: 'Motor Diesel NÃO tem vela de ignição (combustão por compressão); Otto (gasolina/etanol) tem vela!',
       },
     ],

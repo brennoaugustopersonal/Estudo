@@ -16,8 +16,8 @@ import { LeitorIntegral } from './leiSeca/LeitorIntegral';
 
 const ondeConferir = (url: string) => {
   if (url.includes('planalto')) return 'no Planalto';
-  if (url.includes('al.to.leg.br')) return 'na Assembleia do Tocantins';
-  return 'na Câmara';
+  if (url.includes('camara.leg.br')) return 'na Câmara';
+  return 'na fonte oficial';
 };
 
 const CabecalhoLei: React.FC<{ lei: LeiDoAcervo }> = ({ lei }) => {
@@ -46,6 +46,11 @@ const CabecalhoLei: React.FC<{ lei: LeiDoAcervo }> = ({ lei }) => {
           )}
         </p>
         {lei.resumo && <p className="text-sm text-slate-700 leading-relaxed mt-2">{lei.resumo}</p>}
+        {lei.aviso && (
+          <p className="text-sm text-amber-900 bg-amber-50 border border-amber-200 rounded-lg px-3 py-2 leading-relaxed mt-3">
+            <strong>Sobre este texto:</strong> {lei.aviso}
+          </p>
+        )}
       </div>
       {(estudo.topicosIds.length > 0 || estudo.aulas.length > 0) && (
         <div className="flex flex-wrap items-center gap-2">

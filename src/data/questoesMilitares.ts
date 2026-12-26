@@ -62,13 +62,13 @@ export const QUESTOES_MILITARES: Questao[] = [
     corretaTexto: '400 atm',
     corretaJust: 'Em volume constante (transformação isocórica): P₁/T₁ = P₂/T₂ em Kelvin. T₁ = 27 + 273 = 300 K; T₂ = 327 + 273 = 600 K. Logo P₂ = 200 × (600/300) = 400 atm.',
     distratores: [
-      { texto: '2422 atm', just: 'Erro clássico de dividir 327/27 em Celsius sem converter para a escala absoluta Kelvin.' },
+      { texto: '2422 atm', just: 'Erro de dividir 327/27 em Celsius sem converter para a escala absoluta Kelvin.' },
       { texto: '100 atm', just: 'Inverteu a relação proporcional entre temperatura e pressão.' },
       { texto: '300 atm', just: 'Adicionou valor arbitrário em vez de aplicar a lei de Gay-Lussac em Kelvin.' },
       { texto: '600 atm', just: 'Multiplicou por 3 em vez de dobrar (600 K / 300 K = 2).' },
     ],
     explicacao:
-      'Na Lei dos Gases Ideais (PV = nRT), com volume constante (isocórica/isovolumétrica), P/T = constante. A temperatura DEVE estar em Kelvin (K = °C + 273). Assim: T₁ = 300 K e T₂ = 600 K (dobrou). Portanto, a pressão também dobra: de 200 atm para 400 atm — o que explica o risco de ruptura explosiva (BLEVE) de cilindros sob calor intenso.',
+      'Na Lei dos Gases Ideais (PV = nRT), com volume constante (isocórica/isovolumétrica), P/T = constante. A temperatura DEVE estar em Kelvin (K = °C + 273). Assim: T₁ = 300 K e T₂ = 600 K (dobrou). Portanto, a pressão também dobra: de 200 atm para 400 atm — o que explica o risco de ruptura explosiva de cilindros sob calor intenso.',
     conceitoChave: 'Transformação isocórica (P₁/T₁ = P₂/T₂) com conversão obrigatória para Kelvin.',
     armadilha: 'Fazer a razão 327/27 usando graus Celsius em vez de Kelvin.',
     estrategia: 'Sempre some 273 a toda temperatura em °C antes de substituir em qualquer equação de gases.',
@@ -154,7 +154,7 @@ export const QUESTOES_MILITARES: Questao[] = [
     explicacao:
       'Na diluição, o número de mols do soluto permanece constante: C₁V₁ = C₂V₂. Substituindo: 5 · 2 = 1 · V₂ ⇒ V₂ = 10 L. O comando pergunta o volume de água ADICIONADO: V_água = V₂ − V₁ = 10 − 2 = 8 L.',
     conceitoChave: 'Fórmula de diluição C₁V₁ = C₂V₂ diferenciando V₂ (final) de V_água adicionada.',
-    armadilha: 'Marcar V₂ (10 L) quando a banca pede expressamente o volume ADICIONADO (V₂ − V₁).',
+    armadilha: 'Marcar V₂ (10 L) quando o enunciado pede expressamente o volume ADICIONADO (V₂ − V₁).',
     estrategia: 'Sublinhe a palavra "adicionado" no enunciado e execute sempre a subtração final.',
     dificuldade: 'Fácil',
     fonteUrl: 'https://www.uema.br/',
@@ -538,15 +538,15 @@ export const QUESTOES_MILITARES: Questao[] = [
     corretaTexto: '62.800 litros',
     corretaJust: 'V = π·r²·h = 3,14 × 4 × 5 = 62,8 m³. Como 1 m³ = 1.000 litros, V = 62.800 litros.',
     distratores: [
-      { texto: '31.400 litros', just: 'Calculou 2·π·r·h (área lateral) ou esqueceu de elevar o raio ao quadrado.' },
+      { texto: '31.400 litros', just: 'Esqueceu de elevar o raio ao quadrado: 3,14 × 2 × 5 = 31,4 m³.' },
       { texto: '6.280 litros', just: 'Multiplicou por 100 em vez de 1.000 na conversão de m³ para litros.' },
       { texto: '62,8 litros', just: 'Esqueceu de converter metros cúbicos para litros.' },
-      { texto: '125.600 litros', just: 'Elevou o diâmetro (4) ao quadrado em vez do raio (2).' },
+      { texto: '251.200 litros', just: 'Elevou o diâmetro (4) ao quadrado em vez do raio (2): 3,14 × 16 × 5.' },
     ],
     explicacao:
-      'Volume do cilindro: V = π · r² · h = 3,14 · 2² · 5 = 3,14 · 20 = 62,8 m³. Conversão fundamental em provas militares: 1 m³ = 1.000 L. Portanto: 62,8 × 1.000 = 62.800 litros.',
+      'Volume do cilindro: V = π · r² · h = 3,14 · 2² · 5 = 3,14 · 20 = 62,8 m³. Conversão: 1 m³ = 1.000 L. Portanto: 62,8 × 1.000 = 62.800 litros.',
     conceitoChave: 'Volume do cilindro (πr²h) e conversão 1 m³ = 1.000 L.',
-    armadilha: 'Confundir área lateral (2πrh) com volume ou errar a potência de 10 ao converter para litros.',
+    armadilha: 'Esquecer de elevar o raio ao quadrado ou errar a potência de 10 ao converter para litros.',
     estrategia: 'Ache primeiro o volume em m³ e depois acrescente três casas (×1.000) para obter litros.',
     dificuldade: 'Fácil',
     fonteUrl: 'https://www.idecan.org.br/',
@@ -638,7 +638,7 @@ export const QUESTOES_MILITARES: Questao[] = [
       { texto: '60 compressões/min, profundidade de 4 cm, relação 5:1.', just: 'Padrão completamente obsoleto.' },
     ],
     explicacao:
-      'Pegadinha clássica de APH: em ADULTOS, a relação é SEMPRE 30:2 (seja com 1 ou 2 socorristas). Apenas em crianças/lactentes muda para 15:2 quando há 2 socorristas. Frequência: 100 a 120 compressões/min. Profundidade: 5 a 6 cm.',
+      'Pegadinha de APH: em ADULTOS, a relação é SEMPRE 30:2 (seja com 1 ou 2 socorristas). Apenas em crianças/lactentes muda para 15:2 quando há 2 socorristas. Frequência: 100 a 120 compressões/min. Profundidade: 5 a 6 cm.',
     conceitoChave: 'AHA Adulto: 100–120/min, 5–6 cm, 30:2 (mesmo com 2 socorristas).',
     armadilha: 'Marcar 15:2 para adulto só porque o enunciado citou "dois socorristas".',
     estrategia: 'Adulto = 30:2 sempre; Criança/Lactente = 30:2 (1 socorrista) ou 15:2 (2 socorristas).',
@@ -660,7 +660,7 @@ export const QUESTOES_MILITARES: Questao[] = [
       'O backdraft (explosão por retorno de fumaça) ocorre em ambiente confinado rico em gases combustíveis superaquecidos e pobre em oxigênio, sendo deflagrado pela entrada súbita de ar fresco (por exemplo, ao abrir uma porta sem ventilação prévia).',
     gabarito: 'C',
     explicacao:
-      'Exato! Diferença clássica cobrada em prova: BACKDRAFT = ambiente fechado em combustão incompleta, falta de O₂, fumaça densa/amarelada e pulsando pelas frestas → entrada súbita de oxigênio causa explosão. FLASHOVER = inflamação generalizada simultânea de todos os combustíveis do ambiente pelo excesso de calor irradiado (com oxigênio presente).',
+      'Exato! BACKDRAFT = ambiente fechado em combustão incompleta, falta de O₂, fumaça densa/amarelada e pulsando pelas frestas → entrada súbita de oxigênio causa explosão. FLASHOVER = inflamação generalizada simultânea de todos os combustíveis do ambiente pelo excesso de calor irradiado (com oxigênio presente).',
     justC: 'CORRETA. Descreve com precisão o mecanismo do backdraft (falta de O₂ + entrada súbita de ar).',
     justE: 'INCORRETA. A definição apresentada corresponde exatamente ao backdraft, e não ao flashover.',
     conceitoChave: 'Backdraft (falta de O₂ + abertura súbita) x Flashover (inflamação generalizada pelo calor).',
@@ -891,7 +891,7 @@ export const QUESTOES_MILITARES: Questao[] = [
     topicoNome: 'Estatuto da PMPI (Lei Estadual PI nº 3.808/1981)',
     enunciado:
       'Com base no Estatuto dos Policiais Militares do Estado do Piauí (Lei Estadual nº 3.808/1981) e na ordem constitucional vigente, assinale a diferença correta entre reserva remunerada e reforma:',
-    corretaTexto: 'Na reserva remunerada o militar permanece sujeito à prestação de serviço na ativa quando convocado em hipóteses legais; na reforma, é desligado definitivamente do serviço ativo.',
+    corretaTexto: 'Na reserva, o militar ainda pode ser convocado para a ativa nas hipóteses legais; na reforma, o desligamento é definitivo.',
     corretaJust: 'Distinção clássica entre as duas situações de inatividade militar em todos os estatutos estaduais, inclusive a Lei PI nº 3.808/1981.',
     distratores: [
       { texto: 'Na reforma o militar continua recebendo promoções por antiguidade normalmente.', just: 'Na inatividade não há carreira ativa ordinária por antiguidade.' },
@@ -934,7 +934,7 @@ export const QUESTOES_MILITARES: Questao[] = [
       { texto: 'Revolta de Beckman', just: 'Ocorrida no Maranhão colonial em 1684.' },
     ],
     explicacao:
-      'A Batalha do Jenipapo (13 de março de 1823, em Campo Maior/PI) é um dos temas mais cobrados pela NUCEPE. Mesmo com armamentos inferiores e derrota militar em campo, os combatentes piauienses, maranhenses e cearenses impediram o avanço de Fidié sobre Oeiras, garantindo posteriormente a adesão do Piauí e do Maranhão à Independência.',
+      'A Batalha do Jenipapo (13 de março de 1823, em Campo Maior/PI) marcou a Independência no Piauí. Mesmo com armamentos inferiores e derrota militar em campo, os combatentes piauienses, maranhenses e cearenses impediram o avanço de Fidié sobre Oeiras, garantindo posteriormente a adesão do Piauí e do Maranhão à Independência.',
     conceitoChave: 'Batalha do Jenipapo (13/03/1823, Campo Maior/PI) contra o major Fidié.',
     armadilha: 'Confundir a Batalha do Jenipapo (1823, Independência) com a Balaiada (1838–1841, Período Regencial).',
     estrategia: 'Palavra-chave "Fidié" ou "13 de março de 1823" = Batalha do Jenipapo!',
@@ -955,7 +955,7 @@ export const QUESTOES_MILITARES: Questao[] = [
     topicoNome: 'Geografia Física do Piauí',
     enunciado:
       'Sobre os aspectos geográficos e ambientais do Estado do Piauí, assinale a alternativa CORRETA:',
-    corretaTexto: 'Possui o menor litoral entre os estados costeiros do Brasil (cerca de 66 km) e abriga o Parque Nacional da Serra da Capivara, patrimônio cultural da humanidade.',
+    corretaTexto: 'Possui o menor litoral entre os estados costeiros e abriga a Serra da Capivara, patrimônio cultural da humanidade.',
     corretaJust: 'Fatos geográficos clássicos do Piauí: 66 km de litoral (4 municípios costeiros), Delta do Parnaíba e Serra da Capivara (São Raimundo Nonato).',
     distratores: [
       { texto: 'É um estado exclusivamente de clima equatorial úmido, sem ocorrência de semiárido.', just: 'Grande parte do centro-sul/sudeste piauiense apresenta clima semiárido e bioma Caatinga.' },
@@ -984,7 +984,7 @@ export const QUESTOES_MILITARES: Questao[] = [
     topicoId: 'historia-geo-ceara',
     topicoNome: 'História e Geografia do Ceará',
     enunciado:
-      'Em 25 de março de 1884, quatro anos antes da Lei Áurea, o Estado do Ceará tornou-se a primeira província brasileira a abolir oficialmente a escravidão. Qual personagem popular liderou a greve dos jangadeiros em Fortaleza, impedindo o embarque de pessoas escravizadas para o mercado do Sudeste?',
+      'Em 25 de março de 1884, quatro anos antes da Lei Áurea, o Ceará tornou-se a primeira província brasileira a abolir oficialmente a escravidão. Qual personagem popular liderou a greve dos jangadeiros em Fortaleza, impedindo o embarque de pessoas escravizadas para o mercado do Sudeste?',
     corretaTexto: 'Francisco José do Nascimento (Dragão do Mar)',
     corretaJust: 'Líder jangadeiro e símbolo da abolição pioneira do Ceará (1884), que deu origem ao título "Terra da Luz".',
     distratores: [
@@ -1076,7 +1076,7 @@ export const QUESTOES_MILITARES: Questao[] = [
       'Durante a Segunda Guerra Mundial, o Brasil enviou a Força Expedicionária Brasileira (FEB) para combater no teatro de operações da Itália ao lado dos Aliados, destacando-se a tomada de Monte Castelo em fevereiro de 1945 após sucessivos ataques contra forças do Eixo.',
     gabarito: 'C',
     explicacao:
-      'Correto! A FEB (~25 mil soldados, lema "A cobra está fumando") combateu na Itália sob o comando do Marechal Mascarenhas de Moraes junto ao V Exército dos EUA. A tomada de Monte Castelo (21/02/1945), Montese e Fornovo di Taro consolidaram a vitória brasileira, além de acelerar o desgaste interno do Estado Novo de Getúlio Vargas.',
+      'Correto! A FEB (~25 mil soldados, lema "A cobra está fumando") combateu na Itália sob o comando do General (depois Marechal) Mascarenhas de Moraes junto ao V Exército dos EUA. A tomada de Monte Castelo (21/02/1945), Montese e Fornovo di Taro consolidaram a vitória brasileira, além de acelerar o desgaste interno do Estado Novo de Getúlio Vargas.',
     justC: 'CORRETA. A FEB atuou na Itália ao lado dos Aliados e conquistou Monte Castelo em fevereiro de 1945.',
     justE: 'INCORRETA. Tanto o teatro de operações (Itália) quanto o episódio (Monte Castelo, fev/1945) estão historicamente exatos.',
     conceitoChave: 'FEB (Itália, 1944–1945, Monte Castelo) e contradição com a ditadura do Estado Novo.',

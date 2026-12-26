@@ -54,11 +54,11 @@ export const TEORIA_MILITARES_CIENCIAS: ModuloDisciplinaTeoria[] = [
           {
             titulo: '3. Combustão Completa vs. Incompleta e Pontos de Temperatura',
             conteudo:
-              'Para hidrocarbonetos (ex.: CH₄, C₃H₈, C₈H₁₈), combustão completa gera CO₂ + H₂O (chama azulada, maior liberação de calor). Combustão incompleta gera CO + H₂O ou C(s) + H₂O (chama amarela/alaranjada, fumaça densa e risco letal de intoxicação por carboxihemoglobina). As provas de Bombeiros cobram três temperaturas críticas: ponto de fulgor (vapores inflamam com fonte externa, mas a chama apaga sozinha), ponto de combustão (a chama se mantém) e ponto de ignição (inflamação espontânea sem fonte externa).',
+              'Para hidrocarbonetos (ex.: CH₄, C₃H₈, C₈H₁₈), combustão completa gera CO₂ + H₂O (chama azulada, maior liberação de calor). Combustão incompleta gera CO + H₂O ou C(s) + H₂O (chama amarela/alaranjada, fumaça densa e risco letal de intoxicação por carboxihemoglobina). Separe três temperaturas: ponto de fulgor (vapores inflamam com fonte externa, mas a chama apaga sozinha), ponto de combustão (a chama se mantém) e ponto de ignição (inflamação espontânea sem fonte externa).',
             pontosChave: [
               'Fulgor < Combustão < Ignição (ordem sempre crescente!).',
               'Monóxido de carbono (CO) liga-se à hemoglobina com afinidade ~200× maior que o O₂.',
-              'CH₄ + 2 O₂ → CO₂ + 2 H₂O (balanceamento clássico de prova).',
+              'CH₄ + 2 O₂ → CO₂ + 2 H₂O.',
             ],
           },
           {
@@ -85,7 +85,7 @@ export const TEORIA_MILITARES_CIENCIAS: ModuloDisciplinaTeoria[] = [
           {
             sigla: 'PVT — "Pobre Vítima Trabalha"',
             significado: 'P₁V₁ / T₁ = P₂V₂ / T₂ (T sempre em Kelvin = °C + 273)',
-            aplicacao: 'Resolve qualquer questão de cilindro aquecido ou transformação gasosa.',
+            aplicacao: 'Serve para cilindro aquecido e para as transformações gasosas.',
           },
           {
             sigla: 'F-C-I (Ordem Térmica)',
@@ -94,7 +94,7 @@ export const TEORIA_MILITARES_CIENCIAS: ModuloDisciplinaTeoria[] = [
           },
         ],
         exemploAplicado: {
-          titulo: 'Cálculo de Gás e Cilindro em Incêndio (Padrão UEMA/CBMMA)',
+          titulo: 'Cálculo de Gás e Cilindro em Incêndio',
           cenario:
             'Um cilindro rígido contém gás ideal a 27 °C e pressão de 3,0 atm. Durante um incêndio no depósito, a temperatura do gás sobe para 327 °C. Qual a nova pressão interna do cilindro?',
           analisePassoAPasso: [
@@ -103,12 +103,12 @@ export const TEORIA_MILITARES_CIENCIAS: ModuloDisciplinaTeoria[] = [
             '3. Substitua: 3,0 / 300 = P₂ / 600 ⇒ P₂ = 6,0 atm (a pressão dobrou porque T em Kelvin dobrou!).',
           ],
           conclusaoBanca:
-            'Alternativas distratoras mostram 36,3 atm (usando 327/27 em Celsius!). Converter para Kelvin evita o erro nº 1 da UEMA/PAES.',
+            'Alternativas distratoras mostram 36,3 atm (usando 327/27 em Celsius!). Converter para Kelvin evita esse erro.',
         },
         pegadinhasComparadas: [
           {
             certo: 'Na equação dos gases (PV = nRT), a temperatura deve ser obrigatoriamente convertida para Kelvin (K = °C + 273).',
-            pegadinha: 'A banca aplica 327/27 diretamente em Celsius para gerar distrator numericamente sedutor.',
+            pegadinha: 'Fazer a razão 327/27 com as temperaturas em graus Celsius.',
           },
           {
             certo: 'No ponto de fulgor, os vapores inflamam com fonte externa, mas a chama NÃO se sustenta após retirada da fonte.',
@@ -170,6 +170,8 @@ export const TEORIA_MILITARES_CIENCIAS: ModuloDisciplinaTeoria[] = [
             pontosChave: [
               'Ácido + Base → Sal + Água (reação de neutralização, altamente exotérmica!).',
               'ATENÇÃO DE SEGURANÇA: nunca adicione água em ácido concentrado (sempre o ácido devagar na água, para evitar projeção fervente!).',
+              'Neutralização total: o número de mols de H⁺ é igual ao de OH⁻.',
+              'Vazamento: não jogue base forte concentrada sobre ácido forte concentrado, porque a reação libera muito calor e projeta o produto. O certo é conter, diluir quando indicado e seguir a ficha de emergência.',
             ],
           },
           {
@@ -177,17 +179,18 @@ export const TEORIA_MILITARES_CIENCIAS: ModuloDisciplinaTeoria[] = [
             conteudo:
               'O losango NFPA 704 apresenta 4 quadrantes coloridos numerados de 0 (risco mínimo) a 4 (risco extremo): Azul (esquerda — risco à saúde), Vermelho (superior — inflamabilidade), Amarelo (direita — instabilidade/reatividade) e Branco (inferior — avisos especiais como "W" cortado = NÃO USE ÁGUA, "OX" = oxidante, "COR" = corrosivo).',
             pontosChave: [
-              'W cortado (₩) no quadrante branco indica substância que reage violentamente com água (ex.: sódio metálico — Classe D!).',
+              'W cortado no quadrante branco indica substância que reage violentamente com água (ex.: sódio metálico — Classe D!).',
               'Nº 4 no vermelho indica gás/líquido extremamente inflamável (ponto de fulgor baixíssimo).',
             ],
           },
           {
-            titulo: '4. As 9 Classes de Produtos Perigosos da ONU',
-            conteudo:
-              'No transporte rodoviário/ferroviário, a ONU classifica os produtos perigosos em 9 classes oficiais: 1 (Explosivos), 2 (Gases), 3 (Líquidos inflamáveis — ex.: gasolina/etanol), 4 (Sólidos inflamáveis), 5 (Oxidantes e peróxidos orgânicos), 6 (Tóxicos e infectantes), 7 (Radioativos), 8 (Corrosivos — ex.: H₂SO₄ e NaOH) e 9 (Substâncias perigosas diversas).',
+            titulo: 'Produtos Perigosos: Classes da ONU e NFPA 704',
+            conteudo: 'No transporte, os produtos perigosos seguem as nove classes da ONU, indicadas no rótulo de risco e no painel de segurança laranja: em cima fica o número de risco e embaixo o número ONU do produto. As classes são: 1 explosivos, 2 gases, 3 líquidos inflamáveis, 4 sólidos inflamáveis, 5 oxidantes e peróxidos orgânicos, 6 tóxicos e infectantes, 7 radioativos, 8 corrosivos e 9 substâncias perigosas diversas. Em instalações fixas, usa-se o diamante de Hommel (NFPA 704): azul para saúde, vermelho para inflamabilidade, amarelo para reatividade e branco para riscos específicos.',
             pontosChave: [
-              'Classe 3 = Líquido inflamável · Classe 8 = Corrosivo · Classe 2 = Gás (GLP, cloro, amônia).',
-              'Painel laranja de segurança traz em cima o número de risco e embaixo o número ONU (4 dígitos).',
+              'Painel laranja: número de risco em cima, número ONU embaixo.',
+              'Classe 3 = líquidos inflamáveis · Classe 8 = corrosivos.',
+              'Hommel: azul saúde, vermelho inflamabilidade, amarelo reatividade, branco risco específico.',
+              'Exemplos: gasolina e etanol na classe 3; GLP, cloro e amônia na classe 2; ácido sulfúrico e soda cáustica na classe 8. O número ONU tem 4 dígitos.',
             ],
           },
         ],
@@ -198,7 +201,7 @@ export const TEORIA_MILITARES_CIENCIAS: ModuloDisciplinaTeoria[] = [
             ['Esquerdo', 'Azul', 'Saúde / Toxicidade', 'Letal em exposição curta'],
             ['Superior', 'Vermelho', 'Inflamabilidade', 'Inflama-se rapidamente à temp. ambiente'],
             ['Direito', 'Amarelo', 'Reatividade / Instabilidade', 'Capaz de detonar com choque/calor'],
-            ['Inferior', 'Branco', 'Risco Específico', 'Símbolos: ₩ (sem água), OX (oxidante), COR'],
+            ['Inferior', 'Branco', 'Risco Específico', 'Símbolos: W cortado (sem água), OX (oxidante), COR'],
           ],
         },
         mnemonicos: [
@@ -222,7 +225,7 @@ export const TEORIA_MILITARES_CIENCIAS: ModuloDisciplinaTeoria[] = [
             '2. Diluição: M₁·V₁ = M₂·V₂ ⇒ 1,0 × 200 = M₂ × 1.000 ⇒ M₂ = 0,2 mol/L.',
             '3. Note que o volume aumentou 5×, logo a molaridade dividiu por 5 (1,0 / 5 = 0,2 mol/L).',
           ],
-          conclusaoBanca: 'Questão clássica combinando cálculo rápido de diluição e identificação visual de risco químico.',
+          conclusaoBanca: 'Questão combinando cálculo rápido de diluição e identificação visual de risco químico.',
         },
         pegadinhasComparadas: [
           {
@@ -297,7 +300,7 @@ export const TEORIA_MILITARES_CIENCIAS: ModuloDisciplinaTeoria[] = [
               'No combate a incêndio e na perícia química, três temperaturas definem o risco de um líquido combustível: (1) Ponto de Fulgor (flash point): menor temperatura em que libera vapores que incendeiam com fonte externa, mas APAGAM ao retirar a chama; (2) Ponto de Combustão (fire point): mantém a queima contínua após retirar a fonte de ignição; (3) Ponto de Ignição (autoignição): os vapores inflamam-se espontaneamente ao contato com o ar, sem necessidade de faísca externa.',
             pontosChave: [
               'Líquido INFLAMÁVEL (NR-20 / NBR): ponto de fulgor ≤ 60 °C (ex.: gasolina ≈ −43 °C, etanol ≈ 13 °C).',
-              'Líquido COMBUSTÍVEL: ponto de fulgor > 60 °C e ≤ 93 °C (ex.: óleo diesel, óleos vegetais).',
+              'Líquido COMBUSTÍVEL: ponto de fulgor > 60 °C e ≤ 93 °C (ex.: óleo combustível pesado). O diesel comum pode ter fulgor abaixo de 60 °C e entrar como inflamável; os óleos vegetais passam muito de 93 °C.',
             ],
           },
           {
@@ -327,7 +330,7 @@ export const TEORIA_MILITARES_CIENCIAS: ModuloDisciplinaTeoria[] = [
           {
             sigla: 'FUL → COMB → AUTO',
             significado: 'Ponto de Fulgor < Ponto de Combustão < Ponto de Ignição (Autoignição)',
-            aplicacao: 'Ordem crescente exata cobrada por UEMA/PAES e bancas de Bombeiros.',
+            aplicacao: 'Ordem crescente das três temperaturas.',
           },
         ],
         exemploAplicado: {
@@ -340,7 +343,7 @@ export const TEORIA_MILITARES_CIENCIAS: ModuloDisciplinaTeoria[] = [
             'O agente extintor adequado é a espuma especial AR-AFFF (resistente a solventes polares) ou PQS.',
           ],
           conclusaoBanca:
-            'Diferenciar hidrocarbonetos apolares (gasolina) de solventes polares (etanol/acetona) é questão favorita em provas de CBMMA e produtos perigosos.',
+            'Diferenciar hidrocarbonetos apolares (gasolina) de solventes polares (etanol/acetona) é essencial em produtos perigosos.',
         },
         pegadinhasComparadas: [
           {
@@ -399,7 +402,7 @@ export const TEORIA_MILITARES_CIENCIAS: ModuloDisciplinaTeoria[] = [
           '1ª Lei da Termodinâmica: ΔU = Q − W (variação da energia interna = calor − trabalho)',
         ],
         resumoDoutrinario:
-          'Compreender como o calor se propaga em uma edificação é essencial para o bombeiro militar evitar o alastramento do fogo e proteger-se da irradiação térmica (flashover). Nas provas do PAES/UEMA e CBMs, os cálculos de calor sensível/latente, curva de aquecimento e trocas de calor (ΣQ = 0) figuram entre os mais frequentes.',
+          'Compreender como o calor se propaga em uma edificação é essencial para o bombeiro militar evitar o alastramento do fogo e proteger-se da irradiação térmica (flashover). Para o PAES/UEMA e os CBMs, os cálculos de calor sensível/latente, curva de aquecimento e trocas de calor (ΣQ = 0) merecem treino.',
         secoesDoutrina: [
           {
             titulo: '1. Escalas Termométricas e Variações de Temperatura',
@@ -417,6 +420,8 @@ export const TEORIA_MILITARES_CIENCIAS: ModuloDisciplinaTeoria[] = [
             pontosChave: [
               'Nos patamares horizontais da curva de aquecimento, a temperatura NÃO sobe porque a energia quebra ligações intermoleculares.',
               'Trocas de calor em sistema isolado: Q_cedido + Q_recebido = 0.',
+              'Água sob pressão normal: fusão a 0 °C, com cerca de 80 cal/g; vaporização a 100 °C, com cerca de 540 cal/g.',
+              'O vapor a 100 °C queima mais que a água a 100 °C: ao condensar na pele, ele ainda libera o calor latente.',
             ],
           },
           {
@@ -531,7 +536,7 @@ export const TEORIA_MILITARES_CIENCIAS: ModuloDisciplinaTeoria[] = [
           {
             titulo: '3. Leis de Ohm, Associação de Resistores e Potência',
             conteudo:
-              'Pela 1ª Lei de Ohm: U = R·i. Resistores em SÉRIE mantêm a mesma corrente (R_eq = R₁ + R₂); em PARALELO mantêm a mesma tensão (1/R_eq = 1/R₁ + 1/R₂, e para dois iguais R_eq = R/2). Ligar aparelhos em excesso no mesmo benjamim (associação em paralelo!) diminui a resistência equivalente, dispara a corrente total (i = U/R_eq) e provoca superaquecimento por efeito Joule (P = R·i²) — principal causa de incêndio elétrico residencial!',
+              'Pela 1ª Lei de Ohm: U = R·i. Resistores em SÉRIE mantêm a mesma corrente (R_eq = R₁ + R₂); em PARALELO mantêm a mesma tensão (1/R_eq = 1/R₁ + 1/R₂, e para dois iguais R_eq = R/2). Ligar aparelhos em excesso no mesmo benjamim (associação em paralelo!) diminui a resistência equivalente, dispara a corrente total (i = U/R_eq) e provoca superaquecimento por efeito Joule (P = R·i²) — causa conhecida de incêndio elétrico em residências!',
             pontosChave: [
               'Disjuntor/fusível deve ser ligado sempre em SÉRIE para interromper toda a corrente em sobrecarga.',
               'Consumo de energia elétrica: E = P(kW) × Δt(h) em kWh.',
@@ -574,7 +579,7 @@ export const TEORIA_MILITARES_CIENCIAS: ModuloDisciplinaTeoria[] = [
             '2. Aplicando P = U·i ⇒ i = 6.600 / 220 = 30 A.',
             '3. Um disjuntor de 25 A desarmaria por sobrecarga, prevenindo incêndio Classe C por efeito Joule.',
           ],
-          conclusaoBanca: 'A UEMA e bancas de bombeiros adoram associar potência elétrica com segurança predial.',
+          conclusaoBanca: 'Associe potência elétrica com segurança predial.',
         },
         pegadinhasComparadas: [
           {
@@ -619,7 +624,7 @@ export const TEORIA_MILITARES_CIENCIAS: ModuloDisciplinaTeoria[] = [
           'Teorema da Energia Cinética: W_total = ΔE_c · Conservação sem atrito: E_m(A) = E_m(B)',
         ],
         resumoDoutrinario:
-          'Mecânica é o pilar clássico das provas de Física do CFO-PMMA (PAES/UEMA). Dominar a conversão rápida m/s ↔ km/h, leitura de áreas em gráficos v × t (igual a ΔS!), equação de Torricelli e conservação de energia resolve a maioria absoluta das questões quantitativas em poucos segundos.',
+          'Mecânica é a base da Física. Dominar a conversão rápida m/s ↔ km/h, leitura de áreas em gráficos v × t (igual a ΔS!), equação de Torricelli e conservação de energia ajuda a resolver as questões quantitativas.',
         secoesDoutrina: [
           {
             titulo: '1. Cinemática e Gráficos v × t',
@@ -631,12 +636,14 @@ export const TEORIA_MILITARES_CIENCIAS: ModuloDisciplinaTeoria[] = [
             ],
           },
           {
-            titulo: '2. Leis de Newton e Força de Atrito',
-            conteudo:
-              '1ª Lei (inércia): em repouso ou MRU, F_res = 0. 2ª Lei: F_res = m·a. 3ª Lei (ação e reação): forças de mesmo módulo e direção, sentidos opostos, atuando em CORPOS DIFERENTES (por isso nunca se anulam!). Na superfície horizontal sem força vertical extra, N = P = m·g e f_at = μ·N.',
+            titulo: 'Leis de Newton e Atrito',
+            conteudo: 'A 1ª Lei (inércia) afirma que um corpo mantém o repouso ou o movimento retilíneo uniforme quando a resultante das forças é nula — por isso o cinto de segurança é indispensável numa frenagem brusca. A 2ª Lei relaciona força resultante, massa e aceleração (F = m·a). A 3ª Lei (ação e reação) diz que as forças de interação têm mesma intensidade e direção e sentidos opostos, mas atuam em corpos diferentes, por isso nunca se anulam entre si. O atrito estático impede o deslizamento até um valor máximo (μe·N); em movimento atua o atrito cinético (μc·N), em geral menor.',
             pontosChave: [
-              'Ação e reação atuam sempre em corpos distintos — Peso e Normal no mesmo corpo NÃO são par ação-reação!',
-              'Atrito estático máximo costuma ser maior que o atrito cinético (por isso pneu travado derrapa mais!).',
+              'Inércia explica o uso do cinto de segurança.',
+              'F = m·a.',
+              'Ação e reação atuam em corpos diferentes.',
+              'Superfície horizontal sem força vertical extra: N = P = m·g.',
+              'Peso e normal que atuam no mesmo corpo não formam par de ação e reação.',
             ],
           },
           {
@@ -646,6 +653,8 @@ export const TEORIA_MILITARES_CIENCIAS: ModuloDisciplinaTeoria[] = [
             pontosChave: [
               'Potência média: P = W/Δt = F·v.',
               'Queda livre de 20 m (g = 10): v = √(2×10×20) = √400 = 20 m/s (72 km/h) — independente do peso do corpo.',
+              'Dobrar a velocidade quadruplica a energia cinética e a distância de frenagem.',
+              'Energia potencial elástica da mola: k·x²/2.',
             ],
           },
           {
@@ -654,7 +663,7 @@ export const TEORIA_MILITARES_CIENCIAS: ModuloDisciplinaTeoria[] = [
               'Quantidade de movimento Q = m·v e Impulso I = F·Δt = ΔQ. É por isso que colchões infláveis de resgate, airbags e para-choques reduzem drasticamente a força média F de impacto: eles AUMENTAM o tempo de parada (Δt) para o mesmo ΔQ!',
             pontosChave: [
               'Em colisões isoladas, conserva-se sempre a quantidade de movimento total (Q_antes = Q_depois).',
-              'Colisão elástica conserva também energia cinética; inelástica perde energia cinética (corpos seguem juntos).',
+              'Colisão elástica conserva também energia cinética; inelástica perde energia cinética, e na perfeitamente inelástica os corpos seguem juntos.',
             ],
           },
         ],
@@ -684,7 +693,7 @@ export const TEORIA_MILITARES_CIENCIAS: ModuloDisciplinaTeoria[] = [
             '2. A velocidade dobrou (36 → 72 km/h, ou 10 → 20 m/s).',
             '3. Como d é proporcional a v₀², a distância multiplica por 2² = 4 ⇒ d = 4 × 10 = 40 m!',
           ],
-          conclusaoBanca: 'Questão clássica interdisciplinar entre Física e Direção Defensiva.',
+          conclusaoBanca: 'Questão interdisciplinar entre Física e Direção Defensiva.',
         },
         pegadinhasComparadas: [
           {
@@ -743,7 +752,7 @@ export const TEORIA_MILITARES_CIENCIAS: ModuloDisciplinaTeoria[] = [
           'PG: a_n = a₁ · q^(n−1)  |  S_∞ = a₁ / (1 − q) quando |q| < 1',
         ],
         resumoDoutrinario:
-          'Bloco de maior densidade algébrica do PAES/UEMA (CFO-PMMA) e presente também em PMPI/PMTO. Questões de lucro máximo/altura máxima (y_v), crescimento populacional/meia-vida (exponencial/log) e soma de parcelas regulares (PA/PG) aparecem todos os anos com formato previsível.',
+          'Três situações para reconhecer: lucro máximo ou altura máxima (y_v), crescimento populacional ou meia-vida (exponencial/log) e soma de parcelas regulares (PA/PG).',
         secoesDoutrina: [
           {
             titulo: '1. Função Afim e Quadrática (Problemas de Máximo e Mínimo)',
@@ -752,12 +761,13 @@ export const TEORIA_MILITARES_CIENCIAS: ModuloDisciplinaTeoria[] = [
             pontosChave: [
               'Soma das raízes: x₁ + x₂ = −b/a · Produto das raízes: x₁·x₂ = c/a (Girard).',
               'Δ > 0 (2 raízes reais distintas), Δ = 0 (raiz dupla), Δ < 0 (sem raízes reais).',
+              'Função afim: crescente se a > 0 e decrescente se a < 0. A reta corta o eixo y em b.',
             ],
           },
           {
             titulo: '2. Exponenciais e Logaritmos sem Sofrimento',
             conteudo:
-              'Em equações exponenciais, iguale as bases para igualar os expoentes (ex.: 8^x = 16 ⇒ 2^{3x} = 2⁴ ⇒ x = 4/3). Nos logaritmos, lembre as 3 propriedades: log(A·B) = log A + log B; log(A/B) = log A − log B; log(A^k) = k·log A. Valores decorados que salvam tempo: log₂ ≈ 0,301 e log₃ ≈ 0,477.',
+              'Em equações exponenciais, iguale as bases para igualar os expoentes (ex.: 8^x = 16 ⇒ 2^{3x} = 2⁴ ⇒ x = 4/3). Nos logaritmos, lembre as 3 propriedades: log(A·B) = log A + log B; log(A/B) = log A − log B; log(A^k) = k·log A. Valores decorados que salvam tempo: log 2 ≈ 0,301 e log 3 ≈ 0,477.',
             pontosChave: [
               'Condição de existência: logaritmando > 0, base > 0 e base ≠ 1!',
               'Mudança de base: log_b(a) = log(a) / log(b).',
@@ -852,12 +862,12 @@ export const TEORIA_MILITARES_CIENCIAS: ModuloDisciplinaTeoria[] = [
           'Trigonometria: SOH-CAH-TOA · Fundamental: sen²x + cos²x = 1',
         ],
         resumoDoutrinario:
-          'Geometria plana e espacial rendem pontos seguros nas provas do CFO-PMMA e PMs quando você memoriza a regra do fator 1/3 (tudo que tem ponta: pirâmide e cone!) e a lei de escala (se o lado dobra, área ×4 e volume ×8!).',
+          'Em geometria plana e espacial, memorize a regra do fator 1/3 (tudo que tem ponta: pirâmide e cone!) e a lei de escala (se o lado dobra, área ×4 e volume ×8!).',
         secoesDoutrina: [
           {
             titulo: '1. Escala Linear, de Área e de Volume',
             conteudo:
-              'Esta é uma das maiores pegadinhas de provas militares: se duas figuras semelhantes têm razão linear k, a razão das ÁREAS é k² e a razão dos VOLUMES é k³. Exemplo: dobrando o raio de um reservatório cilíndrico (mantendo a altura), o volume quadruplica (r²); dobrando todas as dimensões de uma caixa, o volume multiplica por 2³ = 8.',
+              'Se duas figuras semelhantes têm razão linear k, a razão das ÁREAS é k² e a razão dos VOLUMES é k³. Exemplo: dobrando o raio de um reservatório cilíndrico (mantendo a altura), o volume quadruplica (r²); dobrando todas as dimensões de uma caixa, o volume multiplica por 2³ = 8.',
             pontosChave: [
               '1 m³ = 1.000 litros · 1 dm³ = 1 litro · 1 cm³ = 1 mL.',
             ],
@@ -868,6 +878,7 @@ export const TEORIA_MILITARES_CIENCIAS: ModuloDisciplinaTeoria[] = [
               'Sólidos com bases paralelas iguais (prismas, paralelepípedos e cilindros): V = A_base × h. Sólidos com vértice/ponta (pirâmides e cones): V = (A_base × h) ÷ 3. Esfera: V = (4/3)·π·r³ e área superficial A = 4·π·r².',
             pontosChave: [
               'Cilindro + cone de mesma base e mesma altura: o cone tem exatamente 1/3 do volume do cilindro.',
+              '1 m³ equivale a 1.000 litros.',
             ],
           },
           {
@@ -881,9 +892,11 @@ export const TEORIA_MILITARES_CIENCIAS: ModuloDisciplinaTeoria[] = [
           {
             titulo: '4. Aplicações Táticas (Altura de Edifício e Reservatórios)',
             conteudo:
-              'Em questões de bombeiros e oficiais, a trigonometria calcula o comprimento ideal da escada Magirus (hipotenusa!) e a altura atingida em fachadas. Sempre desenhe o triângulo retângulo antes de escolher seno, cosseno ou tangente.',
+              'Em situações de salvamento, a trigonometria calcula o comprimento ideal da escada Magirus (hipotenusa!) e a altura atingida em fachadas. Sempre desenhe o triângulo retângulo antes de escolher seno, cosseno ou tangente.',
             pontosChave: [
               'Com cateto oposto e adjacente (sem hipotenusa), use tangente!',
+              'Exemplo: uma escada de 10 m apoiada a 60° do chão alcança 10 · sen 60° ≈ 8,66 m de altura, com o pé a 10 · cos 60° = 5 m da parede.',
+              'Exemplo: um reservatório cilíndrico com 2 m de raio e 3 m de altura tem V = π · 2² · 3 ≈ 37,7 m³, ou cerca de 37.700 litros.',
             ],
           },
         ],
@@ -917,7 +930,7 @@ export const TEORIA_MILITARES_CIENCIAS: ModuloDisciplinaTeoria[] = [
         pegadinhasComparadas: [
           {
             certo: 'Dobrar todas as dimensões lineares de um cubo multiplica seu volume por 2³ = 8.',
-            pegadinha: 'Afirmar que o volume apenas dobra ou quadruplica.',
+            pegadinha: 'Afirmar que, ao dobrar todas as arestas de um cubo, o volume apenas dobra.',
           },
           {
             certo: 'O volume de um cone ou pirâmide é (A_base × h) dividido por 3.',
@@ -974,6 +987,7 @@ export const TEORIA_MILITARES_CIENCIAS: ModuloDisciplinaTeoria[] = [
               'Sempre que ler "pelo menos um", calcule 100% menos a chance de NENHUM ocorrer! Exemplo: ao lançar uma moeda 3 vezes, P(pelo menos 1 cara) = 1 − P(3 coroas) = 1 − (1/2)³ = 1 − 1/8 = 7/8 = 87,5%.',
             pontosChave: [
               'Na probabilidade condicional P(A|B), o espaço amostral é reduzido para B!',
+              'Eventos independentes: multiplicam-se as probabilidades. Mutuamente exclusivos: somam-se.',
             ],
           },
           {
@@ -982,6 +996,7 @@ export const TEORIA_MILITARES_CIENCIAS: ModuloDisciplinaTeoria[] = [
               'Multiplicação de matrizes A_(m×n) · B_(n×p) só existe quando o nº de colunas de A iguala o nº de linhas de B (resultando em m×p), e em geral A·B ≠ B·A (não comutativa!). Um sistema linear quadrado é possível e determinado (SPD — solução única) quando det(A) ≠ 0.',
             pontosChave: [
               'Se uma linha ou coluna é nula ou proporcional a outra, o determinante é ZERO.',
+              'Determinante 2×2: ad − bc. Se for zero, a matriz não tem inversa.',
             ],
           },
           {
@@ -1006,7 +1021,7 @@ export const TEORIA_MILITARES_CIENCIAS: ModuloDisciplinaTeoria[] = [
           {
             sigla: 'INVERTEU = IGUAL → COMBINAÇÃO',
             significado: 'Troque os nomes: se for o mesmo grupo, divida por p!',
-            aplicacao: 'Elimina a dúvida mais comum de combinatória em todas as bancas.',
+            aplicacao: 'Resolve uma dúvida comum de combinatória.',
           },
         ],
         exemploAplicado: {
@@ -1017,7 +1032,7 @@ export const TEORIA_MILITARES_CIENCIAS: ModuloDisciplinaTeoria[] = [
             '1. Dupla (A, B) é igual a (B, A) → Combinação.',
             '2. C(6,2) = (6 × 5) / 2 = 15 duplas distintas.',
           ],
-          conclusaoBanca: 'A banca sempre coloca 30 (Arranjo A(6,2)) como distrator principal!',
+          conclusaoBanca: 'O distrator típico é 30, resultado do arranjo A(6,2).',
         },
         pegadinhasComparadas: [
           {

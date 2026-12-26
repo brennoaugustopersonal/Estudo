@@ -1,4 +1,5 @@
 import type { Questao } from '../types';
+import { gerarQuestoesDosNucleos } from '../data/nucleosTreino';
 import { gerarQuestoesNormativasEPortugues } from './engineNormativoPortugues';
 import { gerarQuestoesTransitoContran } from './engineTransitoContran';
 import { gerarQuestoesLepMilitar } from './engineLepMilitar';
@@ -16,9 +17,9 @@ import { gerarQuestoesExatasTiContabMassivo } from './engineExatasTiContabMassiv
 import { gerarQuestoesCasuisticaIntegradaMassivo } from './engineCasuisticaIntegradaMassivo';
 
 /** Questões que só trocam os números: o bastante para treinar o método. */
-export const MAXIMO_POR_MOLDE = 8;
+export const MAXIMO_POR_MOLDE = 4;
 /** Questões que um mesmo gerador pode oferecer sobre um tópico. */
-export const MAXIMO_POR_GERADOR_NO_TOPICO = 40;
+export const MAXIMO_POR_GERADOR_NO_TOPICO = 20;
 
 const normalizar = (texto: string) =>
   texto.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\s+/g, ' ').trim();
@@ -45,6 +46,7 @@ export interface BancoTreino {
 /** Junta os geradores de treino e mantém uma só questão de cada conteúdo. */
 export function gerarBancoTreino(curadas: Questao[] = []): BancoTreino {
   const geradas = [
+    gerarQuestoesDosNucleos(),
     gerarQuestoesNormativasEPortugues(),
     gerarQuestoesTransitoContran(),
     gerarQuestoesLepMilitar(),
