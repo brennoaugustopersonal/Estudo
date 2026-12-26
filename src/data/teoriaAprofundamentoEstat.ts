@@ -121,7 +121,7 @@ export const TEORIA_APROFUNDAMENTO_ESTAT: Record<string, ConteudoAprofundadoTopi
       {
         sigla: 'POISSON: E(X) = Var(X) = lambda · BINOMIAL: E(X) = np > Var(X) = npq',
         significado: 'Identidade de momentos para identificar a distribuição em segundos',
-        aplicacao: 'No Cebraspe, sempre confira se E(X) = Var(X) antes de fazer contas longas!',
+        aplicacao: 'Compare E(X) com Var(X) antes de fazer contas longas.',
       },
       {
         sigla: 'p-VALOR PEQUENO (< alfa) → H0 CAI FORA (Rejeita H0!)',

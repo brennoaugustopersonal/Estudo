@@ -152,7 +152,7 @@ export const TEORIA_EXPANSAO_PROFUNDA_3: Record<string, TopicoTeoriaItem[]> = {
         '2FN (em 1FN + sem dependência funcional PARCIAL de parte da chave composta) | 3FN (em 2FN + sem dependência funcional TRANSITIVA entre atributos não-chave)',
       ],
       resumoDoutrinario:
-        'No Bloco II da Polícia Federal (36 itens de TI), as três primeiras Formas Normais são cobradas assim: (1) 1FN elimina atributos multivalorados/compostos; (2) 2FN só precisa ser verificada quando a chave primária é COMPOSTA (toda tabela em 1FN com PK simples já está automaticamente em 2FN!); (3) 3FN elimina dependências transitivas (quando um atributo não-chave A determina outro atributo não-chave B, ex.: CEP → Cidade). A Forma Normal de Boyce-Codd (BCNF) reforça a 3FN exigindo que todo determinante funcional seja uma superchave.',
+        'No Bloco II da Polícia Federal (36 itens de TI), as três primeiras Formas Normais funcionam assim: (1) 1FN elimina atributos multivalorados/compostos; (2) 2FN só precisa ser verificada quando a chave primária é COMPOSTA (toda tabela em 1FN com PK simples já está automaticamente em 2FN!); (3) 3FN elimina dependências transitivas (quando um atributo não-chave A determina outro atributo não-chave B, ex.: CEP → Cidade). A Forma Normal de Boyce-Codd (BCNF) reforça a 3FN exigindo que todo determinante funcional seja uma superchave.',
       armadilhaBanca:
         'Dizer que toda chave estrangeira é obrigatoriamente NOT NULL ou que uma tabela com chave primária simples pode violar a 2ª Forma Normal (impossível se estiver em 1FN!).',
       questoesRelacionadasIds: [],

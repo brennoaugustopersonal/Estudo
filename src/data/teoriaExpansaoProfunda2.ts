@@ -305,7 +305,7 @@ export const TEORIA_EXPANSAO_PROFUNDA_2: Record<string, TopicoTeoriaItem[]> = {
         'Menagem (Art. 263 CPPM): Medida cautelar restritiva (cumprida em casa, quartel ou cidade) para crimes cuja pena máxima não exceda 4 anos; tempo cumprido em quartel/prisão é computado na pena (detração), mas em residência não se computa (Art. 268)',
       ],
       resumoDoutrinario:
-        'Os prazos do IPM no CPPM são cobrados de forma direta: 20 dias (preso — improrrogável) e 40 dias + 20 de prorrogação (solto). O IPM tem natureza inquisitorial e dispensável (Art. 28 CPPM) quando o MP Militar já dispõe de elementos suficientes. Diferente do CPP comum, o CPPM prevê a figura do Escrivão do IPM (designado pelo encarregado: 2º ou 1º Tenente se indiciado for oficial; sargento/subtenente nos demais casos).',
+        'Prazos do IPM no CPPM: 20 dias (preso — improrrogável) e 40 dias + 20 de prorrogação (solto). O IPM tem natureza inquisitorial e dispensável (Art. 28 CPPM) quando o MP Militar já dispõe de elementos suficientes. Diferente do CPP comum, o CPPM prevê a figura do Escrivão do IPM (designado pelo encarregado: 2º ou 1º Tenente se indiciado for oficial; sargento/subtenente nos demais casos).',
       armadilhaBanca:
         'Trocar o prazo do IPM (20d preso / 40+20d solto) pelo prazo do IP comum do CPP (10d preso / 30d solto) ou afirmar que o prazo de 20 dias com indiciado preso pode ser prorrogado por mais 20 dias.',
       questoesRelacionadasIds: [],

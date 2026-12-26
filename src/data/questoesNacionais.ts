@@ -406,7 +406,7 @@ export const QUESTOES_NACIONAIS: Questao[] = [
     padraoCobranca: 'Mistura de premissa verdadeira com atribuição de outro órgão do art. 144 CF.',
     padraoErroExplorado: 'Ignorar a cláusula de exclusividade da Polícia Federal na função de polícia judiciária da União.',
     armadilhaIdentificada: 'A assertiva copia literalmente o § 2º no início para induzir o candidato a marcar Certo sem ler o final.',
-    estrategiaResolucao: 'Em itens longos do Cebraspe, leia o núcleo do verbo final e cheque se a competência pertence exatamente ao órgão citado no sujeito.',
+    estrategiaResolucao: 'Em itens longos, leia o núcleo do verbo final e cheque se a competência pertence exatamente ao órgão citado no sujeito.',
     nivelDificuldade: 'Fácil',
     statusLegislacao: 'VIGENTE',
     fonteOficialUrl: 'https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm',

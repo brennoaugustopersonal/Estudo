@@ -362,7 +362,7 @@ const TEORIA_BASE_DATA: ModuloDisciplinaTeoria[] = [
           {
             sigla: 'S-E-I-D-O (Inquérito Policial)',
             significado: 'Sigiloso, Escrito, Inquisitivo, Dispensável, Oficioso/Oficial e Indisponível',
-            aplicacao: 'Ajuda a memorizar as 6 características cobradas em questões conceituais.',
+            aplicacao: 'Ajuda a memorizar as 6 características.',
           },
         ],
         armadilhaBanca:

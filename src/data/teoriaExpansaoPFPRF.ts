@@ -46,7 +46,7 @@ export const TEORIA_EXPANSAO_PF_PRF: Record<string, TopicoTeoriaItem[]> = {
         },
       ],
       dicasProva: [
-        'No CEBRASPE, identifique imediatamente a natureza jurídica da vítima: Correios/CEF/IBAMA/INSS (Federal) vs Banco do Brasil/Petrobras (Estadual).',
+        'Identifique imediatamente a natureza jurídica da vítima: Correios/CEF/IBAMA/INSS (Federal) vs Banco do Brasil/Petrobras (Estadual).',
         'Para o Incidente de Deslocamento de Competência (IDC — grave violação a DH), a legitimidade ativa exclusiva é do Procurador-Geral da República (PGR) perante o STJ.',
         'Lembre que "polícia judiciária da União com exclusividade" não impede o Ministério Público de investigar por PIC nem CPI de apurar fatos determinados.',
       ],
@@ -410,7 +410,7 @@ export const TEORIA_EXPANSAO_PF_PRF: Record<string, TopicoTeoriaItem[]> = {
         {
           sigla: 'I = F·Δt (Mais tempo, Menos força)',
           significado: 'Airbag e para-choque deformável aumentam o tempo de colisão (Δt) mantendo o mesmo ΔQ, logo diminuem drasticamente a força de impacto no corpo.',
-          aplicacao: 'Questão do CEBRASPE afirmando que o airbag diminui o impulso (ERRADO — o impulso ΔQ é o mesmo, o que diminui é a FORÇA MÉDIA!).',
+          aplicacao: 'Item afirmando que o airbag diminui o impulso (ERRADO — o impulso ΔQ é o mesmo, o que diminui é a FORÇA MÉDIA!).',
         },
       ],
       dicasProva: [

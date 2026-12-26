@@ -495,7 +495,7 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
         conceitoChave: 'Crase obrigatória por regência de verbo bitransitivo',
         padraoCobranca: 'Teste de supressão de crase CEBRASPE',
         padraoErroExplorado: 'Achar que crase antes de termo modificado por adjetivo é facultativa.',
-        armadilhaIdentificada: 'A frase é clássica do CEBRASPE ("manteria a correção..."). Teste com masculino: "impôs AO órgão federal".',
+        armadilhaIdentificada: 'Diante de "manteria a correção", teste com masculino: "impôs AO órgão federal".',
         estrategiaResolucao: 'Se no masculino vira "ao", a crase é obrigatória.',
         nivelDificuldade: 'Médio',
         statusLegislacao: 'VIGENTE',

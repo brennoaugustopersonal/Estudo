@@ -288,7 +288,7 @@ export const TEORIA_APROFUNDAMENTO_ADM: Record<string, ConteudoAprofundadoTopico
       {
         sigla: 'OUTORGA = LEI + TITULARIDADE · DELEGAÇÃO = CONTRATO + EXECUÇÃO',
         significado: 'Diferenciação essencial entre criar entidade estatal e conceder serviço a empresa privada',
-        aplicacao: 'Aplica-se diretamente nas questões do Cebraspe sobre descentralização.',
+        aplicacao: 'Aplica-se às questões sobre descentralização.',
       },
     ],
     dicasProva: [

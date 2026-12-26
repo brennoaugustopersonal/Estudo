@@ -148,6 +148,8 @@ export function gerarQuestoesDireitoCasos(): Questao[] {
     const taxaTxt = m.pop <= 50000 ? '0,4%' : m.pop <= 500000 ? '0,3%' : '0,2%';
     const teto = Math.round(m.pop * taxa);
     const banca = bancas[i % bancas.length];
+    // A letra do fim só distingue os itens da lista; no enunciado ela lia como conjunção.
+    const nome = m.nome.replace(/ [A-H]$/, '');
 
     out.push(
       criarMC({
@@ -161,15 +163,15 @@ export function gerarQuestoesDireitoCasos(): Questao[] {
         disciplinaId: 'especifica-gmi',
         topicoId: 'lei-13022',
         topicoNome: 'Limites de Efetivo das Guardas Municipais (Art. 7º Lei nº 13.022/2014)',
-        enunciado: `Considerando ${artigo} ${m.nome} com população oficial de ${m.pop.toLocaleString('pt-BR')} habitantes, qual é o percentual limite e o efetivo MÁXIMO permitido para sua Guarda Municipal segundo o Art. 7º da Lei Federal nº 13.022/2014?`,
+        enunciado: `Considerando ${artigo} ${nome} com população oficial de ${m.pop.toLocaleString('pt-BR')} habitantes, qual é o percentual limite e o efetivo MÁXIMO permitido para sua Guarda Municipal segundo o Art. 7º da Lei Federal nº 13.022/2014?`,
         corretaTexto: `${taxaTxt} da população: até ${teto.toLocaleString('pt-BR')} guardas.`,
-        corretaJust: `Art. 7º Lei 13.022/14: <=50 mil (0,4%), >50 mil até 500 mil (0,3%), >500 mil (0,2%). ${taxaTxt} × ${m.pop.toLocaleString('pt-BR')} = ${teto.toLocaleString('pt-BR')}.`,
+        corretaJust: `Art. 7º Lei 13.022/14: até 50 mil (0,4%), mais de 50 mil e menos de 500 mil (0,3%), >500 mil (0,2%). ${taxaTxt} × ${m.pop.toLocaleString('pt-BR')} = ${teto.toLocaleString('pt-BR')}.`,
         distratores: [
           { texto: `${taxa === 0.004 ? '0,3%' : '0,4%'} da população: até ${Math.round(m.pop * (taxa === 0.004 ? 0.003 : 0.004)).toLocaleString('pt-BR')} guardas.`, just: `O percentual de ${taxa === 0.004 ? '0,3% vale para mais de 50 mil e menos de 500 mil' : '0,4% só vale até 50 mil'} habitantes.` },
           { texto: `${taxa === 0.002 ? '0,3%' : '0,2%'} da população: até ${Math.round(m.pop * (taxa === 0.002 ? 0.003 : 0.002)).toLocaleString('pt-BR')} guardas.`, just: `O percentual de ${taxa === 0.002 ? '0,3% vale para mais de 50 mil e menos de 500 mil' : '0,2% só vale acima de 500 mil'} habitantes.` },
           { texto: `1,0% da população: até ${Math.round(m.pop * 0.01).toLocaleString('pt-BR')} guardas.`, just: 'A Lei 13.022/14 não prevê percentual de 1,0% em nenhuma faixa.' },
         ],
-        explicacao: `Art. 7º da Lei nº 13.022/2014:\n- Até 50.000 hab.: 0,4%\n- Mais de 50.000 até 500.000 hab. (caso de Imperatriz!): 0,3%\n- Mais de 500.000 hab.: 0,2%.\nCálculo: ${m.pop.toLocaleString('pt-BR')} × ${taxaTxt} = ${teto.toLocaleString('pt-BR')} guardas.`,
+        explicacao: `Art. 7º da Lei nº 13.022/2014:\n- Até 50.000 hab.: 0,4%\n- Mais de 50.000 e menos de 500.000 hab. (caso de Imperatriz!): 0,3%\n- Mais de 500.000 hab.: 0,2%.\nCálculo: ${m.pop.toLocaleString('pt-BR')} × ${taxaTxt} = ${teto.toLocaleString('pt-BR')} guardas.`,
         conceitoChave: 'Art. 7º Lei 13.022/14: 0,4% (<=50k) | 0,3% (50k–500k) | 0,2% (>500k).',
         armadilha: 'Confundir 0,3% (0,003) com 3% (0,03) ou errar a faixa de Imperatriz (0,3%).',
         estrategia: 'Quanto MAIOR a cidade, MENOR o percentual: 0,4% -> 0,3% -> 0,2%.',
@@ -192,9 +194,9 @@ export function gerarQuestoesDireitoCasos(): Questao[] {
         disciplinaId: 'especifica-gmi',
         topicoId: 'lei-13022',
         topicoNome: 'Limites de Efetivo da Guarda Municipal (Art. 7º)',
-        enunciado: `Nos termos do Art. 7º da Lei nº 13.022/2014, ${artigo} ${m.nome} com ${m.pop.toLocaleString('pt-BR')} habitantes pode manter guarda municipal com efetivo máximo legal de ${tetoMostrado.toLocaleString('pt-BR')} integrantes.`,
+        enunciado: `Nos termos do Art. 7º da Lei nº 13.022/2014, ${artigo} ${nome} com ${m.pop.toLocaleString('pt-BR')} habitantes pode manter guarda municipal com efetivo máximo legal de ${tetoMostrado.toLocaleString('pt-BR')} integrantes.`,
         gabarito: certo ? 'C' : 'E',
-        explicacao: `${certo ? 'CERTO' : 'ERRADO'}. O Art. 7º da Lei nº 13.022/2014 limita o efetivo da Guarda Municipal a 0,4% (até 50 mil hab.), 0,3% (>50 mil até 500 mil) e 0,2% (>500 mil). Para ${m.pop.toLocaleString('pt-BR')} hab., aplica-se ${taxaTxt} = máximo de ${teto.toLocaleString('pt-BR')} guardas.`,
+        explicacao: `${certo ? 'CERTO' : 'ERRADO'}. O Art. 7º da Lei nº 13.022/2014 limita o efetivo da Guarda Municipal a 0,4% (até 50 mil hab.), 0,3% (mais de 50 mil e menos de 500 mil) e 0,2% (>500 mil). Para ${m.pop.toLocaleString('pt-BR')} hab., aplica-se ${taxaTxt} = máximo de ${teto.toLocaleString('pt-BR')} guardas.`,
         justC: certo ? `CORRETA. ${taxaTxt} de ${m.pop.toLocaleString('pt-BR')} = ${teto.toLocaleString('pt-BR')}.` : `INCORRETA. O teto exato é ${teto.toLocaleString('pt-BR')} (${taxaTxt}).`,
         justE: certo ? `INCORRETA. A conta está certa: ${taxaTxt} de ${m.pop.toLocaleString('pt-BR')} = ${teto.toLocaleString('pt-BR')}.` : `CORRETA. O percentual correto é ${taxaTxt} (${teto.toLocaleString('pt-BR')} guardas).`,
         conceitoChave: 'Art. 7º Lei 13.022/14: 0,4% / 0,3% / 0,2%.',

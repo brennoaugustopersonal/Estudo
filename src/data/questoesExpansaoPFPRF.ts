@@ -488,7 +488,7 @@ export const QUESTOES_EXPANSAO_PF_PRF: Questao[] = [
     conceitoChave: 'Art. 149 CP (STF): NÃO exige cárcere físico ou vigilância armada — condições degradantes ou jornada exaustiva já consumam o crime.',
     padraoCobranca: 'Item que tenta exigir "algemas/cárcere" para tipificar trabalho escravo.',
     padraoErroExplorado: 'Aferrar-se ao conceito histórico colonial de escravidão com cerceamento físico absoluto.',
-    armadilhaIdentificada: 'A palavra "imprescindível" acoplada a "vigilância armada" denuncia o erro típico do CEBRASPE.',
+    armadilhaIdentificada: 'A palavra "imprescindível" acoplada a "vigilância armada" denuncia o erro do item.',
     estrategiaResolucao: 'No Art. 149 CP os 4 núcleos são ligados por OU: forçado OU exaustiva OU degradante OU dívida.',
     nivelDificuldade: 'Fácil',
     statusLegislacao: 'VIGENTE',

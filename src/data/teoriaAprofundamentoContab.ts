@@ -527,7 +527,7 @@ export const TEORIA_APROFUNDAMENTO_CONTAB: Record<string, ConteudoAprofundadoTop
       },
     ],
     dicasProva: [
-      'Na DFC pelo CPC 03, no Brasil a CVM/CPC classifica tradicionalmente Dividendos PAGOS no Fluxo de FINANCIAMENTO (embora o CPC 03 permita Operacional para entidades não financeiras com recomendação de consistência — em provas do Cebraspe, Dividendos PAGOS = Financiamento; Dividendos RECEBIDOS de investidas = Investimento ou Operacional conforme regra da questão, e aquisição de imobilizado à vista = Investimento!).',
+      'Na DFC pelo CPC 03, no Brasil a CVM/CPC classifica tradicionalmente Dividendos PAGOS no Fluxo de FINANCIAMENTO (embora o CPC 03 permita Operacional para entidades não financeiras com recomendação de consistência — na classificação usual, Dividendos PAGOS = Financiamento; Dividendos RECEBIDOS de investidas = Investimento ou Operacional conforme regra da questão, e aquisição de imobilizado à vista = Investimento!).',
       'Ajuste de Exercícios Anteriores (erro contábil de ano passado ou mudança de política contábil): NÃO entra na DRE deste ano — vai direto para o Patrimônio Líquido (DMPL/Lucros Acumulados)!',
     ],
     pegadinhasComparadas: [

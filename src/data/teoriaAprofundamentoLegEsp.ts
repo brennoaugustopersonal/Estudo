@@ -218,7 +218,7 @@ export const TEORIA_APROFUNDAMENTO_LEG_ESP: Record<string, ConteudoAprofundadoTo
       },
       {
         sigla: 'AÇÃO CONTROLADA: 12.850 (Comunicação Prévia) · 11.343 Drogas (Autorização Judicial)',
-        significado: 'Diferença entre associação e organização criminosa',
+        significado: 'Qual lei pede comunicação e qual pede autorização',
         aplicacao: 'Veja sempre qual lei o enunciado cita para responder se precisa de comunicação ou autorização judicial.',
       },
     ],
