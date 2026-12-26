@@ -83,6 +83,8 @@ export function distribuirQuestao(q: Questao): Questao {
     ...(saida as unknown as Questao),
     alternativas: itens.map((a, i) => ({ ...a, letra: LETRAS[i] })),
     gabaritoOficial: nova[q.gabaritoOficial],
+    gabaritoPreliminar: q.gabaritoPreliminar && nova[q.gabaritoPreliminar],
+    gabaritoDefinitivo: q.gabaritoDefinitivo && nova[q.gabaritoDefinitivo],
     justificativaAlternativas:
       q.justificativaAlternativas &&
       Object.fromEntries(

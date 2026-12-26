@@ -763,7 +763,7 @@ export const QUESTOES_EXPANSAO_IMPERATRIZ_1: Questao[] = [
     ],
     gabaritoOficial: 'D',
     explicacao:
-      'A opção correta é a letra D.\n\n1. Art. 301 do CTB: Não se impõe prisão em flagrante nem se exige fiança ao condutor que prestar PRONTO E INTEGRAL SOCORRO à vítima de sinistro de trânsito.\n2. Art. 306 do CTB (STJ/STF): A embriaguez ao volante é crime de PERIGO ABSTRATO (basta dirigir com concentração >= 0,3 mg/L no etilômetro ou >= 6 dg/L no sangue ou sinais de alteração psicomotora), dispensando perigo concreto ou acidente.',
+      'A opção correta é a letra D.\n\n1. Art. 301 do CTB: Não se impõe prisão em flagrante nem se exige fiança ao condutor que prestar PRONTO E INTEGRAL SOCORRO à vítima de sinistro de trânsito.\n2. Art. 306 do CTB (STJ/STF): A embriaguez ao volante é crime de PERIGO ABSTRATO (basta dirigir com concentração >= 0,3 mg/L de ar alveolar (leitura de 0,34 mg/L no etilômetro) ou >= 6 dg/L no sangue ou sinais de alteração psicomotora), dispensando perigo concreto ou acidente.',
     justificativaAlternativas: {
       A: 'INCORRETA. Viola diretamente o Art. 301 do CTB (benefício legal para incentivar o socorro imediato).',
       B: 'INCORRETA. O Art. 306 é crime de perigo ABSTRATO segundo jurisprudência pacífica do STF e STJ.',

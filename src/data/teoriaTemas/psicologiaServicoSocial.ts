@@ -91,7 +91,7 @@ export const AULAS_SERVICO_SOCIAL = [
     ],
     tabela: { titulo: 'Documentos do Serviço Social', colunas: ['Documento', 'Finalidade'], linhas: [['Estudo social', 'Conhecer e analisar a situação'], ['Relatório social', 'Descrever e informar'], ['Parecer social', 'Emitir opinião técnica conclusiva'], ['Laudo social', 'Responder a perícia']] },
     mnemonicos: [['A P A', 'Acesso, Permanência, Aprendizagem', 'O direito à educação tem três degraus.'], ['60 até 6, 75 até 18', 'Frequência exigida no Bolsa Família', 'Mesma lógica da LDB: 60% na pré-escola e 75% depois.']],
-    dicas: ['Resposta que “pune a família” raramente é a certa.', 'Se a escola faz tudo sozinha, falta a rede.'],
+    dicas: ['Diante de faltas, a escola procura a família e aciona a rede: punir não é o objetivo.', 'Se a escola faz tudo sozinha, falta a rede.'],
     pegadinhas: [['Visita domiciliar tem finalidade técnica e é combinada.', 'Tratá-la como inspeção surpresa.'], ['O cargo não substitui a assistência social.', 'Dizer que concede benefício eventual na escola.'], ['Parecer traz opinião fundamentada.', 'Confundir com relatório apenas descritivo.']],
     armadilha: 'Condicionalidade não é castigo. A lei usa a frequência para achar quem precisa de apoio.',
     exemplo: { titulo: 'Falta às segundas', cenario: 'Aluna de 10 anos falta toda segunda-feira. A mãe trabalha na feira de domingo e volta de madrugada.', passos: ['Entrevista com a mãe, sem acusar.', 'Estudo social: rotina, renda, rede de apoio.', 'Combinar com vizinha e escola o transporte de segunda.', 'Encaminhar ao CRAS para o PAIF e atualizar o Cadastro Único.', 'Acompanhar a frequência por 30 dias e registrar.'], conclusao: 'A resposta uniu escola, família e assistência social.' },

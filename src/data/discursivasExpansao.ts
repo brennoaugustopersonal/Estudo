@@ -42,7 +42,7 @@ export const CASOS_DISCURSIVOS_EXPANSAO: ProvaDiscursivaCaso[] = [
       { criterio: 'Regime Jurídico do Cronotacógrafo', pesoMaximo: 6, descricao: 'Relacionar obrigatoriedade e validade probatória.' },
     ],
     dicasRedacaoBanca: [
-      'Mostre passo a passo a fórmula utilizada para assegurar pontuação parcial e total na banca CEBRASPE.',
+      'Em cada cálculo, escreva a fórmula, a substituição dos valores e a unidade do resultado.',
     ],
   },
   {

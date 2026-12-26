@@ -39,7 +39,7 @@ export const CASOS_DISCURSIVOS_SUTRAN_ENFERMAGEM: ProvaDiscursivaCaso[] = [
       { criterio: 'Clareza Clínica e Norma Culta', pesoMaximo: 2, descricao: 'Redação técnica objetiva e organizada em parágrafos.' },
     ],
     dicasRedacaoBanca: [
-      'Mostre passo a passo a fórmula V ÷ (T × 3) para assegurar pontuação integral no cálculo.',
+      'Mostre passo a passo a fórmula V ÷ (T × 3), a substituição dos valores e a unidade do resultado.',
       'Nunca escreva que o Técnico descarta vacinas sozinho — sempre segregar, identificar e notificar o Enfermeiro/Coordenação!',
     ],
   },

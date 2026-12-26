@@ -376,7 +376,7 @@ export const TEORIA_ENFERMAGEM_SUTRAN: ModuloDisciplinaTeoria[] = [
         ],
         dicasProva: [
           'Na dúvida sobre culpa: deixou de fazer = negligência; fez precipitado/com risco = imprudência; fez sem saber a técnica = imperícia.',
-          'Verbalize "C-O-F-E-N" para cassação: só o Federal cassa!',
+          'A cassação é a única das cinco sanções reservada ao Conselho Federal.',
           'Cheque se o enunciado diz "exceto em urgência e emergência" ao falar de recusa de prescrição sem assinatura.',
         ],
         pegadinhasComparadas: [
@@ -1462,7 +1462,7 @@ export const TEORIA_ENFERMAGEM_SUTRAN: ModuloDisciplinaTeoria[] = [
         titulo: 'Direção Defensiva, Primeiros Socorros, Res. 996/23 & Crimes de Trânsito',
         subtitulo: 'Art. 306 embriaguez, homicídio/lesão culposa, racha, mobilidade elétrica e atendimento inicial no sinistro',
         artigosOuFundamentos: [
-          'CTB Art. 306 (embriaguez ao volante): crime de perigo abstrato (0,3 mg/L no etilômetro ou sinais notórios)',
+          'CTB Art. 306 (embriaguez ao volante): crime de perigo abstrato (0,3 mg/L de ar alveolar, leitura de 0,34 mg/L no etilômetro, ou sinais de alteração)',
           'CTB Art. 301: proibido prender em flagrante/exigir fiança se o condutor prestar pronto e integral socorro',
           'Resolução CONTRAN nº 996/2023: diferença entre bicicleta elétrica, autopropelido e ciclomotor',
           'Direção defensiva: 5 elementos (conhecimento, atenção, previsão, decisão, habilidade)',

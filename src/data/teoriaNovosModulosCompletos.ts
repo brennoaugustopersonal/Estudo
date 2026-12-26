@@ -1187,7 +1187,7 @@ export const TEORIA_NOVOS_MODULOS_COMPLETOS: ModuloDisciplinaTeoria[] = [
         ],
         miniQuizFixacao: [
           {
-            pergunta: 'Se acidentes passaram de 200 e "decreased by 25%", quantos restaram?',
+            pergunta: 'Eram 200 acidentes e o texto diz que o número "decreased by 25%". Quantos passaram a ser?',
             opcoes: ['50', '150', '175', '25'],
             corretaIndex: 1,
             explicacao: 'Queda de 25% de 200 = −50; restaram 150.',
