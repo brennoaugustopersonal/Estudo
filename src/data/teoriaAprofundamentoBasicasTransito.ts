@@ -28,7 +28,7 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_TRANSITO: Record<string, ConteudoApro
           'Existem exatamente três situações em que a norma culta admite o acento grave como FACULTATIVO: (1) Após a preposição ATÉ ("Seguiu a viatura até a / à avenida"); (2) Antes de pronome possessivo feminino singular ("Reportou o fato a / à sua chefia" — atenção: se o substantivo vier subentendido ou no plural sem artigo, há regras próprias; no singular expresso com artigo opcional é facultativa); (3) Antes de nome próprio feminino de pessoa ("Entregou a intimação a / à Maria"). Quanto aos pronomes demonstrativos "aquele(s), aquela(s), aquilo": ocorre crase sempre que o termo regente exigir a preposição "a"! Troque por "a este(a)/a isto": "Refiro-me àquele processo" (= Refiro-me a este processo — tem crase!).',
         pontosChave: [
           'Casa / Terra: Sem especificação = SEM crase ("Voltou a casa cedo", "Os marinheiros desceram a terra"). Especificadas = COM crase ("Voltou à casa dos pais", "Chegou à terra natal").',
-          'CEBRASPE cobra reescrita: se o enunciado diz que a retirada do acento grave mantém a correção gramatical, só será verdadeira se o caso for FACULTATIVO OU se a alteração mudar o artigo sem erro sintático (mas cuidado com alteração de sentido!).',
+          'CEBRASPE pode cobrar reescrita: se o enunciado diz que a retirada do acento grave mantém a correção gramatical, só será verdadeira se o caso for FACULTATIVO OU se a alteração mudar o artigo sem erro sintático (mas cuidado com alteração de sentido!).',
           'Lugares: "Vou a, volto da: crase há. Vou a, volto de: crase pra quê?" (à Bahia; a Brasília).',
           'Lugar especificado leva crase: "Vou à Brasília dos grandes monumentos".',
         ],
@@ -48,8 +48,8 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_TRANSITO: Record<string, ConteudoApro
         'Sequência padrão em prova: À autoridade / a ocorrências (ou às ocorrências) / às 14 horas / a (ou à) sua seção.',
     },
     jurisprudenciaVinculada: [
-      'Padrão CEBRASPE: Trocar crase facultativa antes de possessivo feminino plural ("às suas normas") x singular ("à/a sua norma") — no plural "às suas", se houver "as", só mantém a correção se o artigo plural acompanhar ("a suas" = preposição pura sem artigo; "às suas" = preposição + artigo).',
-      'Formato comum: questão direta com 4 lacunas combinando verbo no infinitivo (sem crase), masculino (sem crase), hora exata (com crase) e locução adverbial feminina (com crase).',
+      'Possessivo feminino: no singular, a crase é facultativa ("à sua norma" ou "a sua norma"). No plural, "a suas normas" (só preposição) e "às suas normas" (preposição + artigo) estão corretas; "à suas normas" está errada.',
+      'Para treinar: complete 4 lacunas combinando verbo no infinitivo (sem crase), masculino (sem crase), hora exata (com crase) e locução adverbial feminina (com crase).',
     ],
     miniQuizFixacao: [
       {
@@ -120,7 +120,7 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_TRANSITO: Record<string, ConteudoApro
     },
     jurisprudenciaVinculada: [
       'A pegadinha mistura troca semântica correta com erro sutil de "se" indeterminador vs apassivador para invalidar reescritas.',
-      'A banca cobra lacunas diretas de concordância nominal com "anexo/em anexo", "é necessário/é necessária a" e "bastante/bastantes".',
+      'Para treinar: complete lacunas de concordância nominal com "anexo/em anexo", "é necessário/é necessária a" e "bastante/bastantes".',
     ],
     miniQuizFixacao: [
       {
@@ -194,8 +194,8 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_TRANSITO: Record<string, ConteudoApro
         'Ambas as alterações mantêm correção gramatical possível, mas DESTROEM o sentido original do período.',
     },
     jurisprudenciaVinculada: [
-      'CEBRASPE: "À medida que" (proporcional — sempre com crase) vs "Na medida em que" (causal — sem crase e com "em"). Trocar uma pela outra altera o valor semântico!',
-      'CEBRASPE: "Haja vista" nunca pode virar "Haja visto".',
+      '"À medida que" (proporcional — sempre com crase) vs "Na medida em que" (causal — sem crase e com "em"). Trocar uma pela outra altera o valor semântico!',
+      '"Haja vista" nunca pode virar "Haja visto".',
     ],
     miniQuizFixacao: [
       {
@@ -222,7 +222,7 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_TRANSITO: Record<string, ConteudoApro
       {
         titulo: '1. A Fronteira Dogmática do CTB: Penalidades (Art. 256) vs Medidas Administrativas (Art. 269)',
         conteudo:
-          'A banca testa se o candidato sabe separar o que é PENALIDADE do que é MEDIDA ADMINISTRATIVA. As Penalidades (Art. 256 CTB) possuem natureza sancionatória punitiva e são aplicadas EXCLUSIVAMENTE pela AUTORIDADE DE TRÂNSITO (dirigente do órgão executivo ou rodoviário: DETRAN, PRF ou órgão municipal), após o devido processo administrativo com direito à defesa prévia e recurso. Já as Medidas Administrativas (Art. 269 CTB) possuem natureza acautelatória/preventiva imediata para fazer cessar o risco viário ou preservar a fiscalização e são adotadas DIRETAMENTE NA VIA PELO AGENTE DE TRÂNSITO no instante da abordagem — sem substituir e sem depender da imposição posterior da multa!',
+          'Separe o que é PENALIDADE do que é MEDIDA ADMINISTRATIVA. As Penalidades (Art. 256 CTB) possuem natureza sancionatória punitiva e são aplicadas EXCLUSIVAMENTE pela AUTORIDADE DE TRÂNSITO (dirigente do órgão executivo ou rodoviário: DETRAN, PRF ou órgão municipal), após o devido processo administrativo com direito à defesa prévia e recurso. Já as Medidas Administrativas (Art. 269 CTB) possuem natureza acautelatória/preventiva imediata para fazer cessar o risco viário ou preservar a fiscalização e são adotadas DIRETAMENTE NA VIA PELO AGENTE DE TRÂNSITO no instante da abordagem — sem substituir e sem depender da imposição posterior da multa!',
         pontosChave: [
           'As 6 penalidades vigentes (Art. 256 CTB): I – Advertência por escrito; II – Multa; III – Suspensão do direito de dirigir; V – Cassação da CNH; VI – Cassação da PPD; VII – Frequência obrigatória em curso de reciclagem. (Apreensão do veículo foi REVOGADA pela Lei 13.281/2016!).',
           'Mnemônico das Medidas Administrativas: quase todas começam pela letra "R" (Retenção do veículo, Remoção do veículo, Recolhimento da CNH/PPD/ACC, Recolhimento do CRV/CRLV, Realização de teste de alcoolemia, Recolhimento de animais, Realização de exames de aptidão). Exceções de "R": Transbordo do excesso de carga (começa com T, é Medida Adm!) e Advertência/Multa/Reciclagem (Reciclagem começa com R mas é PENALIDADE!).',

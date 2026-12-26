@@ -50,7 +50,7 @@ export const AULAS_GUIADAS_EXPANSAO: AulaGuiadaExpansao[] = [
           'Vestígio (§ 3º): todo objeto ou material bruto, visível ou latente, constatado ou recolhido, que se relaciona à infração penal.',
         ],
         pegadinha:
-          'As bancas afirmam que a cadeia de custódia começa apenas quando o perito criminal recebe o material na Central de Custódia. ERRADO! Começa já na preservação do local.',
+          'As bancas podem afirmar que a cadeia de custódia começa apenas quando o perito criminal recebe o material na Central de Custódia. ERRADO! Começa já na preservação do local.',
       },
       {
         titulo: '2. As 10 Etapas Cronológicas (Art. 158-B) — Ordem Exata',

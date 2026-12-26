@@ -709,7 +709,7 @@ const DIPLOMAS_LEI_SECA_RAW: DiplomaLegal[] = [
           {
             trecho: 'patrulhamento preventivo',
             tipo: 'PEGADINHA',
-            nota: 'Bancas FSADU trocam por "policiamento investigativo/repressivo judiciário". A GM atua preventivamente e encaminha flagrantes ao Delegado.',
+            nota: 'Bancas FSADU podem trocar por "policiamento investigativo/repressivo judiciário". A GM atua preventivamente e encaminha flagrantes ao Delegado.',
           },
           {
             trecho: 'uso progressivo da força',

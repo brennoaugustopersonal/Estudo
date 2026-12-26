@@ -13,7 +13,7 @@ export const QUESTOES_EXPANSAO_AVANCADA: Questao[] = [
     numeroOriginal: 401,
     disciplinaId: 'penal',
     disciplinaNome: 'Noções de Direito Penal',
-    topicoId: 'teoria-crime-elementos',
+    topicoId: 'penal-teoria-crime-erro',
     topicoNome: 'Teoria Analítica do Crime: Fato Típico, Ilicitude e Culpabilidade',
     enunciado:
       'Um agente efetua um disparo contra a vítima com intenção de matar, atingindo-a no braço. Embora ainda tivesse cinco munições no carregador e pudesse prosseguir na execução, sensibiliza-se, cessa voluntariamente os disparos e socorre a vítima ao hospital, evitando sua morte. Conforme o Art. 15 do Código Penal, trata-se de:',
@@ -99,7 +99,7 @@ export const QUESTOES_EXPANSAO_AVANCADA: Questao[] = [
     numeroOriginal: 403,
     disciplinaId: 'constitucional',
     disciplinaNome: 'Direito Constitucional',
-    topicoId: 'art-5-direitos-garantias',
+    topicoId: 'const-poderes-funcoes-essenciais-defesa',
     topicoNome: 'Artigo 5º da CF/88: Inviolabilidades e Remédios Constitucionais',
     enunciado:
       'Segundo a Constituição Federal e a jurisprudência do STF sobre os poderes investigatórios das Comissões Parlamentares de Inquérito (CPIs) e a Cláusula de Reserva de Jurisdição, uma CPI NÃO pode determinar diretamente (dependendo de ordem judicial):',
@@ -265,7 +265,7 @@ export const QUESTOES_EXPANSAO_AVANCADA: Questao[] = [
     numeroOriginal: 407,
     disciplinaId: 'portugues',
     disciplinaNome: 'Língua Portuguesa',
-    topicoId: 'interpretacao-reescrita-coesao',
+    topicoId: 'port-morfologia-vozes-verbais',
     topicoNome: 'Interpretação de Texto, Coesão, Coerência e Reescrita',
     enunciado:
       'Analise a função sintático-morfológica da palavra "SE" nas frases abaixo:\nI. "Lavraram-se os autos de infração no local da abordagem."\nII. "Necessita-se de reforço no efetivo da delegacia."\nNas frases I e II, o vocábulo "SE" classifica-se, respectivamente, como:',

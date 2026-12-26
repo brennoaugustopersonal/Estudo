@@ -143,7 +143,7 @@ export const AULA_CONTRAVENCOES = aula({
     ['Prisão simples não passa de 5 anos.', 'Aplicar o limite de 40 anos.'],
     ['Quem aposta em jogo de azar recebe multa.', 'Afirmar que o apostador fica sujeito à prisão simples do explorador.'],
   ],
-  armadilha: 'A banca apresenta artigo revogado, como mendicância ou importunação ofensiva ao pudor, como se ainda valesse.',
+  armadilha: 'A banca pode apresentar artigo revogado, como mendicância ou importunação ofensiva ao pudor, como se ainda valesse.',
   exemplo: {
     titulo: 'Som alto de madrugada',
     cenario: 'A guarnição atende vários vizinhos que reclamam de som abusivo às 2h. O responsável se nega a baixar o volume.',
@@ -296,7 +296,7 @@ export const AULA_IGUALDADE_RACIAL_GENERO = aula({
     ['Injúria racial é de ação pública incondicionada.', 'Exigir representação da vítima.'],
     ['Ação afirmativa pode ser pública ou privada.', 'Restringir ao Estado.'],
   ],
-  armadilha: 'A banca descreve “desigualdade racial” e a chama de “discriminação racial”: a primeira é uma situação, a segunda é uma conduta.',
+  armadilha: 'A banca pode descrever “desigualdade racial” e chamá-la de “discriminação racial”: a primeira é uma situação, a segunda é uma conduta.',
   exemplo: {
     titulo: 'Ofensa no estádio',
     cenario: 'Um torcedor chama um jogador por nome ofensivo ligado à cor da pele, ouvido por testemunhas.',

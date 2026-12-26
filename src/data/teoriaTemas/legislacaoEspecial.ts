@@ -68,7 +68,7 @@ export const AULAS_LEGISLACAO_ESPECIAL: TopicoTeoriaItem[] = [
       ['Descumprida a transação, o MP pode oferecer denúncia.', 'Converter a pena restritiva em prisão.'],
       ['A competência é do lugar em que a infração foi praticada.', 'Aplicar a regra do domicílio da vítima.'],
     ],
-    armadilha: 'A banca descreve furto simples (1 a 6 anos desde a Lei 15.397/2026; antes, 1 a 4) e pergunta sobre transação. Não cabe, porque a máxima passa de 2 anos, mas cabe a suspensão condicional do processo, porque a mínima é de 1 ano.',
+    armadilha: 'A banca pode descrever furto simples (1 a 6 anos desde a Lei 15.397/2026; antes, 1 a 4) e perguntar sobre transação. Não cabe, porque a máxima passa de 2 anos, mas cabe a suspensão condicional do processo, porque a mínima é de 1 ano.',
     exemplo: {
       titulo: 'Desacato em abordagem',
       cenario: 'Uma pessoa desacata agente em fiscalização (detenção de 6 meses a 2 anos). Levada à delegacia, aceita comparecer ao Juizado. Ela usou a transação penal há 3 anos.',
@@ -157,7 +157,7 @@ export const AULAS_LEGISLACAO_ESPECIAL: TopicoTeoriaItem[] = [
       ['A internação não tem prazo fixo na sentença.', 'Afirmar que o juiz fixa "dois anos de internação".'],
       ['No ato infracional, conta a idade na data do fato.', 'Aplicar o Código Penal porque a pessoa fez 18 anos durante a apuração.'],
     ],
-    armadilha: 'A banca afirma que o tráfico leva "obrigatoriamente" à internação por ser equiparado a hediondo. O rol do art. 122 é taxativo, e tráfico não tem violência; só cabe por reiteração ou descumprimento.',
+    armadilha: 'A banca pode afirmar que o tráfico leva "obrigatoriamente" à internação por ser equiparado a hediondo. O rol do art. 122 é taxativo, e tráfico não tem violência; só cabe por reiteração ou descumprimento.',
     exemplo: {
       titulo: 'Roubo por adulto e adolescente',
       cenario: 'Um adulto e um adolescente de 17 anos são detidos logo após um roubo com ameaça. A cidade tem delegacia especializada do adolescente.',
@@ -296,7 +296,7 @@ export const AULAS_LEGISLACAO_ESPECIAL: TopicoTeoriaItem[] = [
       [
         'Perigo abstrato, munição e concurso com tráfico',
         'Arma desmuniciada, desmontada ou munição sem arma configuram crime, porque o perigo é presumido. Laudo não é indispensável, mas arma comprovadamente ineficaz para disparo torna o fato atípico. Os tribunais admitem a insignificância para pouca munição sem arma, conforme o caso. Várias armas no mesmo contexto: crime único, se do mesmo tipo penal. A Lei 15.358/2026 criou o art. 21-A: aumento de dois terços nos arts. 12, 14 e 16 se ligado ao tráfico de drogas ou para assegurar a venda.',
-        ['Simulacro não é arma: não há crime do Estatuto, mas serve para ameaçar no roubo.', 'Se a arma serve só para o tráfico, a banca pergunta se há aumento do art. 40, IV, da Lei de Drogas ou crime autônomo (Tema 1.259 do STJ).'],
+        ['Simulacro não é arma: não há crime do Estatuto, mas serve para ameaçar no roubo.', 'Se a arma serve só para o tráfico, a banca pode perguntar se há aumento do art. 40, IV, da Lei de Drogas ou crime autônomo (Tema 1.259 do STJ).'],
       ],
     ],
     tabela: {
@@ -410,7 +410,7 @@ export const AULAS_LEGISLACAO_ESPECIAL: TopicoTeoriaItem[] = [
       ['Mero inadimplemento de tributo próprio não é crime.', 'Transformar toda dívida fiscal em sonegação.'],
       ['A Súmula Vinculante 24 alcança os incisos I a IV do art. 1º.', 'Estendê-la ao art. 2º e ao inciso V.'],
     ],
-    armadilha: 'A banca narra a apreensão de notas falsas e pede a consumação do art. 1º "no momento da emissão da nota". Só há consumação com a constituição definitiva do crédito, quando se prova a supressão ou redução.',
+    armadilha: 'A banca pode narrar a apreensão de notas falsas e pedir a consumação do art. 1º "no momento da emissão da nota". Só há consumação com a constituição definitiva do crédito, quando se prova a supressão ou redução.',
     exemplo: {
       titulo: 'Notas frias e recurso administrativo',
       cenario: 'Uma empresa usou notas frias para reduzir ICMS. A Fazenda autuou, mas o recurso administrativo ainda não foi julgado. O Ministério Público denuncia pelo art. 1º.',

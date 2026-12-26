@@ -713,7 +713,7 @@ const SPECS_PCTO: ItemPctoSpec[] = [
     id: 'pcto-inf-03',
     disciplinaId: 'informatica',
     disciplinaNome: 'Informática e Tecnologia da Informação',
-    topicoId: 'ti-redes-osi-seguranca-owasp',
+    topicoId: 'ti-pf-criptografia-pki',
     topicoNome: 'Criptografia Simétrica, Assimétrica e Funções Hash',
     enunciado:
       'Ao extrair a imagem forense de um disco apreendido na PC-TO, o investigador calcula o resumo criptográfico SHA-256 com a finalidade específica de:',
@@ -863,7 +863,7 @@ const SPECS_PCTO: ItemPctoSpec[] = [
     id: 'pcto-inf-08',
     disciplinaId: 'informatica',
     disciplinaNome: 'Informática e Tecnologia da Informação',
-    topicoId: 'ti-bigdata-ml-python-engenharia',
+    topicoId: 'redes-protocolos-nuvem-navegadores',
     topicoNome: 'Cloud Computing (IaaS, PaaS, SaaS) e Backup',
     enunciado:
       'No modelo de computação em nuvem em que o provedor gerencia infraestrutura, rede, servidores e sistema operacional, permitindo ao usuário implantar e controlar apenas suas próprias aplicações e dados, tem-se o modelo:',
@@ -893,7 +893,7 @@ const SPECS_PCTO: ItemPctoSpec[] = [
     id: 'pcto-inf-09',
     disciplinaId: 'informatica',
     disciplinaNome: 'Informática e Tecnologia da Informação',
-    topicoId: 'ti-redes-osi-seguranca-owasp',
+    topicoId: 'seguranca-informacao-malware',
     topicoNome: 'Malware, Ransomware, Phishing e Defesas',
     enunciado:
       'A praga virtual que se caracteriza por sequestrar dados do computador ou servidor por meio de criptografia forte e exigir pagamento de resgate (frequentemente em criptoativos) para liberar a chave de decodificação denomina-se:',
@@ -983,7 +983,7 @@ const SPECS_PCTO: ItemPctoSpec[] = [
     id: 'pcto-inf-12',
     disciplinaId: 'informatica',
     disciplinaNome: 'Informática e Tecnologia da Informação',
-    topicoId: 'inf-office-calc-navegadores-lgpd',
+    topicoId: 'redes-protocolos-nuvem-navegadores',
     topicoNome: 'E-mail: SMTP, POP3 e IMAP',
     enunciado:
       'Em clientes de correio eletrônico corporativo, o protocolo ideal para sincronizar pastas e mensagens diretamente no servidor, permitindo o acesso consistente em múltiplos dispositivos (computador, celular e tablet), é o:',
@@ -1013,7 +1013,7 @@ const SPECS_PCTO: ItemPctoSpec[] = [
     id: 'pcto-inf-13',
     disciplinaId: 'informatica',
     disciplinaNome: 'Informática e Tecnologia da Informação',
-    topicoId: 'ti-redes-osi-seguranca-owasp',
+    topicoId: 'sistemas-operacionais-office-backup',
     topicoNome: 'Backup: Completo, Incremental e Diferencial',
     enunciado:
       'Em uma rotina corporativa de backup iniciada com backup Completo no domingo, seguida de backups **Incrementais** de segunda a quarta-feira, caso ocorra falha fatal na quinta-feira de manhã, quais cópias serão necessárias para a restauração integral?',
@@ -1133,7 +1133,7 @@ const SPECS_PCTO: ItemPctoSpec[] = [
     id: 'pcto-inf-17',
     disciplinaId: 'informatica',
     disciplinaNome: 'Informática e Tecnologia da Informação',
-    topicoId: 'ti-bigdata-ml-python-engenharia',
+    topicoId: 'ti-dw-lake-etl-api',
     topicoNome: 'Big Data (5 Vs), Data Warehouse e Machine Learning',
     enunciado:
       'Em inteligência de dados aplicada à investigação policial, a característica de um Data Warehouse que o diferencia de um banco transacional (OLTP) tradicional é o fato de ser:',
@@ -1288,7 +1288,7 @@ const SPECS_PCTO: ItemPctoSpec[] = [
     id: 'pcto-cont-05',
     disciplinaId: 'contabilidade-pf',
     disciplinaNome: 'Contabilidade Geral',
-    topicoId: 'cont-dfc-dmpl-dva-analise',
+    topicoId: 'contab-cpc00-equacao',
     topicoNome: 'DFC e Regime de Competência',
     enunciado:
       'Segundo o Regime de Competência adotado pela Contabilidade Societária brasileira, as receitas e despesas devem ser reconhecidas:',
@@ -1714,7 +1714,7 @@ const SPECS_PCTO: ItemPctoSpec[] = [
     id: 'pcto-rlm-01',
     disciplinaId: 'raciocinio-logico',
     disciplinaNome: 'Matemática e Raciocínio Lógico',
-    topicoId: 'rlm-argumentacao-diagramas-silogismos',
+    topicoId: 'negacao-equivalencia-de-morgan',
     topicoNome: 'Equivalências e Negações Lógicas',
     enunciado:
       'A negação lógica correta da proposição composta "Se o investigado comparecer à delegacia, então prestará depoimento" é:',
@@ -1804,7 +1804,7 @@ const SPECS_PCTO: ItemPctoSpec[] = [
     id: 'pcto-adm-01',
     disciplinaId: 'dir-administrativo',
     disciplinaNome: 'Direito Administrativo',
-    topicoId: 'adm-processo-9784-controle-improbidade',
+    topicoId: 'improbidade-administrativa-14230',
     topicoNome: 'Nova Lei de Improbidade (Lei 14.230/21 e Tema 1.199 STF)',
     enunciado:
       'Com a reforma promovida pela Lei nº 14.230/2021 na Lei de Improbidade Administrativa (Lei nº 8.429/1992) e o Tema 1.199 do STF, é correto afirmar que:',
@@ -1864,7 +1864,7 @@ const SPECS_PCTO: ItemPctoSpec[] = [
     id: 'pcto-const-01',
     disciplinaId: 'constitucional',
     disciplinaNome: 'Direito Constitucional',
-    topicoId: 'const-organizacao-estado-competencias',
+    topicoId: 'art-5-garantias-fundamentais',
     topicoNome: 'Remédios Constitucionais e Competências Federativas',
     enunciado:
       'Para obter acesso ou retificação de informações pessoais constantes de registros ou bancos de dados de entidades governamentais ou de caráter público, o remédio constitucional cabível é:',
@@ -1894,7 +1894,7 @@ const SPECS_PCTO: ItemPctoSpec[] = [
     id: 'pcto-penal-01',
     disciplinaId: 'dir-penal',
     disciplinaNome: 'Direito Penal',
-    topicoId: 'penal-teoria-crime-erro',
+    topicoId: 'crimes-contra-vida-feminicidio-2024',
     topicoNome: 'Teoria do Crime, Feminicídio Autônomo e Insignificância',
     enunciado:
       'Após a entrada em vigor da Lei nº 14.994/2024 (Pacote Antifeminicídio), o crime de feminicídio (Art. 121-A do Código Penal) passou a ser tipificado como:',

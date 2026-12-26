@@ -377,7 +377,7 @@ export const TEORIA_APROFUNDAMENTO_COMPLEMENTAR: Record<string, ConteudoAprofund
     },
     jurisprudenciaVinculada: [
       'Para treinar: negação de quantificadores ("Todo servidor...") e transformação de "A ou B" em condicional.',
-      'Padrão CEBRASPE: Usa paráfrases com "condição necessária", "condição suficiente" e "desde que".',
+      'A condicional também pode ser escrita com "condição necessária", "condição suficiente" e "desde que".',
     ],
     miniQuizFixacao: [
       {

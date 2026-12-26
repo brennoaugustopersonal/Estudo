@@ -14,7 +14,7 @@ export const AULAS_CONSTITUCIONAL: TopicoTeoriaItem[] = [
       'Art. 103-A: súmula vinculante',
     ],
     resumo:
-      'A banca embaralha três listas: fundamentos (o que o Brasil é), objetivos (o que quer alcançar) e princípios internacionais (como se relaciona com outros países). Fundamento é substantivo; objetivo começa com verbo. No poder constituinte, decore o quórum da emenda e os quatro grupos de cláusula pétrea.',
+      'A banca pode embaralhar três listas: fundamentos (o que o Brasil é), objetivos (o que quer alcançar) e princípios internacionais (como se relaciona com outros países). Fundamento é substantivo; objetivo começa com verbo. No poder constituinte, decore o quórum da emenda e os quatro grupos de cláusula pétrea.',
     secoes: [
       [
         'Fundamentos, objetivos e relações internacionais',

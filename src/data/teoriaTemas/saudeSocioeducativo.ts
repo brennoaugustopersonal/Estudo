@@ -201,7 +201,7 @@ export const AULAS_NUTRICAO = [
     dicas: ['Escore-z zero é a mediana da referência.', 'Músculo pesa: atleta pode ter IMC alto sem excesso de gordura.'],
     pegadinhas: [['IMC de 26 aos 14 anos não se lê pela tabela do adulto.', 'Classificar sem curva.'], ['Leite sem lactose não serve a alérgico à proteína.', 'Trocar uma dieta pela outra.'], ['Diabetes não proíbe todo carboidrato.', 'Retirar arroz e fruta por completo.']],
     armadilha: 'Usar comida como prêmio ou retirada de refeição como castigo é violação de direitos e piora a relação com o alimento.',
-    exemplo: { titulo: 'Jovem de 15 anos', cenario: 'Peso 68 kg, altura 1,60 m. Escore-z de IMC para idade igual a +2,1.', passos: ['Altura²: 2,56.', 'IMC: 68 ÷ 2,56 = 26,6.', 'Na tabela do adulto seria sobrepeso.', 'Na curva, +2,1 fica acima de +2: obesidade.', 'Avaliar rotina, pressão, exames e meta com o jovem.'], conclusao: 'A mesma medida muda de classificação com a referência certa. Use a curva até 19 anos.' },
+    exemplo: { titulo: 'Jovem de 15 anos', cenario: 'Menino de 71 kg e 1,60 m. Escore-z de IMC para idade igual a +2,1.', passos: ['Altura²: 2,56.', 'IMC: 71 ÷ 2,56 = 27,7.', 'Na tabela do adulto seria sobrepeso.', 'Na curva, +2,1 fica acima de +2: obesidade.', 'Avaliar rotina, pressão, exames e meta com o jovem.'], conclusao: 'A mesma medida muda de classificação com a referência certa. Use a curva até 19 anos.' },
     quiz: [['Escore-z de IMC para idade de +1,5, aos 13 anos, indica:', ['magreza', 'adequado', 'sobrepeso', 'obesidade grave'], 2, 'Está acima de +1 e até +2.'], ['Na doença celíaca devem ser retirados:', ['milho e arroz', 'trigo, centeio e cevada', 'leite e ovos', 'mandioca e batata'], 1, 'São fontes de glúten.']],
   }),
   aula({

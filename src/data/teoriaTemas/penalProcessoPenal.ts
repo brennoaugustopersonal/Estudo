@@ -69,7 +69,7 @@ export const AULAS_DIREITO_PENAL: TopicoTeoriaItem[] = [
       ['Importunação sexual não exige relação de trabalho.', 'Confundir importunação com assédio sexual.'],
       ['Quem não pode oferecer resistência também é vulnerável.', 'Limitar o art. 217-A à idade.'],
     ],
-    armadilha: 'A banca narra ato libidinoso em ônibus, sem violência, contra vítima de 13 anos. Pela descrição parece importunação, mas a idade leva ao estupro de vulnerável.',
+    armadilha: 'A banca pode narrar ato libidinoso em ônibus, sem violência, contra vítima de 13 anos. Pela descrição parece importunação, mas a idade leva ao estupro de vulnerável.',
     exemplo: {
       titulo: 'Festa e vítima desacordada',
       cenario: 'Em uma festa, um adulto pratica ato libidinoso com uma pessoa de 22 anos desacordada por excesso de álcool. Não houve ameaça nem força.',
@@ -316,7 +316,7 @@ export const AULAS_DIREITO_PENAL: TopicoTeoriaItem[] = [
       ['8-4, FE-SE-A', 'Mais de 8, fechado; mais de 4 até 8, semiaberto; até 4, aberto', 'Regime inicial do não reincidente.'],
     ],
     dicas: [
-      'Faça as contas em ordem; a banca coloca a atenuante depois da causa de diminuição para confundir.',
+      'Faça as contas em ordem; a banca pode colocar a atenuante depois da causa de diminuição para confundir.',
       'Crime culposo admite restritiva de direitos com qualquer quantidade de pena.',
     ],
     pegadinhas: [
@@ -442,7 +442,7 @@ export const AULAS_PROCESSO_PENAL: TopicoTeoriaItem[] = [
       ['Impronúncia desafia apelação.', 'Indicar recurso em sentido estrito contra impronúncia.'],
       ['Latrocínio é julgado por juiz singular.', 'Levar o latrocínio ao júri por haver morte.'],
     ],
-    armadilha: 'A banca diz que o réu inimputável pode ser absolvido sumariamente pelo art. 397. Não pode no rito comum, porque precisa de instrução para aplicar medida de segurança; no júri, só se a inimputabilidade for a única tese da defesa.',
+    armadilha: 'A banca pode dizer que o réu inimputável pode ser absolvido sumariamente pelo art. 397. Não pode no rito comum, porque precisa de instrução para aplicar medida de segurança; no júri, só se a inimputabilidade for a única tese da defesa.',
     exemplo: {
       titulo: 'Réu citado por edital por roubo',
       cenario: 'O réu não é encontrado, é citado por edital, não comparece nem constitui advogado. O Ministério Público pede a oitiva antecipada das testemunhas "porque o tempo passa".',

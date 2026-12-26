@@ -62,7 +62,7 @@ export function gerarQuestoesDireitoCasos(): Questao[] {
           ano: 2025,
           numeroOriginal: ++seq,
           disciplinaId: 'dir-penal',
-          topicoId: 'teoria-crime-excludentes',
+          topicoId: 'penal-extincao-punibilidade-crimes-especie',
           topicoNome: 'Prescrição Penal em Abstrato (Arts. 109 e 115 do CP)',
           enunciado: `Considere a apuração do crime de ${cr.nome}, cuja pena privativa de liberdade máxima cominada em abstrato é de ${cr.faixa}, praticado por ${idd.desc}. Segundo os Arts. 109 e 115 do Código Penal, qual é o prazo da prescrição da pretensão punitiva em abstrato (PPP)?`,
           corretaTexto: `${formatarNum(prazoFinal, 1)} anos.`,
@@ -97,7 +97,7 @@ export function gerarQuestoesDireitoCasos(): Questao[] {
           ano: 2025,
           numeroOriginal: ++seq,
           disciplinaId: 'dir-penal',
-          topicoId: 'teoria-crime-excludentes',
+          topicoId: 'penal-extincao-punibilidade-crimes-especie',
           topicoNome: 'Prescrição Penal (Arts. 109 e 115 CP)',
           enunciado: `No crime de ${cr.nome} (pena máxima de ${cr.faixa}) imputado a ${idd.desc}, o prazo da prescrição da pretensão punitiva em abstrato é de ${formatarNum(exibido, 1)} anos.`,
           gabarito: ehCerto ? 'C' : 'E',
@@ -336,8 +336,8 @@ export function gerarQuestoesDireitoCasos(): Questao[] {
         cargoOrigem: 'Agente PF / Investigador PCMA / Oficial PMMA',
         ano: 2025,
         numeroOriginal: ++seq,
-        disciplinaId: 'constitucional',
-        topicoId: 'organizacao-estado-competencias',
+        disciplinaId: 'dir-processual-penal',
+        topicoId: 'cpp-competencia-criminal',
         topicoNome: 'Competência Criminal (Justiça Federal, Estadual, Militar e Júri)',
         enunciado: `Em caso concreto submetido à análise policial, apura-se a prática de ${c.caso}. Segundo a Constituição Federal e a jurisprudência sumulada do STF/STJ, qual é o órgão jurisdicional competente?`,
         corretaTexto: `${certo.nome}.`,
@@ -362,8 +362,8 @@ export function gerarQuestoesDireitoCasos(): Questao[] {
         cargoOrigem: 'Carreiras Policiais',
         ano: 2025,
         numeroOriginal: ++seq,
-        disciplinaId: 'constitucional',
-        topicoId: 'organizacao-estado-competencias',
+        disciplinaId: 'dir-processual-penal',
+        topicoId: 'cpp-competencia-criminal',
         topicoNome: 'Competência Criminal (Arts. 109 e 125 CF)',
         enunciado: `No caso de ${c.caso}, a competência jurisdicional segundo a CF/88 e os Tribunais Superiores é da ${ehCerto ? certo.nome : dists[0].nome}.`,
         gabarito: ehCerto ? 'C' : 'E',
@@ -383,36 +383,45 @@ export function gerarQuestoesDireitoCasos(): Questao[] {
   // =========================================================================
   // 8E. TIPIFICAÇÃO PENAL PRÁTICA EM CASOS CONCRETOS (Crimes contra Administração, Patrimônio, Pessoa) — 24 cenários × 3 = 72
   // =========================================================================
-  const casosPenais = [
-    { cen: 'servidor público apropria-se de notebook da repartição do qual tinha a posse em razão do cargo', crime: 'Peculato-apropriação (Art. 312, caput, 1ª parte, CP)', obs: 'Posse prévia lícita em razão do cargo + inversão do ânimo = Peculato-apropriação.' },
-    { cen: 'servidor público, sem ter a posse do bem, subtrai impressora da repartição valendo-se da facilidade proporcionada pelo crachá funcional', crime: 'Peculato-furto / impróprio (Art. 312, § 1º, CP)', obs: 'Não tem a posse prévia, mas subtrai valendo-se da facilidade do cargo.' },
-    { cen: 'servidor público exige vantagem indevida de cidadão para liberar alvará municipal', crime: 'Concussão (Art. 316, caput, CP)', obs: 'Verbo núcleo EXIGIR = Concussão (crime formal; consuma-se com a exigência).' },
-    { cen: 'servidor público solicita propina ou aceita promessa de dinheiro para omitir ato de fiscalização', crime: 'Corrupção Passiva (Art. 317, caput, CP)', obs: 'Verbos SOLICITAR, RECEBER ou ACEITAR promessa = Corrupção Passiva.' },
-    { cen: 'motorista abordado em blitz oferece dinheiro ao agente de trânsito para não ser autuado', crime: 'Corrupção Ativa (Art. 333, CP)', obs: 'Particular que OFERECE ou PROMETE vantagem indevida a funcionário público.' },
-    { cen: 'servidor público retarda ato de ofício para satisfazer sentimento pessoal de inimizade contra o requerente', crime: 'Prevaricação (Art. 319, CP)', obs: 'Interesse ou sentimento PESSOAL = Prevaricação.' },
-    { cen: 'servidor público deixa de autuar estabelecimento cedendo a pedido insistente de vereador amigo', crime: 'Corrupção Passiva Privilegiada (Art. 317, § 2º, CP)', obs: 'Ceder a PEDIDO OU INFLUÊNCIA DE OUTREM (sem pedir propina) = Corrupção Passiva Privilegiada!' },
-    { cen: 'chefe de seção deixa, por indulgência, de responsabilizar subordinado que cometeu infração no exercício do cargo', crime: 'Condescendência Criminosa (Art. 320, CP)', obs: 'Indulgência (pena/clemência) ao deixar de responsabilizar subordinado = Art. 320 CP.' },
-    { cen: 'funcionário autorizado insere dados falsos nos sistemas informatizados da Administração para obter vantagem indevida', crime: 'Inserção de dados falsos em sistema de informações (Art. 313-A, CP)', obs: 'Funcionário autorizado que insere/altera/exclui dados falsos em sistema público = Peculato eletrônico (Art. 313-A).' },
-    { cen: 'agente subtrai celular da vítima mediante emprego de grave ameaça com arma de fogo', crime: 'Roubo majorado pelo emprego de arma de fogo (Art. 157, § 2º-A, I, CP)', obs: 'Subtração com violência ou grave ameaça + arma de fogo (aumento de 2/3).' },
-    { cen: 'agente constrange a vítima com arma de fogo a digitar a senha do aplicativo bancário e fazer transferência PIX', crime: 'Extorsão (Art. 158, CP)', obs: 'Quando a colaboração da vítima é indispensável (digitar senha/transferir) = Extorsão, e não roubo. O crime é formal (Súmula 96 do STJ).' },
-    { cen: 'agente subtrai mercadoria sem violência e, logo após, agride o segurança que tentava retê-lo para garantir a posse do bem', crime: 'Roubo Impróprio (Art. 157, § 1º, CP)', obs: 'Violência/grave ameaça empregada DEPOIS da subtração para assegurar a impunidade ou detenção da coisa.' },
-    { cen: 'agente subtrai bolsa de vítima distraída sem violência, mediante destreza, sendo seguido imediatamente por populares', crime: 'Furto qualificado pela destreza (Art. 155, § 4º, II, CP)', obs: 'Sem violência ou grave ameaça à pessoa -> Furto qualificado.' },
-    { cen: 'agente induz idoso em erro por telefone, convencendo-o a transferir voluntariamente valores para conta fraudulenta', crime: 'Estelionato contra idoso / fraude eletrônica (Art. 171, §§ 2º-A e 4º, CP)', obs: 'Obtenção de vantagem ilícita mediante ardil/fraude mantendo a vítima em erro (sem violência/ameaça).' },
-    { cen: 'sujeito adquire celular sabendo ser produto de roubo para revendê-lo em sua loja comercial', crime: 'Receptação Qualificada (Art. 180, § 1º, CP)', obs: 'No exercício de atividade comercial ou industrial (reclusão de 3 a 8 anos).' },
-    { cen: 'homem mata a ex-companheira por razões da condição do sexo feminino em contexto de violência doméstica', crime: 'Feminicídio (Art. 121-A, CP)', obs: 'Crime autônomo desde a Lei nº 14.994/2024: reclusão de 20 a 40 anos, hediondo e sem livramento condicional.' },
-    { cen: 'agente mata terceiro sob domínio de violenta emoção logo em seguida a injusta provocação da vítima', crime: 'Homicídio Privilegiado (Art. 121, § 1º, CP)', obs: 'Causa de diminuição de pena de 1/6 a 1/3 (não é hediondo se não houver qualificadora objetiva).' },
-    { cen: 'motorista embriagado causa morte culposa de pedestre na direção de veículo automotor', crime: 'Homicídio culposo no trânsito sob influência de álcool (Art. 302, § 3º, CTB)', obs: 'Reclusão de 5 a 8 anos + suspensão/proibição da habilitação (sem a substituição do art. 44, I, do CP: art. 312-B do CTB).' },
-    { cen: 'particular opõe-se à execução de prisão legal mediante violência ou ameaça contra os policiais', crime: 'Resistência (Art. 329, CP)', obs: 'Oposição mediante VIOLÊNCIA ou AMEAÇA contra funcionário competente = Resistência (sem violência seria Desobediência).' },
-    { cen: 'particular xinga e ofende a dignidade de guarda municipal no exercício da função pública', crime: 'Desacato (Art. 331, CP)', obs: 'STF (ADPF 496) e STJ confirmaram que o crime de desacato foi recepcionado pela CF/88 e não viola o Pacto de San José.' },
-    { cen: 'suspeito preso em flagrante informa nome falso aos policiais na delegacia para tentar ocultar mandado de prisão anterior', crime: 'Falsa Identidade (Art. 307, CP)', obs: 'Súmula 522 STJ: é típica a conduta de atribuir-se falsa identidade perante autoridade policial, ainda que em situação de alegada autodefesa.' },
-    { cen: 'pessoa aciona delegacia comunicando roubo que sabe não ter ocorrido, para justificar em casa o dinheiro que gastou', crime: 'Comunicação Falsa de Crime ou Contravenção (Art. 340, CP)', obs: 'Comunicar crime inexistente sem imputar a pessoa determinada = Art. 340 (se imputasse a alguém específico sabendo inocente seria Denunciação Caluniosa, Art. 339!).' },
-    { cen: 'pessoa dá causa à instauração de inquérito policial contra vizinho, imputando-lhe crime de que o sabe inocente', crime: 'Denunciação Caluniosa (Art. 339, CP)', obs: 'Imputar crime/infração ético-disciplinar a pessoa DETERMINADA sabendo-a inocente dando causa a investigação = Art. 339 CP.' },
-    { cen: 'agente policial constrange preso mediante violência física para obter confissão de comparsas', crime: 'Tortura-prova (Art. 1º, I, "a", Lei nº 9.455/1997)', obs: 'Com aumento de 1/6 a 1/3 por ser agente público + perda automática do cargo (Art. 1º, §§ 4º e 5º).' },
+  const TOPICO_DO_CASO = {
+    adm: { disc: 'dir-penal', id: 'crimes-administracao-publica' },
+    pat: { disc: 'dir-penal', id: 'crimes-patrimonio' },
+    pes: { disc: 'dir-penal', id: 'crimes-contra-pessoa' },
+    fe: { disc: 'dir-penal', id: 'crimes-fe-publica' },
+    jus: { disc: 'dir-penal', id: 'crimes-fe-publica' },
+    tor: { disc: 'legislacao-especial', id: 'lei-tortura-9455' },
+  } as const;
+  /** `perto`: posições dos crimes que se confundem com o do caso; o primeiro também serve ao item errado. */
+  const casosPenais: { top: keyof typeof TOPICO_DO_CASO; perto: number[]; cen: string; crime: string; obs: string }[] = [
+    { top: 'adm', perto: [1, 8, 2], cen: 'servidor público apropria-se de notebook da repartição do qual tinha a posse em razão do cargo', crime: 'Peculato-apropriação (Art. 312, caput, 1ª parte, CP)', obs: 'Posse prévia lícita em razão do cargo + inversão do ânimo = Peculato-apropriação.' },
+    { top: 'adm', perto: [0, 3, 12], cen: 'servidor público, sem ter a posse do bem, subtrai impressora da repartição valendo-se da facilidade proporcionada pelo crachá funcional', crime: 'Peculato-furto / impróprio (Art. 312, § 1º, CP)', obs: 'Não tem a posse prévia, mas subtrai valendo-se da facilidade do cargo.' },
+    { top: 'adm', perto: [3, 4, 10], cen: 'servidor público exige vantagem indevida de cidadão para liberar alvará municipal', crime: 'Concussão (Art. 316, caput, CP)', obs: 'Verbo núcleo EXIGIR = Concussão (crime formal; consuma-se com a exigência).' },
+    { top: 'adm', perto: [2, 4, 5], cen: 'servidor público solicita propina ou aceita promessa de dinheiro para omitir ato de fiscalização', crime: 'Corrupção Passiva (Art. 317, caput, CP)', obs: 'Verbos SOLICITAR, RECEBER ou ACEITAR promessa = Corrupção Passiva.' },
+    { top: 'adm', perto: [3, 2, 19], cen: 'motorista abordado em blitz oferece dinheiro ao agente de trânsito para não ser autuado', crime: 'Corrupção Ativa (Art. 333, CP)', obs: 'Particular que OFERECE ou PROMETE vantagem indevida a funcionário público.' },
+    { top: 'adm', perto: [6, 7, 3], cen: 'servidor público retarda ato de ofício para satisfazer sentimento pessoal de inimizade contra o requerente', crime: 'Prevaricação (Art. 319, CP)', obs: 'Interesse ou sentimento PESSOAL = Prevaricação.' },
+    { top: 'adm', perto: [5, 7, 3], cen: 'servidor público deixa de autuar estabelecimento cedendo a pedido insistente de vereador amigo', crime: 'Corrupção Passiva Privilegiada (Art. 317, § 2º, CP)', obs: 'Ceder a PEDIDO OU INFLUÊNCIA DE OUTREM (sem pedir propina) = Corrupção Passiva Privilegiada!' },
+    { top: 'adm', perto: [5, 6, 3], cen: 'chefe de seção deixa, por indulgência, de responsabilizar subordinado que cometeu infração no exercício do cargo', crime: 'Condescendência Criminosa (Art. 320, CP)', obs: 'Indulgência (pena/clemência) ao deixar de responsabilizar subordinado = Art. 320 CP.' },
+    { top: 'adm', perto: [0, 1, 5], cen: 'funcionário autorizado insere dados falsos nos sistemas informatizados da Administração para obter vantagem indevida', crime: 'Inserção de dados falsos em sistema de informações (Art. 313-A, CP)', obs: 'Funcionário autorizado que insere/altera/exclui dados falsos em sistema público = Peculato eletrônico (Art. 313-A).' },
+    { top: 'pat', perto: [10, 11, 12], cen: 'agente subtrai celular da vítima mediante emprego de grave ameaça com arma de fogo', crime: 'Roubo majorado pelo emprego de arma de fogo (Art. 157, § 2º-A, I, CP)', obs: 'Subtração com violência ou grave ameaça + arma de fogo (aumento de 2/3).' },
+    { top: 'pat', perto: [9, 11, 13], cen: 'agente constrange a vítima com arma de fogo a digitar a senha do aplicativo bancário e fazer transferência PIX', crime: 'Extorsão (Art. 158, CP)', obs: 'Quando a colaboração da vítima é indispensável (digitar senha/transferir) = Extorsão, e não roubo. O crime é formal (Súmula 96 do STJ).' },
+    { top: 'pat', perto: [9, 12, 10], cen: 'agente subtrai mercadoria sem violência e, logo após, agride o segurança que tentava retê-lo para garantir a posse do bem', crime: 'Roubo Impróprio (Art. 157, § 1º, CP)', obs: 'Violência/grave ameaça empregada DEPOIS da subtração para assegurar a impunidade ou detenção da coisa.' },
+    { top: 'pat', perto: [11, 9, 13], cen: 'agente subtrai bolsa de vítima distraída sem violência, mediante destreza, sendo seguido imediatamente por populares', crime: 'Furto qualificado pela destreza (Art. 155, § 4º, II, CP)', obs: 'Sem violência ou grave ameaça à pessoa -> Furto qualificado.' },
+    { top: 'pat', perto: [12, 10, 14], cen: 'agente induz idoso em erro por telefone, convencendo-o a transferir voluntariamente valores para conta fraudulenta', crime: 'Estelionato contra idoso / fraude eletrônica (Art. 171, §§ 2º-A e 4º, CP)', obs: 'Obtenção de vantagem ilícita mediante ardil/fraude mantendo a vítima em erro (sem violência/ameaça).' },
+    { top: 'pat', perto: [13, 12, 9], cen: 'sujeito adquire celular sabendo ser produto de roubo para revendê-lo em sua loja comercial', crime: 'Receptação Qualificada (Art. 180, § 1º, CP)', obs: 'No exercício de atividade comercial ou industrial (reclusão de 3 a 8 anos).' },
+    { top: 'pes', perto: [16, 17, 23], cen: 'homem mata a ex-companheira por razões da condição do sexo feminino em contexto de violência doméstica', crime: 'Feminicídio (Art. 121-A, CP)', obs: 'Crime autônomo desde a Lei nº 14.994/2024: reclusão de 20 a 40 anos, hediondo e sem livramento condicional.' },
+    { top: 'pes', perto: [17, 15, 23], cen: 'agente mata terceiro sob domínio de violenta emoção logo em seguida a injusta provocação da vítima', crime: 'Homicídio Privilegiado (Art. 121, § 1º, CP)', obs: 'Causa de diminuição de pena de 1/6 a 1/3 (não é hediondo se não houver qualificadora objetiva).' },
+    { top: 'pes', perto: [16, 15, 23], cen: 'agente limpa arma de fogo sem conferir se está carregada, e o disparo acidental mata um colega', crime: 'Homicídio Culposo (Art. 121, § 3º, CP)', obs: 'Não houve intenção nem aceitação do resultado: a morte veio da falta de cuidado (imprudência). Pena de detenção de 1 a 3 anos.' },
+    { top: 'adm', perto: [19, 4, 20], cen: 'particular opõe-se à execução de prisão legal mediante violência ou ameaça contra os policiais', crime: 'Resistência (Art. 329, CP)', obs: 'Oposição mediante VIOLÊNCIA ou AMEAÇA contra funcionário competente = Resistência (sem violência seria Desobediência).' },
+    { top: 'adm', perto: [18, 20, 22], cen: 'particular xinga e ofende a dignidade de guarda municipal no exercício da função pública', crime: 'Desacato (Art. 331, CP)', obs: 'STF (ADPF 496) e STJ confirmaram que o crime de desacato foi recepcionado pela CF/88 e não viola o Pacto de San José.' },
+    { top: 'fe', perto: [21, 22, 18], cen: 'suspeito preso em flagrante informa nome falso aos policiais na delegacia para tentar ocultar mandado de prisão anterior', crime: 'Falsa Identidade (Art. 307, CP)', obs: 'Súmula 522 STJ: é típica a conduta de atribuir-se falsa identidade perante autoridade policial, ainda que em situação de alegada autodefesa.' },
+    { top: 'jus', perto: [22, 20, 19], cen: 'pessoa aciona delegacia comunicando roubo que sabe não ter ocorrido, para justificar em casa o dinheiro que gastou', crime: 'Comunicação Falsa de Crime ou Contravenção (Art. 340, CP)', obs: 'Comunicar crime inexistente sem imputar a pessoa determinada = Art. 340 (se imputasse a alguém específico sabendo inocente seria Denunciação Caluniosa, Art. 339!).' },
+    { top: 'jus', perto: [21, 20, 19], cen: 'pessoa dá causa à instauração de inquérito policial contra vizinho, imputando-lhe crime de que o sabe inocente', crime: 'Denunciação Caluniosa (Art. 339, CP)', obs: 'Imputar crime/infração ético-disciplinar a pessoa DETERMINADA sabendo-a inocente dando causa a investigação = Art. 339 CP.' },
+    { top: 'tor', perto: [2, 10, 18], cen: 'agente policial constrange preso mediante violência física para obter confissão de comparsas', crime: 'Tortura-prova (Art. 1º, I, "a", Lei nº 9.455/1997)', obs: 'Com aumento de 1/6 a 1/3 por ser agente público + perda automática do cargo (Art. 1º, §§ 4º e 5º).' },
   ];
 
   for (let i = 0; i < casosPenais.length; i++) {
     const cp = casosPenais[i];
-    const outros = casosPenais.filter((_, idx) => idx !== i);
+    const topico = TOPICO_DO_CASO[cp.top];
     const b = bancas[i % bancas.length];
 
     out.push(
@@ -424,15 +433,15 @@ export function gerarQuestoesDireitoCasos(): Questao[] {
         cargoOrigem: 'Carreiras Policiais',
         ano: 2025,
         numeroOriginal: ++seq,
-        disciplinaId: 'dir-penal',
-        topicoId: 'crimes-administracao-publica',
+        disciplinaId: topico.disc,
+        topicoId: topico.id,
         topicoNome: 'Tipificação de Crimes em Casos Concretos (CP e Leis Especiais)',
         enunciado: `Em ocorrência policial registrada em plantão, apurou-se que ${cp.cen}. Qual é o crime?`,
         corretaTexto: cp.crime,
         corretaJust: cp.obs,
         distratores: [
-          ...[0, 3, 7].map((salto) => {
-            const o = outros[(i + salto) % outros.length];
+          ...cp.perto.map((posicao) => {
+            const o = casosPenais[posicao];
             return { texto: o.crime, just: `Não é o caso narrado. Esse crime ocorre quando ${o.cen}.` };
           }),
         ],
@@ -455,10 +464,10 @@ export function gerarQuestoesDireitoCasos(): Questao[] {
         cargoOrigem: 'Carreiras Policiais',
         ano: 2025,
         numeroOriginal: ++seq,
-        disciplinaId: 'dir-penal',
-        topicoId: 'crimes-administracao-publica',
+        disciplinaId: topico.disc,
+        topicoId: topico.id,
         topicoNome: 'Tipificação Penal em Casos Concretos',
-        enunciado: `A conduta em que ${cp.cen} configura o crime de ${ehCerto ? cp.crime : outros[(i + 1) % outros.length].crime}.`,
+        enunciado: `A conduta em que ${cp.cen} configura o crime de ${ehCerto ? cp.crime : casosPenais[cp.perto[0]].crime}.`,
         gabarito: ehCerto ? 'C' : 'E',
         explicacao: `${ehCerto ? 'CERTO' : 'ERRADO'}. Tipificação exata: ${cp.crime}. ${cp.obs}`,
         justC: ehCerto ? `CORRETA. ${cp.obs}` : `INCORRETA. O delito configurado é ${cp.crime}.`,

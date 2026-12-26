@@ -258,7 +258,7 @@ export const MODULO_MEDICINA_LEGAL: ModuloDisciplinaTeoria = {
         ['A posição de boxeador é efeito do calor.', 'Interpretá-la como reação de defesa da vítima.'],
         ['Fulminação mata; fulguração lesiona sem matar.', 'Inverter os dois termos do raio.'],
       ],
-      armadilha: 'A banca descreve corpo com os pés tocando o chão e afirma que não pode ser enforcamento. Pode: é o enforcamento incompleto, e basta parte do peso do corpo para ocluir vasos e vias aéreas.',
+      armadilha: 'A banca pode descrever corpo com os pés tocando o chão e afirmar que não pode ser enforcamento. Pode: é o enforcamento incompleto, e basta parte do peso do corpo para ocluir vasos e vias aéreas.',
       exemplo: {
         titulo: 'Suicídio ou homicídio simulado?',
         cenario: 'Corpo suspenso por corda no galho de uma árvore. O exame do pescoço mostra um sulco horizontal, contínuo e de profundidade uniforme, abaixo da laringe, e escoriações nos antebraços.',
@@ -337,7 +337,7 @@ export const MODULO_MEDICINA_LEGAL: ModuloDisciplinaTeoria = {
         ['A lei penal não fixa semanas para o aborto.', 'Trazer o limite de 22 semanas da obstetrícia para o crime.'],
         ['Putrefação pode fazer o pulmão flutuar sem ter havido respiração.', 'Tratar a docimasia de Galeno como prova absoluta.'],
       ],
-      armadilha: 'A banca afirma que o laudo negativo para espermatozoides descarta o estupro. O tempo, o uso de preservativo, a vasectomia ou a prática de outro ato libidinoso explicam o resultado, e o crime se prova por outros meios.',
+      armadilha: 'A banca pode afirmar que o laudo negativo para espermatozoides descarta o estupro. O tempo, o uso de preservativo, a vasectomia ou a prática de outro ato libidinoso explicam o resultado, e o crime se prova por outros meios.',
       exemplo: {
         titulo: 'Recém-nascido encontrado morto',
         cenario: 'Um recém-nascido é achado morto horas após o parto. O corpo está conservado, sem putrefação. Na necropsia, os fragmentos do pulmão flutuam e há ar no estômago.',
@@ -500,7 +500,7 @@ export const MODULO_MEDICINA_LEGAL: ModuloDisciplinaTeoria = {
         ['A falta do exame direto pode ser suprida por testemunhas quando os vestígios desapareceram.', 'Estender essa suplência à confissão.'],
         ['Prontuário é documento clínico.', 'Chamar de prontuário o laudo do perito legista.'],
       ],
-      armadilha: 'Em cadeia de custódia, a banca diz que a coleta é "obrigatoriamente" feita por perito oficial. A lei diz "preferencialmente".',
+      armadilha: 'Em cadeia de custódia, a banca pode dizer que a coleta é "obrigatoriamente" feita por perito oficial. A lei diz "preferencialmente".',
       exemplo: {
         titulo: 'Vítima que só procurou a delegacia um mês depois',
         cenario: 'A vítima de agressão procura a delegacia 40 dias depois, sem marcas visíveis. Há prontuário do hospital, fotos e duas testemunhas. O autor confessou.',

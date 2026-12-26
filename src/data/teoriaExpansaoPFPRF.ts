@@ -127,7 +127,7 @@ export const TEORIA_EXPANSAO_PF_PRF: Record<string, TopicoTeoriaItem[]> = {
         },
       ],
       armadilhaBanca:
-        'CEBRASPE afirma que a PF investiga contravenções penais contra a Caixa ou que Banco do Brasil desloca competência para a Justiça Federal. Ambos os cenários violam o Art. 109, IV da CF e as Súmulas 38 e 42 do STJ.',
+        'CEBRASPE pode afirmar que a PF investiga contravenções penais contra a Caixa ou que Banco do Brasil desloca competência para a Justiça Federal. Ambos os cenários violam o Art. 109, IV da CF e as Súmulas 38 e 42 do STJ.',
       questoesRelacionadasIds: [
         'pfprf-const-109-01',
         'pfprf-const-109-02',
@@ -618,7 +618,7 @@ export const TEORIA_EXPANSAO_PF_PRF: Record<string, TopicoTeoriaItem[]> = {
         },
       ],
       armadilhaBanca:
-        'Banca CEBRASPE afirma que desligar da tomada preserva integralmente todas as provas digitais ou que funções Hash oferecem sigilo/confidencialidade reversível.',
+        'Banca CEBRASPE pode afirmar que desligar da tomada preserva integralmente todas as provas digitais ou que funções Hash oferecem sigilo/confidencialidade reversível.',
       questoesRelacionadasIds: [
         'pfprf-forense-01',
         'pfprf-forense-02',

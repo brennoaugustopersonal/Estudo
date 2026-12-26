@@ -43,7 +43,7 @@ const JURISPRUDENCIA_BASE: TeseJurisprudencial[] = [
     aplicacaoPraticaPolicial:
       'Regra mnemônica PRF: Perigo à integridade física, Resistência ou fundado receio de Fuga. Deve ser sempre consignado no boletim de ocorrência e no auto de prisão os motivos concretos do algemamento.',
     pegadinhaBanca:
-      'A banca afirma que "o crime inafiançável ou grave justifica o algemamento automático de todos os presos". Incorreto: a gravidade abstrata do delito não autoriza algemas sem os requisitos fáticos do PRF.',
+      'A banca pode afirmar que "o crime inafiançável ou grave justifica o algemamento automático de todos os presos". Incorreto: a gravidade abstrata do delito não autoriza algemas sem os requisitos fáticos do PRF.',
     artigosCorrelacionados: ['Art. 5º, III da CF/88', 'Art. 284 e 292 do CPP', 'Decreto 8.858/2016'],
   },
   {

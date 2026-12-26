@@ -204,7 +204,7 @@ export const BLOCOS_EDITAL = {
   'ma-cult': ['Cultura, Patrimônio e Literatura do Maranhão', 'cultura-maranhao-patrimonio-literatura', 'Bumba meu boi, Tambor de Crioula e Tambor de Mina|Patrimônio material e imaterial|Literatura e personalidades'],
   'itz-hist': ['Fundação e Formação de Imperatriz', 'fundacao-imperatriz', 'Fundação e povoamento|Ciclos econômicos|Emancipação e crescimento'],
   'itz-geo': ['Geografia de Imperatriz e da Região Tocantina', 'geografia-imperatriz-tocantins', 'Localização, clima e rio Tocantins|População e economia|Região Tocantina'],
-  'itz-estat': ['Estatuto do Servidor de Imperatriz: Prazos', 'estatuto-imperatriz-prazos', 'Posse, exercício e estágio probatório|Licenças e afastamentos|Prazos que a banca cobra'],
+  'itz-estat': ['Estatuto do Servidor de Imperatriz: Prazos', 'estatuto-imperatriz-prazos', 'Posse, exercício e estágio probatório|Licenças e afastamentos|Prazos do estatuto'],
   'itz-prov': ['Provimento, Vacância e Estabilidade em Imperatriz', 'provimento-vacancia-estabilidade-1593', 'Formas de provimento|Vacância|Estabilidade'],
   'itz-disc': ['Regime Disciplinar do Servidor de Imperatriz', 'regime-disciplinar-pad-imperatriz', 'Deveres e proibições|Penalidades|Processo administrativo disciplinar'],
   'itz-lom': ['Lei Orgânica de Imperatriz', 'lei-organica-imperatriz', 'Câmara, Prefeito e processo legislativo|Participação popular|Bens, contas e controle externo'],

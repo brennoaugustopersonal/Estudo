@@ -467,7 +467,7 @@ export const QUESTOES_SUTRAN_ENFERMAGEM: Questao[] = [
     conceitoChave: 'Dengue: PROIBIDO AAS/AINEs; atenção aos sinais de alarme na queda da febre.',
     padraoCobranca: 'Epidemiologia regional (Imperatriz/MA) em provas municipais de saúde.',
     padraoErroExplorado: 'Autorizar ibuprofeno para febre na suspeita de arbovirose.',
-    armadilhaIdentificada: 'A banca inclui antitérmicos comuns para testar se o candidato separa paracetamol/dipirona dos AINEs proibidos.',
+    armadilhaIdentificada: 'A banca pode incluir antitérmicos comuns para testar se o candidato separa paracetamol/dipirona dos AINEs proibidos.',
     estrategiaResolucao: 'Corte imediatamente alternativas que proíbem dipirona, paracetamol ou hidratação.',
     nivelDificuldade: 'Fácil',
     statusLegislacao: 'VIGENTE',
@@ -676,7 +676,7 @@ export const QUESTOES_SUTRAN_ENFERMAGEM: Questao[] = [
     numeroOriginal: 15,
     disciplinaId: 'ctb-especifica',
     disciplinaNome: 'Legislação de Trânsito (Código de Trânsito Brasileiro - CTB)',
-    topicoId: 'infracoes-penalidades-medidas',
+    topicoId: 'normas-circulacao-conduta-ctb',
     topicoNome: 'Limites de Velocidade Sem Sinalização (Art. 61 CTB)',
     enunciado:
       'Onde não existir sinalização regulamentadora, quais são as velocidades máximas permitidas em via urbana COLETORA e em ESTRADA rural não pavimentada, respectivamente?',
@@ -770,7 +770,7 @@ export const QUESTOES_SUTRAN_ENFERMAGEM: Questao[] = [
     numeroOriginal: 17,
     disciplinaId: 'contran-mbft',
     disciplinaNome: 'Resoluções CONTRAN, MBFT, Direção Defensiva & Primeiros Socorros',
-    topicoId: 'mbft-sinalizacao-973-985',
+    topicoId: 'contran-918-processo-adm',
     topicoNome: 'Resolução CONTRAN nº 918/2022 — Notificação e Arquivamento do AIT',
     enunciado:
       'Conforme o artigo 281 do CTB e a Resolução CONTRAN nº 918/2022, o Auto de Infração de Trânsito (AIT) será arquivado e seu registro julgado insubsistente se, no prazo máximo de _____, não for expedida a notificação da autuação:',
@@ -817,7 +817,7 @@ export const QUESTOES_SUTRAN_ENFERMAGEM: Questao[] = [
     numeroOriginal: 18,
     disciplinaId: 'contran-mbft',
     disciplinaNome: 'Resoluções CONTRAN, MBFT, Direção Defensiva & Primeiros Socorros',
-    topicoId: 'direcao-defensiva-socorros',
+    topicoId: 'contran-996-1031-mobilidade-alcoolemia',
     topicoNome: 'Resolução CONTRAN nº 996/2023 — Mobilidade Elétrica',
     enunciado:
       'Segundo a Resolução CONTRAN nº 996/2023, assinale a característica correta da bicicleta elétrica dispensada de registro, emplacamento e CNH:',

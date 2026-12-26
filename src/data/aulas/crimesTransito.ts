@@ -103,7 +103,7 @@ export const AULA_CRIMES_TRANSITO: AulaCrimesTransito = {
     },
   ],
   armadilhasBanca: [
-    'A banca afirma que dirigir sem habilitação SEMPRE é crime. FALSO! Sem perigo de dano, é apenas infração administrativa do art. 162, I.',
+    'A banca pode afirmar que dirigir sem habilitação SEMPRE é crime. FALSO! Sem perigo de dano, é apenas infração administrativa do art. 162, I.',
     'Dizer que o crime do art. 306 exige que o condutor tenha provocado acidente. FALSO: é crime de perigo abstrato, punido pela mera condução com o teor mínimo legal.',
     'Tratar toda morte causada por motorista embriagado como homicídio doloso. A regra é o art. 302, § 3º, do CTB (culposo, reclusão de 5 a 8 anos); o dolo eventual do art. 121 do CP depende de prova de que o agente assumiu o risco de matar.',
     'Afirmar que a lesão corporal culposa de trânsito depende SEMPRE de representação da vítima. Com álcool ou droga, racha ou mais de 50 km/h acima do limite, a ação é pública INCONDICIONADA (art. 291, § 1º).',

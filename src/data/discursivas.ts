@@ -389,7 +389,7 @@ const CASOS_DISCURSIVOS_BASE: ProvaDiscursivaCaso[] = [
       { criterio: 'Clareza e Rigor Técnico', pesoMaximo: 2, descricao: 'Redação clara e fundamentada.' },
     ],
     dicasRedacaoBanca: [
-      'Citar a tríade do STF — ADPF 995 + ADI 5538 + RE 608.588 (2025) — diferencia imediatamente sua redação na nota máxima.',
+      'Cite as três decisões do STF sobre guardas municipais: ADPF 995, ADI 5.538 e RE 608.588 (2025).',
     ],
   },
   {

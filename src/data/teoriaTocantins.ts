@@ -394,7 +394,7 @@ export const TEORIA_MODULOS_TOCANTINS: ModuloDisciplinaTeoria[] = [
           conclusaoBanca: 'ERRADO. O TO é eixo central do MATOPIBA e da Ferrovia Norte-Sul.',
         },
         jurisprudenciaVinculada: [
-          'Padrão CEBRASPE: cobra conexão entre geografia econômica (MATOPIBA/FNS) e infraestrutura estratégica nacional.',
+          'Para treinar: relacione a produção do MATOPIBA à Ferrovia Norte-Sul e às demais obras de escoamento.',
         ],
         mnemonicos: [
           {

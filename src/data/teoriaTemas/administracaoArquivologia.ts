@@ -307,7 +307,7 @@ export const MODULO_ADMINISTRACAO_ARQUIVOLOGIA: ModuloDisciplinaTeoria = {
         ['A descrição vai do geral ao particular.', 'Começar pelo item documental.'],
         ['Digitalizar reduz o manuseio.', 'Dizer que a digitalização substitui a política de preservação.'],
       ],
-      armadilha: 'Classificação fala da fase corrente; arranjo, da permanente. Os dois organizam, mas a banca pede o nome certo da fase.',
+      armadilha: 'Classificação fala da fase corrente; arranjo, da permanente. Os dois organizam, mas a banca pode pedir o nome certo da fase.',
       exemplo: {
         titulo: 'Fotos antigas de operações',
         cenario: 'O arquivo permanente de uma polícia quer divulgar fotografias dos anos 1960, frágeis e muito procuradas.',

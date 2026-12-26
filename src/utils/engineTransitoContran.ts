@@ -172,7 +172,7 @@ export function gerarQuestoesTransitoContran(): Questao[] {
           ano: 2025,
           numeroOriginal: ++seq,
           disciplinaId: 'ctb-especifica',
-          topicoId: 'infracoes-crime-transito',
+          topicoId: 'normas-circulacao-conduta-ctb',
           topicoNome: 'Excesso de Velocidade (Art. 218 CTB)',
           enunciado: `Em ${viaNome} com velocidade máxima regulamentada de ${limite} km/h, radar aferido registrou velocidade considerada de ${vel} km/h. Conforme o Art. 218 do CTB, o excesso percentual e a natureza da infração são:`,
           corretaTexto: `${pct}%, ${faixa.texto}.`,
@@ -207,7 +207,7 @@ conceitoChave: 'Art. 218 CTB: <=20% Média | >20–50% Grave | >50% Gravíssima 
           ano: 2025,
           numeroOriginal: ++seq,
           disciplinaId: 'ctb-especifica',
-          topicoId: 'infracoes-crime-transito',
+          topicoId: 'normas-circulacao-conduta-ctb',
           topicoNome: 'Excesso de Velocidade (Art. 218 CTB)',
           enunciado: ehCerto
             ? `Condutor trafega em ${viaNome} (limite ${limite} km/h) com velocidade considerada de ${vel} km/h. O excesso de ${formatarNum(excessoPct, 1)}% configura ${faixa.texto}, punida com ${faixa.pen}.`

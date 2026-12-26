@@ -332,7 +332,7 @@ const QUESTOES_BASE_DATA: Questao[] = [
     conceitoChave: 'Estabilidade do servidor estatutário: 3 anos de efetivo exercício e avaliação especial de desempenho (Art. 41 CF/88 e Lei Municipal nº 1.593/2015).',
     padraoCobranca: 'Aplicação da regra constitucional de eficácia plena sobre o regime estatutário municipal.',
     padraoErroExplorado: 'Fazer o candidato marcar "2 anos" por confundir com redações antigas anteriores à EC 19/98.',
-    armadilhaIdentificada: 'Textos desatualizados anteriores à EC 19/98. A banca cobra a regra constitucional vigente dos 3 anos.',
+    armadilhaIdentificada: 'Textos desatualizados anteriores à EC 19/98. Vale a regra constitucional de 3 anos.',
     estrategiaResolucao: 'Para qualquer concurso público no Brasil: estabilidade exige sempre 3 anos de efetivo exercício + avaliação de desempenho.',
     nivelDificuldade: 'Fácil',
     statusLegislacao: 'ADAPTADA_LEGISLACAO_VIGENTE',

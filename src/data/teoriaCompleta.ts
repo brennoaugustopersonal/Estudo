@@ -366,7 +366,7 @@ const TEORIA_BASE_DATA: ModuloDisciplinaTeoria[] = [
           },
         ],
         armadilhaBanca:
-          'O examinador afirma que "o delegado de polícia pode arquivar o inquérito se constatar que o fato é manifestamente atípico". NUNCA! O art. 17 do CPP veda categoricamente o arquivamento pelo delegado.',
+          'O examinador pode afirmar que "o delegado de polícia pode arquivar o inquérito se constatar que o fato é manifestamente atípico". NUNCA! O art. 17 do CPP veda categoricamente o arquivamento pelo delegado.',
         questoesRelacionadasIds: ['cebraspe-pcma-procpenal-01'],
       },
       {
@@ -491,7 +491,7 @@ const TEORIA_BASE_DATA: ModuloDisciplinaTeoria[] = [
           },
         ],
         armadilhaBanca:
-          'A banca afirma que o agente de trânsito, ao flagrar o motorista sem cinto, "aplica penalidade de multa no local". ERRADO! O agente aplica a MEDIDA ADMINISTRATIVA de retenção até a colocação do cinto e autua.',
+          'A banca pode afirmar que o agente de trânsito, ao flagrar o motorista sem cinto, "aplica penalidade de multa no local". ERRADO! O agente aplica a MEDIDA ADMINISTRATIVA de retenção até a colocação do cinto e autua.',
         questoesRelacionadasIds: ['fsadu-transito-ctb-01'],
       },
       {

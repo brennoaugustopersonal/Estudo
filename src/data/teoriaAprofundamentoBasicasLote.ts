@@ -41,7 +41,7 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_LOTE: Record<string, ConteudoAprofund
       conclusaoBanca: 'Ambas as proposições são falsas: margem direita do Rio Tocantins e impulso inicial pela BR-010.',
     },
     jurisprudenciaVinculada: [
-      'Padrão FSADU: Cobra exatamente em qual margem do Rio Tocantins está o município (margem direita) e os ciclos econômicos em ordem cronológica.',
+      'Guarde a margem do Rio Tocantins em que está o município (margem direita) e a ordem cronológica dos ciclos econômicos.',
       'IBGE / IMESC-MA: Região de Planejamento do Tocantins Maranhense tem Imperatriz como cidade-polo.',
     ],
     mnemonicos: [
@@ -123,7 +123,7 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_LOTE: Record<string, ConteudoAprofund
       conclusaoBanca: 'A Balaiada foi liderada por Raimundo Gomes, Balaio e Negro Cosme, sendo pacificada por Luís Alves de Lima e Silva.',
     },
     jurisprudenciaVinculada: [
-      'Padrão UEMA / CEBRASPE PMMA / FSADU: Cobra a tríade de líderes populares e o papel de Cosme Bento das Chagas na luta abolicionista dentro do movimento.',
+      'Guarde os três líderes populares e o papel de Cosme Bento das Chagas na luta abolicionista dentro do movimento.',
     ],
     mnemonicos: [
       {
@@ -431,7 +431,7 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_LOTE: Record<string, ConteudoAprofund
       conclusaoBanca: 'Mantém a correção gramatical, mas NÃO preserva o sentido original — assertiva da banca ERRADA.',
     },
     jurisprudenciaVinculada: [
-      'CEBRASPE & FGV: Tirar ou pôr a vírgula na oração adjetiva muda o sentido (restritiva x explicativa), mesmo quando a gramática continua correta.',
+      'Tirar ou pôr a vírgula na oração adjetiva muda o sentido (restritiva x explicativa), mesmo quando a gramática continua correta.',
     ],
     mnemonicos: [
       {
@@ -676,7 +676,7 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_LOTE: Record<string, ConteudoAprofund
       conclusaoBanca: '"Conquanto" substitui "Embora" perfeitamente; "Visto que" inverte a relação lógica para causa.',
     },
     jurisprudenciaVinculada: [
-      'CEBRASPE / FGV: Substituição entre conjunções concessivas (embora/conquanto/ainda que/não obstante) e adversativas (contudo/todavia/entretanto) é um erro comum: as duas opõem ideias, mas a concessiva pede subjuntivo e a adversativa, indicativo.',
+      'Substituição entre conjunções concessivas (embora/conquanto/ainda que/não obstante) e adversativas (contudo/todavia/entretanto) é um erro comum: as duas opõem ideias, mas a concessiva pede subjuntivo e a adversativa, indicativo.',
     ],
     mnemonicos: [
       {
@@ -747,7 +747,7 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_LOTE: Record<string, ConteudoAprofund
       conclusaoBanca: 'Troca por travessões mantém correção e a vírgula após "CTB" é obrigatória pela elipse verbal.',
     },
     jurisprudenciaVinculada: [
-      'CEBRASPE / FGV: Travessões duplos isolam segmentos explicativos, e a vírgula pode marcar a elipse de um verbo.',
+      'Travessões duplos isolam segmentos explicativos, e a vírgula pode marcar a elipse de um verbo.',
     ],
     mnemonicos: [
       {
@@ -1145,7 +1145,7 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_LOTE: Record<string, ConteudoAprofund
       conclusaoBanca: 'Argumento INVÁLIDO (Falácia da Afirmação do Consequente)!',
     },
     jurisprudenciaVinculada: [
-      'CEBRASPE (PF / PRF / PCMA): Método de verificação de argumentos dedutivos sem necessidade de tabela-verdade longa.',
+      'Método de verificação de argumentos dedutivos sem necessidade de tabela-verdade longa.',
     ],
     mnemonicos: [
       {
@@ -1225,7 +1225,7 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_LOTE: Record<string, ConteudoAprofund
       conclusaoBanca: 'Total exato = 48 disposições circulares.',
     },
     jurisprudenciaVinculada: [
-      'CEBRASPE (PF / PRF): Combinatória aplicada a senhas, comissões policiais com restrição ("pelo menos 1 mulher") e diagramas de 3 conjuntos.',
+      'Para treinar: combinatória aplicada a senhas, comissões policiais com restrição ("pelo menos 1 mulher") e diagramas de 3 conjuntos.',
     ],
     mnemonicos: [
       {
@@ -1301,7 +1301,7 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_LOTE: Record<string, ConteudoAprofund
       conclusaoBanca: 'det(2A) = 40; montante composto = R$ 12.100,00.',
     },
     jurisprudenciaVinculada: [
-      'CEBRASPE (PF / Polícia Civil) & FGV: Aplicação das propriedades det(kA) = kⁿdet(A) e Equação de Fisher / Montante composto.',
+      'Para treinar: aplicação das propriedades det(kA) = kⁿdet(A) e Equação de Fisher / Montante composto.',
     ],
     mnemonicos: [
       {

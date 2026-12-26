@@ -12,7 +12,7 @@ export const AULAS_GESTAO_ESTRATEGIA = [
     disciplina,
     base: [EDITAL, 'Taylor, Fayol, Weber, Mayo, Simon, Bertalanffy e Lawrence & Lorsch', 'Gareth Morgan: “Imagens da Organização”'],
     resumo:
-      'Cada teoria olhou para uma variável: tarefa, estrutura, pessoas, ambiente ou tecnologia. A FCC descreve a ideia sem dizer o nome do autor. O caminho é achar a variável central e, depois, o autor.',
+      'Cada teoria olhou para uma variável: tarefa, estrutura, pessoas, ambiente ou tecnologia. A FCC pode descrever a ideia sem dizer o nome do autor. O caminho é achar a variável central e, depois, o autor.',
     secoes: [
       ['Tarefa e estrutura', 'Administração Científica (Taylor): estuda tempos e movimentos, escolhe o melhor método, treina o operário e paga por produção; a ênfase é na tarefa. Ford levou a ideia à linha de montagem. Teoria Clássica (Fayol): olha a empresa de cima para baixo, com funções administrativas e 14 princípios, como unidade de comando e divisão do trabalho; a ênfase é na estrutura. As duas veem a organização como sistema fechado e o trabalhador movido por dinheiro, o “homem econômico”.', ['Taylor: do chão de fábrica para cima. Fayol: da direção para baixo.']],
       ['Pessoas', 'A Teoria das Relações Humanas nasceu da experiência de Hawthorne, conduzida por Elton Mayo. Mostrou que grupos informais, atenção e reconhecimento pesam na produção: é o “homem social”. A Teoria Comportamental (Simon, Maslow, Herzberg, McGregor, Likert) aprofundou o tema com motivação, liderança e decisão. Simon trouxe a racionalidade limitada: decide-se com informação incompleta, e por isso escolhe-se o satisfatório, não o ótimo.', ['Racionalidade limitada é de Simon.']],
@@ -109,7 +109,7 @@ export const AULAS_GESTAO_ESTRATEGIA = [
     disciplina,
     base: [EDITAL, 'Boston Consulting Group, McKinsey/GE e Ansoff', 'Kaplan e Norton: Balanced Scorecard'],
     resumo:
-      'São ferramentas com perguntas diferentes: SWOT, onde estou; Ansoff, para onde crescer; BCG e McKinsey, em que investir; BSC, como medir. A banca descreve o quadrante e pede o nome.',
+      'São ferramentas com perguntas diferentes: SWOT, onde estou; Ansoff, para onde crescer; BCG e McKinsey, em que investir; BSC, como medir. A banca pode descrever o quadrante e pedir o nome.',
     secoes: [
       ['SWOT e cenários', 'Forças e fraquezas são internas; oportunidades e ameaças, externas. Do cruzamento saem quatro posturas: forças com oportunidades, desenvolvimento; fraquezas com oportunidades, crescimento; forças com ameaças, manutenção; fraquezas com ameaças, sobrevivência. Cenários são histórias coerentes sobre futuros possíveis, úteis quando a incerteza é alta. Não são previsão: servem para testar a estratégia em mais de um futuro.', ['Projeção estende o passado; cenário imagina futuros alternativos.']],
       ['BCG e McKinsey', 'A matriz BCG cruza crescimento do mercado e participação relativa. Estrela: ambos altos; pede investimento. Vaca leiteira: mercado parado, participação alta; gera caixa. Ponto de interrogação (criança-problema): mercado cresce, participação baixa; investir ou sair. Abacaxi: ambos baixos. A matriz McKinsey/GE usa nove quadrantes e critérios compostos: atratividade do mercado e força do negócio.', ['Vaca leiteira financia a estrela e a interrogação.', 'BCG: 4 células. McKinsey: 9.']],

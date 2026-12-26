@@ -108,6 +108,23 @@ const COMPLEMENTOS_MESTRES: Record<string, ComplementoMestreTopico> = {
   ...TEORIA_MESTRE_EXATAS_PF,
 };
 
+/** Números das normas citadas em uma referência ("Súmula 599", "art. 97", "RE 608.588"), sem os anos. */
+const numerosCitados = (s: string) =>
+  new Set((s.match(/\d[\d.]*/g) ?? []).map((n) => n.replace(/\.+$/, '')).filter((n) => !/^(19|20)\d\d$/.test(n)));
+
+/** Tira a referência curta que só repete o número de outra já explicada na lista. */
+function semReferenciaRepetida(lista: string[]): string[] {
+  return lista.filter((item, i) => {
+    const numeros = numerosCitados(item);
+    if (!numeros.size || item.length > 110) return true;
+    return !lista.some((outra, j) => {
+      if (i === j || outra.length < item.length || (outra.length === item.length && j > i)) return false;
+      const daOutra = numerosCitados(outra);
+      return [...numeros].every((n) => daOutra.has(n));
+    });
+  });
+}
+
 function dedupeStrings(lista: string[]): string[] {
   const vistos = new Set<string>();
   const out: string[] = [];
@@ -269,8 +286,8 @@ export function enriquecerTopicoTeoria(
       : final?.jurisprudenciaVinculada ?? [];
 
   const jurisprudenciaVinculada = mestre?.jurisprudenciaExtra?.length
-    ? dedupeStrings([...jurisprudenciaBase, ...mestre.jurisprudenciaExtra])
-    : jurisprudenciaBase;
+    ? semReferenciaRepetida(dedupeStrings([...jurisprudenciaBase, ...mestre.jurisprudenciaExtra]))
+    : semReferenciaRepetida(jurisprudenciaBase);
 
   const miniQuizBase =
     topico.miniQuizFixacao && topico.miniQuizFixacao.length > 0

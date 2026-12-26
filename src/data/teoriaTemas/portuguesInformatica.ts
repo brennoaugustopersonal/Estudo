@@ -255,7 +255,7 @@ export const AULAS_INFORMATICA: TopicoTeoriaItem[] = [
       'Formatos: DOCX, DOTX (modelo), PPTX, PPSX (abre em apresentação) e PDF',
     ],
     resumo:
-      'As bancas pedem onde fica o comando e o que ele faz. Guarde por lógica: o que se insere está em Inserir; margens e colunas, em Layout; sumário e notas, em Referências; mala direta, em Correspondências; controlar alterações, em Revisão.',
+      'As bancas podem pedir onde fica o comando e o que ele faz. Guarde por lógica: o que se insere está em Inserir; margens e colunas, em Layout; sumário e notas, em Referências; mala direta, em Correspondências; controlar alterações, em Revisão.',
     secoes: [
       [
         'Formatação e estilos',

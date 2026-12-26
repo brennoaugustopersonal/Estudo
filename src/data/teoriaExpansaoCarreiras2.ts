@@ -326,7 +326,7 @@ export const TEORIA_NOVOS_MODULOS_CARREIRAS: ModuloDisciplinaTeoria[] = [
           {
             sigla: 'RE-RE (Fundamentais) vs. CO-VE-TE-CO (Melhoria)',
             significado: 'Relevância e Representação Fidedigna | Comparabilidade, Verificabilidade, Tempestividade, Compreensibilidade',
-            aplicacao: 'CEBRASPE mistura características fundamentais com de melhoria para testar se você sabe quais são só duas.',
+            aplicacao: 'CEBRASPE pode misturar características fundamentais com de melhoria para testar se você sabe quais são só duas.',
           },
         ],
         armadilhaBanca:
@@ -513,7 +513,7 @@ export const TEORIA_NOVOS_MODULOS_CARREIRAS: ModuloDisciplinaTeoria[] = [
           'Big Data (5 Vs): Volume, Velocidade, Variedade, Veracidade e Valor',
         ],
         resumoDoutrinario:
-          'O CEBRASPE cobra leitura e execução mental de pequenos trechos de código Python na prova da PF! Regras essenciais: (1) `lista[1:4]` pega os índices `1, 2, 3` (NUNCA o índice 4!); (2) Índice negativo `lista[-1]` retorna o ÚLTIMO elemento; (3) `set([1, 2, 2, 3])` elimina duplicatas ficando com tamanho 3; (4) `range(1, 5)` gera `1, 2, 3, 4`. Em Ciência de Dados / Machine Learning: Classificação (prever categoria, ex.: fraude/não-fraude) e Regressão (prever número contínuo) são Supervisionados; Clustering (ex.: K-Means — agrupar suspeitos sem rótulo prévio) é Não Supervisionado.',
+          'O CEBRASPE pode cobrar leitura e execução mental de pequenos trechos de código Python na prova da PF! Regras essenciais: (1) `lista[1:4]` pega os índices `1, 2, 3` (NUNCA o índice 4!); (2) Índice negativo `lista[-1]` retorna o ÚLTIMO elemento; (3) `set([1, 2, 2, 3])` elimina duplicatas ficando com tamanho 3; (4) `range(1, 5)` gera `1, 2, 3, 4`. Em Ciência de Dados / Machine Learning: Classificação (prever categoria, ex.: fraude/não-fraude) e Regressão (prever número contínuo) são Supervisionados; Clustering (ex.: K-Means — agrupar suspeitos sem rótulo prévio) é Não Supervisionado.',
         armadilhaBanca:
           'Incluir o índice final no slicing Python (`lista[1:3]` tem 2 elementos, índices 1 e 2, e NÃO 3!) ou classificar K-Means/Clustering como aprendizado supervisionado.',
         questoesRelacionadasIds: ['carreira-pf-ti-python-01'],

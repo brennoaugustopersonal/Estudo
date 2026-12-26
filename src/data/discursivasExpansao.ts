@@ -230,7 +230,7 @@ export const CASOS_DISCURSIVOS_EXPANSAO: ProvaDiscursivaCaso[] = [
       { criterio: 'Norma-Padrão e Clareza', pesoMaximo: 4, descricao: 'Fundamentação constitucional direta.' },
     ],
     dicasRedacaoBanca: [
-      'A banca afirma "não cabe HC em hipótese alguma": ERRADO — cabe sempre para vício de legalidade!',
+      'A banca pode afirmar "não cabe HC em hipótese alguma": ERRADO — cabe sempre para vício de legalidade!',
     ],
   },
   {

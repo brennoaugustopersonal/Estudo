@@ -122,7 +122,7 @@ export const AULAS_SEGURANCA_TRABALHO = [
     ],
     tabela: { titulo: 'Marcos e controles', colunas: ['Atividade', 'Marco', 'Controle'], linhas: [['Altura', 'Acima de 2 m', 'Análise de risco e resgate'], ['Escavação', 'Mais de 1,25 m', 'Autorização, talude ou escoramento e saída'], ['Confinado', '19,5% a 23% de O2, se controlado', 'PET, vigia e monitoramento'], ['Elétrica', 'Circuito desligado e testado', 'Bloqueio, aterramento e sinalização']] },
     mnemonicos: [['EM-OBRA-GO', 'Embargo é da obra', 'Interdição atinge máquina, setor e atividade.'], ['VIGIA vê, avisa e fica fora', 'Papel do vigia', 'Não entra para resgatar.']],
-    dicas: ['Exatos 2 metros não atendem à palavra “acima”.', 'NR-10 mudou: confira se a banca cobra o texto vigente ou o novo.'],
+    dicas: ['Exatos 2 metros não atendem à palavra “acima”.', 'NR-10 mudou: confira no edital se vale o texto vigente ou o novo.'],
     pegadinhas: [['Circuito desligado não é, por isso, desenergizado.', 'Começar antes de testar.'], ['Espaço confinado exige os três requisitos.', 'Considerar apenas porta pequena.'], ['Cinto não vem antes de eliminar a altura.', 'Escolher só EPI.']],
     armadilha: 'Vigia que entra para ajudar deixa todos sem controle e pode virar vítima. Ele aciona a equipe de resgate.',
     exemplo: { titulo: 'Limpeza de caixa d’água subterrânea', cenario: 'Há uma abertura estreita, resíduos e um eletricista parado ao lado.', passos: ['Reconhecer possível espaço confinado.', 'Isolar e bloquear bomba.', 'Medir oxigênio, gás inflamável e tóxico.', 'Ventilar e repetir a medição.', 'Emitir PET, posicionar vigia e preparar resgate.'], conclusao: 'Entrar “rapidinho” é o maior erro. Atmosfera perigosa não precisa ter cheiro.' },

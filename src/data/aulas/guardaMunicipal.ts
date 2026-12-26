@@ -72,7 +72,7 @@ export const AULA_GUARDA_MUNICIPAL: AulaGuardaMunicipal = {
     },
   ],
   armadilhasBanca: [
-    'A banca afirma que as Guardas Municipais possuem estrutura militar e podem usar postos como Capitão ou Sargento. PROIBIDO pelo art. 19 da Lei 13.022/14.',
+    'A banca pode afirmar que as Guardas Municipais possuem estrutura militar e podem usar postos como Capitão ou Sargento. PROIBIDO pelo art. 19 da Lei 13.022/14.',
     'Dizer que a Guarda Municipal não pode prender ninguém. Qualquer do povo pode prender quem esteja em flagrante (art. 301 do CPP), e a guarda deve encaminhar o autor ao delegado (art. 5º, XIV).',
     'Trocar o critério da corregedoria: são mais de 50 SERVIDORES da guarda, e não 50 mil habitantes.',
     'Afirmar que a Guarda Municipal só tem porte de arma em horário de serviço. O STF derrubou o limite por população, que restringia o porte ao serviço nas cidades menores.',

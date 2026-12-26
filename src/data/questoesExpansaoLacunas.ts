@@ -10,6 +10,8 @@ type LacunaSpec = {
   banca: string;
   itens: {
     id: string;
+    /** Só quando o item é de outra aula que não a do bloco. */
+    topicoId?: string;
     enunciado: string;
     opcoes: [string, string, string, string];
     gabarito: 'A' | 'B' | 'C' | 'D';
@@ -1947,6 +1949,7 @@ const LACUNAS_SPECS: LacunaSpec[] = [
     itens: [
       {
         id: 'lac-lep-org-01',
+        topicoId: 'lep-progressao-remicao-saida',
         enunciado: 'Com a Lei nº 14.843/2024, a saída temporária (Art. 122 LEP) passou a ser expressamente vedada ao condenado que cumpre pena por:',
         opcoes: [
           'Crime hediondo ou crime praticado com violência ou grave ameaça contra pessoa.',
@@ -2008,6 +2011,7 @@ const LACUNAS_SPECS: LacunaSpec[] = [
       },
       {
         id: 'lac-mil-cr-02',
+        topicoId: 'cpm-crime-militar-art9',
         enunciado: 'Após a Lei nº 13.491/2017, um crime previsto na Lei de Abuso de Autoridade praticado por PM estadual em serviço contra civil será julgado pela:',
         opcoes: ['Justiça Militar Estadual.', 'Justiça Federal.', 'Tribunal do Júri.', 'Justiça Eleitoral.'],
         gabarito: 'A',
@@ -2193,6 +2197,7 @@ const LACUNAS_SPECS: LacunaSpec[] = [
       },
       {
         id: 'lac-ctr-eq-02',
+        topicoId: 'contran-996-1031-mobilidade-alcoolemia',
         enunciado: 'Segundo a Resolução CONTRAN nº 996/2023, bicicleta elétrica e autopropelido possuem potência nominal máxima de até:',
         opcoes: ['1.000 W e velocidade máxima de 32 km/h.', '4.000 W e 50 km/h.', '250 W e 15 km/h.', '10.000 W sem limite de velocidade.'],
         gabarito: 'A',
@@ -2718,6 +2723,7 @@ const LACUNAS_SPECS: LacunaSpec[] = [
     itens: [
       {
         id: 'lac-ti-red-01',
+        topicoId: 'seguranca-informacao-malware',
         enunciado: 'Os três pilares clássicos da Segurança da Informação (CID) e suas garantias complementares são:',
         opcoes: [
           'Confidencialidade, Integridade e Disponibilidade.',
@@ -2738,6 +2744,7 @@ const LACUNAS_SPECS: LacunaSpec[] = [
       },
       {
         id: 'lac-ti-red-02',
+        topicoId: 'ti-pf-criptografia-pki',
         enunciado: 'Na assinatura digital utilizando criptografia assimétrica, o remetente assina o resumo (hash) da mensagem utilizando qual chave?',
         opcoes: [
           'A própria chave privada do remetente.',
@@ -2813,7 +2820,7 @@ export const QUESTOES_EXPANSAO_LACUNAS: Questao[] = LACUNAS_SPECS.flatMap((spec,
     numeroOriginal: specIdx * 10 + itemIdx + 1,
     disciplinaId: spec.disciplinaId,
     disciplinaNome: spec.disciplinaNome,
-    topicoId: spec.topicoId,
+    topicoId: item.topicoId ?? spec.topicoId,
     topicoNome: spec.topicoNome,
     enunciado: item.enunciado,
     ...embaralharAlternativas(item.id, item.opcoes, item.gabarito, item.justificativas),

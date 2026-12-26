@@ -168,7 +168,7 @@ export const TEORIA_EXPANSAO_PROFUNDA_3: Record<string, TopicoTeoriaItem[]> = {
         'Propriedades ACID das Transações: Atomicidade (tudo ou nada: COMMIT/ROLLBACK), Consistência, Isolamento (concorrência) e Durabilidade (persiste após falha)',
       ],
       resumoDoutrinario:
-        'Dois pontos decisivos do CEBRASPE em SQL: (1) Diferença entre COUNT(*) (conta todas as linhas, inclusive com NULL) e COUNT(coluna) (ignora valores NULL naquela coluna!); (2) Diferença entre DELETE (DML — remove linhas com WHERE, gera log, pode sofrer ROLLBACK), TRUNCATE (DDL — apaga todas as linhas rapidamente sem WHERE, mantém estrutura) e DROP (DDL — elimina a tabela inteira e sua estrutura do catálogo).',
+        'Dois pontos a separar em SQL: (1) Diferença entre COUNT(*) (conta todas as linhas, inclusive com NULL) e COUNT(coluna) (ignora valores NULL naquela coluna!); (2) Diferença entre DELETE (DML — remove linhas com WHERE, gera log, pode sofrer ROLLBACK), TRUNCATE (DDL — apaga todas as linhas rapidamente sem WHERE, mantém estrutura) e DROP (DDL — elimina a tabela inteira e sua estrutura do catálogo).',
       armadilhaBanca:
         'Usar função de agregação (como SUM(valor) > 1000) dentro da cláusula WHERE em vez de HAVING, ou afirmar que COUNT(coluna) contabiliza registros nulos.',
       questoesRelacionadasIds: [],
