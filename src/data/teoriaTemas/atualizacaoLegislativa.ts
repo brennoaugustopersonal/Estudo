@@ -23,7 +23,7 @@ export const MODULO_ATUALIZACAO_LEGISLATIVA: ModuloDisciplinaTeoria = {
         'Leis 15.159, 15.160, 15.163, 15.181 e 15.280, de 2025, e 15.384, 15.425, 15.438, 15.487 e 15.517, de 2026',
       ],
       resumo:
-        'As penas dos crimes patrimoniais subiram em bloco em 30 de abril de 2026. Junto vieram crimes novos, como o vicaricídio, e regras de ação penal diferentes. Lei mais grave não retroage: o fato praticado antes segue a pena antiga, ponto central nas questões de aplicação da lei no tempo.',
+        'As penas dos crimes patrimoniais subiram em bloco em 30 de abril de 2026. Junto vieram crimes novos, como o vicaricídio, e regras de ação penal diferentes. Lei mais grave não retroage: o fato praticado antes segue a pena antiga.',
       secoes: [
         [
           'Patrimônio: as penas novas',

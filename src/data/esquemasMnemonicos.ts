@@ -496,7 +496,7 @@ export const ESQUEMAS_MNEMONICOS_POR_MODULO: Record<string, CentralEsquemasModul
         sigla: 'FC-PR-CP',
         titulo: '6 Requisitos para Repasse Fundo a Fundo (Art. 4º Lei 8.142)',
         expansao: 'Fundo de saúde, Conselho de saúde, Plano de saúde, Relatório de gestão, Contrapartida, PCCS.',
-        gatilhoProva: 'Comum em provas municipais.',
+        gatilhoProva: 'Repasse do Fundo Nacional de Saúde ao Município.',
         alertaBanca: 'Conselho de Saúde é DELIBERATIVO (nunca apenas consultivo)!',
       },
       {

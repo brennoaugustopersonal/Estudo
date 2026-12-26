@@ -62,7 +62,7 @@ export const AULAS_GUIADAS_EXPANSAO: AulaGuiadaExpansao[] = [
           'Coleta (art. 158-C): deve ser feita preferencialmente por perito oficial, que dará encaminhamento à Central de Custódia.',
         ],
         tabela: {
-          colunas: ['Ordem', 'Etapa', 'Ação Prática / Objetivo', 'Ponto Cobrado em Prova'],
+          colunas: ['Ordem', 'Etapa', 'Ação Prática / Objetivo', 'Ponto de Atenção'],
           linhas: [
             ['1–3', 'Reconhecimento, Isolamento e Fixação', 'Identificar vestígio, evitar contaminação e fotografar/croqui', 'Fixação registra o estado original'],
             ['4–6', 'Coleta, Acondicionamento e Transporte', 'Recolher, lacrar individualmente e transferir em segurança', 'Lacre inviolável numerado (art. 158-D)'],

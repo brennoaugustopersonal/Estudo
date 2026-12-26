@@ -206,7 +206,7 @@ export const QUESTOES_EXPANSAO_TRANSVERSAL: Questao[] = [
     nivelDificuldade: 'Médio',
     statusLegislacao: 'VIGENTE',
     fonteOficialUrl: 'https://www.cebraspe.org.br/concursos/pc_ma_17',
-    fonteNome: 'Padrão CEBRASPE — Equivalências Lógicas',
+    fonteNome: 'Questão autoral — Equivalências Lógicas',
   },
   {
     id: 'exp-rlm-06',
@@ -290,7 +290,7 @@ export const QUESTOES_EXPANSAO_TRANSVERSAL: Questao[] = [
     nivelDificuldade: 'Fácil',
     statusLegislacao: 'VIGENTE',
     fonteOficialUrl: 'https://www.cebraspe.org.br/concursos/pc_ma_17',
-    fonteNome: 'Padrão CEBRASPE / FSADU — Redes e Protocolos',
+    fonteNome: 'Questão autoral — Redes e Protocolos',
   },
   {
     id: 'exp-info-02',
@@ -411,7 +411,7 @@ export const QUESTOES_EXPANSAO_TRANSVERSAL: Questao[] = [
     nivelDificuldade: 'Médio',
     statusLegislacao: 'VIGENTE',
     fonteOficialUrl: 'https://www.cebraspe.org.br/concursos/pc_ma_17',
-    fonteNome: 'Padrão CEBRASPE — Estratégias de Backup',
+    fonteNome: 'Questão autoral — Estratégias de Backup',
   },
   {
     id: 'exp-pcma-lia-01',
@@ -825,7 +825,7 @@ export const QUESTOES_EXPANSAO_TRANSVERSAL: Questao[] = [
     nivelDificuldade: 'Fácil',
     statusLegislacao: 'VIGENTE',
     fonteOficialUrl: 'https://www.cebraspe.org.br/concursos/pc_ma_17',
-    fonteNome: 'Padrão CEBRASPE — Crase Facultativa',
+    fonteNome: 'Questão autoral — Crase Facultativa',
   },
   {
     id: 'exp-gmi-hist-03',

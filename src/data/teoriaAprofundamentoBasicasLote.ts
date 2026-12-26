@@ -316,7 +316,7 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_LOTE: Record<string, ConteudoAprofund
   'regencia-pronomes-relativos': {
     secoesDoutrina: [
       {
-        titulo: '1. Verbos de Regência Clássica em Provas (Assistir, Visar, Aspirar, Preferir, Obedecer, Pagar)',
+        titulo: '1. Regência de Verbos Importantes (Assistir, Visar, Aspirar, Preferir, Obedecer, Pagar)',
         conteudo:
           'A regência verbal verifica se o verbo exige preposição e qual preposição rege seu complemento: (1) ASSISTIR: no sentido de ver/presenciar é VTI e EXIGE preposição "a" ("O agente assistiu ao vídeo da câmera"); no sentido de prestar ajuda/socorro pode ser VTD ("O médico assistiu o ferido"); no sentido de caber/pertencer é VTI com "a" ("Esse direito assiste ao preso"). (2) VISAR: no sentido de almejar/ter como objetivo exige preposição "a" ("Visamos à aprovação"); no sentido de pôr visto/mirar é VTD ("Visou o passaporte"). (3) ASPIRAR: cheirar = VTD ("Aspirou o gás"); desejar = VTI com "a" ("Aspirou ao cargo"). (4) OBEDECER / DESOBEDECER: são SEMPRE VTI com preposição "a" ("Obedeceu ao sinal" — logo NÃO aceitam pronome "o/a", exigem "lhe": "Obedeceu-lhe"). (5) PREFERIR: prefere-se algo A outra coisa (proibido "do que", "mais", "mil vezes"). (6) PAGAR / PERDOAR: VTD para coisa ("Pagou a multa"), VTI para pessoa ("Pagou ao frentista / Perdoou-lhe").',
         pontosChave: [

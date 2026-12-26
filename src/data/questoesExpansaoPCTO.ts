@@ -341,7 +341,7 @@ const SPECS_PCTO: ItemPctoSpec[] = [
       E: 'A região é de transição entre Cerrado e Amazônia, com clima quente.',
     },
     explicacao:
-      'O Bico do Papagaio localiza-se no extremo norte do Tocantins, no encontro dos rios Araguaia e Tocantins, fazendo divisa com o Pará e o Maranhão. A região é lembrada em provas tanto pelo bioma de transição Amazônia–Cerrado quanto pelos intensos conflitos agrários históricos e episódios ligados à Guerrilha do Araguaia.',
+      'O Bico do Papagaio localiza-se no extremo norte do Tocantins, no encontro dos rios Araguaia e Tocantins, fazendo divisa com o Pará e o Maranhão. A região é conhecida tanto pelo bioma de transição Amazônia–Cerrado quanto pelos intensos conflitos agrários históricos e episódios ligados à Guerrilha do Araguaia.',
     conceitoChave: 'Bico do Papagaio = extremo norte, encontro Araguaia–Tocantins, tríplice divisa TO/PA/MA.',
     armadilha: 'Localizar o Bico do Papagaio no sul do Estado ou confundi-lo com o Jalapão.',
     estrategia: 'Pense no formato do mapa do Tocantins: o "bico" aponta para o norte (encontro dos rios).',

@@ -233,8 +233,8 @@ export const TEORIA_MESTRE_DIREITO_B: Record<string, ComplementoMestreTopico> = 
     ],
     pegadinhasExtras: [
       {
-        certo: 'O conceito legal de organização criminosa exige associação de 4 ou mais pessoas com pena máxima superior a 4 anos (ou transnacional).',
-        pegadinha: 'Três pessoas associadas para cometer crimes com pena máxima de 2 anos já configuram organização criminosa.',
+        certo: 'Quem impede ou embaraça a investigação que envolve organização criminosa responde pelas mesmas penas de quem a integra (art. 2º, § 1º).',
+        pegadinha: 'Dizer que atrapalhar essa investigação é apenas infração administrativa.',
       },
     ],
     jurisprudenciaExtra: ['Art. 1º §1º, art. 4º §16 e art. 8º da Lei nº 12.850/2013'],

@@ -42,7 +42,7 @@ export const AULA_CRASE_COMPLETA: UnidadeDidatica = {
     regrasEssenciais: [
       {
         titulo: '01. Diferença entre Crase e Acento Grave & Formação pela Fusão',
-        descricao: 'O acento grave é o sinal tipográfico; a crase é a fusão linguística (a + a = à, a + aquele = àquele). Confundir o sinal com o fenômeno é erro clássico em provas teóricas.',
+        descricao: 'O acento grave é o sinal tipográfico; a crase é a fusão linguística (a + a = à, a + aquele = àquele). Confundir o sinal com o fenômeno leva a errar questão teórica.',
         exemplos: [
           { correto: 'Obedeceu à legislação vigente.', incorreto: 'Obedeceu a legislação vigente.', explicacao: 'Obedecer exige preposição "a" e legislação aceita artigo feminino "a".' },
           { correto: 'Entregou o inquérito ao delegado.', incorreto: 'Entregou o inquérito à delegado.', explicacao: 'Diante de palavra masculina usa-se "ao" (preposição + artigo o), demonstrando a lógica da fusão.' },

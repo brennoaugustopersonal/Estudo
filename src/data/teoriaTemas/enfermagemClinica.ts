@@ -88,7 +88,7 @@ export const AULAS_ENFERMAGEM_CLINICA: TopicoTeoriaItem[] = [
     disciplina,
     base: ['POP de administração de medicamentos do Hospital Universitário Lauro Wanderley (UFPB/Ebserh), 2022', 'POP de via subcutânea do Hospital Universitário Professor Alberto Antunes (UFAL/Ebserh)', EDITAL],
     resumo:
-      'Três perguntas resolvem a maior parte das questões: qual via, qual ângulo e qual músculo. Intradérmica a 15 graus, subcutânea de 45 a 90 graus e intramuscular a 90 graus. Depois, saiba reconhecer o tipo de erro e o que fazer.',
+      'Comece por três perguntas: qual via, qual ângulo e qual músculo. Intradérmica a 15 graus, subcutânea de 45 a 90 graus e intramuscular a 90 graus. Depois, saiba reconhecer o tipo de erro e o que fazer.',
     secoes: [
       ['Conceitos', 'Fármaco é a substância que age no organismo. Medicamento é o produto pronto, com fármaco, dose e forma. Remédio é qualquer recurso que alivia ou cura, como repouso e compressa. Farmacocinética é o que o corpo faz com o fármaco: absorção, distribuição, metabolismo e excreção. Farmacodinâmica é o que o fármaco faz no corpo. O metabolismo ocorre sobretudo no fígado, e a excreção, sobretudo no rim.', ['Todo medicamento é remédio; nem todo remédio é medicamento']],
       ['Classes de medicamentos', 'Analgésico alivia a dor; antitérmico baixa a febre; anti-inflamatório reduz a inflamação; antibiótico age contra bactérias, e não contra vírus. Diurético aumenta a urina. Broncodilatador abre os brônquios. Anticoagulante dificulta a formação de coágulo. Antídotos frequentes: naloxona para opioides e flumazenil para benzodiazepínicos.', ['Antibiótico não trata gripe', 'Naloxona: opioide']],

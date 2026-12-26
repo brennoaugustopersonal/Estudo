@@ -33,6 +33,13 @@ const MUDANCAS: MudancaLegislativa[] = [
     salvo: /14\.?229/,
     aviso: 'A Lei nº 14.229/2021 fixou a tolerância de peso por eixo em 12,5%; antes eram 10%. Sobre o peso bruto total, continua em 5%.',
   },
+  {
+    ate: 2020,
+    disciplinas: ['ctb-especifica', 'contran-mbft'],
+    termo: /(antigo proprietario|proprietario antigo).{0,200}(trinta|30) dias|(trinta|30) dias.{0,200}(antigo proprietario|proprietario antigo)/,
+    salvo: /14\.?071/,
+    aviso: 'A Lei nº 14.071/2020 aumentou de 30 para 60 dias o prazo para o antigo proprietário comunicar a venda do veículo (art. 134 do CTB). O gabarito é o da época.',
+  },
   // Mudanças de 2025 e 2026 primeiro: são as que ainda não estão em nenhum material antigo.
   {
     ate: 2026,

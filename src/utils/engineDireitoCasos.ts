@@ -18,26 +18,26 @@ export function gerarQuestoesDireitoCasos(): Questao[] {
   // 8A. PRESCRIÇÃO PENAL (Art. 109 e Art. 115 do Código Penal) — ~252 questões
   // =========================================================================
   const crimesPresc = [
-    { nome: 'lesão corporal leve (Art. 129)', penaMax: 1, faixa: '1 ano (de 1 a 2 anos)', prazoBase: 4 },
-    { nome: 'desacato (Art. 331)', penaMax: 2, faixa: '2 anos (de 1 a 2 anos)', prazoBase: 4 },
-    { nome: 'desobediência / exercício arbitrário (< 1 ano)', penaMax: 0.5, faixa: 'inferior a 1 ano', prazoBase: 3 },
-    { nome: 'porte ilegal de arma de fogo de uso permitido (Art. 14 do Estatuto do Desarmamento)', penaMax: 4, faixa: '4 anos (superior a 2 e não excede 4)', prazoBase: 8 },
-    { nome: 'receptação simples (Art. 180, caput, redação da Lei 15.397/2026)', penaMax: 6, faixa: '6 anos (superior a 4 e não excede 8)', prazoBase: 12 },
-    { nome: 'estelionato simples (Art. 171, caput)', penaMax: 5, faixa: '5 anos (superior a 4 e não excede 8)', prazoBase: 12 },
-    { nome: 'falsidade ideológica em documento público (Art. 299)', penaMax: 5, faixa: '5 anos (superior a 4 e não excede 8)', prazoBase: 12 },
-    { nome: 'posse/porte de arma de uso restrito (Art. 16 Est. Desarm.)', penaMax: 6, faixa: '6 anos (superior a 4 e não excede 8)', prazoBase: 12 },
-    { nome: 'furto qualificado (Art. 155, § 4º)', penaMax: 8, faixa: '8 anos (superior a 4 e não excede 8)', prazoBase: 12 },
-    { nome: 'roubo simples / extorsão simples (Art. 157 / 158)', penaMax: 10, faixa: '10 anos (superior a 8 e não excede 12)', prazoBase: 16 },
-    { nome: 'peculato doloso / concussão / corrupção passiva (Arts. 312/316/317)', penaMax: 12, faixa: '12 anos (superior a 8 e não excede 12)', prazoBase: 16 },
-    { nome: 'tráfico ilícito de drogas (Art. 33 Lei 11.343/06)', penaMax: 15, faixa: '15 anos (superior a 12 anos)', prazoBase: 20 },
-    { nome: 'homicídio simples (Art. 121, caput)', penaMax: 20, faixa: '20 anos (superior a 12 anos)', prazoBase: 20 },
-    { nome: 'homicídio qualificado (Art. 121, § 2º)', penaMax: 30, faixa: '30 anos (superior a 12 anos)', prazoBase: 20 },
-    { nome: 'furto simples (Art. 155, caput, redação da Lei 15.397/2026)', penaMax: 6, faixa: '6 anos (superior a 4 e não excede 8)', prazoBase: 12 },
+    { nome: 'lesão corporal leve (Art. 129)', penaMax: 1, faixa: '1 ano', prazoBase: 4 },
+    { nome: 'desacato (Art. 331)', penaMax: 2, faixa: '2 anos', prazoBase: 4 },
+    { nome: 'desobediência (Art. 330)', penaMax: 0.5, faixa: 'inferior a 1 ano', prazoBase: 3 },
+    { nome: 'porte ilegal de arma de fogo de uso permitido (Art. 14 do Estatuto do Desarmamento)', penaMax: 4, faixa: '4 anos', prazoBase: 8 },
+    { nome: 'receptação simples (Art. 180, caput, redação da Lei 15.397/2026)', penaMax: 6, faixa: '6 anos', prazoBase: 12 },
+    { nome: 'estelionato simples (Art. 171, caput)', penaMax: 5, faixa: '5 anos', prazoBase: 12 },
+    { nome: 'falsidade ideológica em documento público (Art. 299)', penaMax: 5, faixa: '5 anos', prazoBase: 12 },
+    { nome: 'posse/porte de arma de uso restrito (Art. 16 Est. Desarm.)', penaMax: 6, faixa: '6 anos', prazoBase: 12 },
+    { nome: 'furto qualificado (Art. 155, § 4º)', penaMax: 8, faixa: '8 anos', prazoBase: 12 },
+    { nome: 'roubo simples / extorsão simples (Art. 157 / 158)', penaMax: 10, faixa: '10 anos', prazoBase: 16 },
+    { nome: 'peculato doloso / concussão / corrupção passiva (Arts. 312/316/317)', penaMax: 12, faixa: '12 anos', prazoBase: 16 },
+    { nome: 'tráfico ilícito de drogas (Art. 33 Lei 11.343/06)', penaMax: 15, faixa: '15 anos', prazoBase: 20 },
+    { nome: 'homicídio simples (Art. 121, caput)', penaMax: 20, faixa: '20 anos', prazoBase: 20 },
+    { nome: 'homicídio qualificado (Art. 121, § 2º)', penaMax: 30, faixa: '30 anos', prazoBase: 20 },
+    { nome: 'furto simples (Art. 155, caput, redação da Lei 15.397/2026)', penaMax: 6, faixa: '6 anos', prazoBase: 12 },
   ];
   const perfisIdade = [
-    { desc: 'réu com 28 anos na data do fato e 32 anos na sentença (sem redução do Art. 115)', metade: false },
-    { desc: 'réu com 19 anos na data do fato (menor de 21 anos — Art. 115 do CP)', metade: true },
-    { desc: 'réu com 72 anos completos na data da sentença condenatória (maior de 70 anos — Art. 115 do CP)', metade: true },
+    { desc: 'réu com 28 anos na data do fato e 32 anos na sentença', metade: false },
+    { desc: 'réu com 19 anos na data do fato', metade: true },
+    { desc: 'réu com 72 anos completos na data da sentença condenatória', metade: true },
   ];
   const prazosTabela109 = [3, 4, 8, 12, 16, 20];
   const penaDoPrazo: Record<number, string> = { 3: 'inferior a 1 ano', 4: 'de 1 a 2 anos', 8: 'acima de 2 e até 4 anos', 12: 'acima de 4 e até 8 anos', 16: 'acima de 8 e até 12 anos', 20: 'acima de 12 anos' };
@@ -64,9 +64,9 @@ export function gerarQuestoesDireitoCasos(): Questao[] {
           disciplinaId: 'dir-penal',
           topicoId: 'penal-extincao-punibilidade-crimes-especie',
           topicoNome: 'Prescrição Penal em Abstrato (Arts. 109 e 115 do CP)',
-          enunciado: `Considere a apuração do crime de ${cr.nome}, cuja pena privativa de liberdade máxima cominada em abstrato é de ${cr.faixa}, praticado por ${idd.desc}. Segundo os Arts. 109 e 115 do Código Penal, qual é o prazo da prescrição da pretensão punitiva em abstrato (PPP)?`,
+          enunciado: `Considere a apuração do crime de ${cr.nome}, cuja pena privativa de liberdade máxima cominada em abstrato é ${cr.penaMax < 1 ? '' : 'de '}${cr.faixa}, praticado por ${idd.desc}. Segundo os Arts. 109 e 115 do Código Penal, qual é o prazo da prescrição da pretensão punitiva em abstrato (PPP)?`,
           corretaTexto: `${formatarNum(prazoFinal, 1)} anos.`,
-          corretaJust: `Tabela do Art. 109 CP para pena máxima de ${cr.faixa} = ${cr.prazoBase} anos${idd.metade ? `; com redução de 1/2 do Art. 115 CP = ${formatarNum(prazoFinal, 1)} anos` : ''}.`,
+          corretaJust: `Tabela do Art. 109 CP para pena máxima ${cr.penaMax < 1 ? '' : 'de '}${cr.faixa} = ${cr.prazoBase} anos${idd.metade ? `; com redução de 1/2 do Art. 115 CP = ${formatarNum(prazoFinal, 1)} anos` : ''}.`,
           distratores: [
             {
               texto: `${formatarNum(prazoTrocado, 1)} anos.`,
@@ -99,9 +99,9 @@ export function gerarQuestoesDireitoCasos(): Questao[] {
           disciplinaId: 'dir-penal',
           topicoId: 'penal-extincao-punibilidade-crimes-especie',
           topicoNome: 'Prescrição Penal (Arts. 109 e 115 CP)',
-          enunciado: `No crime de ${cr.nome} (pena máxima de ${cr.faixa}) imputado a ${idd.desc}, o prazo da prescrição da pretensão punitiva em abstrato é de ${formatarNum(exibido, 1)} anos.`,
+          enunciado: `No crime de ${cr.nome}, com pena máxima ${cr.penaMax < 1 ? '' : 'de '}${cr.faixa}, imputado a ${idd.desc}, o prazo da prescrição da pretensão punitiva em abstrato é de ${formatarNum(exibido, 1)} anos.`,
           gabarito: ehCerto ? 'C' : 'E',
-          explicacao: `${ehCerto ? 'CERTO' : 'ERRADO'}. Pela tabela escalonada do Art. 109 do CP, a pena máxima de ${cr.faixa} prescreve em ${cr.prazoBase} anos${idd.metade ? `; incidindo a redução obrigatória pela metade do Art. 115 do CP (< 21 na data do fato ou > 70 na sentença), o prazo cai para ${formatarNum(prazoFinal, 1)} anos` : ', sem incidência da redução etária do Art. 115 do CP'}.`,
+          explicacao: `${ehCerto ? 'CERTO' : 'ERRADO'}. Pela tabela escalonada do Art. 109 do CP, a pena máxima ${cr.penaMax < 1 ? '' : 'de '}${cr.faixa} prescreve em ${cr.prazoBase} anos${idd.metade ? `; incidindo a redução obrigatória pela metade do Art. 115 do CP (< 21 na data do fato ou > 70 na sentença), o prazo cai para ${formatarNum(prazoFinal, 1)} anos` : ', sem incidência da redução etária do Art. 115 do CP'}.`,
           justC: ehCerto ? `CORRETA. O prazo é de ${formatarNum(prazoFinal, 1)} anos.` : `INCORRETA. O prazo legal exato é ${formatarNum(prazoFinal, 1)} anos.`,
           justE: ehCerto ? `INCORRETA. O prazo é mesmo de ${formatarNum(prazoFinal, 1)} anos.` : `CORRETA. O prazo correto é ${formatarNum(prazoFinal, 1)} anos.`,
           conceitoChave: 'Art. 109 CP (3-4-8-12-16-20) + Art. 115 CP (metade se <21 fato ou >70 sentença).',

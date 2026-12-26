@@ -295,7 +295,7 @@ export const TEORIA_APROFUNDAMENTO_PENAL: Record<string, ConteudoAprofundadoTopi
           'Territorialidade temperada (Art. 5º CP): aplica-se a lei brasileira aos crimes cometidos no território nacional (incluindo embarcações e aeronaves brasileiras de natureza pública ou a serviço do governo onde quer que se encontrem, e mercantes/privadas em alto-mar ou espaço aéreo livre). Extraterritorialidade INCONDICIONADA (Art. 7º, I): crimes contra a vida/liberdade do Presidente; patrimônio/fé pública da União/Estados/Municípios/autarquias/estatais; administração pública por quem está a seu serviço; e genocídio por brasileiro ou domiciliado no Brasil (pune-se no Brasil mesmo absolvido ou condenado no estrangeiro — aplica-se Art. 8º descontando eventual pena já cumprida fora!).',
         pontosChave: [
           'Prazo Penal (Art. 10 CP): INCLUI o dia do começo e EXCLUI o dia do vencimento (meses e anos contam pelo calendário comum — fração de dia é desprezada). Diferente do prazo PROCESSUAL PENAL (Art. 798 § 1º CPP), que EXCLUI o dia do começo e inclui o do vencimento!',
-          'Vacatio legis de lei mais benéfica: STF/STJ entendem que a lei penal benéfica em período de vacatio legis não gera efeitos imediatos antes da entrada em vigor (regra predominante em provas objetivas).',
+          'Vacatio legis de lei mais benéfica: STF/STJ entendem que a lei penal benéfica em período de vacatio legis não gera efeitos imediatos antes da entrada em vigor.',
         ],
       },
     ],

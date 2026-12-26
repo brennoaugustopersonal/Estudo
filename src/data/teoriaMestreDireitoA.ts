@@ -55,10 +55,6 @@ export const TEORIA_MESTRE_DIREITO_A: Record<string, ComplementoMestreTopico> = 
     ],
     pegadinhasExtras: [
       {
-        certo: 'Após a EC nº 131/2023, a aquisição voluntária de outra nacionalidade não implica mais perda da nacionalidade brasileira.',
-        pegadinha: 'O brasileiro nato que solicita cidadania europeia por residência perde automaticamente a nacionalidade brasileira.',
-      },
-      {
         certo: 'Entre os ministros de tribunais superiores, apenas os Ministros do STF precisam ser brasileiros natos.',
         pegadinha: 'Os cargos de Ministro do STJ e de Governador de Estado são privativos de brasileiros natos.',
       },
@@ -299,10 +295,6 @@ export const TEORIA_MESTRE_DIREITO_A: Record<string, ComplementoMestreTopico> = 
     ],
     pegadinhasExtras: [
       {
-        certo: 'As circunstâncias de caráter pessoal só se comunicam aos partícipes quando forem elementares do crime e conhecidas por eles (art. 30 CP).',
-        pegadinha: 'O particular que auxilia funcionário público a subtrair bem do órgão responde sempre por furto, nunca por peculato.',
-      },
-      {
         certo: 'O estado de necessidade admite ofensas entre bens legítimos (ex.: salvar a própria vida sacrificando bem alheio), exigindo não ter sido provocado voluntariamente pelo agente.',
         pegadinha: 'Na legítima defesa e no estado de necessidade, ambos pressupõem sempre injusta agressão humana.',
       },
@@ -313,10 +305,6 @@ export const TEORIA_MESTRE_DIREITO_A: Record<string, ComplementoMestreTopico> = 
     secoesExtras: [
     ],
     pegadinhasExtras: [
-      {
-        certo: 'A lei penal mais grave aplica-se ao crime continuado ou permanente se entrou em vigor antes de cessada a permanência (Súmula 711 STF).',
-        pegadinha: 'No crime permanente iniciado sob lei branda e encerrado sob lei mais severa, aplica-se obrigatoriamente a lei anterior mais benéfica.',
-      },
       {
         certo: 'As leis penais temporárias e excepcionais continuam regendo os fatos cometidos durante sua vigência (ultratividade).',
         pegadinha: 'Encerrado o prazo de vigência de uma lei temporária, ocorre abolitio criminis para todos os fatos praticados sob seu império.',
@@ -491,12 +479,8 @@ export const TEORIA_MESTRE_DIREITO_A: Record<string, ComplementoMestreTopico> = 
     ],
     pegadinhasExtras: [
       {
-        certo: 'No estelionato por depósito, cheque sem fundo ou transferência bancária, a competência é do domicílio da vítima (art. 70, §4º CPP).',
-        pegadinha: 'Nos golpes via PIX, a competência fixa-se obrigatoriamente na agência bancária onde o criminoso sacou o dinheiro.',
-      },
-      {
-        certo: 'A competência do Tribunal do Júri prevalece sobre o foro especial criado apenas por Constituição Estadual (SV 45 STF).',
-        pegadinha: 'Secretário de Estado acusado de homicídio doloso é julgado pelo TJ por força do foro previsto na Constituição Estadual.',
+        certo: 'Havendo conexão entre crime federal e crime estadual, os dois são julgados pela Justiça Federal (Súmula 122 do STJ).',
+        pegadinha: 'Separar os processos: o crime federal na Justiça Federal e o estadual na Justiça Estadual.',
       },
     ],
     jurisprudenciaExtra: ['Súmula Vinculante 45 STF (Júri × Foro Estadual)', 'Art. 70, §4º CPP (Lei 14.155/21)'],

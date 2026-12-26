@@ -504,10 +504,10 @@ conceitoChave: 'Art. 218 CTB: <=20% Média | >20–50% Grave | >50% Gravíssima 
   // Sinalização de Sinistro em passos longos (8 speeds × 4 conditions × 2 formats = 64)
   const velsSinal = [40, 50, 60, 70, 80, 90, 100, 110];
   const condsSinal = [
-    { desc: 'pista seca durante o dia', fator: 1 },
-    { desc: 'pista molhada sob chuva intensa', fator: 2 },
-    { desc: 'período noturno com baixa visibilidade', fator: 2 },
-    { desc: 'neblina densa em rodovia', fator: 2 },
+    { desc: 'com pista seca, durante o dia', fator: 1 },
+    { desc: 'com pista molhada, sob chuva intensa', fator: 2 },
+    { desc: 'à noite, com baixa visibilidade', fator: 2 },
+    { desc: 'sob neblina densa', fator: 2 },
   ];
   for (let vi = 0; vi < velsSinal.length; vi++) {
     const vel = velsSinal[vi];
@@ -527,9 +527,9 @@ conceitoChave: 'Art. 218 CTB: <=20% Média | >20–50% Grave | >50% Gravíssima 
           disciplinaId: 'contran-mbft',
           topicoId: 'direcao-defensiva-socorros',
           topicoNome: 'Sinalização de Local de Sinistro (Passos Longos)',
-          enunciado: `Em via com limite de ${vel} km/h, ocorre sinistro em ${cond.desc}. Pelo Manual de Primeiros Socorros (SENATRAN), a distância recomendada em passos longos para iniciar a sinalização é:`,
+          enunciado: `Em via com limite de ${vel} km/h, ocorre sinistro ${cond.desc}. Pelo Manual de Primeiros Socorros (SENATRAN), a distância recomendada em passos longos para iniciar a sinalização é:`,
           corretaTexto: `${passos} passos longos.`,
-          corretaJust: `Em ${cond.desc}, aplica-se fator ${cond.fator}x sobre a velocidade máxima: ${vel} × ${cond.fator} = ${passos} passos.`,
+          corretaJust: `No sinistro ${cond.desc}, aplica-se fator ${cond.fator}x sobre a velocidade máxima: ${vel} × ${cond.fator} = ${passos} passos.`,
           distratores: [
             { texto: `${cond.fator === 1 ? vel * 2 : vel} passos longos.`, just: cond.fator === 1 ? 'Só se dobra a distância à noite, com chuva ou neblina.' : 'Faltou dobrar a distância por causa da condição adversa.' },
             { texto: `${Math.round(vel / 2)} passos longos.`, just: 'Usou metade do limite da via. A conta parte de um passo para cada km/h.' },
@@ -558,9 +558,9 @@ conceitoChave: 'Art. 218 CTB: <=20% Média | >20–50% Grave | >50% Gravíssima 
           disciplinaId: 'contran-mbft',
           topicoId: 'direcao-defensiva-socorros',
           topicoNome: 'Sinalização de Local de Sinistro',
-          enunciado: `Em sinistro ocorrido em via de limite ${vel} km/h em ${cond.desc}, recomenda-se iniciar a sinalização a ${mostrado} passos longos antes do local do acidente.`,
+          enunciado: `Em sinistro ocorrido em via com limite de ${vel} km/h, ${cond.desc}, recomenda-se iniciar a sinalização a ${mostrado} passos longos antes do local do acidente.`,
           gabarito: certo ? 'C' : 'E',
-          explicacao: `${certo ? 'CERTO' : 'ERRADO'}. Pelo Manual de Primeiros Socorros e Sinalização (SENATRAN), em via de ${vel} km/h sob ${cond.desc}, aplica-se fator ${cond.fator}× sobre a velocidade máxima regulamentada, resultando na distância segura de ${passos} passos longos (1× em pista seca diurna; 2× à noite, chuva ou neblina).`,
+          explicacao: `${certo ? 'CERTO' : 'ERRADO'}. Pelo Manual de Primeiros Socorros e Sinalização (SENATRAN), em via de ${vel} km/h, ${cond.desc}, aplica-se fator ${cond.fator}× sobre a velocidade máxima regulamentada, resultando na distância segura de ${passos} passos longos (1× em pista seca diurna; 2× à noite, chuva ou neblina).`,
           justC: certo ? `CORRETA. ${vel} × ${cond.fator} = ${passos} passos.` : `INCORRETA. O correto é ${passos} passos.`,
           justE: certo ? `INCORRETA. A conta está certa: ${vel} × ${cond.fator} = ${passos}.` : `CORRETA. A distância correta é ${passos} passos longos.`,
           conceitoChave: 'Sinalização: 1x (dia seco) ou 2x (adversa).',

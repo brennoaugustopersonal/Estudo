@@ -44,7 +44,7 @@ const FATOS_PCMA_2026: FatoPcma2026[] = [
       'para Maslow, a autorrealização é a primeira necessidade a ser atendida pelo servidor',
       'a motivação humana independe de necessidades individuais e de expectativas organizacionais',
     ],
-    explicacao: 'Maslow organiza as necessidades humanas em hierarquia: fisiológicas, segurança, sociais, estima e autorrealização. Em prova, o erro clássico é inverter a base da pirâmide com o topo.',
+    explicacao: 'Maslow organiza as necessidades humanas em hierarquia: fisiológicas, segurança, sociais, estima e autorrealização. Não inverta a base da pirâmide com o topo.',
     conceito: 'Hierarquia das necessidades de Maslow: fisiologia → segurança → social → estima → autorrealização.',
     armadilha: 'Inverter a ordem da pirâmide ou tratar autorrealização como necessidade inicial.',
     fonteUrl: FONTES.cf,

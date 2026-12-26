@@ -483,7 +483,7 @@ export const PERFIS_BANCAS: Record<BancaPerfilKey, PerfilBanca> = {
     estruturaDistratores: [
       {
         mecanismo: 'Troca de Órgão, Cargo ou Prazo em Enunciado Curto',
-        descricao: 'Por ter enunciados curtos, a armadilha quase sempre é uma única palavra trocada (ex.: "União" por "Estado").',
+        descricao: 'Por ter enunciados curtos, a armadilha pode ser uma única palavra trocada (ex.: "União" por "Estado").',
         exemploReal: 'Trocar competência da Polícia Penal pela Polícia Civil no art. 144 da CF/88.',
         comoIdentificar: 'Verifique sujeito, verbo modal ("deve"/"pode") e prazo em toda assertiva.',
       },

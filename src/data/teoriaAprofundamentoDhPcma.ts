@@ -374,7 +374,7 @@ export const TEORIA_APROFUNDAMENTO_DH_PCMA: Record<string, ConteudoAprofundadoTo
       {
         sigla: 'R-I-F-C-A · T-R-P-A-D (10 Etapas)',
         significado: 'Reconhecimento, Isolamento, Fixação, Coleta, Acondicionamento · Transporte, Recebimento, Processamento, Armazenamento, Descarte',
-        aplicacao: 'Permite identificar qual etapa falta ou foi invertida nas questões literais do Cebraspe!',
+        aplicacao: 'Permite identificar qual etapa falta ou foi invertida.',
       },
     ],
     dicasProva: [

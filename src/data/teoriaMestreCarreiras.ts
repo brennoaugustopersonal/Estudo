@@ -28,7 +28,7 @@ export const TEORIA_MESTRE_CARREIRAS: Record<string, ComplementoMestreTopico> = 
       },
     ],
     dicasExtras: [
-      'Em provas da FSADU/Consulplan/FGV para GMI e SETRAN, memorize a tríade 1852 (Frei Manoel Procópio) → 1856 (Vila / Lei 398) → 1924 (Cidade / Lei 1.179).',
+      'Para GMI e SETRAN, memorize a tríade 1852 (Frei Manoel Procópio) → 1856 (Vila / Lei 398) → 1924 (Cidade / Lei 1.179).',
     ],
   },
 
@@ -56,10 +56,6 @@ export const TEORIA_MESTRE_CARREIRAS: Record<string, ComplementoMestreTopico> = 
       },
     ],
     pegadinhasExtras: [
-      {
-        certo: 'Imperatriz localiza-se na margem direita do rio Tocantins e faz divisa fluvial com o estado do Tocantins (São Miguel do Tocantins).',
-        pegadinha: 'Dizer que Imperatriz fica na margem esquerda do rio Tocantins ou que faz divisa direta com o Pará pela ponte urbana.',
-      },
       {
         certo: 'A vegetação original do município combina zonas de transição entre Cerrado e Floresta Amazônica (área de tensão ecológica), com presença de mata dos cocais (babaçu).',
         pegadinha: 'Classificar Imperatriz exclusivamente como área de Caatinga ou Mata Atlântica litorânea.',
@@ -168,10 +164,6 @@ export const TEORIA_MESTRE_CARREIRAS: Record<string, ComplementoMestreTopico> = 
     secoesExtras: [
     ],
     pegadinhasExtras: [
-      {
-        certo: 'A corregedoria (controle interno) é obrigatória nos municípios com guarda armada, independentemente de o efetivo ultrapassar 50 servidores.',
-        pegadinha: 'Dizer que municípios com até 50 guardas armados estão dispensados de instituir corregedoria.',
-      },
       {
         certo: 'A guarda municipal subordina-se ao Chefe do Poder Executivo municipal (Prefeito), e o limite de efetivo para cidades entre 50.001 e 500.000 habitantes é de 0,3% da população.',
         pegadinha: 'Vincular hierarquicamente a Guarda Municipal à Polícia Militar ou aplicar o percentual de 0,4% para Imperatriz.',
@@ -387,8 +379,8 @@ export const TEORIA_MESTRE_CARREIRAS: Record<string, ComplementoMestreTopico> = 
         pegadinha: 'Aplicar a redução de 1/3 a 2/3 da tentativa do Código Penal às sanções disciplinares da LEP.',
       },
       {
-        certo: 'O RDD (art. 52 da LEP) tem duração máxima de até 2 anos e exige decisão judicial fundamentada, ouvido previamente o MP e a defesa.',
-        pegadinha: 'Dizer que o diretor do presídio pode decretar RDD unilateralmente por até 360 dias sem apreciação judicial.',
+        certo: 'A falta grave permite revogar até 1/3 dos dias remidos, por decisão do juiz (art. 127 da LEP).',
+        pegadinha: 'Dizer que a falta grave apaga todos os dias remidos.',
       },
     ],
   },

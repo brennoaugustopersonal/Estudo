@@ -1,7 +1,7 @@
 import type { SecaoDoutrinaria } from './teoriaCompleta';
 
 /**
- * Pontos cobrados em provas oficiais do acervo que a aula ainda não explicava.
+ * Pontos das provas oficiais do acervo que a aula ainda não explicava.
  * Cada seção entra no fim da aula. Artigos conferidos no texto integral das leis.
  */
 export const COMPLEMENTOS_PROVAS: Record<string, SecaoDoutrinaria[]> = {

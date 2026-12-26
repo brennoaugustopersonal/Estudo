@@ -340,10 +340,6 @@ export const TEORIA_MESTRE_BASICAS: Record<string, ComplementoMestreTopico> = {
         certo: 'A inferência "Se chove, a rua molha; a rua está molhada; logo, choveu" é uma falácia (afirmação do consequente — argumento inválido).',
         pegadinha: 'Aceitar que a veracidade do consequente (q) em p → q permite concluir logicamente o antecedente (p).',
       },
-      {
-        certo: 'A validade formal de um argumento lógico independe da verdade factual das premissas no mundo real.',
-        pegadinha: 'Classificar um silogismo formalmente válido como inválido apenas porque uma premissa é absurdamente falsa na realidade.',
-      },
     ],
   },
 
@@ -386,10 +382,6 @@ export const TEORIA_MESTRE_BASICAS: Record<string, ComplementoMestreTopico> = {
     secoesExtras: [
     ],
     pegadinhasExtras: [
-      {
-        certo: 'Para uma matriz quadrada A de ordem 3, det(2A) = 2³ · det(A) = 8 · det(A).',
-        pegadinha: 'Afirmar que det(2A) = 2 · det(A) ignorando o expoente relativo à ordem da matriz.',
-      },
       {
         certo: 'Em regime de juros compostos, a taxa mensal de 10% equivale a uma taxa bimestral de 21% (1,10² − 1 = 0,21).',
         pegadinha: 'Somar linearmente 10% + 10% = 20% em regime de capitalização composta.',
@@ -452,7 +444,7 @@ export const TEORIA_MESTRE_BASICAS: Record<string, ComplementoMestreTopico> = {
       {
         titulo: '5. Navegadores, Phishing, Extensões e Formatos Abertos (ODF / PDF)',
         conteudo:
-          'No LibreOffice (suíte aberta adotada por órgãos públicos): extensões nativas ODF são ".odt" (Writer/texto), ".ods" (Calc/planilha), ".odp" (Impress/apresentação), ".odg" (Draw). Já no Microsoft Office (OOXML): ".docx", ".xlsx", ".pptx". Lembre que arquivos com macros (".docm" / ".xlsm") podem carregar código malicioso e são vetores clássicos de ransomware! No gerenciamento de navegadores, atalhos universais cobrados em provas: Ctrl+T (nova aba), Ctrl+Shift+T (reabrir última aba fechada!), Ctrl+H (histórico), Ctrl+J (downloads), Ctrl+Shift+Del (limpar dados de navegação), Ctrl+Shift+N (anônima no Chrome/Edge) / Ctrl+Shift+P (privativa no Firefox!).',
+          'No LibreOffice (suíte aberta adotada por órgãos públicos): extensões nativas ODF são ".odt" (Writer/texto), ".ods" (Calc/planilha), ".odp" (Impress/apresentação), ".odg" (Draw). Já no Microsoft Office (OOXML): ".docx", ".xlsx", ".pptx". Lembre que arquivos com macros (".docm" / ".xlsm") podem carregar código malicioso e são vetores clássicos de ransomware! No gerenciamento de navegadores, atalhos dos navegadores: Ctrl+T (nova aba), Ctrl+Shift+T (reabrir última aba fechada!), Ctrl+H (histórico), Ctrl+J (downloads), Ctrl+Shift+Del (limpar dados de navegação), Ctrl+Shift+N (anônima no Chrome/Edge) / Ctrl+Shift+P (privativa no Firefox!).',
         pontosChave: [
           'ODF: .odt (texto) | .ods (planilha) | .odp (apresentação). Com macro: .docm / .xlsm (atenção a malware!).',
           'Aba anônima: Ctrl+Shift+N (Chrome/Edge) × Ctrl+Shift+P (Firefox).',

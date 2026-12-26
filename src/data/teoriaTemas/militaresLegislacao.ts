@@ -392,7 +392,7 @@ export const AULA_PROCESSO_CIVIL = aula({
   disciplina: 'dir-civil',
   base: ['CPC (Lei nº 13.105/2015), arts. 1º a 12, 17, 183, 219, 294 a 311 e 335', 'Lei nº 7.347/1985 (ação civil pública)', 'Lei nº 12.016/2009 (mandado de segurança)'],
   resumo:
-    'O oficial lida com ordens judiciais, prazos do Estado e ações contra a corporação. Nas provas, o miolo é a tutela provisória: urgência exige probabilidade do direito e perigo; evidência dispensa o perigo. Prazos em dias úteis e prazo em dobro da Fazenda completam o básico.',
+    'O oficial lida com ordens judiciais, prazos do Estado e ações contra a corporação. O centro da aula é a tutela provisória: urgência exige probabilidade do direito e perigo; evidência dispensa o perigo. Prazos em dias úteis e prazo em dobro da Fazenda completam o básico.',
   secoes: [
     [
       'Normas fundamentais',

@@ -379,7 +379,7 @@ export const TEORIA_APROFUNDAMENTO_CTB: Record<string, ConteudoAprofundadoTopico
     mnemonicos: [
       {
         sigla: 'CONTRAN = Normativo Máximo · SENATRAN = Executivo Máximo · JARI = 1ª Instância Recursal',
-        significado: 'Papéis dos três principais órgãos citados em provas do SNT',
+        significado: 'Papéis de três órgãos do SNT',
         aplicacao: 'CONTRAN cria Resoluções; SENATRAN gere os registros nacionais (RENACH/RENAVAM); JARI julga recursos.',
       },
     ],

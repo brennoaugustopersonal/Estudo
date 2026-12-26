@@ -99,7 +99,7 @@ export const TEORIA_APROFUNDAMENTO_LEG_ESP: Record<string, ConteudoAprofundadoTo
       {
         titulo: '2. Lei de Racismo (Lei nº 7.716/1989) & Nova Injúria Racial (Lei nº 14.532/2023)',
         conteudo:
-          'DIVISOR DE ÁGUAS NAS PROVAS (Lei nº 14.532/2023 + STF MI 4733 / ADO 26): A Injúria Racial foi deslocada para o Art. 2º-A da Lei nº 7.716/1989 ("Injuriar alguém, ofendendo-lhe a dignidade ou o decoro, em razão de raça, cor, etnia ou procedência nacional" — pena de RECLUSÃO DE 2 A 5 ANOS E MULTA)! Com isso: (1) Tanto o Racismo quanto a Injúria Racial são crimes INAFIANÇÁVEIS e IMPRESCRITÍVEIS (Art. 5º, XLII CF e STF); (2) A ação penal da Injúria Racial passou a ser PÚBLICA INCONDICIONADA (não depende mais de representação da vítima!); (3) A injúria em razão de religião ou condição de pessoa idosa/deficiente permaneceu no Art. 140 § 3º do CP (ação pública condicionada à representação!).',
+          'MUDANÇA DE 2023 (Lei nº 14.532/2023 + STF MI 4733 / ADO 26): A Injúria Racial foi deslocada para o Art. 2º-A da Lei nº 7.716/1989 ("Injuriar alguém, ofendendo-lhe a dignidade ou o decoro, em razão de raça, cor, etnia ou procedência nacional" — pena de RECLUSÃO DE 2 A 5 ANOS E MULTA)! Com isso: (1) Tanto o Racismo quanto a Injúria Racial são crimes INAFIANÇÁVEIS e IMPRESCRITÍVEIS (Art. 5º, XLII CF e STF); (2) A ação penal da Injúria Racial passou a ser PÚBLICA INCONDICIONADA (não depende mais de representação da vítima!); (3) A injúria em razão de religião ou condição de pessoa idosa/deficiente permaneceu no Art. 140 § 3º do CP (ação pública condicionada à representação!).',
         pontosChave: [
           'Causa de aumento no Art. 2º-A, parágrafo único: pena aumenta de METADE (+1/2) se a injúria racial for cometida mediante concurso de 2 ou mais pessoas!',
           'Recreativa (Art. 20-A): o racismo recreativo (contexto de descontração, humor, diversão) é causa de AUMENTO de pena de 1/3 até a metade!',
@@ -218,7 +218,7 @@ export const TEORIA_APROFUNDAMENTO_LEG_ESP: Record<string, ConteudoAprofundadoTo
       },
       {
         sigla: 'AÇÃO CONTROLADA: 12.850 (Comunicação Prévia) · 11.343 Drogas (Autorização Judicial)',
-        significado: 'Diferença que mais confunde',
+        significado: 'Diferença entre associação e organização criminosa',
         aplicacao: 'Veja sempre qual lei o enunciado cita para responder se precisa de comunicação ou autorização judicial.',
       },
     ],

@@ -544,7 +544,7 @@ export const QUESTOES_MILITARES: Questao[] = [
       { texto: '251.200 litros', just: 'Elevou o diâmetro (4) ao quadrado em vez do raio (2): 3,14 × 16 × 5.' },
     ],
     explicacao:
-      'Volume do cilindro: V = π · r² · h = 3,14 · 2² · 5 = 3,14 · 20 = 62,8 m³. Conversão fundamental em provas militares: 1 m³ = 1.000 L. Portanto: 62,8 × 1.000 = 62.800 litros.',
+      'Volume do cilindro: V = π · r² · h = 3,14 · 2² · 5 = 3,14 · 20 = 62,8 m³. Conversão: 1 m³ = 1.000 L. Portanto: 62,8 × 1.000 = 62.800 litros.',
     conceitoChave: 'Volume do cilindro (πr²h) e conversão 1 m³ = 1.000 L.',
     armadilha: 'Esquecer de elevar o raio ao quadrado ou errar a potência de 10 ao converter para litros.',
     estrategia: 'Ache primeiro o volume em m³ e depois acrescente três casas (×1.000) para obter litros.',
@@ -984,7 +984,7 @@ export const QUESTOES_MILITARES: Questao[] = [
     topicoId: 'historia-geo-ceara',
     topicoNome: 'História e Geografia do Ceará',
     enunciado:
-      'Em 25 de março de 1884, quatro anos antes da Lei Áurea, o Estado do Ceará tornou-se a primeira província brasileira a abolir oficialmente a escravidão. Qual personagem popular liderou a greve dos jangadeiros em Fortaleza, impedindo o embarque de pessoas escravizadas para o mercado do Sudeste?',
+      'Em 25 de março de 1884, quatro anos antes da Lei Áurea, o Ceará tornou-se a primeira província brasileira a abolir oficialmente a escravidão. Qual personagem popular liderou a greve dos jangadeiros em Fortaleza, impedindo o embarque de pessoas escravizadas para o mercado do Sudeste?',
     corretaTexto: 'Francisco José do Nascimento (Dragão do Mar)',
     corretaJust: 'Líder jangadeiro e símbolo da abolição pioneira do Ceará (1884), que deu origem ao título "Terra da Luz".',
     distratores: [

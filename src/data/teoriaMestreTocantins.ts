@@ -87,10 +87,6 @@ export const TEORIA_MESTRE_TOCANTINS: Record<string, ComplementoMestreTopico> = 
     ],
     pegadinhasExtras: [
       {
-        certo: 'O Estado do Tocantins foi criado pelo art. 13 do ADCT da Constituição de 1988 a partir do desmembramento do norte de Goiás, sendo instalado em 1º de janeiro de 1989.',
-        pegadinha: 'O Tocantins foi criado por decreto presidencial de 1964 mediante desmembramento do sul do Maranhão e do Pará.',
-      },
-      {
         certo: 'A rodovia Belém–Brasília (BR-153), aberta no governo JK, deslocou o eixo econômico tocantinense dos rios para as rodovias.',
         pegadinha: 'A criação de cidades como Araguaína e Gurupi decorreu exclusivamente da expansão da mineração de ouro no século XVIII.',
       },
@@ -139,10 +135,6 @@ export const TEORIA_MESTRE_TOCANTINS: Record<string, ComplementoMestreTopico> = 
     secoesExtras: [
     ],
     pegadinhasExtras: [
-      {
-        certo: 'A Ilha do Bananal está localizada no rio Araguaia (sudoeste tocantinense) e é a maior ilha fluvial do mundo.',
-        pegadinha: 'A Ilha do Bananal situa-se na foz do rio Tocantins e possui origem oceânica.',
-      },
       {
         certo: 'A maior parte do território do Tocantins (~87%) é ocupada pelo bioma Cerrado, com transição amazônica no norte (Bico do Papagaio).',
         pegadinha: 'Por integrar a Região Norte, o território tocantinense é integralmente coberto pela Floresta Amazônica equatorial.',

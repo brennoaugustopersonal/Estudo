@@ -50,10 +50,6 @@ export const TEORIA_MESTRE_EXATAS_PF: Record<string, ComplementoMestreTopico> = 
     ],
     pegadinhasExtras: [
       {
-        certo: 'Descontos incondicionais concedidos na nota fiscal reduzem a Receita Bruta (para apurar a Receita Líquida), enquanto descontos financeiros condicionados ao pagamento antecipado são despesas financeiras.',
-        pegadinha: 'Deduzir descontos financeiros obtidos ou concedidos diretamente da Receita Bruta na DRE.',
-      },
-      {
         certo: 'A conta Ajustes de Avaliação Patrimonial (AAP) integra o Patrimônio Líquido e não transita pelo resultado do exercício enquanto não realizada.',
         pegadinha: 'Incluir os Ajustes de Avaliação Patrimonial como conta de receita operacional ou dentro do Passivo Não Circulante.',
       },
@@ -85,10 +81,6 @@ export const TEORIA_MESTRE_EXATAS_PF: Record<string, ComplementoMestreTopico> = 
       },
     ],
     pegadinhasExtras: [
-      {
-        certo: 'Um balancete de verificação com total de débitos igual ao total de créditos não elimina a possibilidade de omissão completa de lançamento ou inversão de contas de mesma natureza.',
-        pegadinha: 'Afirmar que a igualdade D = C no balancete comprova matematicamente ausência absoluta de erros contábeis.',
-      },
       {
         certo: 'Na 2ª fórmula de lançamento há uma conta debitada e duas ou mais contas creditadas; na 3ª fórmula há duas ou mais debitadas e uma creditada.',
         pegadinha: 'Inverter os conceitos chamando "2D / 1C" de 2ª fórmula de lançamento.',
@@ -143,8 +135,8 @@ export const TEORIA_MESTRE_EXATAS_PF: Record<string, ComplementoMestreTopico> = 
     ],
     pegadinhasExtras: [
       {
-        certo: 'Ao somar R$ 1.000 ao salário de todos os servidores de um órgão, a média aumenta em R$ 1.000, a variância permanece igual e o coeficiente de variação diminui.',
-        pegadinha: 'Dizer que o desvio padrão aumenta em R$ 1.000 ou que o coeficiente de variação não se altera.',
+        certo: 'Multiplicar todos os dados por 3 multiplica o desvio padrão por 3 e a variância por 9.',
+        pegadinha: 'Dizer que a variância também fica multiplicada por 3.',
       },
       {
         certo: 'Em uma distribuição assimétrica positiva (cauda à direita), a média aritmética é maior que a mediana, que por sua vez é maior que a moda.',
@@ -275,7 +267,7 @@ export const TEORIA_MESTRE_EXATAS_PF: Record<string, ComplementoMestreTopico> = 
         pontosChave: [
           'Anomalias: Dirty read (lê não commitado) | Non-repeatable read (re-lê linha alterada) | Phantom read (novas linhas na mesma consulta).',
           'Atomicidade = undo log / rollback. Durabilidade = redo log / WAL.',
-          'Sublinguagens SQL: DDL (CREATE/ALTER/DROP/TRUNCATE) | DML (SELECT/INSERT/UPDATE/DELETE) | DCL (GRANT/REVOKE) | TCL (COMMIT/ROLLBACK).',
+          'Sublinguagens SQL: DDL (CREATE/ALTER/DROP/TRUNCATE) | DML (INSERT/UPDATE/DELETE) | DQL (SELECT, que parte dos autores inclui na DML) | DCL (GRANT/REVOKE) | TCL (COMMIT/ROLLBACK).',
         ],
       },
     ],
@@ -285,8 +277,8 @@ export const TEORIA_MESTRE_EXATAS_PF: Record<string, ComplementoMestreTopico> = 
         pegadinha: 'Escrever "SELECT * FROM agentes WHERE email = NULL" esperando listar registros sem e-mail.',
       },
       {
-        certo: 'A cláusula HAVING filtra grupos após o GROUP BY (permitindo funções de agregação), enquanto WHERE filtra linhas individuais antes do agrupamento.',
-        pegadinha: 'Usar "WHERE COUNT(*) > 5" no lugar de "HAVING COUNT(*) > 5".',
+        certo: 'COUNT(*) conta todas as linhas; COUNT(coluna) ignora as linhas em que a coluna é NULL.',
+        pegadinha: 'Dizer que COUNT(*) e COUNT(coluna) devolvem sempre o mesmo número.',
       },
     ],
   },

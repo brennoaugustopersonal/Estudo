@@ -293,7 +293,7 @@ export const TEORIA_APROFUNDAMENTO_INFO: Record<string, ConteudoAprofundadoTopic
     mnemonicos: [
       {
         sigla: 'ASSINAR = Sua Chave PRIVADA (Autenticidade/Integridade/Não-Repúdio) · SIGILO = Chave PÚBLICA do Destinatário',
-        significado: 'Regra de ouro da criptografia assimétrica em provas policiais',
+        significado: 'Regra básica da criptografia assimétrica',
         aplicacao: 'Assinatura digital NUNCA garante confidencialidade sozinha — quem garante confidencialidade é a cifragem com a chave pública de quem vai receber!',
       },
     ],

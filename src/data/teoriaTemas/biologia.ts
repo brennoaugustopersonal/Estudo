@@ -179,7 +179,7 @@ export const MODULO_BIOLOGIA: ModuloDisciplinaTeoria = {
         'Doenças: por vírus, bactérias, protozoários, vermes e fungos, com formas próprias de prevenção',
       ],
       resumo:
-        'Nas provas de Bombeiros, a biologia aparece ligada ao serviço: engasgo, hemorragia, picada de cobra, água-viva, dengue depois da enchente e incêndio florestal. Domine o caminho do sangue e do ar, as enzimas digestivas e quem transmite cada doença.',
+        'A biologia ajuda no serviço do bombeiro: engasgo, hemorragia, picada de cobra, água-viva, dengue depois da enchente e incêndio florestal. Domine o caminho do sangue e do ar, as enzimas digestivas e quem transmite cada doença.',
       secoes: [
         [
           'Circulação e sangue',

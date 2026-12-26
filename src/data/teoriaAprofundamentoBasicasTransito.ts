@@ -45,7 +45,7 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_TRANSITO: Record<string, ConteudoApro
         'Lacuna 4 ("junto ___ sua seção"): antes de pronome possessivo feminino singular ("sua") → CRASE FACULTATIVA (a ou à).',
       ],
       conclusaoBanca:
-        'Sequência padrão em prova: À autoridade / a ocorrências (ou às ocorrências) / às 14 horas / a (ou à) sua seção.',
+        'Compare: À autoridade / a ocorrências (ou às ocorrências) / às 14 horas / a (ou à) sua seção.',
     },
     jurisprudenciaVinculada: [
       'Possessivo feminino: no singular, a crase é facultativa ("à sua norma" ou "a sua norma"). No plural, "a suas normas" (só preposição) e "às suas normas" (preposição + artigo) estão corretas; "à suas normas" está errada.',
@@ -89,7 +89,7 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_TRANSITO: Record<string, ConteudoApro
       {
         titulo: '2. A Regra de Ouro da Partícula "SE": Apassivadora (PA) vs Indeterminação (IIS)',
         conteudo:
-          'É o ponto de concordância que mais confunde. Analise a transitividade do verbo antes do "se": (A) Verbo Transitivo Direto (VTD) ou VTDI + "se": o "se" é PRONOME APASSIVADOR. O termo sem preposição que vem depois NÃO é objeto direto — ele é SUJEITO PACIENTE! Logo, se o sujeito estiver no plural, o verbo DEVE ir para o plural! Teste mental: converta para a voz passiva analítica ("Alugam-se viaturas" = "Viaturas são alugadas" → correto!). (B) Verbo Transitivo Indireto (VTI), Verbo Intransitivo (VI) ou Verbo de Ligação (VL) + "se": o "se" é ÍNDICE DE INDETERMINAÇÃO DO SUJEITO. Como há preposição regida ou ausência de objeto direto, NÃO existe sujeito paciente — o verbo fica travado na 3ª pessoa do SINGULAR! Ex.: "Precisa-se de novos agentes" (VTI → singular!), "Confia-se nas instituições" (singular!).',
+          'Analise a transitividade do verbo antes do "se": (A) Verbo Transitivo Direto (VTD) ou VTDI + "se": o "se" é PRONOME APASSIVADOR. O termo sem preposição que vem depois NÃO é objeto direto — ele é SUJEITO PACIENTE! Logo, se o sujeito estiver no plural, o verbo DEVE ir para o plural! Teste mental: converta para a voz passiva analítica ("Alugam-se viaturas" = "Viaturas são alugadas" → correto!). (B) Verbo Transitivo Indireto (VTI), Verbo Intransitivo (VI) ou Verbo de Ligação (VL) + "se": o "se" é ÍNDICE DE INDETERMINAÇÃO DO SUJEITO. Como há preposição regida ou ausência de objeto direto, NÃO existe sujeito paciente — o verbo fica travado na 3ª pessoa do SINGULAR! Ex.: "Precisa-se de novos agentes" (VTI → singular!), "Confia-se nas instituições" (singular!).',
         pontosChave: [
           'Regra segura com VTD+SE: "Apuraram-se todos os fatos" (Os fatos foram apurados → plural obrigatório!).',
           'SEMPRE singular com preposição após o verbo: "Trata-se de crimes graves" (NUNCA "tratam-se de crimes graves"!).',

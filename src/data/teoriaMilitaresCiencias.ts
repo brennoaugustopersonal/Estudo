@@ -402,7 +402,7 @@ export const TEORIA_MILITARES_CIENCIAS: ModuloDisciplinaTeoria[] = [
           '1ª Lei da Termodinâmica: ΔU = Q − W (variação da energia interna = calor − trabalho)',
         ],
         resumoDoutrinario:
-          'Compreender como o calor se propaga em uma edificação é essencial para o bombeiro militar evitar o alastramento do fogo e proteger-se da irradiação térmica (flashover). Nas provas do PAES/UEMA e CBMs, os cálculos de calor sensível/latente, curva de aquecimento e trocas de calor (ΣQ = 0) merecem treino.',
+          'Compreender como o calor se propaga em uma edificação é essencial para o bombeiro militar evitar o alastramento do fogo e proteger-se da irradiação térmica (flashover). Para o PAES/UEMA e os CBMs, os cálculos de calor sensível/latente, curva de aquecimento e trocas de calor (ΣQ = 0) merecem treino.',
         secoesDoutrina: [
           {
             titulo: '1. Escalas Termométricas e Variações de Temperatura',

@@ -444,7 +444,7 @@ export const TEORIA_APROFUNDAMENTO_COMPLEMENTAR: Record<string, ConteudoAprofund
         'Assinatura usa chave privada do remetente; confidencialidade assimétrica usa chave pública do destinatário.',
     },
     jurisprudenciaVinculada: [
-      'CERT.br (Cartilha de Segurança para Internet): Boa referência para os conceitos de malware e golpes cobrados em prova.',
+      'CERT.br (Cartilha de Segurança para Internet): Boa referência para os conceitos de malware e golpes.',
     ],
     miniQuizFixacao: [
       {

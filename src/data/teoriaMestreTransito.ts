@@ -93,10 +93,6 @@ export const TEORIA_MESTRE_TRANSITO: Record<string, ComplementoMestreTopico> = {
         certo: 'A velocidade máxima nas estradas (vias rurais não pavimentadas) sem sinalização é de 60 km/h para todos os tipos de veículos.',
         pegadinha: 'Aplicar o limite de 90 km/h ou 100 km/h para automóveis em estradas de terra não sinalizadas.',
       },
-      {
-        certo: 'Pela Lei 14.071/2020, o uso de farol baixo diurno em rodovias passou a ser exigido apenas em rodovias de pista simples fora do perímetro urbano (para veículos sem luz de rodagem diurna — DRL).',
-        pegadinha: 'Afirmar que veículos sem DRL ainda estão obrigados a manter farol baixo aceso durante o dia em rodovias de pista dupla urbanas.',
-      },
     ],
   },
 
@@ -107,10 +103,6 @@ export const TEORIA_MESTRE_TRANSITO: Record<string, ComplementoMestreTopico> = {
       {
         certo: 'Um silvo breve significa "siga", dois silvos breves significam "pare" e um silvo longo significa "diminua a marcha".',
         pegadinha: 'Inverter um silvo breve com "pare" ou dizer que um silvo longo ordena parada imediata de emergência.',
-      },
-      {
-        certo: 'Não serão aplicadas sanções previstas no CTB por inobservância à sinalização quando esta for insuficiente ou incorreta (art. 90).',
-        pegadinha: 'Validar autuação de estacionamento proibido quando a placa estiver encoberta por árvore ou ausente.',
       },
     ],
   },
@@ -175,10 +167,6 @@ export const TEORIA_MESTRE_TRANSITO: Record<string, ComplementoMestreTopico> = {
       },
     ],
     pegadinhasExtras: [
-      {
-        certo: 'A operação de carga e descarga é legalmente classificada como estacionamento pelo parágrafo único do art. 47 do CTB.',
-        pegadinha: 'Considerar carga e descarga rápida (por 3 minutos) como mera parada permitida em área de "Proibido Estacionar".',
-      },
       {
         certo: 'Após a Lei 14.071/2020, é proibido transportar criança menor de 10 anos em motocicleta, sob pena de infração gravíssima e suspensão.',
         pegadinha: 'Usar a antiga idade mínima de 7 anos para transporte de passageiros em motocicletas.',
@@ -316,10 +304,6 @@ export const TEORIA_MESTRE_TRANSITO: Record<string, ComplementoMestreTopico> = {
     secoesExtras: [
     ],
     pegadinhasExtras: [
-      {
-        certo: 'A tolerância legal de pesagem de carga é de 5% sobre o PBT/PBTC e de 12,5% sobre o peso bruto transmitido por eixo.',
-        pegadinha: 'Usar a antiga tolerância de 10% por eixo ou aplicar 12,5% sobre o PBT total do veículo.',
-      },
       {
         certo: 'Para automóveis de passeio e caminhonetes, o porte de extintor de incêndio é facultativo desde a Res. CONTRAN 556/2015 (hoje, Res. 919/2022).',
         pegadinha: 'Dizer que dirigir automóvel de passeio sem extintor gera infração grave e retenção.',

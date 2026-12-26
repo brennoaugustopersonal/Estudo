@@ -503,7 +503,7 @@ export function gerarQuestoesExatasTiContabMassivo(): Questao[] {
           disciplinaId: discId,
           topicoId: 'linux-permissoes-chmod',
           topicoNome: 'Linux: Permissões de Arquivos e Comando chmod (Octal/Simbólico)',
-          enunciado: `Em um servidor Linux, um administrador executa o comando "chmod ${p.octal} arquivo.dat" (padrão típico de ${p.usoComum}). Qual representação simbólica (dono, grupo e outros) corresponde a essa permissão?`,
+          enunciado: `Em um servidor Linux, um administrador executa o comando "chmod ${p.octal} arquivo.dat". Qual representação simbólica (dono, grupo e outros) corresponde a essa permissão?`,
           corretaTexto: p.simbolico,
           corretaJust: `Na tabela octal (r=4, w=2, x=1), ${p.octal} converte-se dígito a dígito em ${p.simbolico}. Dono: ${p.dono}; grupo: ${p.grupo}; outros: ${p.outros}.`,
           distratores: [

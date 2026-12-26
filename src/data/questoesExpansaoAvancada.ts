@@ -411,6 +411,6 @@ export const QUESTOES_EXPANSAO_AVANCADA: Questao[] = [
     nivelDificuldade: 'Fácil',
     statusLegislacao: 'VIGENTE',
     fonteOficialUrl: 'https://www.cebraspe.org.br/concursos/pc_ma_17',
-    fonteNome: 'Padrão CEBRASPE / FSADU — Leis de De Morgan',
+    fonteNome: 'Questão autoral — Leis de De Morgan',
   },
 ];

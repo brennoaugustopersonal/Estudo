@@ -116,7 +116,7 @@ export const MODULO_MEDICINA_LEGAL: ModuloDisciplinaTeoria = {
         'Classificação dos agentes mecânicos: cortante, perfurante, contundente, perfurocortante, cortocontundente e perfurocontundente',
       ],
       resumo:
-        'Para acertar traumatologia, ligue três colunas: instrumento, mecanismo e nome da lesão. Instrumento cortante desliza e faz ferida incisa; perfurante faz ferida punctória; contundente faz lesão contusa; os mistos somam os dois nomes. No tiro, a pergunta quase sempre é entrada ou saída e a que distância. No laudo do art. 129, é o tipo de consequência que define a gravidade.',
+        'Para acertar traumatologia, ligue três colunas: instrumento, mecanismo e nome da lesão. Instrumento cortante desliza e faz ferida incisa; perfurante faz ferida punctória; contundente faz lesão contusa; os mistos somam os dois nomes. No tiro, verifique se a lesão é de entrada ou de saída e a que distância foi feito o disparo. No laudo do art. 129, é o tipo de consequência que define a gravidade.',
       secoes: [
         [
           'Instrumentos simples e suas lesões',

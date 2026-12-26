@@ -119,7 +119,7 @@ export function gerarQuestoesNormativasEPortugues(): Questao[] {
         topicoNome: g.topicoNome,
         enunciado: g.afirmacoes
           ? `Sobre o tema “${g.topicoNome}”, assinale a alternativa correta.`
-          : `Assinale a alternativa em que o período está de acordo com a norma-padrão (${g.topicoNome}).`,
+          : `Assinale a alternativa em que o período está de acordo com a norma-padrão. Assunto: ${g.topicoNome}.`,
         corretaTexto: g.fraseCorreta,
         corretaJust: `Segue a regra: ${g.regra}.`,
         distratores: [

@@ -111,6 +111,12 @@ test('a dica da questão fala do mesmo assunto do caso', () => {
   assert.deepEqual(erros, []);
 });
 
+test('enunciado não põe parênteses dentro de parênteses', () => {
+  const codigo = /→|∧|∨|↔|~|\^|=|print|range|COUNT/;
+  const dentro = /\([^()]*\([^()]*\)[^()]*\)/;
+  assert.deepEqual(QUESTOES_DATA.filter((q) => dentro.test(q.enunciado) && !codigo.test(q.enunciado)).map((q) => q.id), []);
+});
+
 test('fração da pena é escrita em português correto', () => {
   const errado = /\bmais de a (metade|terça)|\bde a metade\b/i;
   assert.deepEqual(QUESTOES_DATA.filter((q) => errado.test(JSON.stringify(q))).map((q) => q.id), []);
