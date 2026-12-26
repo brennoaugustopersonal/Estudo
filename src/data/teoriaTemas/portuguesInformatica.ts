@@ -59,7 +59,7 @@ export const AULAS_PORTUGUES: TopicoTeoriaItem[] = [
     ],
     dicas: [
       'Sublinhe no texto a linha que comprova sua resposta. Se não achar, elimine.',
-      'No CEBRASPE, uma palavra absoluta que o texto não usa costuma tornar o item errado.',
+      'Se o item traz palavra absoluta (sempre, nunca, só) que o texto não autoriza, a afirmação extrapola o texto.',
     ],
     pegadinhas: [
       ['Verdade no mundo pode ser errada para o texto.', 'Marcar por concordar com a frase.'],

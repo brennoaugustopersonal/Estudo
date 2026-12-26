@@ -229,7 +229,7 @@ export const TABELAS_TAF_REFERENCIA: TabelaTAFCarreira[] = completarTabelasTAFNa
         maximoMasculino: 12,
         minimoFeminino: 15,
         maximoFeminino: 32,
-        observacaoEdital: 'Edital PMMA costuma exigir pegada pronada e extensão total dos cotovelos a cada repetição.',
+        observacaoEdital: 'Treine com pegada pronada e extensão total dos cotovelos a cada repetição. Confira no edital vigente a pegada exigida.',
       },
       {
         id: 'pmma-abdominal',

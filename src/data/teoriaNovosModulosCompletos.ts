@@ -33,7 +33,7 @@ export const TEORIA_NOVOS_MODULOS_COMPLETOS: ModuloDisciplinaTeoria[] = [
           {
             titulo: '1. Conversão de Unidades e Movimento Retilíneo Uniforme (MRU)',
             conteudo:
-              'Problemas rodoviários costumam trazer velocidades em km/h e aceleração gravitacional (g = 10 m/s²) ou tempo de reação em segundos. Antes de aplicar qualquer fórmula, converta km/h para m/s dividindo por 3,6. Memorize a tabuada do 3,6 para ganhar minutos preciosos: 18 km/h = 5 m/s; 36 km/h = 10 m/s; 54 km/h = 15 m/s; 72 km/h = 20 m/s; 90 km/h = 25 m/s; 108 km/h = 30 m/s; 126 km/h = 35 m/s. No MRU (velocidade constante, aceleração nula), aplica-se S = S₀ + v·t. Em problemas de ultrapassagem ou encontro de veículos, o segredo é a velocidade relativa: sentidos opostos SOMAM (v_rel = v₁ + v₂) e mesmo sentido SUBTRAEM (v_rel = |v₁ − v₂|). Lembre-se de somar o comprimento dos dois veículos (L_carro + L_caminhao) à distância relativa percorrida na ultrapassagem completa.',
+              'Problemas rodoviários podem trazer velocidades em km/h e aceleração gravitacional (g = 10 m/s²) ou tempo de reação em segundos. Antes de aplicar qualquer fórmula, converta km/h para m/s dividindo por 3,6. Memorize a tabuada do 3,6 para ganhar minutos preciosos: 18 km/h = 5 m/s; 36 km/h = 10 m/s; 54 km/h = 15 m/s; 72 km/h = 20 m/s; 90 km/h = 25 m/s; 108 km/h = 30 m/s; 126 km/h = 35 m/s. No MRU (velocidade constante, aceleração nula), aplica-se S = S₀ + v·t. Em problemas de ultrapassagem ou encontro de veículos, o segredo é a velocidade relativa: sentidos opostos SOMAM (v_rel = v₁ + v₂) e mesmo sentido SUBTRAEM (v_rel = |v₁ − v₂|). Lembre-se de somar o comprimento dos dois veículos (L_carro + L_caminhao) à distância relativa percorrida na ultrapassagem completa.',
             pontosChave: [
               'Na fase de reação (entre perceber o obstáculo e pisar no freio), o veículo mantém velocidade constante (MRU).',
               'Ultrapassagem em mesmo sentido: ΔS_rel = L₁ + L₂ + folga_segurança, com v_rel = v_maior − v_menor.',
@@ -886,7 +886,7 @@ export const TEORIA_NOVOS_MODULOS_COMPLETOS: ModuloDisciplinaTeoria[] = [
               'Em vez de traduzir palavra por palavra, leia primeiro o título, o subtítulo e a primeira frase de cada parágrafo (skimming) para captar a tese central do texto. Em seguida, localize termos-chave do item (anos, percentuais, nomes próprios, siglas) com os olhos (scanning). Um item falso pode substituir uma afirmação moderada do texto ("may reduce accidents") por uma absoluta no item ("will definitely eliminate accidents") — fique atento aos verbos modais!',
             pontosChave: [
               'Title + topic sentence + conclusão mostram o sentido geral do artigo.',
-              'Palavras-chave em negrito/itálico costumam ser alvo de referência pronominal ("it", "they", "which", "whose").',
+              'Para achar o referente de um pronome ("it", "they", "which", "whose"), volte ao substantivo anterior e confira número e sentido.',
             ],
           },
           {
@@ -1474,7 +1474,7 @@ export const TEORIA_NOVOS_MODULOS_COMPLETOS: ModuloDisciplinaTeoria[] = [
             conteudo:
               'Sublinhe quatro elementos no enunciado do caso: (1) horário e local (dia × noite? casa × rua? interior × capital? — essencial para art. 5º XI, posse vs. porte, art. 12-C Maria da Penha); (2) quem praticou o ato (policial civil, militar, guarda municipal, delegado, juiz?); (3) existência de consentimento, violência, grave ameaça ou arma; e (4) quais são as perguntas exatas do comando final.',
             pontosChave: [
-              'Um detalhe de horário ("22h30") costuma esconder a pegadinha da Lei 13.869/19 (cumprimento de mandado entre 21h e 5h).',
+              'Confira o horário do caso: cumprir mandado de busca domiciliar entre 21h e 5h é crime da Lei 13.869/19 (art. 22, § 1º, III). "22h30" está dentro da faixa.',
             ],
           },
           {

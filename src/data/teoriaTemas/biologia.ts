@@ -230,7 +230,7 @@ export const MODULO_BIOLOGIA: ModuloDisciplinaTeoria = {
         ['A bile não tem enzima.', 'Afirmar que digere gordura quimicamente.'],
         ['Antibiótico não mata vírus.', 'Indicá-lo contra gripe ou dengue.'],
       ],
-      armadilha: 'Em picada de cobra, torniquete e corte pioram a lesão. A alternativa que parece mais "ativa" costuma ser a errada.',
+      armadilha: 'Em picada de cobra, torniquete e corte pioram a lesão.',
       exemplo: {
         titulo: 'Pós-enchente',
         cenario: 'Dez dias depois de uma enchente, um voluntário tem febre alta, dor forte na panturrilha e pele amarelada.',

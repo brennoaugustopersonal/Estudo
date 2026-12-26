@@ -67,7 +67,7 @@ export const TEORIA_ENFERMAGEM_SUTRAN: ModuloDisciplinaTeoria[] = [
           },
         ],
         tabelaComparativa: {
-          titulo: 'Comparativo Obrigatório: Conferência vs Conselho de Saúde (Lei nº 8.142/90)',
+          titulo: 'Conferência x Conselho de Saúde (Lei nº 8.142/90)',
           colunas: ['Característica', 'Conferência de Saúde', 'Conselho de Saúde'],
           linhas: [
             ['Periodicidade', 'A cada 4 anos (ordinariamente)', 'Caráter permanente (reuniões periódicas mensais)'],

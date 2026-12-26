@@ -203,7 +203,7 @@ export const TEORIA_EXPANSAO_PARTE_2: Record<string, TopicoTeoriaItem[]> = {
         'Computação em Nuvem: IaaS (infraestrutura/servidores), PaaS (plataforma de desenvolvimento) e SaaS (software pronto como Gmail, Google Docs, Microsoft 365)',
       ],
       resumoDoutrinario:
-        'Protocolos de rede e navegação segura costumam estar no programa de Informática. Sobre navegação anônima/privada: ela NÃO deixa você invisível para o provedor de internet, para a rede do trabalho ou para os sites visitados — ela apenas evita salvar histórico, cookies e cache localmente no computador após fechar a janela.',
+        'A navegação anônima/privada NÃO deixa você invisível para o provedor de internet, para a rede do trabalho ou para os sites visitados — ela apenas evita salvar histórico, cookies e cache localmente no computador após fechar a janela.',
       armadilhaBanca:
         'Afirmar que o modo anônimo do navegador oculta seu endereço IP ou impede que o administrador da rede veja os sites acessados (ERRADO — para criptografar o tráfego na rede usa-se VPN/HTTPS).',
       questoesRelacionadasIds: ['exp-info-01'],

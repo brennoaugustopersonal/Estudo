@@ -109,7 +109,7 @@ export const AULAS_HISTORIA_DOCENCIA: TopicoTeoriaItem[] = [
     ],
     tabela: { titulo: 'Correntes e foco', colunas: ['Corrente', 'Foco', 'Fonte preferida'], linhas: [['Metódica', 'Política e fatos', 'Documento oficial'], ['Annales', 'Problemas, sociedade, longa duração', 'Todo vestígio'], ['Marxista', 'Trabalho e classes', 'Economia e experiência'], ['Cultural e micro-história', 'Práticas e representações', 'Casos e indícios']] },
     mnemonicos: [['QQPPF', 'Quem, Quando, Para quem, Por quê, o que Falta', 'Leitura de fonte.'], ['BRAUDEL tem 3 relógios', 'Longa, média e curta duração', 'Estrutura, conjuntura, evento.']],
-    dicas: ['Alternativa com “verdade única dos documentos” costuma ser a da escola metódica.', 'História-problema é expressão dos Annales.'],
+    dicas: ['A ideia de uma “verdade única dos documentos” é da escola metódica.', 'História-problema é expressão dos Annales.'],
     pegadinhas: [['Toda fonte tem ponto de vista.', 'Supor que documento oficial é neutro.'], ['Anacronismo não impede juízo ético informado.', 'Usá-lo para calar a crítica à escravidão, que já tinha críticos na época.'], ['Negacionismo não é revisão histórica.', 'Tratar os dois como iguais.']],
     armadilha: 'Usar a fonte só para ilustrar o que o professor já disse. Nesse caso, a turma confirma, mas não investiga.',
     exemplo: { titulo: 'Monumento na praça', cenario: 'Os alunos passam todo dia por uma estátua e não sabem quem é.', passos: ['Pergunta: quem escolheu, quando e por quê?', 'Fontes: placa, jornal, lei municipal, moradores.', 'Comparar com nomes ausentes da cidade.', 'Debate: manter, explicar, mudar?', 'Produto: nova placa ou roteiro.'], conclusao: 'A turma trata a memória como construção e aprende a argumentar com evidência.' },

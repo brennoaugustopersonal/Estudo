@@ -109,7 +109,7 @@ export const AULAS_GEOGRAFIA_DOCENCIA: TopicoTeoriaItem[] = [
     ],
     tabela: { titulo: 'Etapas do estudo do meio', colunas: ['Fase', 'Ação'], linhas: [['Antes', 'Pergunta, mapa, roteiro, autorização e segurança'], ['Durante', 'Observação, entrevista, foto, croqui, medida'], ['Depois', 'Análise, debate, produto e retorno à comunidade']] },
     mnemonicos: [['ACDDELO', 'Analogia, Conexão, Diferenciação, Distribuição, Extensão, Localização, Ordem', 'Princípios da BNCC.'], ['LER e FAZER', 'Leitor crítico e mapeador consciente', 'As duas metas de Simielli.']],
-    dicas: ['Alternativa que propõe decorar nomes costuma ser a errada.', 'Partir do lugar não é parar nele.'],
+    dicas: ['Decorar nomes de lugares não é o objetivo do ensino de Geografia.', 'Partir do lugar não é parar nele.'],
     pegadinhas: [['Mapa mental expressa percepção.', 'Avaliar pela precisão da escala.'], ['Estudo do meio exige planejamento e análise.', 'Tratá-lo como prêmio por bom comportamento.'], ['Tecnologia é meio.', 'Supor que usar aplicativo já garante aprendizagem.']],
     armadilha: 'Regionalizar não é achar a “divisão verdadeira”. A região do IBGE e os complexos geoeconômicos usam critérios diferentes, e os dois são válidos.',
     exemplo: { titulo: 'Calor na escola', cenario: 'A turma percebe que o pátio sem árvores é muito mais quente que a praça ao lado.', passos: ['Pergunta: por que a diferença?', 'Coleta: temperatura em vários pontos e horas.', 'Mapa de calor do quarteirão com legenda.', 'Conceitos: ilha de calor, vegetação, impermeabilização, renda.', 'Produto: proposta de arborização à direção e à prefeitura.'], conclusao: 'Os alunos localizaram, compararam, explicaram e propuseram. É raciocínio geográfico em ação.' },
