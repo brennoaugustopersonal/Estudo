@@ -1348,9 +1348,9 @@ export const TEORIA_NOVOS_MODULOS_COMPLETOS: ModuloDisciplinaTeoria[] = [
       {
         id: 'red-dissertacao-policial-cebraspe',
         titulo: 'Dissertação Policial: Estrutura, Tópicos do Espelho e Nota Máxima',
-        subtitulo: 'Fórmula de Cálculo CEBRASPE (NC − 2×NE/TL), Parágrafos de Desenvolvimento e Repertório',
+        subtitulo: 'Fórmula de Cálculo CEBRASPE (NC − 4×NE/TL), Parágrafos de Desenvolvimento e Repertório',
         artigosOuFundamentos: [
-          'Fórmula CEBRASPE (discursiva de 30 linhas): NPD = NC − 2 × (NE ÷ TL) — cada erro pesa conforme o nº de linhas!',
+          'Fórmula CEBRASPE (PF 2025, PRF 2021, PC-MA 2026 e PC-TO 2026): NPD = NC − 4 × (NE ÷ TL). O multiplicador vem no edital: na SEAP-MA 2026 é 2',
           'Regra de ouro: responda TODOS os tópicos da coletânea na ordem exata, em parágrafos dedicados e claros',
           'Evite períodos excessivamente longos (máximo 3 linhas por período) e rasuras (risco simples horizontal)',
           'Não copie trechos literais dos textos motivadores (zero valor de autoria e possível desconto)',
@@ -1361,7 +1361,7 @@ export const TEORIA_NOVOS_MODULOS_COMPLETOS: ModuloDisciplinaTeoria[] = [
           {
             titulo: '1. Como Funciona a Correção do CEBRASPE e de bancas como a FGV',
             conteudo:
-              'Na fórmula do CEBRASPE, NPD = NC − 2 × (NE ÷ TL), onde NC é a Nota de Conteúdo (soma de apresentação + estrutura + desenvolvimento de cada tópico), NE é o número de erros gramaticais/microestruturais e TL é o total de linhas efetivamente escritas. Repare na matemática: se você escreve 30 linhas (TL = 30) e comete 6 erros, perde apenas 2×6/30 = 0,40 ponto! Mas se escreve apenas 15 linhas e comete os mesmos 6 erros, perde 0,80 ponto — o dobro! Além disso, deixar de responder um subitem de conteúdo que vale 4 ou 5 pontos custa 10× mais do que 6 erros de vírgula.',
+              'Na fórmula dos editais CEBRASPE da PF 2025, da PRF 2021 e da PC-MA 2026, NPD = NC − 4 × (NE ÷ TL), em que NC é a Nota de Conteúdo (soma de apresentação + estrutura + desenvolvimento de cada tópico), NE é o número de erros gramaticais/microestruturais e TL é o total de linhas efetivamente escritas. Repare na matemática: se você escreve 30 linhas (TL = 30) e comete 6 erros, perde 4×6/30 = 0,80 ponto. Se escreve apenas 15 linhas e comete os mesmos 6 erros, perde 1,60 ponto — o dobro! O multiplicador vem no edital: na SEAP-MA 2026 ele é 2, e os descontos caem pela metade. Além disso, deixar de responder um subitem de conteúdo que vale 4 ou 5 pontos custa bem mais do que 6 erros de vírgula.',
             pontosChave: [
               'Escrever perto do limite máximo (28–30 linhas em 30; 14–15 em 15) DILUI o desconto de cada erro gramatical.',
               'Jamais ultrapasse a linha limite (texto excedente é ignorado) nem assine/identifique a folha (eliminação!).',
@@ -1396,12 +1396,12 @@ export const TEORIA_NOVOS_MODULOS_COMPLETOS: ModuloDisciplinaTeoria[] = [
           },
         ],
         tabelaComparativa: {
-          titulo: 'Impacto de Escrever 15 vs. 30 Linhas no CEBRASPE (NE = 6 erros)',
-          colunas: ['Total de Linhas (TL)', 'Fórmula 2 × (NE ÷ TL)', 'Desconto Sofrido', 'Recomendação'],
+          titulo: 'Impacto de Escrever 15 ou 30 Linhas em Texto de até 30 (NE = 6 erros, multiplicador 4)',
+          colunas: ['Total de Linhas (TL)', 'Fórmula 4 × (NE ÷ TL)', 'Desconto Sofrido', 'Recomendação'],
           linhas: [
-            ['15 linhas', '2 × (6 ÷ 15)', '−0,80 ponto', 'Arriscado (alto peso por erro)'],
-            ['20 linhas', '2 × (6 ÷ 20)', '−0,60 ponto', 'Abaixo do ideal'],
-            ['30 linhas', '2 × (6 ÷ 30)', '−0,40 ponto', 'Ideal (dilui erros ao máximo)'],
+            ['15 linhas', '4 × (6 ÷ 15)', '−1,60 ponto', 'Arriscado (alto peso por erro)'],
+            ['20 linhas', '4 × (6 ÷ 20)', '−1,20 ponto', 'Abaixo do ideal'],
+            ['30 linhas', '4 × (6 ÷ 30)', '−0,80 ponto', 'Ideal (dilui erros ao máximo)'],
           ],
         },
         exemploAplicado: {
@@ -1446,10 +1446,10 @@ export const TEORIA_NOVOS_MODULOS_COMPLETOS: ModuloDisciplinaTeoria[] = [
         ],
         miniQuizFixacao: [
           {
-            pergunta: 'Na fórmula NPD = NC − 2×(NE/TL), com NC = 18, NE = 5 e TL = 25, qual é a nota final?',
+            pergunta: 'Na fórmula NPD = NC − 4×(NE/TL), com NC = 18, NE = 5 e TL = 25, qual é a nota final?',
             opcoes: ['17,60', '17,20', '16,50', '18,00'],
-            corretaIndex: 0,
-            explicacao: '2 × (5 ÷ 25) = 2 × 0,2 = 0,40; 18 − 0,40 = 17,60.',
+            corretaIndex: 1,
+            explicacao: '4 × (5 ÷ 25) = 4 × 0,2 = 0,80; 18 − 0,80 = 17,20.',
           },
         ],
         armadilhaBanca: 'Deixar um subitem do espelho sem resposta ou identificar a folha definitiva.',

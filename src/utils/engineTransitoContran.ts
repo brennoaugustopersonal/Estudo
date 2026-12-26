@@ -20,6 +20,7 @@ export function gerarQuestoesTransitoContran(): Questao[] {
     const notaPontos = semPontos
       ? 'Essa infração não soma pontos no prontuário (art. 259, § 4º).'
       : `Soma ${a.pontos} pontos no prontuário (art. 259).`;
+    const pontosChave = semPontos ? 'não soma pontos' : `${a.pontos} pts`;
 
     out.push(
       criarMC({
@@ -41,7 +42,7 @@ export function gerarQuestoesTransitoContran(): Questao[] {
           just: `O ${a.artigo} classifica a conduta como infração ${a.natureza.toLowerCase()}. ${a.detalhe}`,
         })),
         explicacao: `${a.artigo} do CTB: infração ${a.natureza.toLowerCase()}. Penalidade: ${a.penalidade}. Medida administrativa: ${a.medidaAdm}. ${notaPontos} ${a.detalhe}`,
-        conceitoChave: `${a.artigo} CTB = ${a.natureza} (${a.pontos} pts) · ${a.penalidade}.`,
+        conceitoChave: `${a.artigo} CTB = ${a.natureza} (${pontosChave}) · ${a.penalidade}.`,
         armadilha: `Trocar a gravidade da infração do ${a.artigo} por outra categoria.`,
         estrategia: `Fixe a tabela do ${a.artigo}: ${a.natureza} / ${a.penalidade}.`,
         dificuldade: a.fatorMulta > 1 ? 'Médio' : 'Fácil',
@@ -105,7 +106,7 @@ export function gerarQuestoesTransitoContran(): Questao[] {
         explicacao: `CERTO. É o que diz o ${a.artigo} do CTB. ${notaPontos} ${a.detalhe}`,
         justC: `CORRETA. ${a.artigo} do CTB. ${a.detalhe}`,
         justE: `INCORRETA. A natureza e a penalidade do item são as do ${a.artigo}.`,
-        conceitoChave: `${a.artigo}: ${a.natureza} (${a.pontos} pts) · ${a.penalidade}.`,
+        conceitoChave: `${a.artigo}: ${a.natureza} (${pontosChave}) · ${a.penalidade}.`,
         armadilha: 'Desconfiar de fatores multiplicadores reais do CTB.',
         estrategia: `Confira natureza (${a.natureza}) + penalidade (${a.penalidade}).`,
         dificuldade: 'Médio',
@@ -131,7 +132,7 @@ export function gerarQuestoesTransitoContran(): Questao[] {
         explicacao: `ERRADO. O ${a.artigo} do CTB trata a conduta como infração ${a.natureza.toLowerCase()}. ${notaPontos} ${a.detalhe}`,
         justC: `INCORRETA. A natureza é ${a.natureza.toLowerCase()} (${a.artigo}).`,
         justE: `CORRETA. O item trocou a gravidade: a infração é ${a.natureza.toLowerCase()}.`,
-        conceitoChave: `${a.artigo}: ${a.natureza} (${a.pontos} pts); agente = AIT + medida administrativa.`,
+        conceitoChave: `${a.artigo}: ${a.natureza} (${pontosChave}); agente = AIT + medida administrativa.`,
         armadilha: `Trocar a gravidade da infração do ${a.artigo}.`,
         estrategia: 'Agente = AIT + Medida Administrativa; Autoridade = Penalidade.',
         dificuldade: 'Fácil',

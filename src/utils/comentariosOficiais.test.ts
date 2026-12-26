@@ -32,3 +32,16 @@ test('armadilha e erro comum não repetem o mesmo texto', () => {
   const iguais = questoes.filter(q => q.er && q.ar && q.er === q.ar).map(q => q.id);
   assert.deepEqual(iguais, []);
 });
+
+test('dicas oficiais não atribuem hábito à banca nem erram a pena mínima do ANPP', () => {
+  assert.deepEqual(procurar(/costumam? (?:estar|ser armadilha|ser a natureza|impor)|pegadinha cl[áa]ssica|cl[áa]ssico de pegadinha|alternativa (?:correta|certa) tende/i), []);
+  assert.deepEqual(procurar(/pena mínima (?:inferior|menor)[^.;]{0,6} (?:a|que) (?!4\b|quatro\b)/i), []);
+});
+
+test('assunto da questão oficial é específico, e não o nome genérico de uma aula', () => {
+  const genericos = questoes
+    .filter(q => /^(Ação Penal, ANPP|Administração pública, licitações|Lei Orgânica Nacional das PMs|Polícia Federal \(Art|Crimes Militares em Espécie|Código Penal Militar \(DL|Licitações e Contratos \(Lei)/.test((q as { a?: string }).a ?? ''))
+    .map(q => q.id);
+  // O aviso de lei revogada lê o assunto: título genérico punha aviso de licitação em questão de serviço público.
+  assert.deepEqual(genericos, []);
+});

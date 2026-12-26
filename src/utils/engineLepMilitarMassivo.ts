@@ -80,7 +80,7 @@ function livramentoCondicional(): Questao[] {
           enunciado: `${inicio} Para o livramento condicional, a lei exige que ele tenha cumprido mais de:`,
           corretaTexto: `${meses(certa)} meses.`,
           corretaJust: explicacao,
-          distratores: erradas.map((f) => ({ texto: `${meses(f)} meses.`, just: `Corresponde a ${f.nome} da pena. ${f.regra}` })),
+          distratores: erradas.map((f) => ({ texto: `${meses(f)} meses.`, just: `É o resultado de aplicar ${f.nome} da pena. ${f.regra}` })),
           explicacao,
         }),
         criarCE({

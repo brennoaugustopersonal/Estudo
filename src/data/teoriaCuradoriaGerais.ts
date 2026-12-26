@@ -335,7 +335,7 @@ export const CURADORIA_GERAIS: Record<string, CuradoriaTopicoTeoria> = {
   'red-dissertacao-policial-cebraspe': {
     miniQuizFixacao: [
       {
-        pergunta: 'Na fórmula do CEBRASPE para a nota da discursiva (NPD = NC − 2 × NE ÷ TL), NE representa:',
+        pergunta: 'Na fórmula do CEBRASPE para a nota da discursiva (NPD = NC − 4 × NE ÷ TL, nos editais da PF 2025 e da PRF 2021), NE representa:',
         opcoes: ['o número de linhas escritas', 'o número de erros de língua portuguesa', 'a nota de conteúdo', 'o número de parágrafos'],
         corretaIndex: 1,
         explicacao: 'NC é a nota de conteúdo, NE o número de erros de língua e TL o total de linhas efetivamente escritas. Escrever mais linhas dilui o peso de cada erro.',

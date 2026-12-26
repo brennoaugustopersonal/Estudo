@@ -408,12 +408,12 @@ export const TEORIA_APROFUNDAMENTO_LEG_ESP: Record<string, ConteudoAprofundadoTo
       {
         pergunta: 'Com as alterações introduzidas pela Lei nº 14.811/2024 na Lei dos Crimes Hediondos (Lei 8.072/90), passou a ser crime hediondo:',
         opcoes: [
-          'O sequestro e cárcere privado cometido contra menor de 18 anos e o agenciamento de criança para exploração sexual.',
+          'O sequestro e cárcere privado cometido contra menor de 18 anos e o tráfico de pessoas cometido contra criança ou adolescente.',
           'Qualquer furto simples praticado mediante concurso de dois ou mais adolescentes.',
           'O delito de ameaça cometido no ambiente escolar.',
         ],
         corretaIndex: 0,
-        explicacao: 'A Lei 14.811/24 incluiu sequestro de menor de 18 anos, tráfico de crianças/adolescentes e crimes graves do ECA na Lei 8.072/90.',
+        explicacao: 'A Lei 14.811/2024 incluiu na Lei 8.072/1990 o sequestro de menor de 18 anos (art. 1º, XI), o tráfico de pessoas contra criança ou adolescente (XII) e crimes graves do ECA (parágrafo único, VII).',
       },
       {
         pergunta: 'Sobre o livramento condicional nos crimes hediondos com resultado morte (Art. 112 da LEP):',

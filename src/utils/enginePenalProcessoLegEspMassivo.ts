@@ -153,7 +153,7 @@ export function gerarQuestoesPenalProcessoLegEspMassivo(): Questao[] {
           gabarito: 'C',
           explicacao: `${regraTexto} ${aplicacaoRegime}`,
           justC: `CORRETA. ${regraTexto}`,
-          justE: `INCORRETA. O regime indicado é o que decorre de: ${norma}.`,
+          justE: `INCORRETA. O item está certo: o regime indicado segue ${daSumula ? 'o art. 33 do CP e a Súmula 269 do STJ' : 'o art. 33 do CP'}.`,
           conceitoChave: `Regime inicial: ${norma}`,
           armadilha: 'Confundir os limites de 4 e 8 anos ou aplicar regime fechado à pena de detenção.',
           estrategia: 'Detenção nunca inicia no fechado; reclusão >8 fechado; primário >4..<=8 semiaberto; primário <=4 aberto; reincidente <=4 + favoráveis = semiaberto (Súmula 269 do STJ).',

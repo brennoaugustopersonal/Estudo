@@ -1312,7 +1312,7 @@ export const FATOS_NORMATIVOS: FatoNormativo[] = [
     concursos: TRANSITO_TODOS,
     leiRef: 'Manuais DENATRAN/SENATRAN de Direção Defensiva e Primeiros Socorros',
     fonteUrl: 'https://www.gov.br/transportes/pt-br/assuntos/transito',
-    contexto: 'Segundo os preceitos de Direção Defensiva e Primeiros Socorros cobrados em concursos de Trânsito',
+    contexto: 'Segundo os preceitos de direção defensiva e primeiros socorros no trânsito',
     afirmacaoCorreta: 'na aquaplanagem deve-se tirar o pé do acelerador sem frear bruscamente, e não se retira o capacete do motociclista acidentado',
     afirmacaoErrada: 'ao presenciar aquaplanagem o condutor deve pisar fundo no pedal de freio e girar rapidamente o volante, e ao socorrer motociclista caído deve retirar imediatamente o capacete e oferecer água',
     motivoErro: 'Frear bruscamente na aquaplanagem agrava a perda de aderência; retirar capacete de motociclista pode causar lesão medular irreversível; nunca oferecer líquidos à vítima.',

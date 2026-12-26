@@ -4,6 +4,7 @@ import test from 'node:test';
 import { PERFIS_BANCAS, resolverPerfilBanca } from '../data/bancasPerfil';
 import { CONCURSOS_DATA } from '../data/concursos';
 import type { RefLei } from '../data/leis/leisPorAula';
+import { REFERENCIAS_POLICIAIS } from '../data/editaisPoliciais';
 import { QUESTOES_DATA } from '../data/questoes';
 import { TEORIA_COMPLETA_DATA } from '../data/teoriaCompleta';
 import type { TentativaRegistro } from '../types';
@@ -187,4 +188,17 @@ test('o conteúdo não tem letra quebrada por codificação errada', () => {
   const quebrada = /[\u0080-\u009f\ufffd]|Ã[\u0080-\u00bf]|â€/;
   const itens = [...TEORIA_COMPLETA_DATA, ...QUESTOES_DATA, ...BANCO_PROVAS.questoes, ...Object.values(PERFIS_BANCAS)];
   assert.deepEqual(itens.filter((item) => quebrada.test(JSON.stringify(item))).map((item) => item.id), []);
+});
+
+// Conferido nos editais do CEBRASPE: PF 2025, PRF 2021, PC-MA 2026 e PC-TO 2026 descontam 4 × NE ÷ TL; SEAP-MA 2026, 2 ×.
+test('o fator de desconto da discursiva segue o edital de cada concurso', () => {
+  for (const id of ['pf-agente', 'prf-policial', 'pcma-investigador', 'pcto-investigador']) {
+    assert.match(REFERENCIAS_POLICIAIS[id].discursiva ?? '', /4 × NE ÷ TL/, id);
+  }
+  for (const id of ['pp-ma', 'ma-monitor-ressocializacao']) {
+    assert.match(REFERENCIAS_POLICIAIS[id].discursiva ?? '', /2 × NE ÷ TL/, id);
+  }
+  const aula = JSON.stringify(TEORIA_COMPLETA_DATA.flatMap((m) => m.topicos).find((t) => t.id === 'red-dissertacao-policial-cebraspe'));
+  assert.match(aula, /4 × \(NE ÷ TL\)/);
+  assert.doesNotMatch(aula, /2 ?× ?\((NE|6|5) ?[÷/]/);
 });

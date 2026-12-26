@@ -50,7 +50,7 @@ const REGRAS_REGENCIA: RegraPortugues[] = [
       ['O descumprimento da cadeia de custódia implica à nulidade da prova.', 'O complemento é direto, sem preposição. Por isso não há crase: implica a nulidade.'],
       ['O descumprimento da cadeia de custódia implica com a nulidade da prova.', '"Implicar com" significa ter birra ou provocar. No sentido de acarretar, o verbo não pede preposição.'],
     ],
-    explicacao: 'Na norma-padrão exigida pelas bancas, "implicar" (= acarretar) é VTD: "implica a nulidade" (jamais "implica em").',
+    explicacao: 'Na norma-padrão, "implicar" (= acarretar) é VTD: "implica a nulidade" (jamais "implica em").',
     armadilha: 'Aceitar o coloquialismo "implica em".', url: URL_ABL,
   },
   {

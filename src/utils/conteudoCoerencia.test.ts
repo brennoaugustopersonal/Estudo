@@ -129,3 +129,8 @@ test('fração da pena é escrita em português correto', () => {
   const errado = /\bmais de a (metade|terça)|\bde a metade\b/i;
   assert.deepEqual(QUESTOES_DATA.filter((q) => errado.test(JSON.stringify(q))).map((q) => q.id), []);
 });
+
+test('motivos gerados não saem com "a a" nem com frase quebrada', () => {
+  const ruins = QUESTOES_DATA.filter((q) => / a a (metade|terça|totalidade)|é o que decorre de:/.test(JSON.stringify(q.justificativaAlternativas ?? {}))).map((q) => q.id);
+  assert.deepEqual(ruins, []);
+});

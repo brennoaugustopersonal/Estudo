@@ -224,7 +224,7 @@ export const TEORIA_EXPANSAO_PARTE_1: Record<string, TopicoTeoriaItem[]> = {
       subtitulo: 'Art. 121 (Privilegiado x Qualificado) e o Novo Art. 121-A do Código Penal (Pena 20 a 40 Anos)',
       artigosOuFundamentos: [
         'Lei nº 14.994/2024 (Pacote Antifeminicídio): Feminicídio DEIXOU de ser qualificadora do art. 121 e tornou-se CRIME AUTÔNOMO no Art. 121-A do CP',
-        'Pena do Feminicídio (Art. 121-A): reclusão de 20 a 40 anos (maior pena-base de tipo simples no Código Penal); progressão de regime exige 75% da pena para o réu primário (Lei 15.358/2026; eram 55%), vedados o livramento condicional e a visita íntima',
+        'Pena do Feminicídio (Art. 121-A): reclusão de 20 a 40 anos; progressão de regime exige 75% da pena para o réu primário (Lei 15.358/2026; eram 55%), vedados o livramento condicional e a visita íntima',
         'Homicídio Privilegiado-Qualificado (híbrido): possível quando o privilégio (subjetivo) convive com qualificadora OBJETIVA (meio/modo de execução), e NÃO é crime hediondo',
         'Homicídio Culposo (Art. 121, § 3º): admite perdão judicial (§ 5º) quando as consequências da infração atingirem o próprio agente de forma tão grave que a sanção se torne desnecessária',
       ],

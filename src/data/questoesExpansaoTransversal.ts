@@ -783,7 +783,7 @@ export const QUESTOES_EXPANSAO_TRANSVERSAL: Questao[] = [
     conceitoChave: 'Bloco STJ Maria da Penha: Súm. 536 (sem 9.099) | 542 (lesão incondicionada) | 588 (sem PRD) | 589 (sem insignificância) | 600 (dispensa coabitação).',
     padraoCobranca: 'CEBRASPE: questão de "assinale a INCORRETA" cobrando 5 súmulas do STJ de uma vez.',
     padraoErroExplorado: 'Não ler o comando "INCORRETA" e marcar a letra A logo de cara!',
-    armadilhaIdentificada: 'Comando negativo em caixa alta ("INCORRETA") — erro de desatenção mais caro das provas.',
+    armadilhaIdentificada: 'O comando pede a alternativa INCORRETA; por desatenção, marca-se a primeira correta.',
     estrategiaResolucao: 'Circule "INCORRETA" antes de ler a letra A! E lembre: Lei 9.099/95 = PROIBIDA na Maria da Penha.',
     nivelDificuldade: 'Médio',
     statusLegislacao: 'VIGENTE',

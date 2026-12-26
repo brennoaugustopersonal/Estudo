@@ -162,7 +162,7 @@ const DISCIPLINAS_EXTRAS_POR_CONCURSO: Record<string, DisciplinaEdital[]> = {
           nome: '3. Redação Oficial (Manual 2018) & Discursiva CEBRASPE',
           subitens: [
             'Padrão Ofício único, fechos ("Respeitosamente," / "Atenciosamente,") e Decreto 9.758/19',
-            'Estrutura discursiva de 30 linhas e fórmula NPD = NC − 2×NE/TL',
+            'Estrutura discursiva de 30 linhas e fórmula NPD = NC − 4×NE/TL (edital de 2021)',
           ],
           teoriaModuloId: 'redacao-oficial-discursiva',
           teoriaTopicoId: 'red-manual-presidencia-2018',
