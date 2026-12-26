@@ -375,7 +375,7 @@ export const ESQUEMAS_MNEMONICOS_POR_MODULO: Record<string, CentralEsquemasModul
         titulo: 'Lei Orgânica Nacional das PMs e CBMs',
         expansao: '14.751/23 (Militares: PM/CBM) ≠ 14.735/23 (Polícias Civis)!',
         gatilhoProva: 'Diferenciação clássica entre provas militares e civis.',
-        alertaBanca: 'Troca comum: o final 751 (militar) por 735 (civil) no enunciado.',
+        alertaBanca: 'Não troque o final 751 (militar) por 735 (civil) no enunciado.',
       },
     ],
   },

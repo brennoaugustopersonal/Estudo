@@ -248,7 +248,7 @@ export const TEORIA_NOVOS_MODULOS_PCMA_2026: ModuloDisciplinaTeoria[] = [
           },
         ],
         armadilhaBanca:
-          'O erro comum é trocar liquidação por pagamento, aplicar estágios da despesa à receita e tratar restos a pagar como sinônimo de despesas de exercícios anteriores.',
+          'Não troque liquidação por pagamento, não aplique os estágios da despesa à receita e não trate restos a pagar como sinônimo de despesas de exercícios anteriores.',
         questoesRelacionadasIds: ['pcma26-adm-mc-03', 'pcma26-adm-ce-04', 'pcma26-adm-mc-05', 'pcma26-adm-mc-07'],
         miniQuizFixacao: [
           {

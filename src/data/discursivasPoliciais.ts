@@ -93,7 +93,7 @@ export const CASOS_DISCURSIVOS_POLICIAIS: ProvaDiscursivaCaso[] = [
       ['as diligências que devem ser feitas', 5, 'Citar imagens, localização autorizada, testemunhas, bens subtraídos e álibi.'],
     ],
     'O art. 226 do CPP manda que a pessoa primeiro descreva quem viu. Depois, o suspeito é colocado, se possível, ao lado de outros com ele parecidos, e o ato é registrado em auto detalhado, com duas testemunhas. Mostrar uma única foto por mensagem não cumpre nada disso e ainda induz a resposta.\nPara o STJ, essas regras são obrigatórias. O reconhecimento irregular não sustenta condenação nem prisão, sobretudo quando é o único elemento e a vítima diz apenas que “parece ser ele”.\nA equipe deve buscar provas independentes: imagens de câmeras, testemunhas, destino dos objetos roubados, dados de localização obtidos com ordem judicial e verificação do álibi. Investigar melhor evita prender um inocente e deixar o autor do roubo solto.',
-    ['O erro comum é escrever só que “a foto é nula”. Mostre o procedimento certo e o que fazer agora.', DESCONTO]),
+    ['Não basta escrever que “a foto é nula”. Mostre o procedimento certo e o que fazer agora.', DESCONTO]),
   pcto('08', 'PC-TO: uso diferenciado da força e veículo que fura bloqueio',
     'Em bloqueio montado para cumprir mandado de prisão, um carro desobedece à ordem de parada e segue. Não há sinal de arma nem de atropelamento. Um policial pergunta se deve atirar nos pneus.',
     [

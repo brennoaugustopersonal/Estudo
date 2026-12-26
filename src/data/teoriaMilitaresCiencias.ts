@@ -892,7 +892,7 @@ export const TEORIA_MILITARES_CIENCIAS: ModuloDisciplinaTeoria[] = [
           {
             titulo: '4. Aplicações Táticas (Altura de Edifício e Reservatórios)',
             conteudo:
-              'Em questões de bombeiros e oficiais, a trigonometria calcula o comprimento ideal da escada Magirus (hipotenusa!) e a altura atingida em fachadas. Sempre desenhe o triângulo retângulo antes de escolher seno, cosseno ou tangente.',
+              'Em situações de salvamento, a trigonometria calcula o comprimento ideal da escada Magirus (hipotenusa!) e a altura atingida em fachadas. Sempre desenhe o triângulo retângulo antes de escolher seno, cosseno ou tangente.',
             pontosChave: [
               'Com cateto oposto e adjacente (sem hipotenusa), use tangente!',
               'Exemplo: uma escada de 10 m apoiada a 60° do chão alcança 10 · sen 60° ≈ 8,66 m de altura, com o pé a 10 · cos 60° = 5 m da parede.',

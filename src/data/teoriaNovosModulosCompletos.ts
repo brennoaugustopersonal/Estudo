@@ -60,7 +60,7 @@ export const TEORIA_NOVOS_MODULOS_COMPLETOS: ModuloDisciplinaTeoria[] = [
           {
             titulo: '4. Armadilhas de Perícia, Declives e Aclives',
             conteudo:
-              'Em questões de nível difícil, a PRF acrescenta inclinação da pista (ângulo θ). Em um ACLIVE (subida), a componente do peso P·senθ ajuda a frear o veículo, somando-se ao atrito: |a| = g·(μ·cosθ + senθ), reduzindo a distância de frenagem. Em um DECLIVE (descida), P·senθ empurra o carro para baixo, subtraindo do atrito: |a| = g·(μ·cosθ − senθ), aumentando drasticamente a distância de frenagem (razão física da existência de áreas de escape em serras). Também atenção à palavra "velocidade escalar média" em trajetos com trechos de ida e volta de mesma distância D: NÃO se calcula pela média aritmética (v₁ + v₂)/2, e sim pela média harmônica: v_m = (2·v₁·v₂) / (v₁ + v₂)!',
+              'Quando o enunciado dá a inclinação da pista (ângulo θ), o cálculo muda. Em um ACLIVE (subida), a componente do peso P·senθ ajuda a frear o veículo, somando-se ao atrito: |a| = g·(μ·cosθ + senθ), reduzindo a distância de frenagem. Em um DECLIVE (descida), P·senθ empurra o carro para baixo, subtraindo do atrito: |a| = g·(μ·cosθ − senθ), aumentando drasticamente a distância de frenagem (razão física da existência de áreas de escape em serras). Também atenção à palavra "velocidade escalar média" em trajetos com trechos de ida e volta de mesma distância D: NÃO se calcula pela média aritmética (v₁ + v₂)/2, e sim pela média harmônica: v_m = (2·v₁·v₂) / (v₁ + v₂)!',
             pontosChave: [
               'Média aritmética de velocidades só vale se os TEMPOS forem iguais, nunca se as DISTÂNCIAS forem iguais.',
               'Queda livre e lançamento vertical seguem MRUV com |a| = g ≈ 10 m/s².',
@@ -1140,7 +1140,7 @@ export const TEORIA_NOVOS_MODULOS_COMPLETOS: ModuloDisciplinaTeoria[] = [
         ],
         tabelaComparativa: {
           titulo: 'Diferenças Críticas de Preposição e Precisão em Dados',
-          colunas: ['Expressão', 'Significado Exato', 'Pegadinha Comum'],
+          colunas: ['Expressão', 'Significado Exato', 'Pegadinha a evitar'],
           linhas: [
             ['Dropped BY 30%', 'Caiu 30% (ex.: de 100 para 70)', 'Ler como "caiu para 30%"'],
             ['Dropped TO 30%', 'Caiu até o patamar de 30%', 'Ler como redução de apenas 30%'],

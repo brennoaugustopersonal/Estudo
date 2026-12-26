@@ -492,7 +492,7 @@ export const AULA_DL667_R200 = aula({
   ],
   tabela: {
     titulo: 'Conceitos para não trocar',
-    colunas: ['Conceito', 'Definição curta', 'Troca comum'],
+    colunas: ['Conceito', 'Definição curta', 'Troca a evitar'],
     linhas: [
       ['Posto', 'Grau do oficial', 'Graduação'],
       ['Graduação', 'Grau da praça', 'Posto'],

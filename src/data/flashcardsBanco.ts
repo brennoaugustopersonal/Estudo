@@ -56,7 +56,7 @@ export function cartaoDePegadinha(certo: string, pegadinha: string): Conteudo {
   }
   // Frases como "Chamá-la de taxativa" só se entendem ao lado da regra: mostra a regra.
   return descreveErro || emComum < 2
-    ? { comando: 'Certo ou errado?', frente: certo, verso: 'Certo.', detalhe: `Erro comum: ${afirmacao}` }
+    ? { comando: 'Certo ou errado?', frente: certo, verso: 'Certo.', detalhe: `Erro a evitar: ${afirmacao}` }
     : { comando: 'Certo ou errado?', frente: afirmacao, verso: `Errado. ${certo}` };
 }
 

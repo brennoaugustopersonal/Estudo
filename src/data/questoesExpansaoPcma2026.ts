@@ -282,7 +282,7 @@ const FATOS_PCMA_2026: FatoPcma2026[] = [
       ['o etiquetamento explica o crime por traços físicos herdados pelo criminoso', 'Essa é a visão da escola positiva, de Lombroso.'],
       ['as três teorias tratam o crime como escolha livre, sem influência do meio', 'O livre-arbítrio é tese da escola clássica; as teorias sociológicas olham para o meio.'],
     ],
-    explicacao: 'Em concursos, as três teorias devem ser diferenciadas: anomia = tensão estrutural entre fins e meios; associação diferencial = aprendizagem social; etiquetamento/labeling = efeitos da reação e do rótulo social.',
+    explicacao: 'As três teorias são diferentes: anomia = tensão estrutural entre fins e meios; associação diferencial = aprendizagem social; etiquetamento/labeling = efeitos da reação e do rótulo social.',
     conceito: 'Anomia ≠ associação diferencial ≠ etiquetamento: cada teoria explica o crime por mecanismo distinto.',
     armadilha: 'Misturar os mecanismos explicativos das teorias sociológicas ou tratá-las como biológicas.',
     fonteUrl: FONTES.unodc,

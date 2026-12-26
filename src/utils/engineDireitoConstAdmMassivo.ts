@@ -504,7 +504,7 @@ export function gerarQuestoesConstAdmMassivo(): Questao[] {
             })),
             explicacao: `${pf.nome} é ${pf.gentilico} e tem ${pf.idade} anos. ${motivoCorreto}. ${cg.obs}.`,
             conceitoChave: 'Mnemônico MP3.COM (cargos privativos de nato) e tabela 35-30-21-18 anos.',
-            armadilha: 'Confundir Senador e Deputado, cargos abertos a naturalizados, com a presidência das Casas, privativa de natos. Outro erro comum é trocar a idade mínima.',
+            armadilha: 'Confundir Senador e Deputado, cargos abertos a naturalizados, com a presidência das Casas, privativa de natos. Não troque também a idade mínima.',
             estrategia: 'Cheque primeiro o MP3.COM (Min. STF, Pres/Vice, Pres Câmara, Pres Senado, Carreira Diplomática, Oficial FA, Min Defesa) e depois a idade 35/30/21/18.',
             dificuldade: 'Fácil',
             fonteUrl: URL_CF,

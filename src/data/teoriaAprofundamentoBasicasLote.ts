@@ -676,7 +676,7 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_LOTE: Record<string, ConteudoAprofund
       conclusaoBanca: '"Conquanto" substitui "Embora" perfeitamente; "Visto que" inverte a relação lógica para causa.',
     },
     jurisprudenciaVinculada: [
-      'Substituição entre conjunções concessivas (embora/conquanto/ainda que/não obstante) e adversativas (contudo/todavia/entretanto) é um erro comum: as duas opõem ideias, mas a concessiva pede subjuntivo e a adversativa, indicativo.',
+      'Substituição entre conjunções concessivas (embora/conquanto/ainda que/não obstante) e adversativas (contudo/todavia/entretanto) é erro: as duas opõem ideias, mas a concessiva pede subjuntivo e a adversativa, indicativo.',
     ],
     mnemonicos: [
       {
