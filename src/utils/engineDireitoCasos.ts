@@ -143,6 +143,7 @@ export function gerarQuestoesDireitoCasos(): Questao[] {
   for (let i = 0; i < municipiosGm.length; i++) {
     const m = municipiosGm[i];
     if (!populacoesDeProva.has(m.pop)) continue;
+    const artigo = /^(metrópole|capital)/.test(m.nome) ? 'uma' : 'um';
     const taxa = m.pop <= 50000 ? 0.004 : m.pop <= 500000 ? 0.003 : 0.002;
     const taxaTxt = m.pop <= 50000 ? '0,4%' : m.pop <= 500000 ? '0,3%' : '0,2%';
     const teto = Math.round(m.pop * taxa);
@@ -160,7 +161,7 @@ export function gerarQuestoesDireitoCasos(): Questao[] {
         disciplinaId: 'especifica-gmi',
         topicoId: 'lei-13022',
         topicoNome: 'Limites de Efetivo das Guardas Municipais (Art. 7º Lei nº 13.022/2014)',
-        enunciado: `Considerando um ${m.nome} com população oficial de ${m.pop.toLocaleString('pt-BR')} habitantes, qual é o percentual limite e o efetivo MÁXIMO permitido para sua Guarda Municipal segundo o Art. 7º da Lei Federal nº 13.022/2014?`,
+        enunciado: `Considerando ${artigo} ${m.nome} com população oficial de ${m.pop.toLocaleString('pt-BR')} habitantes, qual é o percentual limite e o efetivo MÁXIMO permitido para sua Guarda Municipal segundo o Art. 7º da Lei Federal nº 13.022/2014?`,
         corretaTexto: `${taxaTxt} da população: até ${teto.toLocaleString('pt-BR')} guardas.`,
         corretaJust: `Art. 7º Lei 13.022/14: <=50 mil (0,4%), >50 mil até 500 mil (0,3%), >500 mil (0,2%). ${taxaTxt} × ${m.pop.toLocaleString('pt-BR')} = ${teto.toLocaleString('pt-BR')}.`,
         distratores: [
@@ -191,7 +192,7 @@ export function gerarQuestoesDireitoCasos(): Questao[] {
         disciplinaId: 'especifica-gmi',
         topicoId: 'lei-13022',
         topicoNome: 'Limites de Efetivo da Guarda Municipal (Art. 7º)',
-        enunciado: `Nos termos do Art. 7º da Lei nº 13.022/2014, um ${m.nome} com ${m.pop.toLocaleString('pt-BR')} habitantes pode manter guarda municipal com efetivo máximo legal de ${tetoMostrado.toLocaleString('pt-BR')} integrantes.`,
+        enunciado: `Nos termos do Art. 7º da Lei nº 13.022/2014, ${artigo} ${m.nome} com ${m.pop.toLocaleString('pt-BR')} habitantes pode manter guarda municipal com efetivo máximo legal de ${tetoMostrado.toLocaleString('pt-BR')} integrantes.`,
         gabarito: certo ? 'C' : 'E',
         explicacao: `${certo ? 'CERTO' : 'ERRADO'}. O Art. 7º da Lei nº 13.022/2014 limita o efetivo da Guarda Municipal a 0,4% (até 50 mil hab.), 0,3% (>50 mil até 500 mil) e 0,2% (>500 mil). Para ${m.pop.toLocaleString('pt-BR')} hab., aplica-se ${taxaTxt} = máximo de ${teto.toLocaleString('pt-BR')} guardas.`,
         justC: certo ? `CORRETA. ${taxaTxt} de ${m.pop.toLocaleString('pt-BR')} = ${teto.toLocaleString('pt-BR')}.` : `INCORRETA. O teto exato é ${teto.toLocaleString('pt-BR')} (${taxaTxt}).`,

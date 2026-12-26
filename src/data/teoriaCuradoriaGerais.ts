@@ -290,7 +290,7 @@ export const CURADORIA_GERAIS: Record<string, CuradoriaTopicoTeoria> = {
       {
         titulo: 'Inferência, Extrapolação e Paráfrase na Leitura Técnica',
         conteudo:
-          'Em provas de língua estrangeira, um erro comum é a extrapolação: o candidato completa o texto com o que sabe sobre o tema e marca uma afirmação que o texto não autoriza. A inferência legítima é a conclusão que decorre necessariamente das informações dadas. A paráfrase reescreve a ideia com outras palavras, mantendo sentido, alcance e grau de certeza: trocar "may" (pode) por "will" (vai) ou "some" (alguns) por "most" (a maioria) altera o sentido e torna o item errado. Antes de marcar, localize no texto a frase que sustenta a alternativa.',
+          'Cuidado com a extrapolação: ela ocorre quando o candidato completa o texto com o que sabe sobre o tema e marca uma afirmação que o texto não autoriza. A inferência legítima é a conclusão que decorre necessariamente das informações dadas. A paráfrase reescreve a ideia com outras palavras, mantendo sentido, alcance e grau de certeza: trocar "may" (pode) por "will" (vai) ou "some" (alguns) por "most" (a maioria) altera o sentido e torna o item errado. Antes de marcar, localize no texto a frase que sustenta a alternativa.',
         pontosChave: [
           'Inferência decorre do texto; extrapolação acrescenta.',
           'Paráfrase mantém sentido, alcance e grau de certeza.',

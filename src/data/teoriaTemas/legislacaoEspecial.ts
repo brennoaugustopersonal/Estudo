@@ -275,7 +275,7 @@ export const AULAS_LEGISLACAO_ESPECIAL: TopicoTeoriaItem[] = [
     secoes: [
       [
         'Registro, porte e órgãos',
-        'O Sinarm, na Polícia Federal, cadastra as armas em geral; o Sigma, no Exército, as das Forças Armadas, dos militares e dos colecionadores, atiradores e caçadores. Para comprar arma de uso permitido: 25 anos ou mais, salvo exceções legais, efetiva necessidade, idoneidade, ocupação lícita, residência certa, capacidade técnica e aptidão psicológica. O porte funcional é dado aos órgãos de segurança do art. 144 e a outros listados no art. 6º. O STF (ADI 5.948 e ADC 38) afastou o critério populacional para guardas municipais: todas podem ter porte, atendidos os requisitos.',
+        'O Sinarm, na Polícia Federal, cadastra as armas em geral; o Sigma, no Exército, as das Forças Armadas e dos militares. Desde 1º/7/2025, o registro de colecionadores, atiradores e caçadores (CAC) passou do Exército para a Polícia Federal, no Sinarm-CAC. Para comprar arma de uso permitido: 25 anos ou mais, salvo exceções legais, efetiva necessidade, idoneidade, ocupação lícita, residência certa, capacidade técnica e aptidão psicológica. O porte funcional é dado aos órgãos de segurança do art. 144 e a outros listados no art. 6º. O STF (ADI 5.948 e ADC 38) afastou o critério populacional para guardas municipais: todas podem ter porte, atendidos os requisitos.',
         ['O registro não autoriza andar com a arma.', 'Porte perde a eficácia se a pessoa é flagrada embriagada ou drogada com a arma.'],
       ],
       [

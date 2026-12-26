@@ -192,7 +192,7 @@ export const QUESTOES_EXPANSAO_IMPERATRIZ_1: Questao[] = [
       'A opção correta é a letra B.\n\nO Art. 244 do CPP dispensa mandado para busca pessoal apenas em caso de prisão ou quando houver FUNDADA SUSPEITA de posse de arma proibida ou objetos/papéis que constituam corpo de delito. O STJ (RHC 158.580) e o STF reforçaram que a fundada suspeita deve apoiar-se em elementos objetivos e verificáveis, não bastando subjetivismo ou simples nervosismo isolado.',
     justificativaAlternativas: {
       A: 'INCORRETA. O STJ invalidou buscas pessoais baseadas apenas em "nervosismo", "atitude suspeita genérica" ou intuição subjetiva.',
-      B: 'CORRETA. Reproduz o Art. 244 do CPP combinado com a jurisprudência vinculante sobre fundada suspeita objetiva.',
+      B: 'CORRETA. Reproduz o Art. 244 do CPP combinado com a jurisprudência do STJ sobre fundada suspeita objetiva.',
       C: 'INCORRETA. Não existe exigência de autorização telefônica do MP para busca pessoal.',
       D: 'INCORRETA. A presença de testemunhas é exigida em hipóteses específicas (como recusa de assinatura de auto), não como pré-requisito da revista.',
     },
