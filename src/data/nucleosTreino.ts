@@ -848,7 +848,7 @@ A apreciação da concessão inicial de aposentadoria pelo TCU dispensa contradi
     tema: 'a linguagem SQL', disciplinaId: 'ti-avancada-pf', concursos: ['pf-agente'],
     fonte: ['Linguagem SQL (padrão ISO/IEC 9075)', 'https://www.postgresql.org/docs/current/sql.html'],
     fatos: `
-A cláusula WHERE filtra as linhas antes do agrupamento. | A cláusula HAVING filtra as linhas antes do agrupamento. | HAVING filtra os grupos já formados pelo GROUP BY.
+A cláusula WHERE filtra as linhas antes do agrupamento. | A cláusula HAVING filtra as linhas antes do agrupamento. | O WHERE age sobre as linhas, antes do GROUP BY. O HAVING filtra os grupos já formados.
 COUNT(coluna) não conta os valores nulos dessa coluna. | COUNT(*) não conta as linhas que têm algum valor nulo. | COUNT(*) conta todas as linhas, com ou sem nulos.
 O LEFT JOIN traz todas as linhas da tabela da esquerda. | O INNER JOIN traz todas as linhas da tabela da esquerda. | No LEFT JOIN, onde não há correspondência, as colunas da direita vêm nulas. O INNER JOIN só traz linhas com correspondência.
 Para testar valor nulo, usa-se IS NULL. | Para testar valor nulo, usa-se = NULL. | Qualquer comparação com NULL resulta em desconhecido, e a linha não é selecionada.
@@ -860,11 +860,11 @@ UNION elimina as linhas repetidas do resultado. | UNION ALL elimina as linhas re
     tema: 'normalização, transações e data warehouse', disciplinaId: 'ti-avancada-pf', concursos: ['pf-agente'],
     fonte: ['Modelo relacional e transações', 'https://www.postgresql.org/docs/current/mvcc.html'],
     fatos: `
-A primeira forma normal exige atributos atômicos. | A primeira forma normal elimina dependências transitivas. | Eliminar dependência transitiva é papel da terceira forma normal.
-A segunda forma normal trata da dependência parcial em relação à chave composta. | A segunda forma normal trata da dependência entre atributos que não são chave. | Dependência entre atributos não chave é transitiva, assunto da terceira forma normal.
-A atomicidade garante que a transação ocorra por inteiro ou não ocorra. | A durabilidade garante que a transação ocorra por inteiro ou não ocorra. | A durabilidade garante que o que foi confirmado sobreviva a falhas.
+A primeira forma normal exige atributos atômicos. | A primeira forma normal elimina dependências transitivas. | Na primeira forma normal, cada campo guarda um só valor, sem listas nem grupos repetidos. A dependência transitiva é assunto da terceira.
+A segunda forma normal trata da dependência parcial em relação à chave composta. | A segunda forma normal trata da dependência entre atributos que não são chave. | A segunda forma normal elimina o atributo que depende só de parte da chave composta. A dependência transitiva é assunto da terceira.
+A atomicidade garante que a transação ocorra por inteiro ou não ocorra. | A durabilidade garante que a transação ocorra por inteiro ou não ocorra. | Atomicidade é o tudo ou nada da transação. Preservar o que foi confirmado, mesmo após falhas, é a durabilidade.
 O isolamento evita que transações simultâneas interfiram umas nas outras. | A consistência evita que transações simultâneas interfiram umas nas outras. | A consistência leva o banco de um estado válido a outro, respeitando as regras de integridade.
-A chave estrangeira aponta para a chave de outra tabela. | A chave estrangeira identifica cada linha da própria tabela. | Quem identifica cada linha é a chave primária.
+A chave estrangeira aponta para a chave de outra tabela. | A chave estrangeira identifica cada linha da própria tabela. | A chave estrangeira cria a ligação entre tabelas. Quem identifica cada linha da própria tabela é a chave primária.
 O data warehouse é voltado à análise de dados históricos. | O data warehouse é voltado ao registro das operações do dia a dia. | O registro das operações diárias é próprio dos sistemas transacionais (OLTP).`,
   },
   {
@@ -872,7 +872,7 @@ O data warehouse é voltado à análise de dados históricos. | O data warehouse
     tema: 'redes de computadores', disciplinaId: 'ti-avancada-pf', concursos: ['pf-agente'],
     fonte: ['Modelos OSI e TCP/IP', 'https://www.rfc-editor.org/rfc/rfc1122'],
     fatos: `
-O TCP confirma o recebimento e reenvia o que se perdeu. | O UDP confirma o recebimento e reenvia o que se perdeu. | O UDP não garante entrega nem ordem, mas é mais leve.
+O TCP confirma o recebimento e reenvia o que se perdeu. | O UDP confirma o recebimento e reenvia o que se perdeu. | O TCP é orientado à conexão e confirma a entrega. O UDP não garante entrega nem ordem, mas é mais leve.
 O endereço IP pertence à camada de rede. | O endereço MAC pertence à camada de rede. | O endereço IP identifica o equipamento entre redes. O endereço MAC é da camada de enlace.
 Uma sub-rede /26 comporta 62 computadores endereçáveis. | Uma sub-rede /26 comporta 126 computadores endereçáveis. | Restam 6 bits: 2⁶ − 2 = 62. Os 126 endereços são de uma /25.
 O DNS traduz nomes de domínio em endereços IP. | O DHCP traduz nomes de domínio em endereços IP. | O DHCP distribui automaticamente endereços IP aos computadores da rede.
@@ -900,7 +900,7 @@ Para enviar mensagem sigilosa, cifra-se com a chave pública do destinatário. |
 A assinatura digital é feita com a chave privada de quem assina. | A assinatura digital é feita com a chave pública de quem assina. | A chave pública serve para conferir a assinatura.
 Na criptografia simétrica, a mesma chave cifra e decifra. | Na criptografia assimétrica, a mesma chave cifra e decifra. | A assimétrica usa um par de chaves: uma pública e uma privada.
 A partir do resumo criptográfico, não se recupera o texto original. | A partir do resumo criptográfico, recupera-se o texto original com a chave. | A função hash é de mão única e serve para conferir a integridade.
-A disponibilidade garante o acesso à informação quando ela é necessária. | A integridade garante o acesso à informação quando ela é necessária. | A integridade garante que a informação não foi alterada indevidamente.
+A disponibilidade garante o acesso à informação quando ela é necessária. | A integridade garante o acesso à informação quando ela é necessária. | Disponibilidade é ter o acesso quando se precisa dele. Impedir alteração indevida é a integridade.
 O certificado digital é emitido por uma autoridade certificadora. | O certificado digital é emitido pelo próprio titular da chave. | Na ICP-Brasil, a autoridade certificadora liga a chave pública ao titular.`,
   },
   {
@@ -908,11 +908,11 @@ O certificado digital é emitido por uma autoridade certificadora. | O certifica
     tema: 'códigos maliciosos, ataques e backup', disciplinaId: 'informatica', concursos: TODAS_CARREIRAS,
     fonte: ['Cartilha de Segurança para Internet (CERT.br)', 'https://cartilha.cert.br/'],
     fatos: `
-O worm se espalha pela rede sem precisar de arquivo hospedeiro. | O vírus se espalha pela rede sem precisar de arquivo hospedeiro. | O vírus depende da execução do programa ou arquivo infectado.
+O worm se espalha pela rede sem precisar de arquivo hospedeiro. | O vírus se espalha pela rede sem precisar de arquivo hospedeiro. | O worm se copia sozinho pela rede. O vírus depende da execução do programa ou arquivo infectado.
 O ransomware bloqueia os dados e exige pagamento. | O spyware bloqueia os dados e exige pagamento. | Quem sequestra dados e cobra resgate é o ransomware. O spyware observa as atividades do usuário e envia as informações a terceiros.
 O cavalo de troia parece programa útil e esconde função maliciosa. | O worm parece programa útil e esconde função maliciosa. | O cavalo de troia precisa ser executado pelo usuário.
 O phishing usa mensagem falsa para obter dados da vítima. | O ataque de negação de serviço usa mensagem falsa para obter dados da vítima. | A negação de serviço sobrecarrega o alvo até tirá-lo do ar.
-O backup incremental copia o que mudou desde o último backup de qualquer tipo. | O backup diferencial copia o que mudou desde o último backup de qualquer tipo. | O diferencial copia tudo o que mudou desde o último backup completo.
+O backup incremental copia o que mudou desde o último backup de qualquer tipo. | O backup diferencial copia o que mudou desde o último backup de qualquer tipo. | O incremental parte do último backup, de qualquer tipo. O diferencial parte sempre do último completo.
 O firewall controla o tráfego que entra e sai da rede. | O antivírus controla o tráfego que entra e sai da rede. | O antivírus procura e remove códigos maliciosos no equipamento.`,
   },
   {
@@ -920,9 +920,9 @@ O firewall controla o tráfego que entra e sai da rede. | O antivírus controla 
     tema: 'planilhas eletrônicas', disciplinaId: 'informatica', concursos: TODAS_CARREIRAS,
     fonte: ['Microsoft Excel e LibreOffice Calc', 'https://support.microsoft.com/pt-br/excel'],
     fatos: `
-A referência $A$1 não muda quando a fórmula é copiada. | A referência A$1 não muda quando a fórmula é copiada para o lado. | Em A$1, só a linha está travada: copiada para a coluna ao lado, a fórmula passa a usar B$1.
+A referência $A$1 não muda quando a fórmula é copiada. | A referência A$1 não muda quando a fórmula é copiada para o lado. | O cifrão antes da letra trava a coluna, e antes do número trava a linha. Em A$1, só a linha fica travada.
 A fórmula =SOMA(A1:A3) soma três células. | A fórmula =SOMA(A1;A3) soma três células. | Os dois-pontos indicam intervalo. O ponto e vírgula separa argumentos, e a soma fica só com A1 e A3.
-A função CONT.SE conta as células que atendem a um critério. | A função SOMASE conta as células que atendem a um critério. | SOMASE soma os valores das células que atendem ao critério.
+A função CONT.SE conta as células que atendem a um critério. | A função SOMASE conta as células que atendem a um critério. | CONT.SE devolve a quantidade de células que atendem ao critério. SOMASE devolve a soma dos valores delas.
 A fórmula =2+3*4 resulta em 14. | A fórmula =2+3*4 resulta em 20. | A multiplicação é feita antes da soma. Para obter 20, seria preciso escrever =(2+3)*4.
 O PROCV procura o valor na primeira coluna do intervalo. | O PROCV procura o valor na última coluna do intervalo. | O resultado vem da coluna indicada, à direita da coluna pesquisada.
 O erro #DIV/0! indica divisão por zero. | O erro #REF! indica divisão por zero. | #REF! indica referência inválida, como a de uma célula excluída.`,
@@ -932,8 +932,8 @@ O erro #DIV/0! indica divisão por zero. | O erro #REF! indica divisão por zero
     tema: 'protocolos da internet, nuvem e memória', disciplinaId: 'informatica', concursos: TODAS_CARREIRAS,
     fonte: ['Protocolos da internet (IETF) e computação em nuvem (NIST SP 800-145)', 'https://csrc.nist.gov/pubs/sp/800/145/final'],
     fatos: `
-O SMTP é usado para enviar e-mails. | O POP3 é usado para enviar e-mails. | Os protocolos POP3 e IMAP servem para receber e ler as mensagens.
-O IMAP mantém as mensagens no servidor e as sincroniza entre aparelhos. | O SMTP mantém as mensagens no servidor e as sincroniza entre aparelhos. | O POP3, na configuração padrão, baixa as mensagens para um só aparelho.
+O SMTP é usado para enviar e-mails. | O POP3 é usado para enviar e-mails. | O SMTP cuida do envio. POP3 e IMAP servem para receber e ler as mensagens.
+O IMAP mantém as mensagens no servidor e as sincroniza entre aparelhos. | O SMTP mantém as mensagens no servidor e as sincroniza entre aparelhos. | O IMAP trabalha com a caixa no servidor, igual em todos os aparelhos. O POP3, na configuração padrão, baixa as mensagens para um só.
 O HTTPS protege a comunicação com criptografia. | O HTTP protege a comunicação com criptografia. | O HTTPS usa TLS e, por padrão, a porta 443. O HTTP usa a porta 80.
 O e-mail acessado pelo navegador é exemplo de software como serviço. | O e-mail acessado pelo navegador é exemplo de infraestrutura como serviço. | Na infraestrutura como serviço, contratam-se servidores, rede e armazenamento.
 A memória RAM perde seu conteúdo quando o computador é desligado. | A memória ROM perde seu conteúdo quando o computador é desligado. | A RAM é volátil. A ROM conserva os dados sem energia.

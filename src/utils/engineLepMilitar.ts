@@ -10,8 +10,8 @@ export function gerarQuestoesLepMilitar(): Questao[] {
   const perfisLep: { fator: number; rotulo: string; chave: string; inciso: string; perfil: string; vedadoLC: boolean }[] = [
     { fator: 1 / 6, rotulo: '1/6', chave: '1-6', inciso: 'Art. 112, caput', perfil: 'apenado PRIMÁRIO por crime cometido SEM violência ou grave ameaça', vedadoLC: false },
     { fator: 0.2, rotulo: '20%', chave: '20', inciso: 'Art. 112, III', perfil: 'apenado REINCIDENTE em crime cometido SEM violência ou grave ameaça', vedadoLC: false },
-    { fator: 0.25, rotulo: '25%', chave: '25', inciso: 'Art. 112, I', perfil: 'apenado PRIMÁRIO por crime contra o patrimônio cometido COM violência ou grave ameaça (não hediondo)', vedadoLC: false },
-    { fator: 0.3, rotulo: '30%', chave: '30', inciso: 'Art. 112, II', perfil: 'apenado REINCIDENTE em crime contra o patrimônio cometido COM violência ou grave ameaça (não hediondo)', vedadoLC: false },
+    { fator: 0.25, rotulo: '25%', chave: '25', inciso: 'Art. 112, I', perfil: 'apenado PRIMÁRIO por crime cometido COM violência ou grave ameaça (não hediondo e fora do Título XII da Parte Especial do CP)', vedadoLC: false },
+    { fator: 0.3, rotulo: '30%', chave: '30', inciso: 'Art. 112, II', perfil: 'apenado REINCIDENTE em crime cometido COM violência ou grave ameaça (não hediondo e fora do Título XII da Parte Especial do CP)', vedadoLC: false },
     { fator: 0.7, rotulo: '70%', chave: '70', inciso: 'Art. 112, V', perfil: 'apenado PRIMÁRIO por crime hediondo ou equiparado sem resultado morte', vedadoLC: false },
     { fator: 0.75, rotulo: '75%', chave: '75', inciso: 'Art. 112, VI, "d"', perfil: 'apenado PRIMÁRIO condenado pelo crime de FEMINICÍDIO (Art. 121-A CP)', vedadoLC: true },
     { fator: 0.8, rotulo: '80%', chave: '80', inciso: 'Art. 112, VII', perfil: 'apenado REINCIDENTE em crime hediondo ou equiparado sem resultado morte', vedadoLC: false },
