@@ -44,7 +44,7 @@ export const CASOS_DISCURSIVOS_MILITARES: ProvaDiscursivaCaso[] = [
     ],
     dicasRedacaoBanca: [
       'Destaque sempre a diferença entre Backdraft (falta de O₂ + abertura súbita) e Flashover (inflamação generalizada por calor).',
-      'Mostre o cálculo passo a passo da SCQ para assegurar nota integral.',
+      'Mostre o cálculo passo a passo da SCQ para o corretor conferir a soma.',
     ],
   },
   {

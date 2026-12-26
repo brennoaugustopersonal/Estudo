@@ -157,7 +157,8 @@ function remicao(primeiroNumero: number): Questao[] {
         (concluiu ? ` Acréscimo de 1/3 sobre o estudo (art. 126, § 5º): ${acrescimo === 1 ? '1 dia' : `${acrescimo} dias`}.` : '') +
         ` Total: ${total} dias.`;
       const caso = `Em regime fechado, o preso trabalhou ${dias} dias e estudou ${horas} horas, com a distribuição exigida em lei${ciclo}.`;
-      const erroEstudo = trabalho + horas / 6 + acrescimo;
+      // Quem conta um dia a cada 6 horas dobra o estudo e, com ele, o acréscimo de 1/3.
+      const erroEstudo = trabalho + 2 * (estudo + acrescimo);
       const distratores = [
         { valor: erroEstudo, just: 'Conta um dia a cada 6 horas de estudo. A lei exige 12 horas.' },
         concluiu

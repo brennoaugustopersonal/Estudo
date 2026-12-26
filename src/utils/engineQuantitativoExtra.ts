@@ -148,8 +148,8 @@ export function gerarQuestoesQuantitativoExtra(): Questao[] {
             enunciado: `Julgue o item lógico: admitindo-se que a proposição P ("${cen.p}") seja ${txtP} e a proposição Q ("${cen.q}") seja ${txtQ}, conclui-se que a proposição composta ${frase} tem valor lógico ${afirmaVerdadeira ? 'VERDADEIRO' : 'FALSO'}.`,
             gabarito: gabCE,
             explicacao: `Para P = ${txtP} e Q = ${txtQ}, a ${con.nome} resulta em ${resTxt} (${con.regra}). Logo, o item está ${gabCE === 'C' ? 'CORRETO' : 'ERRADO'}.`,
-            justC: gabCE === 'C' ? `CERTO. O resultado exato da ${con.nome} é ${resTxt}.` : `ERRADO. O resultado exato é ${resTxt}, contradizendo a assertiva.`,
-            justE: gabCE === 'E' ? `ERRADO (Gabarito). A tabela-verdade resulta em ${resTxt}.` : 'INCORRETO marcar Errado; a valoração apresentada é exata.',
+            justC: gabCE === 'C' ? `CORRETA. O resultado exato da ${con.nome} é ${resTxt}.` : `INCORRETA. O resultado exato é ${resTxt}, contradizendo a assertiva.`,
+            justE: gabCE === 'E' ? `CORRETA. A tabela-verdade resulta em ${resTxt}.` : 'INCORRETA. A valoração apresentada é exata.',
             conceitoChave: `${con.regra.charAt(0).toUpperCase()}${con.regra.slice(1)}.`,
             armadilha: con.armadilha,
             estrategia: con.estrategia,
@@ -446,11 +446,11 @@ export function gerarQuestoesQuantitativoExtra(): Questao[] {
               gabarito: ehCorreta ? 'C' : 'E',
               explicacao: `P(A ∪ B) = ${formatarNum(pUniao, 2)}. Portanto, a probabilidade de não ocorrer nenhum dos dois eventos é 1 − P(A ∪ B) = ${formatarNum(pComp, 2)}.`,
               justC: ehCorreta
-                ? `CERTO. 1 − (${formatarNum(pA, 2)} + ${formatarNum(pB, 2)} − ${formatarNum(pAB, 2)}) = ${formatarNum(pComp, 2)}.`
-                : `ERRADO. O valor ${formatarNum(valorAfirmado, 2)} corresponde a P(A ∪ B), e não ao seu complementar (${formatarNum(pComp, 2)}).`,
+                ? `CORRETA. 1 − (${formatarNum(pA, 2)} + ${formatarNum(pB, 2)} − ${formatarNum(pAB, 2)}) = ${formatarNum(pComp, 2)}.`
+                : `INCORRETA. O valor ${formatarNum(valorAfirmado, 2)} corresponde a P(A ∪ B), e não ao seu complementar (${formatarNum(pComp, 2)}).`,
               justE: !ehCorreta
-                ? `ERRADO (Gabarito). O complementar vale ${formatarNum(pComp, 2)}.`
-                : 'INCORRETO marcar Errado; o complementar foi obtido corretamente.',
+                ? `CORRETA. O complementar vale ${formatarNum(pComp, 2)}.`
+                : 'INCORRETA. O complementar foi obtido corretamente.',
               conceitoChave: 'Complementar da União: P((A ∪ B)^c) = 1 − P(A ∪ B).',
               armadilha: 'Confundir a probabilidade da união com a probabilidade de nenhum evento ocorrer.',
               estrategia: 'Calcule P(A ∪ B) primeiro e subtraia de 1 ao ler "nenhum dos dois".',
@@ -529,11 +529,11 @@ export function gerarQuestoesQuantitativoExtra(): Questao[] {
               gabarito: ehCorreta ? 'C' : 'E',
               explicacao: `Na notação X ~ N(μ, σ²), o segundo parâmetro (${sigma * sigma}) é a variância, logo o desvio-padrão vale σ = √${sigma * sigma} = ${sigma}. Convertendo o escore padronizado para a escala original: X = μ + Z·σ = ${mu} + (${formatarNum(z, 2)})·${sigma} = ${formatarNum(x, 1)}.`,
               justC: ehCorreta
-                ? `CERTO. Extraindo σ = √${sigma * sigma} = ${sigma}, obtém-se X = ${formatarNum(x, 1)}.`
-                : `ERRADO. O valor exato é X = ${formatarNum(x, 1)}, e não ${formatarNum(xAfirmado, 1)}.`,
+                ? `CORRETA. Extraindo σ = √${sigma * sigma} = ${sigma}, obtém-se X = ${formatarNum(x, 1)}.`
+                : `INCORRETA. O valor exato é X = ${formatarNum(x, 1)}, e não ${formatarNum(xAfirmado, 1)}.`,
               justE: !ehCorreta
-                ? `ERRADO (Gabarito). O sinal de Z foi invertido no enunciado; o correto é ${formatarNum(x, 1)}.`
-                : 'INCORRETO marcar Errado; X = μ + Z·σ confere exatamente.',
+                ? `CORRETA. O sinal de Z foi invertido no enunciado; o correto é ${formatarNum(x, 1)}.`
+                : 'INCORRETA. X = μ + Z·σ confere exatamente.',
               conceitoChave: 'Na notação N(μ, σ²), o segundo parâmetro costuma ser a variância: extraia √σ² para obter σ.',
               armadilha: 'Usar σ² diretamente em X = μ + Z·σ sem tirar a raiz quadrada.',
               estrategia: 'Identifique imediatamente σ = √σ² e calcule X = μ + Z·σ.',
