@@ -32,14 +32,14 @@ export const TEORIA_APROFUNDAMENTO_DH_PCMA: Record<string, ConteudoAprofundadoTo
       cenario:
         'Em blitz rodoviária, motorista desobedece sinal de parada e fura o bloqueio sem acelerar em direção aos policiais; além disso, agente algema testemunha colaborativa durante oitivas e uma presa durante o trabalho de parto.',
       analisePassoAPasso: [
-        '1º — Lei 13.060/14: furar bloqueio sem risco imediato de atropelamento/morte NÃO autoriza disparo de arma de fogo contra o veículo!',
+        '1º — Lei 13.060/14: furar bloqueio sem risco de morte ou lesão NÃO autoriza disparo de arma de fogo contra o veículo!',
         '2º — SV 11 STF e Art. 292 § único CPP: algemar pessoa pacífica sem justificativa escrita viola a SV 11; algemar parturiente durante ou após o parto é expressamente proibido por lei!',
       ],
-      conclusaoBanca: 'Disparo contra veículo em fuga sem risco letal e algemamento de parturiente são ilegalidades graves.',
+      conclusaoBanca: 'Disparo contra veículo em fuga sem risco de morte ou lesão e algemamento de parturiente são ilegalidades graves.',
     },
     jurisprudenciaVinculada: [
       'STF Súmula Vinculante 11: Algemas são exceção (resistência, receio de fuga ou perigo) com justificativa escrita obrigatória.',
-      'Lei nº 13.060/2014 Art. 2º § único: Proíbe disparo contra pessoa em fuga desarmada ou veículo furando bloqueio sem risco letal.',
+      'Lei nº 13.060/2014 Art. 2º § único: Proíbe disparo contra pessoa em fuga desarmada ou veículo furando bloqueio sem risco de morte ou lesão.',
     ],
     mnemonicos: [
       {

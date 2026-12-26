@@ -1521,8 +1521,8 @@ const SPECS_PCTO: ItemPctoSpec[] = [
       E: 'A legítima defesa proporcional autoriza o uso.',
     },
     explicacao:
-      'O art. 2º, parágrafo único, da Lei nº 13.060/2014 proíbe expressamente o uso de arma de fogo contra (I) pessoa em fuga desarmada ou sem risco imediato de morte/lesão e (II) veículo que desrespeite bloqueio policial sem risco imediato letal.',
-    conceitoChave: 'Lei 13.060/14 art. 2º § único: veda disparo em fuga desarmada e contra veículo em bloqueio sem risco letal.',
+      'O art. 2º, parágrafo único, da Lei nº 13.060/2014 proíbe expressamente o uso de arma de fogo contra (I) pessoa em fuga desarmada ou sem risco imediato de morte/lesão e (II) veículo que desrespeite bloqueio policial, salvo se o ato representar risco de morte ou lesão.',
+    conceitoChave: 'Lei 13.060/14 art. 2º § único: veda disparo em fuga desarmada e contra veículo em bloqueio sem risco de morte ou lesão.',
     armadilha: 'Achar que simples desobediência de bloqueio ou fuga a pé legitima disparo letal.',
     estrategia: 'Sem risco imediato de morte ou lesão grave = vedado tiro letal.',
     dificuldade: 'Fácil',

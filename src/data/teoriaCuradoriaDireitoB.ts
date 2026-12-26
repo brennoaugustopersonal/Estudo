@@ -27,7 +27,7 @@ export const CURADORIA_DIREITO_B: Record<string, CuradoriaTopicoTeoria> = {
         ['Necessidade', 'Só quando meios menos gravosos não bastarem para o objetivo legal', 'Lei 13.060/2014, art. 2º, II, e Decreto 12.341/2024, art. 2º, III'],
         ['Proporcionalidade', 'Nível de força compatível com a gravidade da ameaça e com os objetivos legítimos da ação', 'Lei 13.060/2014, art. 2º, III, e Decreto 12.341/2024, art. 2º, IV'],
         ['Precaução', 'Planejar a ação para evitar ou reduzir o uso da força e os danos a qualquer pessoa', 'Decreto 12.341/2024, art. 2º, II'],
-        ['Vedações à arma de fogo', 'Não é legítimo disparar contra pessoa em fuga desarmada ou sem risco imediato de morte ou lesão, nem contra veículo que fura bloqueio sem esse risco', 'Lei 13.060/2014, art. 2º, parágrafo único'],
+        ['Vedações à arma de fogo', 'Não é legítimo disparar contra pessoa em fuga desarmada ou sem risco imediato de morte ou lesão, nem contra veículo que fura bloqueio, salvo se o ato representar risco de morte ou lesão', 'Lei 13.060/2014, art. 2º, parágrafo único'],
         ['Algemas', 'Só em caso de resistência, fundado receio de fuga ou perigo à integridade, com justificativa escrita', 'Súmula Vinculante 11'],
       ],
     },

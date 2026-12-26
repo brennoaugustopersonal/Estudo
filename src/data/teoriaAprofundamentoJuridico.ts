@@ -537,7 +537,7 @@ export const TEORIA_APROFUNDAMENTO_JURIDICO: Record<string, ConteudoAprofundadoT
       analisePassoAPasso: [
         '1º — Falta grave caracterizada: segundo o STJ, posse de componentes essenciais (bateria, chip ou placa) ao funcionamento de celular configura a falta grave do Art. 50, VII.',
         '2º — Isolamento preventivo de até 10 dias: lícito pelo Diretor (Art. 60 LEP).',
-        '3º — Inclusão no RDD pelo Diretor sem defesa prévia e por 360 dias: TRIPLAMENTE ERRADO (RDD é exclusivo do Juiz, exige PAD/oitiva de MP e defesa conforme a Súmula 533 do STJ, e o prazo máximo atual é de até 2 anos).',
+        '3º — Inclusão no RDD pelo Diretor sem defesa prévia e por 360 dias: TRIPLAMENTE ERRADO (RDD é exclusivo do Juiz, exige manifestação prévia do MP e da defesa, pelo art. 54, § 2º, da LEP, e o prazo máximo atual é de até 2 anos).',
       ],
       conclusaoBanca:
         'A posse de chip/componente é falta grave, o isolamento preventivo de 10 dias pelo diretor é válido, mas a decretação do RDD cabe exclusivamente ao Juiz após oitiva do MP e da defesa.',

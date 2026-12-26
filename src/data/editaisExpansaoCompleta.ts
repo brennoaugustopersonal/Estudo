@@ -150,7 +150,7 @@ const DISCIPLINAS_EXTRAS_POR_CONCURSO: Record<string, DisciplinaEdital[]> = {
           nome: '2. SUSP (13.675/18), Uso da Força (13.060/14) e Abuso de Autoridade',
           subitens: [
             'Órgãos operacionais do SUSP e coordenação pelo MJSP',
-            'Proibição de disparo contra fura-bloqueio sem risco imediato (Lei 13.060/14)',
+            'Proibição de disparo contra fura-bloqueio sem risco de morte ou lesão (Lei 13.060/14)',
             'Dolo específico e cumprimento noturno de mandado (Lei 13.869/19)',
           ],
           teoriaModuloId: 'seguranca-criminologia-susp',

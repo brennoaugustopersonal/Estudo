@@ -235,7 +235,7 @@ export const TEORIA_EXPANSAO_PROFUNDA_2: Record<string, TopicoTeoriaItem[]> = {
         'Art. 11 LEP (6 Assistências — M-S-J-E-S-R): Material, à Saúde, Jurídica, Educacional, Social e Religiosa (extensíveis ao egresso no que couber; egresso = liberado definitivo por 1 ano ou em livramento condicional)',
         'Trabalho do Condenado (Art. 28–37 LEP): Obrigatório para o condenado definitivo (dever social; recusa = falta grave Art. 50 VI) e FACULTATIVO para o preso provisório e preso político; NÃO sujeito à CLT; remuneração mínima = 3/4 do salário mínimo',
         'Remição (Art. 126 LEP): 1 dia de pena a cada 3 dias de trabalho OU a cada 12 horas de estudo (divididas em no mínimo 3 dias); acréscimo de 1/3 no tempo remido por estudo em caso de conclusão de ensino fundamental, médio ou superior; cumulação permitida',
-        'Art. 127 LEP + SV 9 STF: Falta grave autoriza revogação de ATÉ 1/3 do tempo remido, recomeçando a contagem a partir da data da infração (não existe direito adquirido aos dias remidos)',
+        'Art. 127 LEP: falta grave autoriza revogação de ATÉ 1/3 do tempo remido, recomeçando a contagem a partir da data da infração (não existe direito adquirido aos dias remidos)',
       ],
       resumoDoutrinario:
         'A remição pede conta. Além do trabalho (3:1) e do estudo (12h em ≥3 dias = 1 dia, com bônus de +1/3 na conclusão de ciclo escolar — ou aprovação no ENEM/ENCCEJA), a Resolução CNJ nº 391/2021 regulamentou a remição pela leitura (4 dias de pena por obra lida e resenhada, até 12 obras/ano = máximo 48 dias/ano). Em caso de acidente de trabalho que impossibilite prosseguir trabalhando/estudando, o preso continua beneficiando-se da remição (Art. 126, §4º).',

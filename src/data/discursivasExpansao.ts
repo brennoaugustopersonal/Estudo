@@ -310,7 +310,7 @@ export const CASOS_DISCURSIVOS_EXPANSAO: ProvaDiscursivaCaso[] = [
       { criterio: 'Correção Gramatical e Clareza', pesoMaximo: 4, descricao: 'Argumentação técnico-administrativa coesa.' },
     ],
     dicasRedacaoBanca: [
-      'Cite os dois casos em que a Lei 13.060/14 considera ilegítimo o disparo: fuga desarmada sem risco imediato e veículo furando bloqueio sem risco letal.',
+      'Cite os dois casos em que a Lei 13.060/14 considera ilegítimo o disparo: fuga desarmada sem risco imediato e veículo furando bloqueio sem risco de morte ou lesão.',
     ],
   },
 

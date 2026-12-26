@@ -59,8 +59,8 @@ export const TEORIA_NOVOS_MODULOS_CARREIRAS: ModuloDisciplinaTeoria[] = [
           colunas: ['Item do RDD', 'Regra Atual (Lei 13.964/19)', 'Pegadinha Antiga (Derrubada)'],
           linhas: [
             ['Duração Máxima', 'Até 2 ANOS (renovável por períodos de 1 ano)', '360 dias (texto antigo revogado!)'],
-            ['Visitas', 'Quinzenais, 2 pessoas por vez, 2h, sem contato físico', 'Semanais com contato'],
-            ['Banho de Sol', '2 horas diárias, grupos de até 4 presos (mesma facção vedada)', 'Individual obrigatório apenas'],
+            ['Visitas', 'Quinzenais, 2 pessoas por vez, 2h, sem contato físico', 'Semanais, 2 pessoas, sem contar crianças (texto de 2003)'],
+            ['Banho de Sol', '2 horas diárias, grupos de até 4 presos (mesma facção vedada)', '2 horas diárias, sem regra sobre grupos (texto de 2003)'],
             ['Autoridade Competente', 'Exclusivamente JUIZ da Execução Penal', 'Diretor do Presídio (ERRADO!)'],
           ],
         },

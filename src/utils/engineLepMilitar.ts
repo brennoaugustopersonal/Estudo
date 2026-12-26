@@ -174,9 +174,9 @@ export function gerarQuestoesLepMilitar(): Questao[] {
           distratores: [
             { texto: `Todos os ${total} dias remidos.`, just: 'A Lei 12.433/2011 limitou a perda a ATÉ 1/3.' },
             { texto: `Até ${Math.floor(total / 2)} dias.`, just: 'O limite legal é 1/3, não 1/2.' },
-            { texto: 'Nenhum dia, porque há direito adquirido à remição.', just: 'Súmula Vinculante 9 STF: inexiste direito adquirido contra falta grave.' },
+            { texto: 'Nenhum dia, porque há direito adquirido à remição.', just: 'O art. 127 da LEP permite revogar parte dos dias remidos: não há direito adquirido contra falta grave.' },
           ],
-          explicacao: `Conforme o Art. 127 da Lei de Execução Penal (redação da Lei nº 12.433/2011) e a Súmula Vinculante 9 do STF, o cometimento de falta grave apurada em PAD autoriza o juiz a revogar ATÉ 1/3 do tempo remido (1/3 de ${total} = ${perdaMax} dias), recomeçando a contagem a partir da data da infração disciplinar.`,
+          explicacao: `Conforme o Art. 127 da Lei de Execução Penal (redação da Lei nº 12.433/2011), o cometimento de falta grave apurada em PAD autoriza o juiz a revogar ATÉ 1/3 do tempo remido (1/3 de ${total} = ${perdaMax} dias), recomeçando a contagem a partir da data da infração disciplinar.`,
           conceitoChave: 'Art. 127 LEP: falta grave revoga ATÉ 1/3 do tempo remido.',
           armadilha: 'Marcar perda integral de 100%.',
           estrategia: 'Divida o total de dias remidos por 3.',

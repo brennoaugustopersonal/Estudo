@@ -564,7 +564,7 @@ export const QUESTOES_EXPANSAO_CARREIRAS_1: Questao[] = [
       B: 'INCORRETA. 50% exige resultado morte (ou comando de ORCRIM), e o art. 127 limita perda a 1/3.',
       C: 'INCORRETA. 25% é crime comum com violência (primário).',
       D: 'INCORRETA. A proporção do trabalho é 3:1 (120/3 = 40), e não 2:1.',
-      E: 'INCORRETA. 60% é hediondo reincidente sem morte, e a Súmula Vinculante 9 / Art. 127 permitem revogação de até 1/3.',
+      E: 'INCORRETA. 60% é hediondo reincidente sem morte, e o art. 127 da LEP permite revogar até 1/3.',
     },
     conceitoChave: 'Hediondo primário s/ morte = 40% (fato até 24/3/2026) ou 70% (depois); Remição trabalho = 3:1; Falta grave revoga até 1/3.',
     padraoCobranca: 'Aplicação numérica conjunta dos arts. 112, 126 e 127 da LEP.',

@@ -337,7 +337,7 @@ export const TEORIA_MESTRE_DIREITO_B: Record<string, ComplementoMestreTopico> = 
       {
         titulo: '5. Regras de Bangkok (Mulheres Encarceradas) e Lei nº 13.060/14',
         conteudo:
-          'As Regras de Bangkok (2010) protegem mulheres privadas de liberdade: vedação de algemas durante o parto e puerpério imediato (também expressa no art. 292, parágrafo único CPP!), revistas íntimas dignas e manutenção de filhos em creche/berçário prisional. Em paralelo, a Lei nº 13.060/14 veda disparo contra pessoa desarmada em fuga e contra fura-bloqueio sem risco imediato.',
+          'As Regras de Bangkok (2010) protegem mulheres privadas de liberdade: vedação de algemas durante o parto e puerpério imediato (também expressa no art. 292, parágrafo único CPP!), revistas íntimas dignas e manutenção de filhos em creche/berçário prisional. Em paralelo, a Lei nº 13.060/14 veda disparo contra pessoa desarmada em fuga e contra fura-bloqueio sem risco de morte ou lesão.',
       },
     ],
     pegadinhasExtras: [

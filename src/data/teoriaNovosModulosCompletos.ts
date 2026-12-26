@@ -1836,7 +1836,7 @@ export const TEORIA_NOVOS_MODULOS_COMPLETOS: ModuloDisciplinaTeoria[] = [
             conteudo:
               'A Lei nº 13.060/2014 disciplina o uso dos instrumentos de menor potencial ofensivo (IMPO) pelos agentes de segurança pública. O art. 5º obriga o poder público a fornecer esses instrumentos a todo agente. O número mínimo vem do Decreto nº 12.341/2024, art. 6º, III: pelo menos DOIS instrumentos e equipamento de proteção individual para cada profissional em serviço. A Portaria MJSP nº 855/2025, art. 13, detalha: um de debilitação (ex.: espargidor de pimenta) e um de incapacitação (ex.: arma de condução elétrica). O parágrafo único do art. 2º proíbe EXPRESSAMENTE o uso de arma de fogo: (I) contra pessoa em fuga que esteja desarmada ou que não represente risco imediato de morte ou de lesão aos agentes ou a terceiros; e (II) contra veículo que desrespeite bloqueio policial em via pública, exceto quando o ato represente risco de morte ou lesão aos agentes ou a terceiros.',
             pontosChave: [
-              'Fura-bloqueio isolado SEM risco imediato = PROIBIDO atirar no veículo!',
+              'Fura-bloqueio isolado, sem risco de morte ou lesão = PROIBIDO atirar no veículo!',
               'Mínimo por profissional em serviço: 2 instrumentos, pelo Decreto nº 12.341/2024 (a lei não traz número).',
             ],
           },
@@ -1916,7 +1916,7 @@ export const TEORIA_NOVOS_MODULOS_COMPLETOS: ModuloDisciplinaTeoria[] = [
             explicacao: 'Art. 6º da Lei 13.060/2014: assistência e socorro médico imediatos aos feridos e comunicação do ocorrido à família ou à pessoa por eles indicada.',
           },
         ],
-        armadilhaBanca: 'Autorizar tiro em fura-bloqueio sem risco imediato ou exigir escalonamento rígido diante de ameaça letal iminente.',
+        armadilhaBanca: 'Autorizar tiro em fura-bloqueio sem risco de morte ou lesão ou exigir escalonamento rígido diante de ameaça letal iminente.',
         questoesRelacionadasIds: [],
         questoesDisciplinaId: 'direitos-humanos',
       },
