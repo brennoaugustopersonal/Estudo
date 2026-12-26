@@ -33,7 +33,7 @@ export const TEORIA_APROFUNDAMENTO_PF: Record<string, ConteudoAprofundadoTopico>
       },
     ],
     exemploAplicado: {
-      titulo: 'Caso Prático PF/CEBRASPE — Apropriação Mensal e Fato Misto',
+      titulo: 'Caso prático — Apropriação Mensal e Fato Misto',
       cenario:
         'Em 01/10/2025, uma empresa contrata seguro anual da frota pagando R$ 12.000 à vista. Além disso, liquida uma duplicata no valor nominal de R$ 5.000 com pagamento de R$ 5.400 devido a R$ 400 de juros por atraso.',
       analisePassoAPasso: [
@@ -178,7 +178,7 @@ export const TEORIA_APROFUNDAMENTO_PF: Record<string, ConteudoAprofundadoTopico>
       },
     ],
     exemploAplicado: {
-      titulo: 'Cálculo PF/CEBRASPE — Sub-rede IPv4 /27',
+      titulo: 'Cálculo — Sub-rede IPv4 /27',
       cenario:
         'Uma delegacia da PF recebeu o bloco 192.168.50.0/27 para segmentar suas estações de trabalho de perícia forense.',
       analisePassoAPasso: [
@@ -251,7 +251,7 @@ export const TEORIA_APROFUNDAMENTO_PF: Record<string, ConteudoAprofundadoTopico>
       },
     ],
     exemploAplicado: {
-      titulo: 'Questão CEBRASPE PF — Transformação Linear e Coeficiente de Variação',
+      titulo: 'Caso de treino — Transformação Linear e Coeficiente de Variação',
       cenario:
         'Uma amostra de salários em uma delegacia apresenta Média = R$ 8.000 e Desvio-Padrão = R$ 1.600. Concede-se reajuste composto por 10% de aumento sobre o valor atual mais um auxílio fixo de R$ 500 para cada servidor.',
       analisePassoAPasso: [

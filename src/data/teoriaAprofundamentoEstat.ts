@@ -255,9 +255,9 @@ export const TEORIA_APROFUNDAMENTO_ESTAT: Record<string, ConteudoAprofundadoTopi
       {
         titulo: '2. Variância da Soma de Variáveis Aleatórias, Covariância & Correlação',
         conteudo:
-          'Propriedade fundamental para provas da PF (combinando variáveis!): Esperança é sempre linear (`E(aX + bY) = aE(X) + bE(Y)`, mesmo se X e Y forem dependentes!). Já na VARIÂNCIA da soma/subtração: `Var(aX + bY) = a²Var(X) + b²Var(Y) + 2ab*Cov(X, Y)` e `Var(aX - bY) = a²Var(X) + b²Var(Y) - 2ab*Cov(X, Y)`! Se X e Y forem INDEPENDENTES (`Cov(X,Y) = 0`), TANTO na soma quanto na DIFERENÇA as variâncias SE SOMAM (`Var(X - Y) = Var(X) + Var(Y)`) — jamais subtraia variâncias!!',
+          'Propriedade para combinar variáveis: Esperança é sempre linear (`E(aX + bY) = aE(X) + bE(Y)`, mesmo se X e Y forem dependentes!). Já na VARIÂNCIA da soma/subtração: `Var(aX + bY) = a²Var(X) + b²Var(Y) + 2ab*Cov(X, Y)` e `Var(aX - bY) = a²Var(X) + b²Var(Y) - 2ab*Cov(X, Y)`! Se X e Y forem INDEPENDENTES (`Cov(X,Y) = 0`), TANTO na soma quanto na DIFERENÇA as variâncias SE SOMAM (`Var(X - Y) = Var(X) + Var(Y)`) — jamais subtraia variâncias!!',
         pontosChave: [
-          'PEGADINHA DE OURO: Se X e Y são independentes, `Var(X - Y) = Var(X) + Var(Y)` (NÃO é `Var(X) - Var(Y)` porque `(-1)² = +1`!)!',
+          'Atenção ao sinal: se X e Y são independentes, `Var(X - Y) = Var(X) + Var(Y)` (NÃO é `Var(X) - Var(Y)` porque `(-1)² = +1`!)!',
           'Covariância `Cov(X,Y) = E(XY) - E(X)E(Y)`. Independência implica `Cov(X,Y) = 0` (e `rho = 0`), MAS a recíproca NÃO é verdadeira (`Cov = 0` indica apenas ausência de relação LINEAR, não garantindo independência se houver relação quadrática, ex: `Y = X²` com `X` simétrico)!',
         ],
       },
@@ -273,13 +273,12 @@ export const TEORIA_APROFUNDAMENTO_ESTAT: Record<string, ConteudoAprofundadoTopi
       conclusaoBanca: 'Variância de (X - Y) soma as variâncias; ponto exato em contínua tem probabilidade zero.',
     },
     jurisprudenciaVinculada: [
-      'Meyer (Probabilidade: Aplicações à Estatística) & Magalhães/Lima: Base matemática do programa da Polícia Federal.',
-    ],
+          ],
     mnemonicos: [
       {
         sigla: 'INDEPENDENTES: Var(X - Y) = Var(X) + Var(Y) · NUNCA SUBTRAIA VARIÂNCIA!',
         significado: 'Erro de sinal na variância de diferença de variáveis aleatórias',
-        aplicacao: 'Todo erro de sinal aqui custa um item certo na prova da PF.',
+        aplicacao: 'As variâncias se somam mesmo quando as variáveis se subtraem.',
       },
     ],
     dicasProva: [

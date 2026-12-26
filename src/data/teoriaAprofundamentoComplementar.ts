@@ -230,7 +230,7 @@ export const TEORIA_APROFUNDAMENTO_COMPLEMENTAR: Record<string, ConteudoAprofund
       },
     ],
     exemploAplicado: {
-      titulo: 'Caso Prático CEBRASPE/FGV — Interrogatório Noturno e Divergência Interpretativa',
+      titulo: 'Caso prático — Interrogatório Noturno e Divergência Interpretativa',
       cenario:
         'Preso em flagrante por tráfico às 23h30, o conduzido é interrogado na delegacia à 0h15 após ser cientificado de seus direitos e acompanhado de advogado. Em outro episódio, o delegado arbitrou fiança em caso em que o juiz entendeu posteriormente não ser cabível, mas sem intuito de beneficiar o preso.',
       analisePassoAPasso: [

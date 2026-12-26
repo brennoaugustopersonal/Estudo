@@ -58,7 +58,7 @@ export const TEORIA_NOVOS_MODULOS_COMPLETOS: ModuloDisciplinaTeoria[] = [
             ],
           },
           {
-            titulo: '4. Armadilhas de Perícia, Declives e Aclives (Nuances CEBRASPE)',
+            titulo: '4. Armadilhas de Perícia, Declives e Aclives',
             conteudo:
               'Em questões de nível difícil, a PRF acrescenta inclinação da pista (ângulo θ). Em um ACLIVE (subida), a componente do peso P·senθ ajuda a frear o veículo, somando-se ao atrito: |a| = g·(μ·cosθ + senθ), reduzindo a distância de frenagem. Em um DECLIVE (descida), P·senθ empurra o carro para baixo, subtraindo do atrito: |a| = g·(μ·cosθ − senθ), aumentando drasticamente a distância de frenagem (razão física da existência de áreas de escape em serras). Também atenção à palavra "velocidade escalar média" em trajetos com trechos de ida e volta de mesma distância D: NÃO se calcula pela média aritmética (v₁ + v₂)/2, e sim pela média harmônica: v_m = (2·v₁·v₂) / (v₁ + v₂)!',
             pontosChave: [
@@ -869,7 +869,7 @@ export const TEORIA_NOVOS_MODULOS_COMPLETOS: ModuloDisciplinaTeoria[] = [
     topicos: [
       {
         id: 'le-ingles-instrumental-prf',
-        titulo: 'Inglês Instrumental: Cognatos, Falsos Cognatos e Conectivos CEBRASPE',
+        titulo: 'Inglês Instrumental: Cognatos, Falsos Cognatos e Conectivos',
         subtitulo: 'Skimming, Scanning, False Friends, Modal Verbs e Referência Pronominal',
         artigosOuFundamentos: [
           'Skimming (ideia central) × Scanning (busca pontual de datas, números, siglas e nomes próprios)',
@@ -1130,7 +1130,7 @@ export const TEORIA_NOVOS_MODULOS_COMPLETOS: ModuloDisciplinaTeoria[] = [
             ],
           },
           {
-            titulo: '4. Reescrita e Equivalência Semântica no CEBRASPE',
+            titulo: '4. Reescrita e Equivalência Semântica',
             conteudo:
               'Nos itens de substituição lexical ("could be replaced by... without changing the meaning"), teste três níveis: sentido literal no contexto, registro formal e compatibilidade gramatical (preposição exigida após o verbo ou substantivo). Se mudar a preposição ou perder a nuance de cautela, a substituição é incorreta.',
             pontosChave: [

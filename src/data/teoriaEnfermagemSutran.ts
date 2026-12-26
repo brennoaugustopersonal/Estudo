@@ -89,7 +89,7 @@ export const TEORIA_ENFERMAGEM_SUTRAN: ModuloDisciplinaTeoria[] = [
           },
         ],
         exemploAplicado: {
-          titulo: 'Análise de Caso FSADU — Composição e Caráter do Conselho Municipal de Saúde',
+          titulo: 'Análise de caso — Composição e Caráter do Conselho Municipal de Saúde',
           cenario:
             'Durante auditoria na SEMUS de Imperatriz, o gestor determinou que o Conselho Municipal de Saúde teria apenas caráter consultivo, com 40% de usuários e 60% de representantes da prefeitura e hospitais conveniados, reunindo-se apenas a cada quatro anos.',
           analisePassoAPasso: [
@@ -346,7 +346,7 @@ export const TEORIA_ENFERMAGEM_SUTRAN: ModuloDisciplinaTeoria[] = [
           },
         ],
         exemploAplicado: {
-          titulo: 'Caso Ético FSADU — Prescrição Sem Assinatura e Foto em Rede Social',
+          titulo: 'Caso ético — Prescrição Sem Assinatura e Foto em Rede Social',
           cenario:
             'Em plantão hospitalar de rotina (sem risco iminente de morte), o técnico recebeu prescrição verbal ilegível sem carimbo/assinatura e, paralelamente, outro servidor fotografou a ferida de um paciente para postar em grupo público de WhatsApp.',
           analisePassoAPasso: [
@@ -1274,7 +1274,7 @@ export const TEORIA_ENFERMAGEM_SUTRAN: ModuloDisciplinaTeoria[] = [
           },
         ],
         exemploAplicado: {
-          titulo: 'Caso Prático FSADU — Emissão de CNH vs Pintura de Faixa de Pedestre',
+          titulo: 'Caso prático — Emissão de CNH vs Pintura de Faixa de Pedestre',
           cenario:
             'Um município integrado ao SNT (com SUTRAN ativa) pretende suspender diretamente a CNH de um motorista e credenciar uma clínica para exame psicotécnico, além de pintar faixas de pedestres em avenida municipal.',
           analisePassoAPasso: [
@@ -1304,7 +1304,7 @@ export const TEORIA_ENFERMAGEM_SUTRAN: ModuloDisciplinaTeoria[] = [
           },
         ],
         dicasProva: [
-          'Atenção à pegadinha histórica: o antigo DENATRAN agora chama-se SENATRAN!',
+          'Nome atual: o antigo DENATRAN chama-se SENATRAN.',
           'JARI julga recurso em 1ª instância; CETRAN julga em 2ª instância (esferas estadual e municipal).',
           'Município só multa se estiver formalmente integrado ao SNT.',
         ],

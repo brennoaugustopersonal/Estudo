@@ -514,7 +514,7 @@ export const TEORIA_APROFUNDAMENTO_ADM: Record<string, ConteudoAprofundadoTopico
       },
     ],
     exemploAplicado: {
-      titulo: 'Casos Lei 9.784/99 e Improbidade Pós-STF (CEBRASPE)',
+      titulo: 'Casos Lei 9.784/99 e Improbidade Pós-STF',
       cenario:
         'Superintendente delega a um subordinado a decisão de recurso administrativo em processo de multa e, após 6 anos da concessão de vantagem pecuniária por erro da própria Administração sem má-fé do servidor, pretende anulá-la de ofício.',
       analisePassoAPasso: [

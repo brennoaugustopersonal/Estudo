@@ -28,7 +28,7 @@ export const TEORIA_APROFUNDAMENTO_CONST: Record<string, ConteudoAprofundadoTopi
       },
     ],
     exemploAplicado: {
-      titulo: 'Casos Policiais Art. 12 e Art. 14 CF/88 (CEBRASPE / PF)',
+      titulo: 'Casos Policiais Art. 12 e Art. 14 CF/88',
       cenario:
         'Filha de embaixadora francesa a serviço da França nasce em São Luís/MA; além disso, brasileiro nato adquire cidadania italiana voluntariamente em 2025 por casamento.',
       analisePassoAPasso: [
@@ -183,7 +183,7 @@ export const TEORIA_APROFUNDAMENTO_CONST: Record<string, ConteudoAprofundadoTopi
       },
     ],
     exemploAplicado: {
-      titulo: 'Análise CEBRASPE — Lei Municipal, Órgão Fracionário e MP',
+      titulo: 'Análise — Lei Municipal, Órgão Fracionário e MP',
       cenario:
         'Associação ajuíza ADI no STF contra lei municipal; paralelamente, Câmara Criminal do TJ afasta aplicação de lei federal sem ir ao Plenário.',
       analisePassoAPasso: [
@@ -258,7 +258,7 @@ export const TEORIA_APROFUNDAMENTO_CONST: Record<string, ConteudoAprofundadoTopi
       },
     ],
     exemploAplicado: {
-      titulo: 'Classificação CEBRASPE — Art. 5º XIII & Cláusula Pétrea',
+      titulo: 'Classificação — Art. 5º XIII & Cláusula Pétrea',
       cenario:
         'Assertiva diz que Art. 5º, XIII tem eficácia limitada e que o presidencialismo é cláusula pétrea expressa no Art. 60, § 4º.',
       analisePassoAPasso: [
@@ -490,7 +490,7 @@ export const TEORIA_APROFUNDAMENTO_CONST: Record<string, ConteudoAprofundadoTopi
       },
     ],
     exemploAplicado: {
-      titulo: 'Poderes de CPI vs Reserva de Jurisdição (CEBRASPE PF/PCMA)',
+      titulo: 'Poderes de CPI vs Reserva de Jurisdição',
       cenario:
         'CPI federal determina quebra de sigilo bancário/fiscal, interceptação telefônica em tempo real e busca e apreensão na casa do investigado.',
       analisePassoAPasso: [

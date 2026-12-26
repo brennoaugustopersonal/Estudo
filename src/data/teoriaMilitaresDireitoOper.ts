@@ -341,7 +341,7 @@ export const TEORIA_MILITARES_DIREITO_OPER: ModuloDisciplinaTeoria[] = [
           },
           {
             certo: 'Teresina (1852) é a única capital da Região Nordeste que não está localizada no litoral.',
-            pegadinha: 'Atribuir essa condição a Feira de Santana ou afirmar que Teresina fica na foz oceânica.',
+            pegadinha: 'Afirmar que Teresina fica no litoral, na foz do rio Parnaíba.',
           },
         ],
         miniQuizFixacao: [

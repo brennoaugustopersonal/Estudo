@@ -85,7 +85,7 @@ export const TEORIA_EXPANSAO_PF_PRF: Record<string, TopicoTeoriaItem[]> = {
         },
       ],
       exemploAplicado: {
-        titulo: 'Caso Prático PF/CEBRASPE — Fraude Bancária e Contravenção contra a União',
+        titulo: 'Caso prático — Fraude Bancária e Contravenção contra a União',
         cenario:
           'Um agente pratica (A) estelionato contra correntista da Caixa Econômica Federal via phishing e (B) contravenção penal de vias de fato contra segurança terceirizado na entrada do Ministério da Fazenda.',
         analisePassoAPasso: [
@@ -205,7 +205,7 @@ export const TEORIA_EXPANSAO_PF_PRF: Record<string, TopicoTeoriaItem[]> = {
         },
       ],
       exemploAplicado: {
-        titulo: 'Caso Prático PRF/CEBRASPE — Alcance do Decreto 1.171/94 e Sanção Ética',
+        titulo: 'Caso prático — Alcance do Decreto 1.171/94 e Sanção Ética',
         cenario:
           'Um agente da PRF envolve-se em altercação pública fora do expediente usando a credencial funcional para exigir prioridade em evento privado. A Comissão de Ética instaura apuração reservada e recomenda suspensão de 10 dias.',
         analisePassoAPasso: [
@@ -452,7 +452,7 @@ export const TEORIA_EXPANSAO_PF_PRF: Record<string, TopicoTeoriaItem[]> = {
         },
       ],
       exemploAplicado: {
-        titulo: 'Cálculo Pericial PRF/CEBRASPE — Marca de Frenagem e Tempo de Reação',
+        titulo: 'Cálculo pericial — Marca de Frenagem e Tempo de Reação',
         cenario:
           'Um veículo trafegando a 108 km/h em pista horizontal com coeficiente de atrito μ = 0,75 (g = 10 m/s²) percorre 0,8 s durante o tempo de reação do condutor antes de iniciar a frenagem até a imobilização total.',
         analisePassoAPasso: [

@@ -30,7 +30,7 @@ export const TEORIA_APROFUNDAMENTO_TI_PF: Record<string, ConteudoAprofundadoTopi
       },
     ],
     exemploAplicado: {
-      titulo: 'Questão Estilo PF (CEBRASPE) — Slicing, Referência de Lista & Pandas loc/iloc',
+      titulo: 'Caso de treino — Slicing, Referência de Lista & Pandas loc/iloc',
       cenario:
         'Em script pericial: `a = [10, 20, 30, 40]; b = a; b[1:3] = [99]`. Qual o resultado impresso em `print(a)` e qual a diferença entre `df.loc[0:2]` e `df.iloc[0:2]` num DataFrame com índice inteiro padrão `0,1,2,3`?',
       analisePassoAPasso: [

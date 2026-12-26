@@ -303,7 +303,7 @@ export const TEORIA_APROFUNDAMENTO_JURIDICO: Record<string, ConteudoAprofundadoT
       },
     ],
     exemploAplicado: {
-      titulo: 'Estudo de Caso CEBRASPE — Concausa Superveniente e Excesso na Legítima Defesa',
+      titulo: 'Estudo de Caso — Concausa Superveniente e Excesso na Legítima Defesa',
       cenario:
         'A atira contra B com animus necandi, acertando-lhe o ombro. B é socorrido por ambulância que, no trajeto ao hospital, sofre abalroamento frontal causado por caminhão desgovernado, falecendo B instantaneamente por traumatismo craniano decorrente exclusivamente do acidente viário.',
       analisePassoAPasso: [
@@ -609,7 +609,7 @@ export const TEORIA_APROFUNDAMENTO_JURIDICO: Record<string, ConteudoAprofundadoT
       },
     ],
     exemploAplicado: {
-      titulo: 'Caso Prático FSADU — Corregedoria, Porte de Arma e Flagrante em Via Municipal',
+      titulo: 'Caso prático — Corregedoria, Porte de Arma e Flagrante em Via Municipal',
       cenario:
         'Um município de 45 mil habitantes possui Guarda Municipal armada composta por 32 servidores. Em patrulhamento preventivo numa praça pública municipal, a guarnição flagra indivíduo vendendo drogas e realiza abordagem pessoal e condução à Delegacia da Polícia Civil.',
       analisePassoAPasso: [

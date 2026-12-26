@@ -108,7 +108,7 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_TRANSITO: Record<string, ConteudoApro
       },
     ],
     exemploAplicado: {
-      titulo: 'Análise CEBRASPE — Reescrita com Troca de Verbo e Partícula SE',
+      titulo: 'Análise — Reescrita com Troca de Verbo e Partícula SE',
       cenario:
         'A frase original do texto diz: "Existem graves inconsistências nos registros e trata-se de indícios que podem causar anulação." Proposta de reescrita: "Há graves inconsistências nos registros e tratam-se de indícios que podem causar anulação."',
       analisePassoAPasso: [
@@ -173,7 +173,7 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_TRANSITO: Record<string, ConteudoApro
         ],
       },
       {
-        titulo: '3. Técnica de Reescrita Frasal CEBRASPE: Correção Gramatical + Manutenção de Sentido',
+        titulo: '3. Técnica de Reescrita Frasal: Correção Gramatical + Manutenção de Sentido',
         conteudo:
           'Questões de reescrita cobram DUAS condições simultâneas (se o enunciado pedir ambas): (1) Correção Gramatical (ortografia, pontuação, regência, crase, concordância, colocação pronominal); e (2) Preservação do Sentido Original. Nunca analise apenas uma! Exemplos clássicos de alteração de sentido que mantêm a gramática correta (mas tornam o item ERRADO por mudar o sentido): trocar vírgula de oração adjetiva explicativa para restritiva (e vice-versa); trocar voz ativa por passiva alterando o sujeito agente quando necessário; substituir conjunção adversativa ("mas", que dá ênfase à 2ª ideia) por concessiva ("embora", que subordina a ideia); trocar "se" condicional por "quando" temporal.',
         pontosChave: [
@@ -183,7 +183,7 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_TRANSITO: Record<string, ConteudoApro
       },
     ],
     exemploAplicado: {
-      titulo: 'Caso CEBRASPE — Substituição de Conectivos & Vírgula em Oração Adjetiva',
+      titulo: 'Caso — Substituição de Conectivos & Vírgula em Oração Adjetiva',
       cenario:
         'Texto original: "Os agentes, que concluíram o curso de tiro, receberam o armamento; conquistaram, pois, autonomia operacional." Proposta: substituir ", pois," por ", contudo," e suprimir as vírgulas de ", que concluíram o curso de tiro,".',
       analisePassoAPasso: [
@@ -398,7 +398,7 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_TRANSITO: Record<string, ConteudoApro
       },
     ],
     exemploAplicado: {
-      titulo: 'Questão Típica FSADU — Cronologia Histórica e Vetor de Crescimento de Imperatriz',
+      titulo: 'Caso de treino — Cronologia Histórica e Vetor de Crescimento de Imperatriz',
       cenario:
         'A prova da Guarda Municipal e de Agente de Trânsito de Imperatriz pergunta qual infraestrutura federal rompeu o isolamento geográfico de Imperatriz no final da década de 1950, transformando o antigo porto fluvial em polo comercial da Região Tocantina.',
       analisePassoAPasso: [

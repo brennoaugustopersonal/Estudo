@@ -202,3 +202,10 @@ test('o fator de desconto da discursiva segue o edital de cada concurso', () => 
   assert.match(aula, /4 × \(NE ÷ TL\)/);
   assert.doesNotMatch(aula, /2 ?× ?\((NE|6|5) ?[÷/]/);
 });
+
+test('exemplo autoral de aula não leva nome de banca no título, para não parecer questão real', () => {
+  for (const [modulo, topico] of TEORIA_COMPLETA_DATA.flatMap((m) => m.topicos.map((t) => [m, t] as const))) {
+    const titulo = enriquecerTopicoTeoria(modulo, topico).exemploAplicado?.titulo ?? '';
+    assert.doesNotMatch(titulo, /CEBRASPE|FSADU|FGV|FCC|IBFC|VUNESP/i, `${topico.id}: ${titulo}`);
+  }
+});

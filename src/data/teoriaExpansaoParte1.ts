@@ -5,7 +5,7 @@ export const TEORIA_EXPANSAO_PARTE_1: Record<string, TopicoTeoriaItem[]> = {
     {
       id: 'interpretacao-reescrita-coesao',
       titulo: 'Interpretação de Texto, Coesão, Coerência e Reescrita',
-      subtitulo: 'Inferência, Pressupostos, Referenciação Anafórica e Substituição de Conectivos (CEBRASPE/FGV)',
+      subtitulo: 'Inferência, Pressupostos, Referenciação Anafórica e Substituição de Conectivos',
       artigosOuFundamentos: [
         'Compreensão (o que está explícito no texto) vs Interpretação (inferência legítima sustentada por pistas textuais)',
         'Coesão Referencial: uso de pronomes demonstrativos (este = próximo/catáfora; esse = já citado/anáfora), relativos e elipses',

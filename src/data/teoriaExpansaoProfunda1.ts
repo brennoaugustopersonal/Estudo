@@ -43,7 +43,7 @@ export const TEORIA_EXPANSAO_PROFUNDA_1: Record<string, TopicoTeoriaItem[]> = {
     {
       id: 'port-sintaxe-periodo-composto',
       titulo: 'Sintaxe do Período Composto: Coordenação, Subordinação & Conectivos',
-      subtitulo: 'Relações Lógico-Semânticas, Reescrita CEBRASPE/FGV e Equivalência de Conjunções',
+      subtitulo: 'Relações Lógico-Semânticas, Reescrita e Equivalência de Conjunções',
       artigosOuFundamentos: [
         'Coordenadas: Aditivas, Adversativas (mas, porém, contudo, todavia, entretanto, no entanto), Alternativas, Conclusivas (logo, portanto, pois posposto) e Explicativas (pois anteposto, porque, que)',
         'Subordinadas Adverbiais: Causais, Consecutivas (tão... que), Concessivas (embora, conquanto, malgrado, posto que, ainda que), Condicionais, Conformativas, Comparativas, Finais, Proporcionais e Temporais',

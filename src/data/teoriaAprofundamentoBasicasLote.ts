@@ -31,7 +31,7 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_LOTE: Record<string, ConteudoAprofund
       },
     ],
     exemploAplicado: {
-      titulo: 'Caso de Prova FSADU — Hidrografia, Rodovias e Ciclos de Imperatriz',
+      titulo: 'Caso de treino — Hidrografia, Rodovias e Ciclos de Imperatriz',
       cenario:
         'Questão de Conhecimentos Regionais afirma que Imperatriz ocupa a margem esquerda do Rio Parnaíba e teve sua explosão populacional iniciada exclusivamente pela inauguração da Ferrovia Norte-Sul em 2010.',
       analisePassoAPasso: [
@@ -113,7 +113,7 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_LOTE: Record<string, ConteudoAprofund
       },
     ],
     exemploAplicado: {
-      titulo: 'Análise Comparativa de Revoltas Maranhenses (FSADU / PMMA)',
+      titulo: 'Análise Comparativa de Revoltas Maranhenses',
       cenario:
         'Questão de História do Maranhão confunde a Revolta de Beckman (1684) com a Balaiada (1838–1841) e atribui a pacificação da Balaiada a Bento Gonçalves.',
       analisePassoAPasso: [
@@ -421,7 +421,7 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_LOTE: Record<string, ConteudoAprofund
       },
     ],
     exemploAplicado: {
-      titulo: 'Pegadinha CEBRASPE — Oração Adjetiva com Vírgula vs Sem Vírgula',
+      titulo: 'Caso de treino — Oração Adjetiva com Vírgula vs Sem Vírgula',
       cenario:
         'Texto original: "Os agentes que concluíram o curso receberam armamento." Proposta de reescrita: "Os agentes, que concluíram o curso, receberam armamento.", afirmando manter correção e sentido.',
       analisePassoAPasso: [
@@ -665,7 +665,7 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_LOTE: Record<string, ConteudoAprofund
       },
     ],
     exemploAplicado: {
-      titulo: 'Substituição de Conectivo CEBRASPE — Concessão x Adversidade x Causa',
+      titulo: 'Substituição de conectivo — Concessão x Adversidade x Causa',
       cenario:
         'Frase: "Embora o condutor apresentasse sinais de embriaguez, a defesa alegou nulidade." Banca propõe substituir "Embora" por "Conquanto" ou por "Visto que".',
       analisePassoAPasso: [
@@ -737,7 +737,7 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_LOTE: Record<string, ConteudoAprofund
       },
     ],
     exemploAplicado: {
-      titulo: 'Análise CEBRASPE — Substituição por Travessões e Zeugma',
+      titulo: 'Análise — Substituição por Travessões e Zeugma',
       cenario:
         'Frase: "O Estatuto Geral, sancionado em 2014, unificou as guardas; o CTB, os agentes de trânsito."',
       analisePassoAPasso: [
@@ -816,7 +816,7 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_LOTE: Record<string, ConteudoAprofund
       },
     ],
     exemploAplicado: {
-      titulo: 'Padrão CEBRASPE (PF/PRF) — Auditoria de Redação Oficial',
+      titulo: 'Caso de treino — Auditoria de Redação Oficial',
       cenario:
         'Um agente da PRF redige ofício ao Delegado da PF iniciando com "Digníssimo Senhor Delegado," tratando-o por "Vossa Excelência decidistes" e encerrando com "Cordialmente,".',
       analisePassoAPasso: [
@@ -899,7 +899,7 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_LOTE: Record<string, ConteudoAprofund
       },
     ],
     exemploAplicado: {
-      titulo: 'Análise CEBRASPE — Valor Lógico com Premissa Falsa e Condição Necessária',
+      titulo: 'Análise — Valor Lógico com Premissa Falsa e Condição Necessária',
       cenario:
         'Sabe-se que é VERDADEIRA a proposição "Se o laudo foi assinado (P), então a busca foi legal (Q)", mas descobriu-se que a busca NÃO foi legal (~Q = V, logo Q = F).',
       analisePassoAPasso: [
@@ -981,7 +981,7 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_LOTE: Record<string, ConteudoAprofund
       },
     ],
     exemploAplicado: {
-      titulo: 'Diagrama & Inclusão-Exclusão CEBRASPE',
+      titulo: 'Diagrama e Inclusão-Exclusão',
       cenario:
         'Em uma turma de 80 alunos da academia de polícia, 50 estudam Penal, 45 estudam CTB e 10 não estudam nenhuma das duas. Quantos estudam APENAS Penal?',
       analisePassoAPasso: [
@@ -1135,7 +1135,7 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_LOTE: Record<string, ConteudoAprofund
       },
     ],
     exemploAplicado: {
-      titulo: 'Detector de Falácias CEBRASPE — Afirmação do Consequente',
+      titulo: 'Detector de falácias — Afirmação do Consequente',
       cenario:
         'P1: Se houve flagrante, então a prisão é legal. P2: A prisão foi legal. Conclusão: Portanto, houve flagrante.',
       analisePassoAPasso: [
@@ -1214,7 +1214,7 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_LOTE: Record<string, ConteudoAprofund
       },
     ],
     exemploAplicado: {
-      titulo: '3 Conjuntos e Permutação Circular (Padrão PF/CEBRASPE)',
+      titulo: '3 Conjuntos e Permutação Circular',
       cenario:
         'Em uma sala de crise circular com 6 assentos, o Diretor e o Delegado sentam-se sempre lado a lado. De quantos modos a equipe de 6 pessoas pode se sentar à mesa?',
       analisePassoAPasso: [
@@ -1291,7 +1291,7 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_LOTE: Record<string, ConteudoAprofund
       },
     ],
     exemploAplicado: {
-      titulo: 'Propriedades de Determinantes & Juros Compostos (PF/CEBRASPE)',
+      titulo: 'Propriedades de Determinantes & Juros Compostos',
       cenario:
         'Seja A uma matriz quadrada de ordem 3 com det(A) = 5. Calcule det(2·A) + det(A⁻¹). Além disso, aplique R$ 10.000 a juros compostos de 10% a.m. por 2 meses.',
       analisePassoAPasso: [

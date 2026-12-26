@@ -531,7 +531,7 @@ export const TEORIA_NOVOS_MODULOS_CARREIRAS: ModuloDisciplinaTeoria[] = [
         resumoDoutrinario:
           'Para garantir CONFIDENCIALIDADE com chave assimétrica, o remetente cifra a mensagem com a CHAVE PÚBLICA do destinatário (pois só o destinatário possui sua própria chave privada para ler). Já na ASSINATURA DIGITAL, o remetente cifra o resumo criptográfico (hash) com a SUA PRÓPRIA CHAVE PRIVADA — qualquer pessoa valida com a chave pública do remetente, provando Autenticidade, Integridade e Irretratabilidade (Não Repúdio), mas NÃO sigilo! Na perícia digital policial, calcula-se o hash SHA-256 da imagem forense do disco/celular para comprovar que a evidência digital não foi alterada na cadeia de custódia.',
         tabelaComparativa: {
-          titulo: 'Qual Chave Usar? (Tabela Definitiva CEBRASPE)',
+          titulo: 'Qual Chave Usar?',
           colunas: ['Objetivo', 'Chave usada pelo Remetente', 'Chave usada pelo Destinatário'],
           linhas: [
             ['Confidencialidade (Sigilo)', 'Chave PÚBLICA do Destinatário', 'Chave PRIVADA do Destinatário'],

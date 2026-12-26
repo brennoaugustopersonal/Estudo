@@ -71,7 +71,7 @@ export const TEORIA_MODULOS_TOCANTINS: ModuloDisciplinaTeoria[] = [
           ],
         },
         exemploAplicado: {
-          titulo: 'Análise CEBRASPE — Vetos de 1985 vs. Criação pelo ADCT em 1988',
+          titulo: 'Análise — Vetos de 1985 vs. Criação pelo ADCT em 1988',
           cenario:
             'Questão afirma que o Estado do Tocantins foi criado por lei complementar federal sancionada pelo Presidente da República em 1988 após plebiscito popular realizado no mesmo ano.',
           analisePassoAPasso: [
@@ -181,7 +181,7 @@ export const TEORIA_MODULOS_TOCANTINS: ModuloDisciplinaTeoria[] = [
           ],
         },
         exemploAplicado: {
-          titulo: 'Caso CEBRASPE — Capital Provisória e Região Geográfica do IBGE',
+          titulo: 'Caso — Capital Provisória e Região Geográfica do IBGE',
           cenario:
             'Item afirma que o Tocantins, por ter sido desmembrado de Goiás, pertence à Região Centro-Oeste do IBGE e teve Porto Nacional como capital provisória em 1989.',
           analisePassoAPasso: [
@@ -283,7 +283,7 @@ export const TEORIA_MODULOS_TOCANTINS: ModuloDisciplinaTeoria[] = [
           ],
         },
         exemploAplicado: {
-          titulo: 'Pegadinha CEBRASPE — Localização da Ilha do Bananal',
+          titulo: 'Caso de treino — Localização da Ilha do Bananal',
           cenario:
             'Questão afirma que a Ilha do Bananal é a maior ilha fluvial do mundo e está situada no leito principal do Rio Tocantins, próximo a Palmas.',
           analisePassoAPasso: [
@@ -384,7 +384,7 @@ export const TEORIA_MODULOS_TOCANTINS: ModuloDisciplinaTeoria[] = [
           ],
         },
         exemploAplicado: {
-          titulo: 'Análise CEBRASPE — MATOPIBA e Escoamento Ferroviário',
+          titulo: 'Análise — MATOPIBA e Escoamento Ferroviário',
           cenario:
             'Questão afirma que o Tocantins não integra o MATOPIBA por pertencer à Região Norte, e que sua produção de soja é escoada exclusivamente por hidrovias até o Porto de Manaus.',
           analisePassoAPasso: [
@@ -484,7 +484,7 @@ export const TEORIA_MODULOS_TOCANTINS: ModuloDisciplinaTeoria[] = [
           ],
         },
         exemploAplicado: {
-          titulo: 'Análise CEBRASPE — Patrimônio Cultural e Capim-Dourado',
+          titulo: 'Análise — Patrimônio Cultural e Capim-Dourado',
           cenario:
             'Questão afirma que o artesanato de capim-dourado é oriundo da região do Bico do Papagaio e que o Tocantins não reconhece comunidades quilombolas tituladas.',
           analisePassoAPasso: [
@@ -597,7 +597,7 @@ export const TEORIA_MODULOS_TOCANTINS: ModuloDisciplinaTeoria[] = [
           ],
         },
         exemploAplicado: {
-          titulo: 'Análise CEBRASPE — Controle Externo e Crimes Militares',
+          titulo: 'Análise — Controle Externo e Crimes Militares',
           cenario:
             'Item afirma que a Polícia Civil do Tocantins submete-se ao controle externo do Poder Judiciário e tem atribuição para presidir inquérito sobre crime propriamente militar.',
           analisePassoAPasso: [
@@ -701,7 +701,7 @@ export const TEORIA_MODULOS_TOCANTINS: ModuloDisciplinaTeoria[] = [
           ],
         },
         exemploAplicado: {
-          titulo: 'Análise CEBRASPE — Art. 24-A da Lei Maria da Penha Após 2024',
+          titulo: 'Análise — Art. 24-A da Lei Maria da Penha Após 2024',
           cenario:
             'Homem descumpre medida protetiva de urgência deferida pelo juiz em Palmas/TO e é preso em flagrante; o enunciado diz que o Delegado de Polícia pode arbitrar fiança na delegacia por se tratar de pena máxima de 2 anos.',
           analisePassoAPasso: [
