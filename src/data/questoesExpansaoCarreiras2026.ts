@@ -655,7 +655,7 @@ export function gerarQuestoesCarreiras2026(): Questao[] {
         explicacao: fato.explicacao,
         conceitoChave: fato.conceito,
         armadilha: fato.armadilha,
-        estrategia: 'Descarte primeiro as alternativas com "nunca", "apenas" e "exclusivamente"; depois confira o conceito na que sobrou.',
+        estrategia: 'Compare cada alternativa com o conceito da norma e identifique em que ponto ela o altera: quem faz, o que faz, prazo ou exceção.',
         dificuldade: index % 3 === 0 ? 'Difícil' : index % 2 === 0 ? 'Médio' : 'Fácil',
         fonteUrl: fato.fonteUrl,
         fonteNome: fato.fonteNome,

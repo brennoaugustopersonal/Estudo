@@ -526,7 +526,7 @@ export function gerarQuestoesPcma2026(): Questao[] {
         justE: certo ? `INCORRETA. A afirmação está de acordo com a matéria. ${fato.explicacao}` : `CORRETA. ${fato.explicacao}`,
         conceitoChave: fato.conceito,
         armadilha: fato.armadilha,
-        estrategia: 'Procure palavras absolutas ou inversões de ordem, objeto e finalidade antes de julgar o item.',
+        estrategia: 'Confira na afirmação quem faz, o que faz, em que ordem e com que finalidade antes de julgar o item.',
         dificuldade: 'Médio',
         fonteUrl: fato.fonteUrl,
         fonteNome: fato.fonteNome,

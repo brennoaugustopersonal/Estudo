@@ -86,7 +86,7 @@ const CADERNO_PCTO_BASE: CadernoCompletoOficial = {
       padraoCobranca: 'Compreensão global no padrão CEBRASPE (A–E)',
       padraoErroExplorado: 'Reducionismo ("resume-se"), suficiência indevida ("por si só") e flexibilização inexistente.',
       armadilhaIdentificada: 'A alternativa E tenta seduzir quem conhece hash ao afirmar que ele substitui o registro cronológico.',
-      estrategiaResolucao: 'Releia as frases iniciais dos três parágrafos do Texto I e elimine qualquer opção com termos absolutos.',
+      estrategiaResolucao: 'Releia as frases iniciais dos três parágrafos do Texto I e verifique em cada opção se o texto de fato afirma aquilo.',
       nivelDificuldade: 'Médio',
       statusLegislacao: 'VIGENTE',
       fonteOficialUrl: 'https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2023/lei/l14735.htm',
