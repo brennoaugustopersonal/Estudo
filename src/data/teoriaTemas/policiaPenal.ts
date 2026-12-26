@@ -43,7 +43,7 @@ export const AULAS_POLICIA_PENAL = [
     disciplina: 'execucao-penal',
     base: ['Lei MA nº 11.342/2020, arts. 8º, § 2º, e 14 a 18, 23, 27 e 30', 'Lei MA nº 12.890/2026, art. 11 e Anexo V'],
     resumo:
-      'Esta é a parte da lei que mais rende caso prático. O enunciado descreve um plantão e pergunta o que o servidor podia fazer. Quatro regras resolvem a maioria: esperar o substituto, não divulgar nada sem autorização, não trocar serviço por conta própria e não recusar função por medo.',
+      'Esta parte da lei se aplica diretamente a casos práticos. No plantão, o que importa é saber o que o servidor pode fazer. Guarde quatro regras: esperar o substituto, não divulgar nada sem autorização, não trocar serviço por conta própria e não recusar função por medo.',
     secoes: [
       ['Jornada', 'São 30 horas semanais para o Especialista à Assistência Penitenciária e 40 horas para Inspetor, Monitor e Assistente Penitenciário (art. 14). Serviço contínuo pode usar escala de plantão. Na redação de 2026, as horas que passarem da jornada em plantão ou missão excepcional podem ser compensadas, conforme ato do governador.', ['30 h: Especialista.', '40 h: Inspetor, Monitor e Assistente.', 'Excesso em plantão: compensação.']],
       ['Hierarquia e disciplina', 'Hierarquia e disciplina são valores obrigatórios (art. 15). A hierarquia controla os atos operacionais e sustenta a ética. A disciplina orienta o exercício das atribuições conforme a lei e as ordens da autoridade competente. Os cargos do subgrupo obedecem ao poder hierárquico do Inspetor de Polícia Penal.', ['O Monitor está sob a hierarquia do Inspetor.']],

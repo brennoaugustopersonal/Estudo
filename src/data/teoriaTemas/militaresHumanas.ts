@@ -216,7 +216,7 @@ export const AULA_SOCIOLOGIA = aula({
   disciplina: 'geohistoria-militar',
   base: ['Émile Durkheim, Max Weber e Karl Marx', 'Hobbes, Locke e Rousseau', 'Programas de PM, CBM e CFO com Sociologia e Filosofia'],
   resumo:
-    'A disciplina ajuda a entender por que as pessoas seguem regras e por que o Estado pode usar a força. As questões pedem o nome do conceito ou do autor a partir de uma situação curta.',
+    'A disciplina ajuda a entender por que as pessoas seguem regras e por que o Estado pode usar a força. Treine reconhecer o conceito ou o autor a partir de uma situação curta.',
   secoes: [
     [
       'Sociedade e cultura',

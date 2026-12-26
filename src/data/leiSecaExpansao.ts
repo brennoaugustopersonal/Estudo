@@ -14,7 +14,7 @@ export const DIPLOMAS_LEI_SECA_NOVOS: DiplomaLegal[] = [
     esfera: 'ESTADUAL_TO',
     ultimaAtualizacao: 'Texto conferido na Assembleia Legislativa do Tocantins e na Câmara dos Deputados',
     resumoEstrategico:
-      'Os artigos que mais rendem questão nas três leis do edital da PC-TO e o artigo que criou o Estado. O estatuto completo, com os 263 artigos, está na lista de leis como “Estatuto da PC-TO”.',
+      'Artigos selecionados das três leis do edital da PC-TO e o artigo que criou o Estado. O estatuto completo, com os 263 artigos, está na lista de leis como “Estatuto da PC-TO”.',
     concursosAlvo: ['pcto-investigador'],
     artigos: [
       {
