@@ -364,7 +364,7 @@ export const CASOS_DISCURSIVOS_EXPANSAO: ProvaDiscursivaCaso[] = [
     concursoId: 'pcma-investigador',
     titulo: 'PCMA: Estatuto PCMA (Lei 8.508/06), Regime Disciplinar e Lei Estadual 6.107/94',
     contextoCasoPratico:
-      'Oficial Investigador de Polícia Civil do Maranhão cumpre diligência de forma diligente, mas envolve-se em sindicância disciplinar após extravio acidental de documento não sigiloso. A defesa alega nulidade por ausência de advogado constituído na oitiva administrativa e confusão entre normas estaduais do Maranhão e de outros estados.',
+      'Oficial Investigador de Polícia Civil do Maranhão cumpre uma diligência com zelo, mas envolve-se em sindicância disciplinar após extravio acidental de documento não sigiloso. A defesa alega nulidade por ausência de advogado constituído na oitiva administrativa e confusão entre normas estaduais do Maranhão e de outros estados.',
     perguntaComando:
       'Responda com base na Lei Estadual MA nº 8.508/2006, na Lei Estadual MA nº 6.107/1994 e na Súmula Vinculante nº 5 do STF: (1) quais os diplomas estaduais que regem a PCMA; (2) se a ausência de advogado no PAD anula o procedimento; e (3) a aplicação subsidiária da Lei 6.107/94.',
     padraoRespostaOficial:

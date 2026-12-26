@@ -487,7 +487,7 @@ export const TEORIA_MILITARES_DIREITO_OPER: ModuloDisciplinaTeoria[] = [
               'A Guerra do Paraguai (Tríplice Aliança: Brasil, Argentina e Uruguai contra o Paraguai de Solano López) fortaleceu o Exército Brasileiro como instituição profissional e abolicionista — muitos escravizados lutaram como Voluntários da Pátria. Ao final do conflito, emergiu a "Questão Militar", minando a sustentabilidade política do Segundo Reinado.',
             pontosChave: [
               'Duque de Caxias (Luís Alves de Lima e Silva): patrono do Exército Brasileiro e comandante na fase decisiva da Guerra do Paraguai.',
-              'Almirante Tamandaré: patrono da Marinha (Batalha Naval do Riachuelo — Barroso) · Eduardo Gomes / Santos Dumont na Aeronáutica.',
+              'Almirante Tamandaré: patrono da Marinha (Batalha Naval do Riachuelo — Barroso) · Santos Dumont é o patrono da Aeronáutica, e Eduardo Gomes, o da Força Aérea Brasileira.',
               'Questão Militar: choques disciplinares entre oficiais e o Império sobre política e abolição que aceleraram o golpe de 15/11/1889.',
             ],
           },
@@ -503,7 +503,7 @@ export const TEORIA_MILITARES_DIREITO_OPER: ModuloDisciplinaTeoria[] = [
           {
             titulo: '3. Segunda Guerra Mundial e a Força Expedicionária Brasileira (FEB)',
             conteudo:
-              'Após o torpedeamento de navios mercantes brasileiros na costa atlântica, o Brasil declarou guerra às potências do Eixo (1942) e enviou ~25 mil soldados da FEB à Itália (1944–1945) sob comando do Marechal Mascarenhas de Moraes, além do 1º Grupo de Aviação de Caça da FAB ("Senta a Pua!"). Destacaram-se as conquistas de Monte Castelo, Castelnuovo e Montese. O paradoxo de combater o fascismo na Europa enquanto vivia o Estado Novo acelerou a redemocratização em 1945.',
+              'Após o torpedeamento de navios mercantes brasileiros na costa atlântica, o Brasil declarou guerra às potências do Eixo (1942) e enviou ~25 mil soldados da FEB à Itália (1944–1945) sob comando do General (depois Marechal) Mascarenhas de Moraes, além do 1º Grupo de Aviação de Caça da FAB ("Senta a Pua!"). Destacaram-se as conquistas de Monte Castelo, Castelnuovo e Montese. O paradoxo de combater o fascismo na Europa enquanto vivia o Estado Novo acelerou a redemocratização em 1945.',
             pontosChave: [
               'A participação na Itália expôs a contradição da ditadura do Estado Novo, levando à queda de Vargas em outubro de 1945.',
               'O lema "A cobra vai fumar" nasceu da ironia popular de que era mais fácil uma cobra fumar do que o Brasil entrar na guerra.',

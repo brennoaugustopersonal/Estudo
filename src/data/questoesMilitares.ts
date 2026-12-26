@@ -1076,7 +1076,7 @@ export const QUESTOES_MILITARES: Questao[] = [
       'Durante a Segunda Guerra Mundial, o Brasil enviou a Força Expedicionária Brasileira (FEB) para combater no teatro de operações da Itália ao lado dos Aliados, destacando-se a tomada de Monte Castelo em fevereiro de 1945 após sucessivos ataques contra forças do Eixo.',
     gabarito: 'C',
     explicacao:
-      'Correto! A FEB (~25 mil soldados, lema "A cobra está fumando") combateu na Itália sob o comando do Marechal Mascarenhas de Moraes junto ao V Exército dos EUA. A tomada de Monte Castelo (21/02/1945), Montese e Fornovo di Taro consolidaram a vitória brasileira, além de acelerar o desgaste interno do Estado Novo de Getúlio Vargas.',
+      'Correto! A FEB (~25 mil soldados, lema "A cobra está fumando") combateu na Itália sob o comando do General (depois Marechal) Mascarenhas de Moraes junto ao V Exército dos EUA. A tomada de Monte Castelo (21/02/1945), Montese e Fornovo di Taro consolidaram a vitória brasileira, além de acelerar o desgaste interno do Estado Novo de Getúlio Vargas.',
     justC: 'CORRETA. A FEB atuou na Itália ao lado dos Aliados e conquistou Monte Castelo em fevereiro de 1945.',
     justE: 'INCORRETA. Tanto o teatro de operações (Itália) quanto o episódio (Monte Castelo, fev/1945) estão historicamente exatos.',
     conceitoChave: 'FEB (Itália, 1944–1945, Monte Castelo) e contradição com a ditadura do Estado Novo.',

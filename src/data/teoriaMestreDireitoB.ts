@@ -184,7 +184,7 @@ export const TEORIA_MESTRE_DIREITO_B: Record<string, ComplementoMestreTopico> = 
         pegadinha: 'O STF legalizou irrestritamente a comercialização e o porte de todas as espécies de entorpecentes no país.',
       },
     ],
-    jurisprudenciaExtra: ['STF Tema 506 (RE 635.659 — 2024)', 'STF HC 118.533 e Súmula 512/STJ superada pelo art. 112 §5º LEP'],
+    jurisprudenciaExtra: ['STF Tema 506 (RE 635.659 — 2024)', 'STF, HC 118.533: o tráfico privilegiado não é hediondo; o STJ cancelou a Súmula 512, e o art. 112, § 5º, da LEP confirmou a regra.'],
   },
   'abuso-autoridade-13869': {
     secoesExtras: [

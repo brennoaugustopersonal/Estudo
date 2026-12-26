@@ -397,7 +397,7 @@ const CASOS_DISCURSIVOS_BASE: ProvaDiscursivaCaso[] = [
     concursoId: 'transito-imperatriz',
     titulo: 'Estudo de Caso Trânsito: Etilômetro (Res. CONTRAN 1.031/2026), Art. 165 x 165-A x 306 CTB e Competências (Lei 14.599/23)',
     contextoCasoPratico:
-      'Em blitz de fiscalização na Av. Bernardo Sayão em Imperatriz, um Agente Municipal de Trânsito abordou um condutor que aceitou realizar o teste do etilômetro, registrando medição bruta de 0,35 mg/L de álcool por litro de ar alveolar. Outro condutor abordado no mesmo ponto recusou-se a soprar o aparelho, sem apresentar sinais notórios de embriaguez.',
+      'Em blitz de fiscalização na Av. Bernardo Sayão em Imperatriz, um Agente Municipal de Trânsito abordou um condutor que aceitou realizar o teste do etilômetro, registrando medição bruta de 0,35 mg/L de álcool no ar alveolar. Outro condutor abordado no mesmo ponto recusou-se a soprar o aparelho, sem apresentar sinais notórios de embriaguez.',
     perguntaComando:
       'Com base no CTB (Arts. 24, 165, 165-A, 277 e 306), na Lei nº 14.599/2023 e na Resolução CONTRAN nº 1.031/2026 (que revogou a nº 432/2013), responda:\n1. O Agente Municipal de Trânsito tem competência legal para autuar embriaguez ao volante (Arts. 165 e 165-A) após a Lei nº 14.599/2023?\n2. Para o primeiro condutor (medição bruta 0,35 mg/L), considerando o erro máximo admissível do etilômetro, configura-se apenas infração administrativa ou também crime de trânsito (Art. 306 CTB)?\n3. Quais as penalidades e medidas administrativas aplicáveis ao segundo condutor que recusou o teste (Art. 165-A CTB)?',
     padraoRespostaOficial:
