@@ -42,7 +42,7 @@ export const AULAS_GESTAO_ESTRATEGIA = [
       ['Equifinalidade: vários caminhos, mesmo fim.', 'Confundir com sinergia, em que o todo supera a soma das partes.'],
       ['Hawthorne é relações humanas.', 'Colocar a experiência na conta de Taylor.'],
     ],
-    armadilha: 'Taylor e Fayol são clássicos, mas trocam de lugar nas alternativas. Tempos e movimentos é Taylor; unidade de comando e funções do administrador é Fayol.',
+    armadilha: 'Taylor e Fayol são clássicos, e é fácil trocar um pelo outro. Tempos e movimentos é Taylor; unidade de comando e funções do administrador é Fayol.',
     exemplo: {
       titulo: 'Qual metáfora?',
       cenario: 'Num órgão, as decisões dependem de alianças entre diretorias, troca de favores e disputa por orçamento.',

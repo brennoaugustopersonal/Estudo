@@ -610,7 +610,7 @@ export const QUESTOES_SUTRAN_ENFERMAGEM: Questao[] = [
     conceitoChave: 'Recusa sem sinais: Art. 165-A. Recusa com dois sinais: Art. 165 e Art. 306.',
     padraoCobranca: 'Integração entre infração administrativa e crime de trânsito.',
     padraoErroExplorado: 'Dizer que sem etilômetro não há crime ou que a recusa é atípica/inconstitucional.',
-    armadilhaIdentificada: 'A banca invoca o "direito ao silêncio" para tentar invalidar a multa administrativa do Art. 165-A.',
+    armadilhaIdentificada: 'Usar o "direito ao silêncio" para invalidar a multa administrativa do Art. 165-A.',
     estrategiaResolucao: 'Conte os sinais. Nenhum ou um: 165-A. Dois ou mais: 165 e 306.',
     nivelDificuldade: 'Médio',
     statusLegislacao: 'VIGENTE',

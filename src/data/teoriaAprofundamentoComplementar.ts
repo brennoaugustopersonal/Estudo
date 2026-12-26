@@ -740,7 +740,7 @@ export const TEORIA_APROFUNDAMENTO_COMPLEMENTAR: Record<string, ConteudoAprofund
         ],
         corretaIndex: 1,
         explicacao:
-          'A Lei 14.071/20 substituiu "poderá" por "deverá", tornando vinculada e obrigatória a advertência por escrito nas infrações leves ou médias sem reincidência em 12 meses.',
+          'A Lei 14.071/20 substituiu "poderá" por "deverá", tornando vinculada e obrigatória a advertência por escrito nas infrações leves ou médias quando não houve nenhuma outra infração em 12 meses.',
       },
     ],
   },

@@ -183,7 +183,7 @@ export const TEORIA_MESTRE_TRANSITO: Record<string, ComplementoMestreTopico> = {
         pegadinha: 'Anular AIT apenas porque a carta chegou às mãos do proprietário no 35º dia após a infração, mesmo tendo sido expedida no 15º.',
       },
       {
-        certo: 'Após a Lei 14.229/2021, os recursos administrativos tempestivos no CTB possuem efeito suspensivo obrigatório até o julgamento.',
+        certo: 'O recurso à JARI é julgado sem que o recorrente precise pagar a multa antes (Súmula Vinculante 21).',
         pegadinha: 'Exigir pagamento prévio da multa (depósito recursal) como condição de admissibilidade do recurso à JARI.',
       },
     ],

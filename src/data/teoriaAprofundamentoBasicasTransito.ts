@@ -110,7 +110,7 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_TRANSITO: Record<string, ConteudoApro
     exemploAplicado: {
       titulo: 'Análise CEBRASPE — Reescrita com Troca de Verbo e Partícula SE',
       cenario:
-        'A frase original do texto diz: "Existem graves inconsistências nos registros e trata-se de indícios que podem causar anulação." A banca propõe reescrever para: "Há graves inconsistências nos registros e tratam-se de indícios que podem causar anulação."',
+        'A frase original do texto diz: "Existem graves inconsistências nos registros e trata-se de indícios que podem causar anulação." Proposta de reescrita: "Há graves inconsistências nos registros e tratam-se de indícios que podem causar anulação."',
       analisePassoAPasso: [
         '1º trecho ("Há graves inconsistências"): substituir "Existem" (pessoal) por "Há" (impessoal no singular) está 100% CORRETO.',
         '2º trecho ("tratam-se de indícios"): o verbo "tratar-se de" é transitivo indireto com preposição "de". O "se" é Índice de Indeterminação do Sujeito — portanto o verbo JAMAIS pode ir para o plural ("tratam-se").',

@@ -21,7 +21,7 @@ export const AULAS_PORTUGUES: TopicoTeoriaItem[] = [
         ['Se você precisou de conhecimento de fora para marcar, desconfie.'],
       ],
       [
-        'Três erros que as bancas fabricam',
+        'Três erros de leitura',
         'Extrapolação: acrescenta o que o texto não diz. Redução: toma uma parte como se fosse o todo. Contradição: inverte uma relação, troca causa por consequência ou apaga um "não". Olhe com cuidado para palavras absolutas (sempre, nunca, todos, apenas, exclusivamente) e para verbos que mudam a força da afirmação (pode x deve, sugere x comprova).',
         ['O texto diz "pode reduzir" e a alternativa diz "reduz": extrapolou.', 'O texto cita um exemplo e a alternativa o trata como regra: reduziu.'],
       ],
@@ -66,7 +66,7 @@ export const AULAS_PORTUGUES: TopicoTeoriaItem[] = [
       ['"Pode" indica possibilidade.', 'Transformar possibilidade em certeza.'],
       ['Troca de sinônimo exige olhar a regência.', 'Aceitar a troca só pelo sentido.'],
     ],
-    armadilha: 'Alternativas que copiam palavras do texto parecem certas. A banca copia o vocabulário e muda a relação entre as ideias.',
+    armadilha: 'Alternativas que copiam palavras do texto parecem certas. Confira se a relação entre as ideias é a mesma do texto, e não só o vocabulário.',
     exemplo: {
       titulo: 'Texto curto, três alternativas',
       cenario: 'Texto: "Câmeras corporais já reduziram as queixas contra policiais em algumas cidades, embora ainda faltem estudos no interior do país."',
@@ -135,7 +135,7 @@ export const AULAS_PORTUGUES: TopicoTeoriaItem[] = [
     },
     mnemonicos: [
       ['NaDEIA', 'NArrar, Descrever, Expor, Injungir (instruir) e Argumentar', 'Os cinco tipos textuais.'],
-      ['Tem COMO, é COMparação', 'Com conectivo, comparação; sem, metáfora', 'Resolve a dupla mais importante.'],
+      ['Tem COMO, é COMparação', 'Com conectivo, comparação; sem, metáfora', 'Separa comparação de metáfora.'],
     ],
     dicas: [
       'Imperativo dirigido ao leitor: injuntivo e conativo.',
@@ -334,7 +334,7 @@ export const AULAS_INFORMATICA: TopicoTeoriaItem[] = [
       'Lei 13.709/2018 (LGPD): tratamento de dados pessoais, inclusive decisões automatizadas',
     ],
     resumo:
-      'Busca boa usa operadores. Navegação anônima apaga o rastro no computador, não na rede. Software livre fala de liberdade, não de preço. Sobre inteligência artificial, as provas recentes cobram conceitos: aprendizado de máquina, modelos generativos, alucinação, viés e conteúdo falso.',
+      'Busca boa usa operadores. Navegação anônima apaga o rastro no computador, não na rede. Software livre fala de liberdade, não de preço. Sobre inteligência artificial, domine os conceitos: aprendizado de máquina, modelos generativos, alucinação, viés e conteúdo falso.',
     secoes: [
       [
         'Operadores de busca',

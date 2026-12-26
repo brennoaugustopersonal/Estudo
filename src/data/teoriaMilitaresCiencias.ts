@@ -108,7 +108,7 @@ export const TEORIA_MILITARES_CIENCIAS: ModuloDisciplinaTeoria[] = [
         pegadinhasComparadas: [
           {
             certo: 'Na equação dos gases (PV = nRT), a temperatura deve ser obrigatoriamente convertida para Kelvin (K = °C + 273).',
-            pegadinha: 'A banca pode aplicar 327/27 diretamente em Celsius para gerar distrator numericamente sedutor.',
+            pegadinha: 'Fazer a razão 327/27 com as temperaturas em graus Celsius.',
           },
           {
             certo: 'No ponto de fulgor, os vapores inflamam com fonte externa, mas a chama NÃO se sustenta após retirada da fonte.',

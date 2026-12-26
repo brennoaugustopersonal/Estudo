@@ -102,7 +102,7 @@ const JURISPRUDENCIA_BASE: TeseJurisprudencial[] = [
     aplicacaoPraticaPolicial:
       'O agente de trânsito pode e deve lavrar o auto de infração gravíssima (fator x10, suspensão por 12 meses e retenção do veículo) pela simples recusa, mesmo que o condutor não aparente embriaguez externa.',
     pegadinhaBanca:
-      'A banca alega que "o condutor só pode ser multado se consentir com o bafômetro ou se houver laudo pericial". Errado: a recusa é infração de trânsito autônoma e objetiva.',
+      'Dizer que "o condutor só pode ser multado se consentir com o bafômetro ou se houver laudo pericial". Errado: a recusa é infração de trânsito autônoma e objetiva.',
     artigosCorrelacionados: ['Art. 165-A e 277 do CTB', 'Art. 306 do CTB'],
   },
   {

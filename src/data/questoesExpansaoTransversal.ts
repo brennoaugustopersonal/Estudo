@@ -1179,7 +1179,7 @@ export const QUESTOES_EXPANSAO_TRANSVERSAL: Questao[] = [
       E: 'CORRETA. O fato é posterior à revogação do § 5º: a ação é pública incondicionada.',
     },
     conceitoChave: 'Estelionato: até 30/4/2026, regra de ação condicionada (art. 171, § 5º); depois da Lei 15.397/2026, ação pública incondicionada.',
-    padraoCobranca: 'A banca informa a data do fato para testar o direito intertemporal.',
+    padraoCobranca: 'Data do fato e direito intertemporal.',
     padraoErroExplorado: 'Repetir a regra do Pacote Anticrime (representação) para fato posterior à revogação.',
     armadilhaIdentificada: 'Ignorar a data do fato: a resposta muda conforme ele seja anterior ou posterior à Lei nº 15.397/2026.',
     estrategiaResolucao: 'Primeiro olhe a data do fato. Depois da Lei 15.397/2026, estelionato = incondicionada.',

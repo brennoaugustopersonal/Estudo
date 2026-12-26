@@ -103,7 +103,7 @@ export const CURADORIA_GERAIS: Record<string, CuradoriaTopicoTeoria> = {
       },
     ],
     dicasProva: [
-      'Inferência é o que o texto permite concluir; extrapolação acrescenta informação que o texto não dá — as bancas marcam a extrapolação como errada.',
+      'Inferência é o que o texto permite concluir; extrapolação acrescenta informação que o texto não dá e, por isso, torna o item errado.',
       'Na reescrita, troque o conectivo apenas por outro da mesma relação lógica (adversativa, concessiva, causal ou conclusiva) e ajuste pontuação e modo verbal.',
       'Pressuposto é a informação implícita na própria estrutura da frase ("Ele parou de fumar" pressupõe que fumava); subentendido depende do contexto.',
     ],

@@ -8,7 +8,7 @@ export const AULA_LITERATURA = aula({
   disciplina: 'portugues',
   base: ['Periodização da literatura brasileira', 'Programas de CFO, EsPCEx e ESA', 'Gêneros lírico, épico e dramático'],
   resumo:
-    'A banca entrega um trecho e pede a escola, o autor ou a característica. Leia procurando três sinais: como o texto fala do mundo (ideal, real ou subjetivo), que forma usa (soneto, verso livre) e que tema repete.',
+    'Diante de um trecho, descubra a escola, o autor ou a característica. Leia procurando três sinais: como o texto fala do mundo (ideal, real ou subjetivo), que forma usa (soneto, verso livre) e que tema repete.',
   secoes: [
     [
       'Era colonial',

@@ -8,7 +8,7 @@ export const AULA_MA_COLONIA = aula({
   disciplina: 'geohistoria-imperatriz',
   base: ['Programa de História do Maranhão dos editais PMMA e CBMMA 2026', 'Fundação de São Luís (1612) e Batalha de Guaxenduba (1614)', 'Revolta de Bequimão (1684)'],
   resumo:
-    'A prova quer a sequência: franceses fundam São Luís em 1612, perdem em Guaxenduba em 1614 e saem em 1615; a Coroa cria o Estado do Maranhão em 1621; holandeses ocupam de 1641 a 1644; colonos se revoltam contra a Companhia de Comércio em 1684.',
+    'Guarde a sequência: franceses fundam São Luís em 1612, perdem em Guaxenduba em 1614 e saem em 1615; a Coroa cria o Estado do Maranhão em 1621; holandeses ocupam de 1641 a 1644; colonos se revoltam contra a Companhia de Comércio em 1684.',
   secoes: [
     [
       'França Equinocial (1612–1615)',

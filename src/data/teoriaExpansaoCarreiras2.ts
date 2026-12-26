@@ -175,7 +175,7 @@ export const TEORIA_NOVOS_MODULOS_CARREIRAS: ModuloDisciplinaTeoria[] = [
           'Art. 187 CPM — Deserção: Ausentar-se o militar, sem licença, da unidade por MAIS DE 8 DIAS (prazo de graça contado a partir da 0h do dia seguinte ao da ausência)',
         ],
         resumoDoutrinario:
-          'Memorize as distinções clássicas cobradas pelas bancas de Polícia Militar: Motim (Art. 149) exige pluralidade de agentes (crime plurissubjetivo) DESARMADOS; se os amotinados estiverem ARMADOS, o crime passa a se chamar REVOLTA (Art. 149, parágrafo único). A Conspiração (Art. 152) pune o simples ajuste prévio para a prática de motim ou revolta (exceção à regra de que atos preparatórios são impuníveis!). O Desrespeito a superior (Art. 160) exige a presença de outro militar. Na Deserção (Art. 187), o prazo de 8 dias é chamado de "prazo de graça": o crime só se consuma no 9º dia completo de ausência.',
+          'Memorize estas distinções: Motim (Art. 149) exige pluralidade de agentes (crime plurissubjetivo) DESARMADOS; se os amotinados estiverem ARMADOS, o crime passa a se chamar REVOLTA (Art. 149, parágrafo único). A Conspiração (Art. 152) pune o simples ajuste prévio para a prática de motim ou revolta (exceção à regra de que atos preparatórios são impuníveis!). O Desrespeito a superior (Art. 160) exige a presença de outro militar. Na Deserção (Art. 187), o prazo de 8 dias é chamado de "prazo de graça": o crime só se consuma no 9º dia completo de ausência.',
         armadilhaBanca:
           'Trocar Motim (sem armas) por Revolta (armados), ou afirmar que 1 único militar sozinho pode praticar motim (ERRADO — motim é crime de concurso necessário!).',
         questoesRelacionadasIds: ['carreira-pmma-especie-01'],

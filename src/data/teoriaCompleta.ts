@@ -447,7 +447,7 @@ const TEORIA_BASE_DATA: ModuloDisciplinaTeoria[] = [
           },
         ],
         armadilhaBanca:
-          'A banca flexiona "haviam muitas irregularidades" para induzir o candidato que concorda pelo ouvido. Verbo haver no sentido de existir é sempre singular!',
+          'A frase "haviam muitas irregularidades" está errada, embora soe natural. Verbo haver no sentido de existir é sempre singular!',
         questoesRelacionadasIds: ['cebraspe-pcma-concordancia-01'],
       },
     ],

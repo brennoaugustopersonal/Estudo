@@ -59,7 +59,7 @@ export const TEORIA_MESTRE_BASICAS: Record<string, ComplementoMestreTopico> = {
     pegadinhasExtras: [
       {
         certo: 'No sentido de "acarretar", o verbo "implicar" é transitivo direto ("A conduta implica demissão"), dispensando a preposição "em".',
-        pegadinha: 'Construir "A infração implica em suspensão da CNH" ou "Prefiro estudar mais do que revisar".',
+        pegadinha: 'Construir "A infração implica em suspensão da CNH", com a preposição "em".',
       },
       {
         certo: 'É incorreto empregar artigo definido imediatamente após o pronome relativo "cujo" (ex.: "cujo o projeto").',

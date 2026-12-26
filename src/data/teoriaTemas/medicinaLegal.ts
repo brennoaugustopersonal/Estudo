@@ -206,7 +206,7 @@ export const MODULO_MEDICINA_LEGAL: ModuloDisciplinaTeoria = {
         'Modificação do meio: afogamento (líquido), soterramento (sólido pulverulento) e confinamento ou gases',
       ],
       resumo:
-        'Nas asfixias, a prova quer a diferença entre as três constrições do pescoço e os sinais do afogamento. No enforcamento, o sulco é oblíquo e interrompido no nó; no estrangulamento, horizontal e contínuo; na esganadura não há sulco, há marcas de unhas e dedos. Nas energias físicas, decore os epônimos: Jellinek (eletricidade industrial), Lichtenberg (raio), Tardieu e Paltauf (asfixias).',
+        'Nas asfixias, saiba a diferença entre as três constrições do pescoço e os sinais do afogamento. No enforcamento, o sulco é oblíquo e interrompido no nó; no estrangulamento, horizontal e contínuo; na esganadura não há sulco, há marcas de unhas e dedos. Nas energias físicas, decore os epônimos: Jellinek (eletricidade industrial), Lichtenberg (raio), Tardieu e Paltauf (asfixias).',
       secoes: [
         [
           'Sinais gerais de asfixia',

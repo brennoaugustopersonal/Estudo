@@ -101,7 +101,7 @@ export const AULAS_DIREITO_PENAL: TopicoTeoriaItem[] = [
       'Art. 154-A do CP: invasão de dispositivo informático (1 a 4 anos)',
     ],
     resumo:
-      'Honra objetiva é a reputação (calúnia e difamação); honra subjetiva é o que a pessoa pensa de si (injúria). Só a calúnia exige imputar fato definido como crime e falso. Nos crimes contra a liberdade, a atenção da banca está na ação penal: perseguição e invasão de dispositivo dependem de representação; a ameaça contra a mulher por razões da condição do sexo feminino não depende mais.',
+      'Honra objetiva é a reputação (calúnia e difamação); honra subjetiva é o que a pessoa pensa de si (injúria). Só a calúnia exige imputar fato definido como crime e falso. Nos crimes contra a liberdade, atenção à ação penal: perseguição e invasão de dispositivo dependem de representação; a ameaça contra a mulher por razões da condição do sexo feminino não depende mais.',
     secoes: [
       [
         'Calúnia, difamação e injúria',

@@ -383,7 +383,7 @@ export const TEORIA_APROFUNDAMENTO_ADM: Record<string, ConteudoAprofundadoTopico
     pegadinhasComparadas: [
       {
         certo: 'A suspensão na Lei 8.112/90 não pode exceder 90 dias, podendo ser convertida em multa de 50% por dia de vencimento.',
-        pegadinha: 'Dizer que o servidor que não toma posse é "demitido" ou "exonerado" (quem não toma posse tem a nomeação tornada SEM EFEITO).',
+        pegadinha: 'Dizer que a suspensão pode chegar a 180 dias ou que a conversão em multa vai a 100% do vencimento.',
       },
       {
         certo: 'O prazo prescricional de 5 anos para demissão conta-se da data em que o fato se tornou conhecido pela Administração.',

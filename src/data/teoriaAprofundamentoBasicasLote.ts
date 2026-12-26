@@ -171,7 +171,7 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_LOTE: Record<string, ConteudoAprofund
       {
         titulo: '1. Malha Urbana e Principais Eixos Viários de Imperatriz',
         conteudo:
-          'Para a prova da SETRAN e GMI, a banca contextualiza cenários reais de fiscalização viária e patrulhamento usando a malha urbana de Imperatriz. O eixo rodoviário federal estruturante é a BR-010 (Rodovia Belém-Brasília), que corta a cidade longitudinalmente concentrando intenso tráfego de cargas pesadas e rodoviário interestadual. No tecido urbano central e nos bairros populosos, destacam-se as avenidas Getúlio Vargas (comércio central), Dorgival Pinheiro de Sousa (eixo central leste-oeste), Bernardo Sayão (principal corredor comercial dos bairros Nova Imperatriz/Maranhão Novo em direção à BR-010 e aeroporto) e Avenida Beira-Rio (orla fluvial junto ao Rio Tocantins), além da Ponte Dom Affonso Felippe Gregory ligando o Maranhão ao Bico do Papagaio (TO).',
+          'Conhecer a malha urbana de Imperatriz ajuda a entender casos de fiscalização viária e de patrulhamento. O eixo rodoviário federal estruturante é a BR-010 (Rodovia Belém-Brasília), que corta a cidade longitudinalmente concentrando intenso tráfego de cargas pesadas e rodoviário interestadual. No tecido urbano central e nos bairros populosos, destacam-se as avenidas Getúlio Vargas (comércio central), Dorgival Pinheiro de Sousa (eixo central leste-oeste), Bernardo Sayão (principal corredor comercial dos bairros Nova Imperatriz/Maranhão Novo em direção à BR-010 e aeroporto) e Avenida Beira-Rio (orla fluvial junto ao Rio Tocantins), além da Ponte Dom Affonso Felippe Gregory ligando o Maranhão ao Bico do Papagaio (TO).',
         pontosChave: [
           'BR-010: eixo rodoviário federal de travessia urbana e logística pesada.',
           'Avenidas Bernardo Sayão, Dorgival Pinheiro de Sousa e Getúlio Vargas: principais corredores de fiscalização da SETRAN e GMI.',
@@ -423,7 +423,7 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_LOTE: Record<string, ConteudoAprofund
     exemploAplicado: {
       titulo: 'Pegadinha CEBRASPE — Oração Adjetiva com Vírgula vs Sem Vírgula',
       cenario:
-        'Texto original: "Os agentes que concluíram o curso receberam armamento." A banca propõe reescrever como: "Os agentes, que concluíram o curso, receberam armamento.", afirmando manter correção e sentido.',
+        'Texto original: "Os agentes que concluíram o curso receberam armamento." Proposta de reescrita: "Os agentes, que concluíram o curso, receberam armamento.", afirmando manter correção e sentido.',
       analisePassoAPasso: [
         '1º — Correção gramatical: ambas estão gramaticalmente corretas.',
         '2º — Sentido: na original (restritiva, sem vírgulas), apenas os agentes que fizeram o curso receberam armas; na reescrita (explicativa, entre vírgulas), pressupõe-se que TODOS os agentes concluíram o curso e TODOS receberam!',
@@ -533,7 +533,7 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_LOTE: Record<string, ConteudoAprofund
     pegadinhasComparadas: [
       {
         certo: 'Os policiais detêm o suspeito enquanto a juíza detém a competência decisória (plural = ê; singular = é).',
-        pegadinha: 'Usar "os agentes têm" sem acento ou "itens / hifens" acentuados por analogia a "hífen" (ERRADO!).',
+        pegadinha: 'Escrever "os policiais detém", com acento agudo, ou "a juíza detêm", com circunflexo (ERRADO!).',
       },
       {
         certo: 'A norma segundo a qual se aplicam as sanções foi publicada, mas não se aplicará retroativamente.',
@@ -588,7 +588,7 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_LOTE: Record<string, ConteudoAprofund
     exemploAplicado: {
       titulo: 'Contraste — "Vendem-se" vs "Precisa-se"',
       cenario:
-        'A banca compara: (I) "Instauraram-se dois inquéritos policiais." e (II) "Tratam-se de crimes inafiançáveis."',
+        'Compare as frases: (I) "Instauraram-se dois inquéritos policiais." e (II) "Tratam-se de crimes inafiançáveis."',
       analisePassoAPasso: [
         'Item I: "Instaurar" é VTD (quem instaura, instaura algo). "Dois inquéritos" é sujeito paciente plural → verbo no plural ("Instauraram-se") = CORRETO.',
         'Item II: "Tratar de" é VTI com preposição "de". O "se" é IIS → o verbo DEVE ficar no singular ("Trata-se de crimes inafiançáveis") = ERRADO no plural.',

@@ -25,13 +25,19 @@ test('na regressão linear, a inclinação da reta tem o sinal da correlação',
 });
 
 test('aula e questão de treino não atribuem hábito à banca sem fonte', () => {
-  const habito = /\bbancas? (trocam?|invertem?|misturam?|confundem?|exploram?|tentam?|testam?|afirmam?|embaralham?|narram?|descrevem?|chamam?|dizem|diz|cobram?|descontam?|corrigem?|corrige|querem?|quer|pontuam?|procuram?|esperam?|valorizam?|costumam?)\b|\bpadr[ãa]o (cebraspe|fgv|fcc|fsadu|uema)[^:]{0,25}: *(cobra|usa|troca)|\balternativas?\b[^.;]{0,60}\bcostumam? (ser|estar) (a |as )?(errad|cert|corret)|\bresposta\b[^.;]{0,40}\bcostuma estar (entre|depois)|\bcostumam? (tornar o item|indicar) err|\b(a prova|as provas|o examinador|o cebraspe|os editais[^.]{0,25}) (cobram?|querem?|pedem? conta|avalia|procura|trocam)\b|\bbancas usam\b|centro da prova|jeito cl[áa]ssico|candidatos? (leigo|marcarem)/i;
+  const habito = /\bbancas? (trocam?|invertem?|misturam?|confundem?|exploram?|tentam?|testam?|afirmam?|embaralham?|narram?|descrevem?|chamam?|dizem|diz|cobram?|descontam?|corrigem?|corrige|querem?|quer|pontuam?|procuram?|esperam?|valorizam?|costumam?)\b|\bpadr[ãa]o (cebraspe|fgv|fcc|fsadu|uema)[^:]{0,25}: *(cobra|usa|troca)|\balternativas?\b[^.;]{0,60}\bcostumam? (ser|estar) (a |as )?(errad|cert|corret)|\bresposta\b[^.;]{0,40}\bcostuma estar (entre|depois)|\bcostumam? (tornar o item|indicar) err|\b(a prova|as provas|o examinador|o cebraspe|os editais[^.]{0,25}) (cobram?|querem?|pedem? conta|avalia|procura|trocam)\b|\bbancas (usam|fabricam|marcam)\b|\ba banca (entrega|flexiona|contextualiza|corta|copia|pega|altera|sabe|monta|compara|prop[õo]e|invoca|alega|informa|passa)(?![a-zà-ú])|aten[çc][ãa]o da banca|as provas unem|\bcobrad[ao]s (em concursos recentes|pelas bancas)|as provas recentes cobram|centro da prova|jeito cl[áa]ssico|candidatos? (leigo|marcarem)/i;
   const textos = [
     ...AULAS.map((a) => [a.id, JSON.stringify(a)]),
     ...QUESTOES_DATA.filter((q) => q.tipo !== 'REAL').map((q) => [q.id, JSON.stringify(q)]),
     ...CASOS_DISCURSIVOS.map((d) => [d.id, JSON.stringify(d)]),
   ];
   const achados = textos.flatMap(([id, t]) => { const m = t.match(habito); return m ? [`${id}: ${m[0]}`] : []; });
+  assert.deepEqual(achados, []);
+});
+
+test('explicação não lista as alternativas pela letra, que muda quando o app as redistribui', () => {
+  const lista = /(^|\n)\s*[-•*]\s*[A-E]\s*[:)]|\bassertivas? [A-E]\b/;
+  const achados = QUESTOES_DATA.filter((q) => q.tipo !== 'REAL' && (q.alternativas?.length ?? 0) > 2 && lista.test(q.explicacao)).map((q) => q.id);
   assert.deepEqual(achados, []);
 });
 

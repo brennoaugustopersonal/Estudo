@@ -235,7 +235,7 @@ export const MODULO_DIREITO_CIVIL: ModuloDisciplinaTeoria = {
         ['Absolvição por falta de provas não impede a indenização.', 'Afirmar que toda absolvição faz coisa julgada no cível.'],
         ['Credor não é obrigado a receber coisa mais valiosa.', 'Dizer que ele deve aceitar porque não há prejuízo.'],
       ],
-      armadilha: 'O art. 935 começa dizendo que a responsabilidade civil independe da criminal. A banca corta a segunda parte: quando o crime já decidiu a existência do fato e a autoria, isso não se rediscute.',
+      armadilha: 'O art. 935 começa dizendo que a responsabilidade civil independe da criminal. Não esqueça a segunda parte: quando o crime já decidiu a existência do fato e a autoria, isso não se rediscute.',
       exemplo: {
         titulo: 'Entregador e atropelamento',
         cenario: 'Entregador, a serviço da loja, atropela pedestre por excesso de velocidade. Na ação penal, é absolvido por falta de provas. O pedestre processa a loja.',

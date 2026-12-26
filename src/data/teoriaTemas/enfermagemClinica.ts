@@ -40,7 +40,7 @@ export const AULAS_ENFERMAGEM_CLINICA: TopicoTeoriaItem[] = [
     disciplina,
     base: [EDITAL, 'Patologia geral: conceitos de uso corrente'],
     resumo:
-      'Sinal é o que o profissional observa ou mede. Sintoma é o que a pessoa sente e conta. Depois dessa diferença, a banca passa aos termos clínicos: disúria, melena, hemoptise, oligúria. Aprenda pelos pedaços da palavra.',
+      'Sinal é o que o profissional observa ou mede. Sintoma é o que a pessoa sente e conta. Depois dessa diferença, estude os termos clínicos: disúria, melena, hemoptise, oligúria. Aprenda pelos pedaços da palavra.',
     secoes: [
       ['Doença, sinal e sintoma', 'Patologia estuda as doenças: a causa (etiologia), o modo como se desenvolvem (patogenia) e as alterações que provocam. Sinal é dado objetivo, como febre medida, edema, cianose e pressão alta. Sintoma é queixa subjetiva, como dor, náusea e tontura. Síndrome é o conjunto de sinais e sintomas que aparecem juntos e podem ter várias causas.', ['Febre medida: sinal', 'Dor: sintoma', 'Prognóstico: evolução esperada']],
       ['Inflamação e infecção', 'Inflamação é a resposta do tecido vivo a uma agressão. Os sinais clássicos são calor, rubor, tumor (inchaço), dor e perda da função. Infecção é a invasão e multiplicação de microrganismos. Uma torção inflama sem infectar. Uma ferida com pus, calor e febre sugere infecção.', ['Nem toda inflamação é infecção']],

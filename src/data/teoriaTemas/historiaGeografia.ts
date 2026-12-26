@@ -180,7 +180,7 @@ export const MODULO_HISTORIA_GEOGRAFIA: ModuloDisciplinaTeoria = {
         'Domínios morfoclimáticos de Aziz Ab’Sáber: Amazônico, Cerrado, Caatinga, Mares de Morros, Araucárias e Pradarias',
       ],
       resumo:
-        'O Brasil é tropical, urbano, envelhece e depende das rodovias. As provas unem mapa e atualidade: por que a carga vai de caminhão, por que a cidade cresceu tão rápido, o que muda quando nasce menos gente.',
+        'O Brasil é tropical, urbano, envelhece e depende das rodovias. Una mapa e atualidade: por que a carga vai de caminhão, por que a cidade cresceu tão rápido, o que muda quando nasce menos gente.',
       secoes: [
         [
           'Natureza',
