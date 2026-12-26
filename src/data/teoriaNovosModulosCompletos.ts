@@ -878,7 +878,7 @@ export const TEORIA_NOVOS_MODULOS_COMPLETOS: ModuloDisciplinaTeoria[] = [
           'Modal verbs: must (obrigação/dedução forte), should (conselho/dever moral), may/might (possibilidade/permissão)',
         ],
         resumoDoutrinario:
-          'A prova de Inglês da PRF (e eventuais textos técnicos na PF) avalia compreensão leitora de artigos jornalísticos e relatórios sobre segurança viária, direitos humanos e tecnologia — NÃO cobra regras obscuras de gramática isolada. Dominar falsos cognatos, conectivos e verbos modais ajuda a evitar as armadilhas de Certo/Errado.',
+          'Em inglês, o foco é compreender textos, como artigos e relatórios sobre segurança viária, direitos humanos e tecnologia. Dominar falsos cognatos, conectivos e verbos modais ajuda a não se enganar.',
         secoesDoutrina: [
           {
             titulo: '1. Técnicas de Leitura: Skimming, Scanning e Inferência Contextual',
@@ -931,7 +931,7 @@ export const TEORIA_NOVOS_MODULOS_COMPLETOS: ModuloDisciplinaTeoria[] = [
         exemploAplicado: {
           titulo: 'Interpretação de Modal Verb em Texto de Trânsito',
           cenario:
-            'Trecho original: "Stricter speed enforcement may significantly decrease fatal crashes, although infrastructure improvements remain essential." Item CEBRASPE: "According to the text, stricter enforcement guarantees zero fatalities regardless of road quality."',
+            'Trecho original: "Stricter speed enforcement may significantly decrease fatal crashes, although infrastructure improvements remain essential." Item: "According to the text, stricter enforcement guarantees zero fatalities regardless of road quality."',
           analisePassoAPasso: [
             '1. "may" indica POSSIBILIDADE, jamais garantia ("guarantees").',
             '2. "although infrastructure improvements remain essential" nega que a fiscalização dispense qualidade da via ("regardless of road quality").',
@@ -939,9 +939,7 @@ export const TEORIA_NOVOS_MODULOS_COMPLETOS: ModuloDisciplinaTeoria[] = [
           conclusaoBanca:
             'ERRADO — o item distorce o modal verb de possibilidade e contradiz a oração concessiva com "although".',
         },
-        jurisprudenciaVinculada: [
-          'Padrão CEBRASPE PRF — Língua Estrangeira Moderna (compreensão textual)',
-        ],
+        jurisprudenciaVinculada: [],
         mnemonicos: [
           {
             sigla: 'UNLESS = IF NOT',

@@ -492,7 +492,7 @@ export function gerarQuestoesPortuguesRedacaoMassivo(): Questao[] {
           gabarito: ehCerto ? 'C' : 'E',
           explicacao: `${r.regraResumo} ${r.explicacao}`,
           justC: ehCerto ? `CORRETA. ${r.explicacao}` : `INCORRETA. Há desvio normativo: ${r.explicacao}`,
-          justE: ehCerto ? `INCORRETA. A construção respeita plenamente a norma culta: ${r.explicacao}` : `CORRETA. O período viola a norma-padrão (${r.armadilha}).`,
+          justE: ehCerto ? `INCORRETA. A construção respeita plenamente a norma culta: ${r.explicacao}` : `CORRETA. O período viola a norma-padrão. ${r.explicacao}`,
           conceitoChave: r.regraResumo,
           armadilha: r.armadilha,
           estrategia: 'Confira preposições exigidas, sujeito do verbo, fatores de próclise ou regras do MRPR 3ª edição.',

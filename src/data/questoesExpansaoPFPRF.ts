@@ -651,7 +651,7 @@ export const QUESTOES_EXPANSAO_PF_PRF: Questao[] = [
     nivelDificuldade: 'Médio',
     statusLegislacao: 'VIGENTE',
     fonteOficialUrl: 'https://www.gov.br/prf/pt-br',
-    fonteNome: 'Física Mecânica Clássica — Padrão CEBRASPE PRF',
+    fonteNome: 'Física Mecânica Clássica',
   },
   {
     id: 'pfprf-fisica-02',
