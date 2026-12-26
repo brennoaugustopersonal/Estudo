@@ -82,7 +82,7 @@ export const CASOS_DISCURSIVOS_SUTRAN_ENFERMAGEM: ProvaDiscursivaCaso[] = [
     ],
     dicasRedacaoBanca: [
       'Mostre a conta: 100 UI estão em 1 mL, então 30 UI estão em 0,3 mL.',
-      'Separe quem está consciente de quem não engole: a conduta muda, e o examinador procura essa diferença.',
+      'Separe quem está consciente de quem não engole: a conduta muda, e a resposta precisa mostrar essa diferença.',
     ],
   },
 ];

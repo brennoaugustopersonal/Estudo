@@ -246,7 +246,7 @@ export const AULA_IGUALDADE_RACIAL_GENERO = aula({
     'Decretos nº 65.810/1969, 4.377/2002 e 10.932/2022 (convenções internacionais)',
   ],
   resumo:
-    'Os editais, sobretudo na Bahia, cobram os conceitos do Estatuto da Igualdade Racial, as convenções contra o racismo e contra a discriminação da mulher e a mudança de 2023, que passou a injúria racial para a Lei do Racismo. Saiba distinguir discriminação, desigualdade e ação afirmativa.',
+    'Estude os conceitos do Estatuto da Igualdade Racial, as convenções contra o racismo e contra a discriminação da mulher e a mudança de 2023, que passou a injúria racial para a Lei do Racismo. Saiba distinguir discriminação, desigualdade e ação afirmativa.',
   secoes: [
     [
       'Constituição',

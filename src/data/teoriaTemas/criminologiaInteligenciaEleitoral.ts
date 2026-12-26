@@ -63,7 +63,7 @@ export const AULAS_CRIMINOLOGIA_INTELIGENCIA: TopicoTeoriaItem[] = [
       ['Labelling é teoria do conflito.', 'Colocá-lo no consenso.'],
       ['Cifra negra é o crime não conhecido.', 'Confundir com crime sem solução.'],
     ],
-    armadilha: 'Subcultura rejeita os valores dominantes dentro de um grupo; na contracultura, a ruptura é global e contestadora. Bancas usam os dois termos na mesma alternativa.',
+    armadilha: 'Subcultura rejeita os valores dominantes dentro de um grupo; na contracultura, a ruptura é global e contestadora. Confira qual dos dois termos a alternativa usa.',
     exemplo: {
       titulo: 'Praça abandonada',
       cenario: 'A prefeitura troca lâmpadas, apaga pichações e coloca guardas numa praça com furtos.',

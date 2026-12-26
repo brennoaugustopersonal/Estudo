@@ -23,7 +23,7 @@ export const MODULO_MEDICINA_LEGAL: ModuloDisciplinaTeoria = {
         'Art. 8º do Código Civil: comoriência (mortes simultâneas presumidas)',
       ],
       resumo:
-        'A cronotanatognose estima há quanto tempo a pessoa morreu pela leitura conjunta dos fenômenos cadavéricos. Os abióticos imediatos (parada das funções) fazem suspeitar da morte; os abióticos consecutivos (esfriamento, livores, rigidez, desidratação) e os transformativos (autólise, putrefação, maceração, mumificação, saponificação) a confirmam. Nenhum sinal isolado dá a hora exata: a prova cobra a sequência e os intervalos aproximados.',
+        'A cronotanatognose estima há quanto tempo a pessoa morreu pela leitura conjunta dos fenômenos cadavéricos. Os abióticos imediatos (parada das funções) fazem suspeitar da morte; os abióticos consecutivos (esfriamento, livores, rigidez, desidratação) e os transformativos (autólise, putrefação, maceração, mumificação, saponificação) a confirmam. Nenhum sinal isolado dá a hora exata: guarde a sequência e os intervalos aproximados.',
       secoes: [
         [
           'Fenômenos abióticos: imediatos e consecutivos',
@@ -77,7 +77,7 @@ export const MODULO_MEDICINA_LEGAL: ModuloDisciplinaTeoria = {
         ['Múmia no deserto, sabão no brejo', 'Mumificação = seco e ventilado; saponificação = úmido e sem ar', 'Separa os dois fenômenos conservadores mais importantes.'],
       ],
       dicas: [
-        'Livor em local incompatível com a posição do corpo é o jeito clássico de a banca descrever um cadáver movido.',
+        'Livor em local incompatível com a posição do corpo indica que o cadáver foi movido depois da fixação.',
         'Rigidez só em face, nuca e braços indica poucas horas; rigidez completa afasta "duas horas de morte".',
       ],
       pegadinhas: [

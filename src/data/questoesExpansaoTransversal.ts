@@ -1103,7 +1103,7 @@ export const QUESTOES_EXPANSAO_TRANSVERSAL: Questao[] = [
     conceitoChave: 'Art. 90 CTB: sinalização insuficiente ou incorreta = NÃO se aplicam sanções, e o órgão viário responde pela falha.',
     padraoCobranca: 'CEBRASPE / PRF / FSADU: literalidade do Art. 90 do CTB.',
     padraoErroExplorado: 'Achar que o motorista deve adivinhar a regra mesmo com placa apagada/encoberta.',
-    armadilhaIdentificada: 'A parte final sobre responsabilidade do órgão de trânsito faz alguns candidatos marcarem Errado por desconfiança, mas está literal no § 1º!',
+    armadilhaIdentificada: 'Marcar Errado por desconfiar da parte final, sobre a responsabilidade do órgão de trânsito, que está literal no § 1º.',
     estrategiaResolucao: 'Placa sumiu, caiu ou está incorreta? Art. 90 CTB = ZERO sanção ao motorista + responsabilidade do órgão viário.',
     nivelDificuldade: 'Fácil',
     statusLegislacao: 'VIGENTE',

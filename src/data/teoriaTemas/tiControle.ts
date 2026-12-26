@@ -189,7 +189,7 @@ export const AULAS_INGLES_TECNICO: TopicoTeoriaItem[] = [
     subtitulo: 'Estratégias de leitura, conectivos, modais, voz passiva, falsos cognatos e vocabulário da área',
     disciplina: 'lingua-estrangeira',
     base: ['Edital 01/2026 do Governo do Maranhão (FCC), Auditor da STC, áreas T.I. e Engenharia: Inglês Técnico', 'MURPHY, R. English Grammar in Use', 'INTOSAI, ISACA e NIST: glossários públicos'],
-    resumo: 'A prova cobra leitura, e não conversa. Quem reconhece verbo modal, conectivo e termo da área entende o texto sem traduzir palavra por palavra.',
+    resumo: 'O foco é leitura, e não conversa. Quem reconhece verbo modal, conectivo e termo da área entende o texto sem traduzir palavra por palavra.',
     secoes: [
       ['Ler com método', 'Skimming é passar os olhos para captar a ideia geral: título, primeira frase de cada parágrafo, conclusão. Scanning é procurar dado específico, como data ou número. Leia primeiro a pergunta. Use cognatos, contexto e formação de palavras: -tion (ação), -ness (qualidade), -less (sem), -ful (cheio de), un-, in-, mis- (erro). “Misstatement” é distorção; “ownership”, propriedade ou responsabilidade; “trustworthiness”, confiabilidade.', ['Ideia geral: skim. Dado: scan.']],
       ['Modais', 'Must e shall indicam obrigação em norma técnica. Should é recomendação. May é permissão ou possibilidade. Can é capacidade ou possibilidade. Must not é proibição; do not have to e need not são ausência de obrigação. Trocar must not por “não precisa” é erro. Em contratos e normas da ISO, shall equivale a requisito, should, a recomendação.', ['Must not proíbe. Don’t have to dispensa.']],

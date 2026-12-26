@@ -263,7 +263,7 @@ export const MODULO_DIREITO_CIVIL: ModuloDisciplinaTeoria = {
         'Art. 1.225: rol dos direitos reais',
       ],
       resumo:
-        'Posse é situação de fato protegida pelo direito; propriedade é o direito. Quem conserva a coisa em nome de outro, como o caseiro, é detentor, e não possuidor. Na usucapião, a prova cobra prazos. Imóvel se transfere com registro; móvel, com a entrega.',
+        'Posse é situação de fato protegida pelo direito; propriedade é o direito. Quem conserva a coisa em nome de outro, como o caseiro, é detentor, e não possuidor. Na usucapião, guarde os prazos. Imóvel se transfere com registro; móvel, com a entrega.',
       secoes: [
         [
           'Classificação dos bens',

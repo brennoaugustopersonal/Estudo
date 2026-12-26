@@ -25,7 +25,7 @@ test('na regressão linear, a inclinação da reta tem o sinal da correlação',
 });
 
 test('aula e questão de treino não atribuem hábito à banca sem fonte', () => {
-  const habito = /\bbancas? (trocam?|invertem?|misturam?|confundem?|exploram?|tentam?|testam?|afirmam?|embaralham?|narram?|descrevem?|chamam?|dizem|diz|cobram?|descontam?|corrigem?|corrige|querem?|quer|pontuam?|procuram?|esperam?|valorizam?|costumam?)\b|\bpadr[ãa]o (cebraspe|fgv|fcc|fsadu|uema)[^:]{0,25}: *(cobra|usa|troca)|\balternativas?\b[^.;]{0,60}\bcostumam? (ser|estar) (a |as )?(errad|cert|corret)|\bresposta\b[^.;]{0,40}\bcostuma estar (entre|depois)|\bcostumam? (tornar o item|indicar) err/i;
+  const habito = /\bbancas? (trocam?|invertem?|misturam?|confundem?|exploram?|tentam?|testam?|afirmam?|embaralham?|narram?|descrevem?|chamam?|dizem|diz|cobram?|descontam?|corrigem?|corrige|querem?|quer|pontuam?|procuram?|esperam?|valorizam?|costumam?)\b|\bpadr[ãa]o (cebraspe|fgv|fcc|fsadu|uema)[^:]{0,25}: *(cobra|usa|troca)|\balternativas?\b[^.;]{0,60}\bcostumam? (ser|estar) (a |as )?(errad|cert|corret)|\bresposta\b[^.;]{0,40}\bcostuma estar (entre|depois)|\bcostumam? (tornar o item|indicar) err|\b(a prova|as provas|o examinador|o cebraspe|os editais[^.]{0,25}) (cobram?|querem?|pedem? conta|avalia|procura|trocam)\b|\bbancas usam\b|centro da prova|jeito cl[áa]ssico|candidatos? (leigo|marcarem)/i;
   const textos = [
     ...AULAS.map((a) => [a.id, JSON.stringify(a)]),
     ...QUESTOES_DATA.filter((q) => q.tipo !== 'REAL').map((q) => [q.id, JSON.stringify(q)]),

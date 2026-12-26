@@ -251,7 +251,7 @@ export const AULAS_GESTAO_ESTRATEGIA = [
     disciplina,
     base: [EDITAL, 'Balanço Patrimonial, DRE e Demonstração dos Fluxos de Caixa (Lei nº 6.404/1976)', 'Índices de análise econômico-financeira'],
     resumo:
-      'Lucro não é caixa. O lucro segue a competência; o caixa, o dinheiro que entra e sai. A partir daí, a prova pede conta simples: capital de giro, ciclo financeiro, ponto de equilíbrio e índices.',
+      'Lucro não é caixa. O lucro segue a competência; o caixa, o dinheiro que entra e sai. A partir daí, pratique as contas simples: capital de giro, ciclo financeiro, ponto de equilíbrio e índices.',
     secoes: [
       ['Fluxo de caixa', 'Registra entradas e saídas de dinheiro num período. O realizado olha para trás; o projetado antecipa sobras e faltas. Na demonstração oficial há três atividades: operacionais (vendas, salários, fornecedores), de investimento (compra e venda de imobilizado) e de financiamento (empréstimos, aportes, dividendos). O método direto mostra recebimentos e pagamentos; o indireto parte do lucro e ajusta o que não mexeu no caixa, como a depreciação.', ['Depreciação reduz o lucro, mas não sai do caixa.']],
       ['Capital de giro e ciclos', 'Capital circulante líquido = ativo circulante − passivo circulante. Ciclo operacional = prazo médio de estocagem + prazo médio de recebimento. Ciclo financeiro (ou de caixa) = ciclo operacional − prazo médio de pagamento. Quanto maior o ciclo financeiro, mais dinheiro próprio ou emprestado é preciso. Para reduzi-lo: girar o estoque mais rápido, receber antes ou pagar depois.', ['Estoque 40 + recebimento 30 − pagamento 25 = 45 dias de ciclo financeiro.']],

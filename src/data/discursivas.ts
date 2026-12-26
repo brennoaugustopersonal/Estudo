@@ -219,7 +219,7 @@ const CASOS_DISCURSIVOS_BASE: ProvaDiscursivaCaso[] = [
       { criterio: 'Coesão, Clareza Técnica e Padrão CEBRASPE', pesoMaximo: 2, descricao: 'Texto objetivo respondendo sequencialmente aos três tópicos.' },
     ],
     dicasRedacaoBanca: [
-      'O CEBRASPE avalia rigorosamente a resposta direta a cada item do comando na ordem apresentada.',
+      'Responda diretamente a cada item do comando, na ordem apresentada.',
       'Diferencie RIF do COAF (dispensa ordem judicial) de quebra integral de extratos bancários diretamente junto aos bancos (exige ordem judicial).',
     ],
   },

@@ -16,7 +16,7 @@ export const AULAS_ENFERMAGEM_CLINICA: TopicoTeoriaItem[] = [
     disciplina,
     base: [EDITAL, 'Anatomia humana: terminologia de uso corrente'],
     resumo:
-      'A prova cobra localização e trajeto. Saiba dizer onde fica cada órgão, qual é o caminho do sangue no coração e o caminho do ar até o alvéolo. Com isso, você acerta também as questões de injeção, sonda e ausculta.',
+      'Estude localização e trajeto. Saiba dizer onde fica cada órgão, qual é o caminho do sangue no coração e o caminho do ar até o alvéolo. Com isso, você acerta também as questões de injeção, sonda e ausculta.',
     secoes: [
       ['Posição e planos', 'Na posição anatômica, a pessoa está em pé, de frente, com os braços ao longo do corpo e as palmas para a frente. O plano sagital separa direita e esquerda. O plano frontal, ou coronal, separa a frente das costas. O plano transversal separa a parte de cima da parte de baixo. Proximal é o que está mais perto da raiz do membro; distal, o que está mais longe. Medial fica perto da linha média; lateral, afastado dela.', ['O punho é distal em relação ao cotovelo', 'A ulna é medial e o rádio é lateral']],
       ['Cavidades e quadrantes', 'O diafragma separa a cavidade torácica da abdominal. No abdome, o quadrante superior direito abriga o fígado e a vesícula biliar. O superior esquerdo tem o baço e a maior parte do estômago. O inferior direito tem o ceco e o apêndice. O inferior esquerdo tem o colo sigmoide. Dor que se fixa no quadrante inferior direito faz pensar em apendicite.', ['Fígado: superior direito', 'Baço: superior esquerdo', 'Apêndice: inferior direito']],

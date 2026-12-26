@@ -422,7 +422,7 @@ export const QUESTOES_EXPANSAO_PCMA_1: Questao[] = [
     conceitoChave: 'Súmula 567 (câmera ≠ crime impossível) + Súmula 582 (amotio = consumado com inversão da posse).',
     padraoCobranca: 'FGV e CEBRASPE: casos práticos testando Súmulas 567 e 582 do STJ juntas.',
     padraoErroExplorado: 'Marcar "furto tentado" porque os bens foram recuperados em seguida.',
-    armadilhaIdentificada: 'A recuperação imediata dos bens induz o candidato leigo à tentativa.',
+    armadilhaIdentificada: 'Tomar a recuperação imediata dos bens como prova de tentativa.',
     estrategiaResolucao: 'Inverteu a posse do bem? Já está CONSUMADO (Teoria da Amotio), mesmo com perseguição imediata.',
     nivelDificuldade: 'Médio',
     statusLegislacao: 'VIGENTE',

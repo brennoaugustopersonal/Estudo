@@ -154,7 +154,7 @@ export const QUESTOES_MILITARES: Questao[] = [
     explicacao:
       'Na diluição, o número de mols do soluto permanece constante: C₁V₁ = C₂V₂. Substituindo: 5 · 2 = 1 · V₂ ⇒ V₂ = 10 L. O comando pergunta o volume de água ADICIONADO: V_água = V₂ − V₁ = 10 − 2 = 8 L.',
     conceitoChave: 'Fórmula de diluição C₁V₁ = C₂V₂ diferenciando V₂ (final) de V_água adicionada.',
-    armadilha: 'Marcar V₂ (10 L) quando a banca pede expressamente o volume ADICIONADO (V₂ − V₁).',
+    armadilha: 'Marcar V₂ (10 L) quando o enunciado pede expressamente o volume ADICIONADO (V₂ − V₁).',
     estrategia: 'Sublinhe a palavra "adicionado" no enunciado e execute sempre a subtração final.',
     dificuldade: 'Fácil',
     fonteUrl: 'https://www.uema.br/',

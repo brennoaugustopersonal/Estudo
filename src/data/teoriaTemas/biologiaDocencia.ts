@@ -111,7 +111,7 @@ export const AULAS_BIOLOGIA_DOCENCIA: TopicoTeoriaItem[] = [
     mnemonicos: [['FAND', 'Fixação, Amonificação, Nitrificação, Desnitrificação', 'Ordem do ciclo do nitrogênio.'], ['Some vem antes de Bacter', 'NitroSOMonas e NitroBACTER', 'Nitrito primeiro, nitrato depois.']],
     dicas: ['Plantar feijão entre o milho aproveita a fixação de nitrogênio.', 'Camada de ozônio e efeito estufa são problemas diferentes.'],
     pegadinhas: [['Pirâmide de energia nunca se inverte.', 'Aplicar a regra à pirâmide de números.'], ['O solo amazônico é, em geral, pobre.', 'Deduzir fertilidade pelo tamanho da floresta.'], ['Nicho é função e modo de vida.', 'Usá-lo como sinônimo de habitat.']],
-    armadilha: 'Bioacumulação ocorre em um organismo. Biomagnificação ocorre ao longo da cadeia. As provas trocam os nomes.',
+    armadilha: 'Bioacumulação ocorre em um organismo. Biomagnificação ocorre ao longo da cadeia. Não troque os nomes.',
     exemplo: { titulo: 'Peixe com mercúrio', cenario: 'Em um rio com garimpo, o mercúrio é medido em algas, peixes pequenos, peixes carnívoros e pessoas.', passos: ['A concentração cresce de um nível ao outro.', 'Quem come peixe carnívoro ingere mais.', 'Comunidades ribeirinhas são as mais atingidas.', 'A turma relaciona o dado a saúde, renda e justiça ambiental.'], conclusao: 'É biomagnificação. A resposta exige controle do garimpo, e não só orientação de dieta.' },
     quiz: [['A bactéria Rhizobium atua na:', ['desnitrificação', 'fixação do nitrogênio', 'fermentação', 'fotossíntese'], 1, 'Vive em nódulos de raízes de leguminosas.'], ['O aumento de poluente ao longo da cadeia é:', ['eutrofização', 'biomagnificação', 'sucessão', 'amensalismo'], 1, 'Os carnívoros do topo concentram mais.']],
   }),
