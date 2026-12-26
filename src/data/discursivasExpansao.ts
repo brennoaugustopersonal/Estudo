@@ -115,7 +115,7 @@ export const CASOS_DISCURSIVOS_EXPANSAO: ProvaDiscursivaCaso[] = [
     contextoCasoPratico:
       'Na análise contábil de organização investigada por fraude licitatória, constatou-se Ativo Circulante de R$ 900.000 (sendo R$ 300.000 em estoques superavaliados) e Passivo Circulante de R$ 600.000, além da omissão proposital de duplicatas a pagar no balanço patrimonial.',
     perguntaComando:
-      'Explique tecnicamente: (1) o cálculo da Liquidez Corrente (LC) e da Liquidez Seca (LS) segundo os dados apresentados; (2) o impacto da exclusão dos estoques superavaliados; e (3) a violação aos princípios da fidedignidade e da oportunidade (NBC TG Estrutura Conceitual).',
+      'Explique tecnicamente: (1) o cálculo da Liquidez Corrente (LC) e da Liquidez Seca (LS) segundo os dados apresentados; (2) o impacto da exclusão dos estoques superavaliados; e (3) a violação à representação fidedigna (NBC TG Estrutura Conceitual).',
     padraoRespostaOficial:
       'A Liquidez Corrente (LC = Ativo Circulante / Passivo Circulante) equivale a 900.000 / 600.000 = 1,50, indicando aparente folga financeira. Já a Liquidez Seca (LS = [Ativo Circulante − Estoques] / Passivo Circulante) cai para 600.000 / 600.000 = 1,00, evidenciando dependência crítica de estoques possivelmente superavaliados para honrar dívidas de curto prazo. A omissão deliberada de passivos viola a representação fidedigna (completa, neutra e livre de erro material), distorcendo artificialmente o Patrimônio Líquido e configurando indício de fraude contábil sujeito a investigação financeira.',
     criteriosAvaliacao: [

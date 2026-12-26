@@ -652,7 +652,7 @@ A jornada do guarda municipal de Imperatriz é de 44 horas semanais. | A jornada
     fatos: `
 A Polícia Civil é dirigida por delegado de carreira. | A Polícia Civil é dirigida por membro do Ministério Público. | Art. 144, § 4º, da CF. Na lei estadual, o Delegado-Geral é delegado da ativa com 10 anos de atividade policial (Lei nº 8.508/2006, art. 7º). A lei nacional fala em classe mais elevada (Lei nº 14.735/2023, art. 8º).
 A Polícia Civil não apura crime militar. | A Polícia Civil apura também o crime militar praticado no estado. | Art. 144, § 4º, da CF. Os crimes militares são apurados pela polícia judiciária militar.
-A Polícia Civil do Maranhão subordina-se ao Governador do Estado. | A Polícia Civil do Maranhão subordina-se ao Tribunal de Justiça. | Art. 144, § 6º, da CF, que inclui as polícias militares, os bombeiros militares e as polícias penais estaduais.
+A Polícia Civil do Maranhão subordina-se ao Governador do Estado. | A Polícia Civil do Maranhão subordina-se ao Tribunal de Justiça. | Art. 144, § 6º, da CF: as polícias civis subordinam-se aos Governadores, assim como as polícias militares, os bombeiros militares e as polícias penais estaduais.
 O Delegado-Geral é nomeado pelo Governador. | O Delegado-Geral é nomeado pelo Ministro da Justiça. | Art. 8º da Lei nº 14.735/2023.
 A hierarquia e a disciplina são princípios da Polícia Civil. | A hierarquia e a disciplina são princípios só das corporações militares. | Art. 3º, III e IV, da Lei Estadual nº 8.508/2006.
 A lei orgânica da Polícia Civil estadual é de iniciativa do Governador. | A lei orgânica da Polícia Civil estadual é de iniciativa do Delegado-Geral. | Art. 3º da Lei nº 14.735/2023, observadas as normas gerais da lei federal.`,

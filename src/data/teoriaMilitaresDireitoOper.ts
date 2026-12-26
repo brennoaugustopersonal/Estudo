@@ -516,7 +516,7 @@ export const TEORIA_MILITARES_DIREITO_OPER: ModuloDisciplinaTeoria[] = [
             pontosChave: [
               'Constituições promulgadas (democráticas): 1891, 1934, 1946 e 1988.',
               'Constituições outorgadas (impostas): 1824, 1937 e 1967 (e EC 1/69). A de 1967 foi votada por um Congresso pressionado pelo regime; por isso a maioria a trata como outorgada.',
-              'Desde 1988, as Polícias Militares e Corpos de Bombeiros Militares são forças auxiliares e reserva do Exército (Art. 144, §6º).',
+              'Na Constituição de 1988, as Polícias Militares e os Corpos de Bombeiros Militares são forças auxiliares e reserva do Exército (art. 144, § 6º).',
             ],
           },
         ],
