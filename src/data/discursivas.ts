@@ -175,7 +175,7 @@ const CASOS_DISCURSIVOS_BASE: ProvaDiscursivaCaso[] = [
       { criterio: 'Adequação Formal, Clareza e Precisão Técnica do CTB', pesoMaximo: 4, descricao: 'Diferenciar corretamente medidas administrativas (art. 269) de penalidades (art. 256).' },
     ],
     dicasRedacaoBanca: [
-      'Memorize o macete do CTB: Medidas Administrativas começam com "R" ou "T" (Retenção, Remoção, Recolhimento, Transbordo, Teste) e são aplicadas pelo Agente no local; Penalidades (Advertência, Multa, Suspensão, Cassação) são aplicadas pela Autoridade de Trânsito.',
+      'Memorize o macete do CTB: Medidas Administrativas começam com "R" ou "T" (Retenção, Remoção, Recolhimento, Transbordo, Teste) e são aplicadas pelo Agente no local; Penalidades (Advertência, Multa, Suspensão, Cassação, Curso de reciclagem) são aplicadas pela Autoridade de Trânsito.',
       'A Lei 14.071/2020 tornou a advertência por escrito OBRIGATÓRIA para infrações leves e médias, se não houve nenhuma outra infração em 12 meses — nunca se aplica a graves ou gravíssimas.',
     ],
   },

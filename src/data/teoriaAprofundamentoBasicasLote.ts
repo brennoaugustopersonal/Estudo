@@ -1280,7 +1280,7 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_LOTE: Record<string, ConteudoAprofund
       {
         titulo: '2. Matemática Financeira: Juros Simples vs Juros Compostos & Taxas Equivalentes',
         conteudo:
-          'Nos Juros Simples (regime linear / progressão aritmética): os juros incidem sempre sobre o capital inicial → J = C·i·t e M = C(1 + i·t). Taxas proporcionais coincidem com equivalentes (1% ao mês = 12% ao ano). Nos Juros Compostos (capitalização exponencial / progressão geométrica): juros incidem sobre o montante acumulado → M = C(1 + i)ᵗ e J = M − C. ATENÇÃO: nos juros compostos, a taxa equivalente anual NÃO é 12 × taxa mensal, mas sim (1 + i_anual) = (1 + i_mensal)¹² — sempre MAIOR que a simples proporcional (exceto quando t=1)! Taxa Real (r) descontando a inflação (I) pela Equação de Fisher: (1 + i_aparente) = (1 + r)·(1 + I)!',
+          'Nos Juros Simples (regime linear / progressão aritmética): os juros incidem sempre sobre o capital inicial → J = C·i·t e M = C(1 + i·t). Taxas proporcionais coincidem com equivalentes (1% ao mês = 12% ao ano). Nos Juros Compostos (capitalização exponencial / progressão geométrica): juros incidem sobre o montante acumulado → M = C(1 + i)ᵗ e J = M − C. ATENÇÃO: nos juros compostos, a taxa equivalente anual NÃO é 12 × taxa mensal, mas sim (1 + i_anual) = (1 + i_mensal)¹² — sempre MAIOR que a simples proporcional! Taxa Real (r) descontando a inflação (I) pela Equação de Fisher: (1 + i_aparente) = (1 + r)·(1 + I)!',
         pontosChave: [
           'Para t = 1 período (ex.: 1 mês na taxa mensal), Juros Simples = Juros Compostos!',
           'Desconto da inflação NÃO é subtração direta (r ≈ i − I é só aproximação; exato é (1+i)/(1+I) − 1).',

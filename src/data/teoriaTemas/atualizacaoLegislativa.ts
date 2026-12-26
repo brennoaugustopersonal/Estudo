@@ -105,7 +105,7 @@ export const MODULO_ATUALIZACAO_LEGISLATIVA: ModuloDisciplinaTeoria = {
         'Leis 15.383, 15.384, 15.411, 15.412 e 15.438, de 2026: Maria da Penha; Lei 15.587, de 15/12/2026: fauna',
       ],
       resumo:
-        'Três mudanças valem mais pontos: a audiência de custódia por videoconferência, os critérios escritos de periculosidade na preventiva e a tabela nova de progressão. Na Lei Maria da Penha, o delegado pode mandar colocar tornozeleira onde não há sede de comarca.',
+        'Três mudanças pedem mais atenção: a audiência de custódia por videoconferência, os critérios escritos de periculosidade na preventiva e a tabela nova de progressão. Na Lei Maria da Penha, o delegado pode mandar colocar tornozeleira onde não há sede de comarca.',
       secoes: [
         [
           'Audiência de custódia',
