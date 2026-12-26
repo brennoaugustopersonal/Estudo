@@ -202,13 +202,13 @@ export function gerarQuestoesTiInformatica(): Questao[] {
     { proto: 'HTTPS', porta: '443', transp: 'TCP', camada: 'Aplicação', funcao: 'transferência segura de páginas web cifrada sobre TLS/SSL' },
     { proto: 'SSH', porta: '22', transp: 'TCP', camada: 'Aplicação', funcao: 'acesso remoto seguro por linha de comando com criptografia' },
     { proto: 'Telnet', porta: '23', transp: 'TCP', camada: 'Aplicação', funcao: 'acesso remoto em texto claro (inseguro, sem criptografia)' },
-    { proto: 'FTP', porta: '20 (dados) e 21 (controle)', transp: 'TCP', camada: 'Aplicação', funcao: 'transferência de arquivos cliente-servidor sem criptografia nativa' },
-    { proto: 'DNS', porta: '53', transp: 'UDP (consultas) e TCP (transferência de zona)', camada: 'Aplicação', funcao: 'resolução de nomes de domínio em endereços IP' },
-    { proto: 'SMTP', porta: '25 / 587 (submissão)', transp: 'TCP', camada: 'Aplicação', funcao: 'envio/encaminhamento de mensagens de correio eletrônico' },
-    { proto: 'POP3', porta: '110 (995 com TLS)', transp: 'TCP', camada: 'Aplicação', funcao: 'recebimento de e-mails com download local (padrão remove do servidor)' },
-    { proto: 'IMAP', porta: '143 (993 com TLS)', transp: 'TCP', camada: 'Aplicação', funcao: 'acesso e sincronização de e-mails mantendo as mensagens no servidor' },
-    { proto: 'DHCP', porta: '67 (servidor) e 68 (cliente)', transp: 'UDP', camada: 'Aplicação', funcao: 'atribuição dinâmica automática de IP, máscara, gateway e DNS' },
-    { proto: 'SNMP', porta: '161 / 162 (traps)', transp: 'UDP', camada: 'Aplicação', funcao: 'gerenciamento e monitoramento de dispositivos de rede' },
+    { proto: 'FTP', porta: '20 para dados e 21 para controle', transp: 'TCP', camada: 'Aplicação', funcao: 'transferência de arquivos cliente-servidor sem criptografia nativa' },
+    { proto: 'DNS', porta: '53', transp: 'UDP nas consultas e TCP na transferência de zona', camada: 'Aplicação', funcao: 'resolução de nomes de domínio em endereços IP' },
+    { proto: 'SMTP', porta: '25, ou 587 para submissão', transp: 'TCP', camada: 'Aplicação', funcao: 'envio/encaminhamento de mensagens de correio eletrônico' },
+    { proto: 'POP3', porta: '110, ou 995 com TLS', transp: 'TCP', camada: 'Aplicação', funcao: 'recebimento de e-mails com download local (padrão remove do servidor)' },
+    { proto: 'IMAP', porta: '143, ou 993 com TLS', transp: 'TCP', camada: 'Aplicação', funcao: 'acesso e sincronização de e-mails mantendo as mensagens no servidor' },
+    { proto: 'DHCP', porta: '67 no servidor e 68 no cliente', transp: 'UDP', camada: 'Aplicação', funcao: 'atribuição dinâmica automática de IP, máscara, gateway e DNS' },
+    { proto: 'SNMP', porta: '161, ou 162 para traps', transp: 'UDP', camada: 'Aplicação', funcao: 'gerenciamento e monitoramento de dispositivos de rede' },
     { proto: 'RDP', porta: '3389', transp: 'TCP/UDP', camada: 'Aplicação', funcao: 'área de trabalho remota em sistemas Windows' },
     { proto: 'NTP', porta: '123', transp: 'UDP', camada: 'Aplicação', funcao: 'sincronização de relógios de sistemas em rede' },
     { proto: 'ICMP', porta: '', transp: 'IP', camada: 'Rede', funcao: 'mensagens de controle, diagnóstico e erro (ex.: utilitários ping e traceroute)' },
@@ -218,7 +218,12 @@ export function gerarQuestoesTiInformatica(): Questao[] {
   const portaDe = (p: (typeof protocolosRedes)[number]) => (p.porta ? `porta ${p.porta}, ${p.transp}` : `sem porta, direto sobre ${p.transp}`);
   for (let i = 0; i < protocolosRedes.length; i++) {
     const pr = protocolosRedes[i];
-    const outros = protocolosRedes.filter((_, idx) => idx !== i);
+    // Os vizinhos da lista são os mais parecidos (e-mail com e-mail, acesso remoto com acesso remoto).
+    const outros = protocolosRedes
+      .map((p, idx) => ({ p, d: Math.abs(idx - i) }))
+      .filter(({ d }) => d > 0)
+      .sort((x, y) => x.d - y.d)
+      .map(({ p }) => p);
     const b1 = bancas[i % bancas.length];
     const b2 = bancas[(i + 2) % bancas.length];
 
@@ -236,16 +241,16 @@ export function gerarQuestoesTiInformatica(): Questao[] {
         topicoId: i % 2 === 0 ? 'ti-redes-protocolos-pf' : 'redes-internet',
         topicoNome: 'Protocolos de Redes, Portas Padrão e Camadas TCP/IP',
         enunciado: `Na arquitetura TCP/IP, qual opção descreve o protocolo ${pr.proto}?`,
-        corretaTexto: `${maiuscula(pr.funcao)} (${portaDe(pr)}).`,
+        corretaTexto: `${maiuscula(pr.funcao)}; ${portaDe(pr)}.`,
         corretaJust: `É o ${pr.proto}, da camada de ${pr.camada}: ${portaDe(pr)}.`,
         distratores: [
-          { texto: `${maiuscula(outros[0].funcao)} (${portaDe(outros[0])}).`, just: `Essas características pertencem ao protocolo ${outros[0].proto}.` },
-          { texto: `${maiuscula(outros[1].funcao)} (${portaDe(outros[1])}).`, just: `Essas características pertencem ao protocolo ${outros[1].proto}.` },
-          { texto: `${maiuscula(outros[2].funcao)} (${portaDe(outros[2])}).`, just: `Essas características pertencem ao protocolo ${outros[2].proto}.` },
+          { texto: `${maiuscula(outros[0].funcao)}; ${portaDe(outros[0])}.`, just: `Essas características pertencem ao protocolo ${outros[0].proto}.` },
+          { texto: `${maiuscula(outros[1].funcao)}; ${portaDe(outros[1])}.`, just: `Essas características pertencem ao protocolo ${outros[1].proto}.` },
+          { texto: `${maiuscula(outros[2].funcao)}; ${portaDe(outros[2])}.`, just: `Essas características pertencem ao protocolo ${outros[2].proto}.` },
         ],
-        explicacao: `O ${pr.proto} atua na camada de ${pr.camada} (${portaDe(pr)}). Serve para ${pr.funcao}.`,
-        conceitoChave: `${pr.proto} (${portaDe(pr)}): ${pr.funcao}.`,
-        armadilha: `Trocar as características de ${pr.proto} pelas de ${outros[0].proto}, ou inverter TCP e UDP.`,
+        explicacao: `O ${pr.proto} atua na camada de ${pr.camada}: ${portaDe(pr)}. Serve para ${pr.funcao}.`,
+        conceitoChave: `${pr.proto}: ${portaDe(pr)}. Função: ${pr.funcao}.`,
+        armadilha: `Trocar as características de ${pr.proto} pelas de ${outros[0].proto}, ${pr.porta ? 'ou inverter TCP e UDP' : 'ou atribuir porta a quem não usa'}.`,
         estrategia: pr.porta ? `Associe ${pr.proto} à porta ${pr.porta}.` : `Lembre que ${pr.proto} não usa porta.`,
         dificuldade: 'Fácil',
         fonteUrl: 'https://www.cebraspe.org.br/concursos/pf_21',
@@ -325,7 +330,7 @@ export function gerarQuestoesTiInformatica(): Questao[] {
           { texto: `${outros[5].proto} (${portaDe(outros[5])}).`, just: `${outros[5].proto} serve para ${outros[5].funcao}.` },
           { texto: `${outros[6].proto} (${portaDe(outros[6])}).`, just: `${outros[6].proto} serve para ${outros[6].funcao}.` },
         ],
-        explicacao: `Para o serviço descrito (${pr.funcao}), o protocolo é o ${pr.proto}, da camada de ${pr.camada}: ${portaDe(pr)}.`,
+        explicacao: `Para ${pr.funcao}, o protocolo é o ${pr.proto}, da camada de ${pr.camada}: ${portaDe(pr)}.`,
         conceitoChave: `${pr.funcao} = ${pr.proto}.`,
         armadilha: 'Trocar protocolos de mesma camada.',
         estrategia: 'Relacione a função ao protocolo e confira a porta.',

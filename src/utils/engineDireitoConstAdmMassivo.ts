@@ -90,6 +90,9 @@ interface CasoRemedio {
   detalheChave: string;
   /** Cada alternativa errada com o motivo do erro. */
   distratores: [texto: string, motivo: string][];
+  /** Quando o caso não é de escolha do remédio constitucional. */
+  armadilha?: string;
+  estrategia?: string;
 }
 
 const CASOS_REMEDIOS: CasoRemedio[] = [
@@ -207,6 +210,8 @@ const CASOS_REMEDIOS: CasoRemedio[] = [
     remedioCorreto: 'A entrada foi ilegal, e a prova é ilícita',
     fundamento: 'Art. 5º, XI e LVI, da CF/88 e Tema 280 do STF',
     detalheChave: 'Mesmo em crime permanente, entrar sem mandado exige fundadas razões anteriores à entrada, que indiquem flagrante. A denúncia anônima, sozinha, não basta.',
+    armadilha: 'Achar que o crime permanente ou a droga encontrada depois legitimam a entrada sem mandado.',
+    estrategia: 'Pergunte o que os policiais sabiam antes de entrar. Sem fundadas razões anteriores, a entrada é ilegal.',
     distratores: [
       ['A entrada foi legal, porque o tráfico é crime permanente', 'O crime permanente não dispensa as fundadas razões anteriores à entrada (Tema 280).'],
       ['A entrada foi legal, porque a droga encontrada confirmou a denúncia', 'O que se acha depois não legitima a entrada. As razões precisam existir antes.'],
@@ -219,6 +224,8 @@ const CASOS_REMEDIOS: CasoRemedio[] = [
     remedioCorreto: 'A diligência é ilegal, por causa do horário',
     fundamento: 'Art. 5º, XI, da CF/88 e art. 22, § 1º, III, da Lei 13.869/2019',
     detalheChave: 'Ordem judicial só autoriza a entrada durante o dia. À noite, sem consentimento, só em flagrante delito, desastre ou para prestar socorro. Cumprir o mandado depois das 21h ou antes das 5h pode ser crime de abuso de autoridade.',
+    armadilha: 'Parar na existência do mandado e esquecer o horário da diligência.',
+    estrategia: 'Separe as duas perguntas: havia autorização para entrar? O horário era permitido?',
     distratores: [
       ['A diligência é legal, porque havia ordem judicial', 'A Constituição limita ao dia a entrada por ordem judicial.'],
       ['A diligência é legal, se duas testemunhas acompanharem a busca', 'A presença de testemunhas não corrige o horário proibido.'],
@@ -231,6 +238,8 @@ const CASOS_REMEDIOS: CasoRemedio[] = [
     remedioCorreto: 'A investigação cabe à Polícia Federal, sem prejuízo da atuação dos órgãos estaduais',
     fundamento: 'Art. 144, § 1º, I, b, da CF/88',
     detalheChave: 'A Polícia Federal apura infrações de repercussão interestadual ou internacional que exijam repressão uniforme. A Constituição ressalva as atribuições das polícias estaduais e do Ministério Público.',
+    armadilha: 'Ver a palavra “interestadual” e pensar na Polícia Rodoviária Federal.',
+    estrategia: 'Procure dois sinais: repercussão interestadual ou internacional e necessidade de repressão uniforme. Juntos, levam à Polícia Federal.',
     distratores: [
       ['A investigação cabe à Polícia Rodoviária Federal, por envolver mais de um Estado', 'A Polícia Rodoviária Federal faz policiamento ostensivo de rodovias, ferrovias e hidrovias federais.'],
       ['A investigação cabe só à Polícia Civil do Estado em que o crime começou', 'A repercussão interestadual com necessidade de repressão uniforme atrai a Polícia Federal.'],
@@ -372,8 +381,8 @@ export function gerarQuestoesConstAdmMassivo(): Questao[] {
           distratores: r.distratores.map(([texto, motivo]) => ({ texto, just: motivo })),
           explicacao: `${r.remedioCorreto}. ${r.detalheChave} Fundamento: ${r.fundamento}.`,
           conceitoChave: r.fundamento,
-          armadilha: 'Confundir cabimento de HC, HD, MS, MI e Ação Popular ou flexibilizar a reserva de jurisdição domiciliar.',
-          estrategia: 'Identifique o bem jurídico violado: locomoção (HC), dado pessoal/recusa (HD), direito líquido e certo residual (MS), omissão normativa (MI), patrimônio público por cidadão (AP).',
+          armadilha: r.armadilha ?? 'Confundir cabimento de HC, HD, MS, MI e Ação Popular.',
+          estrategia: r.estrategia ?? 'Identifique o bem jurídico violado: locomoção (HC), dado pessoal/recusa (HD), direito líquido e certo residual (MS), omissão normativa (MI), patrimônio público por cidadão (AP).',
           dificuldade: 'Médio',
           fonteUrl: URL_CF,
           fonteNome: r.fundamento,
@@ -400,8 +409,8 @@ export function gerarQuestoesConstAdmMassivo(): Questao[] {
           justC: ehCerto ? `CORRETA. ${r.detalheChave}` : `INCORRETA. A conclusão correta é: ${r.remedioCorreto}.`,
           justE: ehCerto ? `INCORRETA. O item está certo. Fundamento: ${r.fundamento}.` : `CORRETA. ${motivoErrada}`,
           conceitoChave: r.fundamento,
-          armadilha: 'Trocar o remédio constitucional adequado ou ignorar súmula do STF/STJ.',
-          estrategia: 'Verifique primeiro se há ameaça à locomoção, recusa de dados pessoais, omissão legislativa ou lesão ao patrimônio público.',
+          armadilha: r.armadilha ?? 'Trocar o remédio constitucional adequado ou ignorar súmula do STF/STJ.',
+          estrategia: r.estrategia ?? 'Verifique primeiro se há ameaça à locomoção, recusa de dados pessoais, omissão legislativa ou lesão ao patrimônio público.',
           dificuldade: 'Médio',
           fonteUrl: URL_CF,
           fonteNome: r.fundamento,

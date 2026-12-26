@@ -119,6 +119,7 @@ export function gerarQuestoesExatasTiContabMassivo(): Questao[] {
       );
 
       const ehCerto = (i + k) % 2 === 0;
+      const ehRetificadora = /retificadora|dedução/i.test(c.grupo);
       lista.push(
         criarCE({
           id: `ex-cont-ce-${seq++}`,
@@ -137,8 +138,8 @@ export function gerarQuestoesExatasTiContabMassivo(): Questao[] {
           justC: ehCerto ? `CORRETA. ${c.dica}` : `INCORRETA. A conta tem natureza ${c.natureza} (aumenta a ${aumentaCom}).`,
           justE: ehCerto ? `INCORRETA. A classificação e o mecanismo de débito/crédito estão exatos.` : `CORRETA. A natureza da conta foi invertida na assertiva.`,
           conceitoChave: `Partidas Dobradas — ${c.nome}`,
-          armadilha: 'Inverter natureza de contas retificadoras (Depreciação Acumulada, PECLD, Ações em Tesouraria).',
-          estrategia: 'Retificadora sempre tem natureza OPOSTA ao grupo que reduz.',
+          armadilha: ehRetificadora ? 'Dar à conta retificadora a natureza do grupo em que ela aparece.' : 'Decidir pelo nome da conta, sem ver a que grupo ela pertence.',
+          estrategia: ehRetificadora ? 'Retificadora sempre tem natureza OPOSTA à do grupo que reduz.' : 'Ache o grupo primeiro: ativo e despesa são devedores; passivo, patrimônio líquido e receita são credores.',
           dificuldade: 'Médio',
           fonteUrl: URL_CPC,
           fonteNome: 'Lei 6.404/76 e CPC 00',

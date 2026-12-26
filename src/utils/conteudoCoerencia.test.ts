@@ -100,3 +100,18 @@ test('toda matéria aparece com nome de gente, não com o código interno', () =
   const codigos = new Set([...QUESTOES_DATA, ...BANCO_PROVAS.questoes].filter((q) => /^[a-z]+(-[a-z]+)*$/.test(q.disciplinaNome)).map((q) => q.disciplinaNome));
   assert.deepEqual([...codigos], []);
 });
+
+test('a dica da questão fala do mesmo assunto do caso', () => {
+  const erros = QUESTOES_DATA.flatMap((q) => {
+    const dica = `${q.armadilhaIdentificada ?? ''} ${q.estrategiaResolucao ?? ''}`;
+    if (/^ca-rem-/.test(q.id) && /policiais (entram|cumprem)|repercussão interestadual/.test(q.enunciado) && /remédio|\bHC\b|ameaça à locomoção/.test(dica)) return [`${q.id}: remédio`];
+    if (/^ex-cont-ce-/.test(q.id) && /retificadora/i.test(dica) && !/retificadora|dedução/i.test(q.enunciado)) return [`${q.id}: retificadora`];
+    return [];
+  });
+  assert.deepEqual(erros, []);
+});
+
+test('fração da pena é escrita em português correto', () => {
+  const errado = /\bmais de a (metade|terça)|\bde a metade\b/i;
+  assert.deepEqual(QUESTOES_DATA.filter((q) => errado.test(JSON.stringify(q))).map((q) => q.id), []);
+});

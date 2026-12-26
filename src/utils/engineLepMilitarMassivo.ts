@@ -8,10 +8,10 @@ const PENAS_EM_ANOS = [3, 4, 6, 8, 9, 10, 12, 14, 15, 16, 18, 20, 21, 24, 30];
 
 /** Frações do art. 83 do CP; 1/4 não existe na lei e serve de distrator. */
 const FRACOES = [
-  { valor: 1 / 3, nome: 'um terço', regra: 'É a fração de quem não é reincidente em crime doloso e tem bons antecedentes (art. 83, I).' },
-  { valor: 1 / 2, nome: 'a metade', regra: 'É a fração do reincidente em crime doloso (art. 83, II).' },
-  { valor: 2 / 3, nome: 'dois terços', regra: 'É a fração do crime hediondo ou equiparado, para quem não é reincidente específico (art. 83, V).' },
-  { valor: 1 / 4, nome: 'um quarto', regra: 'O art. 83 do Código Penal não prevê essa fração.' },
+  { valor: 1 / 3, nome: 'um terço', maisDe: 'mais de um terço', regra: 'É a fração de quem não é reincidente em crime doloso e tem bons antecedentes (art. 83, I).' },
+  { valor: 1 / 2, nome: 'a metade', maisDe: 'mais da metade', regra: 'É a fração do reincidente em crime doloso (art. 83, II).' },
+  { valor: 2 / 3, nome: 'dois terços', maisDe: 'mais de dois terços', regra: 'É a fração do crime hediondo ou equiparado, para quem não é reincidente específico (art. 83, V).' },
+  { valor: 1 / 4, nome: 'um quarto', maisDe: 'mais de um quarto', regra: 'O art. 83 do Código Penal não prevê essa fração.' },
 ];
 
 const PERFIS_COM_FRACAO = [
@@ -70,7 +70,7 @@ function livramentoCondicional(): Questao[] {
       const certa = FRACOES[perfil.fracao];
       const erradas = FRACOES.filter((f) => f !== certa);
       const meses = (f: { valor: number }) => Math.round(total * f.valor);
-      const explicacao = `${perfil.artigo}: exige-se mais de ${certa.nome} da pena. A pena de ${anos} anos tem ${total} meses, e ${certa.nome} corresponde a ${meses(certa)} meses.`;
+      const explicacao = `${perfil.artigo}: exige-se ${certa.maisDe} da pena. A pena de ${anos} anos tem ${total} meses, e ${certa.nome} corresponde a ${meses(certa)} meses.`;
       const inicio = `Condenado ${perfil.desc}, cumpre pena de ${anos} anos de reclusão.`;
       lista.push(
         criarMC({

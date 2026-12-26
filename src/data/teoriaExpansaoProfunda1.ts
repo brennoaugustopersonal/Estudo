@@ -168,7 +168,7 @@ export const TEORIA_EXPANSAO_PROFUNDA_1: Record<string, TopicoTeoriaItem[]> = {
       titulo: 'Poderes da República, Funções Essenciais à Justiça & Defesa do Estado (Arts. 44–143)',
       subtitulo: 'CPI, Medidas Provisórias, Ministério Público, Estado de Defesa x Estado de Sítio',
       artigosOuFundamentos: [
-        'Art. 58, §3º CF (CPI): Possui poderes de investigação próprios de autoridades judiciais (quebra de sigilo bancário/fiscal/dados telefônicos), mas NÃO tem reserva de jurisdição (não pode decretar prisão salvo flagrante, busca domiciliar nem interceptação telefônica)',
+        'Art. 58, §3º CF (CPI): Possui poderes de investigação próprios de autoridades judiciais (quebra de sigilo bancário/fiscal/dados telefônicos), mas não alcança os atos sob reserva de jurisdição (prisão, salvo em flagrante, busca domiciliar e interceptação telefônica)',
         'Art. 62 CF (Medida Provisória): Prazo 60 dias + prorrogação única de 60 dias; VEDADA em matéria penal, processual penal, processual civil, nacionalidade e direitos políticos',
         'Art. 127–129 CF (Ministério Público): Princípios institucionais = Unidade, Indivisibilidade e Independência Funcional; titular privativo da ação penal pública e controle externo da atividade policial',
         'Estado de Defesa (Art. 136 — decreta primeiro, submete ao Congresso em 24h; até 30d + 30d) x Estado de Sítio (Art. 137 — exige AUTORIZAÇÃO PRÉVIA do Congresso por maioria absoluta)',

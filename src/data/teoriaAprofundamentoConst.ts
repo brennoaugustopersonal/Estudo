@@ -512,7 +512,7 @@ export const TEORIA_APROFUNDAMENTO_CONST: Record<string, ConteudoAprofundadoTopi
     ],
     dicasProva: [
       'Durante o Estado de Defesa pode haver restrição ao sigilo de correspondência e prisão por crime contra o Estado por até 10 dias comunicada ao juiz.',
-      'Se a PEC ou MP for rejeitada, MP não pode ser reeditada na mesma sessão legislativa.',
+      'MP rejeitada ou que perdeu a eficácia não pode ser reeditada na mesma sessão legislativa (CF, art. 62, § 10). PEC rejeitada também não volta na mesma sessão (art. 60, § 5º).',
     ],
     pegadinhasComparadas: [
       {
@@ -520,8 +520,8 @@ export const TEORIA_APROFUNDAMENTO_CONST: Record<string, ConteudoAprofundadoTopi
         pegadinha: 'Afirmar que o Presidente decreta o Estado de Sítio e comunica ao Congresso em 24h (ERRADO — isso é Estado de Defesa!).',
       },
       {
-        certo: 'CPI pode determinar a quebra de sigilo bancário, fiscal e de registros telefônicos pretéritos.',
-        pegadinha: 'Dizer que CPI pode autorizar interceptação telefônica em tempo real (grampo) (ERRADO — reserva de jurisdição!).',
+        certo: 'CPI de Câmara Municipal não pode, por ato próprio, quebrar sigilo bancário ou fiscal.',
+        pegadinha: 'Estender à CPI municipal os poderes de quebra de sigilo das CPIs federais e estaduais.',
       },
     ],
     miniQuizFixacao: [
