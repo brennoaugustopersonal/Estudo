@@ -660,7 +660,7 @@ export function gerarQuestoesExatasTiContabMassivo(): Questao[] {
         corretaTexto: `Ambos os módulos: ${inter}. Apenas Tiro Tático: ${soA}.`,
         corretaJust: `União = ${totalEntrev} - ${nenhum} = ${totalEntrev - nenhum}. Interseção = ${nA} + ${nB} - ${totalEntrev - nenhum} = ${inter}. Apenas Tiro = ${nA} - ${inter} = ${soA}.`,
         distratores: [
-          { texto: `Ambos os módulos: ${inter + nenhum}. Apenas Tiro Tático: ${nA - inter - nenhum > 0 ? nA - inter - nenhum : soA}.`, just: 'Não descontou do total os policiais que não fizeram nenhum módulo.' },
+          { texto: `Ambos os módulos: ${inter + nenhum}. Apenas Tiro Tático: ${nA - inter - nenhum > 0 ? nA - inter - nenhum : soA}.`, just: 'Somou à interseção os policiais que não fizeram nenhum módulo.' },
           { texto: `Ambos os módulos: ${inter}. Apenas Tiro Tático: ${nA}.`, just: 'Esqueceu de subtrair a interseção para encontrar "apenas A".' },
           nB - inter === inter
             ? { texto: `Ambos os módulos: ${nB}. Apenas Tiro Tático: ${soA}.`, just: 'Tomou todos os que fizeram Direção Defensiva como se tivessem feito os dois módulos.' }
@@ -693,7 +693,7 @@ export function gerarQuestoesExatasTiContabMassivo(): Questao[] {
         gabarito: ehCertoConj ? 'C' : 'E',
         explicacao: `Pelo Diagrama de Venn / Princípio da Inclusão-Exclusão: primeiro desconte quem não domina nenhuma ferramenta (União = ${totalEntrev} − ${nenhum} = ${totalEntrev - nenhum}); depois ache a interseção (${nA} + ${nB} − ${totalEntrev - nenhum} = ${inter}) e os exclusivos ((${nA}−${inter}) + (${nB}−${inter}) = ${nA + nB - 2 * inter}).`,
         justC: ehCertoConj ? 'CORRETA. Cálculo exato pelo Diagrama de Venn.' : `INCORRETA. A interseção é ${inter}, e não ${inter + nenhum}.`,
-        justE: ehCertoConj ? 'INCORRETA. Valores de interseção e diferença simétrica corretos.' : 'CORRETA. Esqueceu de subtrair o grupo "nenhum".',
+        justE: ehCertoConj ? 'INCORRETA. Valores de interseção e diferença simétrica corretos.' : 'CORRETA. O número do item soma à interseção quem está fora dos dois conjuntos.',
         conceitoChave: 'Inclusão-Exclusão em 2 conjuntos',
         armadilha: 'Somar os elementos fora dos conjuntos à interseção.',
         estrategia: 'Sempre faça Total - Nenhum = União primeiro.',

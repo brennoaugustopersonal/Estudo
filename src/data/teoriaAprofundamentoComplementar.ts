@@ -218,7 +218,7 @@ export const TEORIA_APROFUNDAMENTO_COMPLEMENTAR: Record<string, ConteudoAprofund
         ],
       },
       {
-        titulo: '2. Principais Tipos Penais (Arts. 9º, 13, 15, 21, 22 e 24)',
+        titulo: '2. Principais Tipos Penais (Arts. 13, 15, 16, 18, 20, 21, 22 e 32)',
         conteudo:
           'Concentre a leitura nos crimes diretamente ligados à rotina policial: (1) Art. 13: constranger o preso mediante violência, grave ameaça ou redução da capacidade de resistência a exibir-se à curiosidade pública ou produzir prova contra si; (2) Art. 15: constranger a depor sob ameaça de prisão quem tem dever de sigilo (advogado, médico, padre); (3) Art. 16: deixar de identificar-se ou identificar-se falsamente ao preso; (4) Art. 21: manter presos de ambos os sexos na mesma cela (também criança/adolescente com maior); (5) Art. 22: invadir/adentrar imóvel à revelia do morador fora das hipóteses legais, e na mesma pena incorre quem cumpre mandado de busca e apreensão domiciliar depois das 21 horas ou antes das 5 horas (§ 1º, III)!',
         pontosChave: [
@@ -547,7 +547,7 @@ export const TEORIA_APROFUNDAMENTO_COMPLEMENTAR: Record<string, ConteudoAprofund
   'cpm-crime-militar-art9': {
     secoesDoutrina: [
       {
-        titulo: '1. O Novo Art. 9º do Código Penal Militar Pós-Lei 13.491/2017 e Lei 14.688/2023',
+        titulo: '1. O Novo Art. 9º do Código Penal Militar Pós-Lei 13.491/2017',
         conteudo:
           'A reforma da Lei 13.491/2017 ampliou o conceito de crime militar por extensão (Art. 9º, II CPM): hoje também são crimes militares aqueles previstos na legislação penal comum e nas LEIS ESPECIAIS (ex.: Lei de Drogas, Abuso de Autoridade, Estatuto do Desarmamento, Tortura) quando praticados por militar da ativa nas condições do inciso II! Atenção às duas grandes mudanças: (1) Crime militar próprio (só previsto no CPM e praticado por militar, ex.: deserção, motim) vs. Crime militar impróprio (previsto no CPM e na lei comum/especial); (2) Competência da Justiça Militar Estadual: NÃO julga civis (Art. 125 § 4º CF) e NÃO julga crimes dolosos contra a vida praticados por PM contra civil (competência do Tribunal do Júri — Art. 9º § 1º CPM)!',
         pontosChave: [
