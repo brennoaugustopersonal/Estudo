@@ -188,7 +188,7 @@ const CASOS_INTEGRADOS: CasoIntegradoPolicial[] = [
       ['a insignificância se aplica, porque basta o valor baixo do objeto', 'O STF exige quatro vetores, entre eles o reduzido grau de reprovabilidade. O valor baixo, sozinho, não basta.'],
       ['a insignificância só se aplica se o servidor devolver o objeto antes da denúncia', 'A devolução não torna o fato atípico. Ela pode influir na pena, como no arrependimento posterior (art. 16 do CP).'],
     ],
-    fundamento: 'Súmula 599 do STJ e STF, HC 84.412',
+    fundamento: 'Súmula 599 do STJ; sobre os quatro vetores do STF, HC 84.412',
     armadilha: 'Olhar só o valor do bem. Na administração pública, o STJ protege também a moralidade administrativa. Nos crimes e contravenções contra a mulher nas relações domésticas, vale a Súmula 589.',
     estrategia: 'Antes de discutir o valor, veja o bem protegido: administração pública e violência doméstica têm súmula contrária à insignificância.',
     url: URL_CP,
