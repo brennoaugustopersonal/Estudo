@@ -330,7 +330,7 @@ const REGRAS_PRONOMES_PONT_MRPR: RegraPortugues[] = [
       ['Agora, lhe apresento os fundamentos da decisão.', 'A vírgula interrompe a atração do advérbio: agora, apresento-lhe.'],
     ],
     explicacao: 'Pausa expressa pela vírgula bloqueia a próclise ("Ontem, encaminhou-se"); "em + gerúndio" obriga próclise ("em se tratando").',
-    armadilha: 'Usar "em tratando-se" (erro clássico) ou manter próclise após advérbio isolado por vírgula.', url: URL_ABL,
+    armadilha: 'Usar "em tratando-se" ou manter próclise após advérbio isolado por vírgula.', url: URL_ABL,
   },
   {
     id: 'pm04', topicoId: 'pontuacao-sintaxe', topicoNome: 'Pontuação e Análise Sintática', categoria: 'uso da vírgula entre sujeito, verbo e complemento',

@@ -28,7 +28,7 @@ export const TEORIA_NOVOS_MODULOS_COMPLETOS: ModuloDisciplinaTeoria[] = [
           'Distância total de parada: ΔS_total = ΔS_reacao + ΔS_frenagem = v₀·t_r + v₀²/(2·μ·g)',
         ],
         resumoDoutrinario:
-          'Na carreira da PRF, a Cinemática se aplica a acidentes, frenagem de emergência, distância de segurança e ultrapassagem de caminhões. O erro clássico de candidato é misturar km/h com m/s² ou esquecer que a distância de frenagem cresce com o QUADRADO da velocidade (dobrar a velocidade quadruplica a distância de frenagem, embora apenas dobre a distância de reação).',
+          'Na carreira da PRF, a Cinemática se aplica a acidentes, frenagem de emergência, distância de segurança e ultrapassagem de caminhões. O erro a evitar é misturar km/h com m/s² ou esquecer que a distância de frenagem cresce com o QUADRADO da velocidade (dobrar a velocidade quadruplica a distância de frenagem, embora apenas dobre a distância de reação).',
         secoesDoutrina: [
           {
             titulo: '1. Conversão de Unidades e Movimento Retilíneo Uniforme (MRU)',

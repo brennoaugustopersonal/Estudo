@@ -717,7 +717,7 @@ export const QUESTOES_EXPANSAO_PCMA_1: Questao[] = [
     conceitoChave: 'Lei 13.060/14: proibida arma de fogo contra desarmado em fuga ou veículo em bloqueio sem risco de morte/lesão; SV 11 = algema justificada por escrito.',
     padraoCobranca: 'CEBRASPE e FSADU: limites legais do uso da força policial e algemas.',
     padraoErroExplorado: 'Achar que fura-bloqueio de blitz autoriza disparo automático.',
-    armadilhaIdentificada: 'A alternativa D é o erro clássico de confundir desobediência de blitz com risco iminente de vida.',
+    armadilhaIdentificada: 'A alternativa D é o erro de confundir desobediência de blitz com risco iminente de vida.',
     estrategiaResolucao: 'Arma de fogo só com risco imediato de morte ou lesão grave! Fuga desarmada = proibido atirar.',
     nivelDificuldade: 'Fácil',
     statusLegislacao: 'VIGENTE',

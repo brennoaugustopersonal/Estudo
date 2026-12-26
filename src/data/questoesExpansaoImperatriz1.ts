@@ -35,7 +35,7 @@ export const QUESTOES_EXPANSAO_IMPERATRIZ_1: Questao[] = [
     conceitoChave: 'Aspirar (desejar) = VTI com "a"; Implicar = VTD sem "em"; Preferir = X a Y; Onde = apenas lugar físico.',
     padraoCobranca: 'FSADU: bateria de regência clássica e uso indevido de "onde".',
     padraoErroExplorado: 'Aceitar "implica em" ou "reunião onde" por serem muito comuns na fala cotidiana.',
-    armadilhaIdentificada: 'A letra A soa natural na linguagem oral, mas é erro clássico de regência na norma culta.',
+    armadilhaIdentificada: 'A letra A soa natural na linguagem oral, mas é erro de regência na norma culta.',
     estrategiaResolucao: 'Elimine imediatamente qualquer alternativa com "implica em", "prefere mais... do que" ou "onde" sem lugar físico.',
     nivelDificuldade: 'Médio',
     statusLegislacao: 'VIGENTE',

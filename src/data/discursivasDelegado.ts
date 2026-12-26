@@ -62,7 +62,7 @@ export const CASOS_DISCURSIVOS_DELEGADO: ProvaDiscursivaCaso[] = [
       { criterio: 'Cadeia de custódia', pesoMaximo: 7, descricao: 'Lacre, registro das alterações e avaliação da confiabilidade do vestígio.' },
     ],
     dicasRedacaoBanca: [
-      'Descreva o achado, diga o que ele indica e só então conclua. A banca pontua o raciocínio.',
+      'Descreva o achado, diga o que ele indica e só então conclua. O raciocínio precisa aparecer no texto.',
       'Evite afirmar certeza sobre a causa da morte antes do laudo.',
     ],
   },

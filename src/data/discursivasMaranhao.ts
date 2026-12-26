@@ -38,7 +38,7 @@ export const DISCURSIVAS_MARANHAO: ProvaDiscursivaCaso[] = [
     padraoRespostaOficial:
       'Caminho possível: o turismo fortalece a cultura popular quando quem a produz decide como ela será mostrada e participa dos ganhos. Sem isso, a festa vira cenário.\n\n1. Introdução. Parte do contraste entre meses de bordado e segundos de fotografia para definir o problema: o tempo de quem faz e o tempo de quem consome.\n\n2. Primeiro argumento. A visibilidade gera renda, atrai jovens e dá peso político a grupos antes ignorados. Tradição sem público e sem recurso também pode desaparecer.\n\n3. Segundo argumento. O risco está em ajustar a manifestação ao gosto do visitante, com apresentação encurtada, repertório repetido e ganho concentrado em intermediários. A cultura não é peça de museu e sempre mudou, mas é diferente mudar por escolha da comunidade ou por exigência do contrato.\n\n4. Conclusão. O sentido não se perde porque alguém assiste. Perde-se quando o brincante deixa de ser autor da própria festa.',
     criteriosAvaliacao: CRITERIOS_FCC,
-    dicasRedacaoBanca: ['Evite o elogio genérico à “riqueza da nossa cultura”. A banca quer argumento.', 'Use um exemplo que você conheça e explique o que ele prova.', 'Citar autores famosos sem necessidade pode prejudicar o recorte do tema.'],
+    dicasRedacaoBanca: ['Evite o elogio genérico à “riqueza da nossa cultura”. O texto pede argumento.', 'Use um exemplo que você conheça e explique o que ele prova.', 'Citar autores famosos sem necessidade pode prejudicar o recorte do tema.'],
   },
   {
     id: 'discursiva-ma-redacao-ia-decisao',
@@ -206,7 +206,7 @@ export const DISCURSIVAS_MARANHAO: ProvaDiscursivaCaso[] = [
       { criterio: 'Plano com a família e a rede', pesoMaximo: 3, descricao: 'Trabalho infantil, escuta, assistência social e acompanhamento.' },
       TECNICA,
     ],
-    dicasRedacaoBanca: ['Cuidado com o cálculo: 30% do percentual de faltas permitido, e não 30% das aulas.', 'Evite culpar a família. A banca procura análise das condições de vida.'],
+    dicasRedacaoBanca: ['Cuidado com o cálculo: 30% do percentual de faltas permitido, e não 30% das aulas.', 'Evite culpar a família. Analise as condições de vida.'],
   },
   {
     id: 'discursiva-itz-caso-inclusao',

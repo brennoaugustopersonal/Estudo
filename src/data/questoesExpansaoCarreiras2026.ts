@@ -349,7 +349,7 @@ const FATOS: FatoCarreira2026[] = [
       ['a despesa só é reconhecida depois do pagamento da nota fiscal', 'O pagamento é irrelevante para o reconhecimento por competência.'],
       ['a compra a prazo só afeta o resultado quando a última parcela é quitada', 'A quitação afeta o caixa, e não o momento do reconhecimento.'],
     ],
-    explicacao: 'Regime de competência reconhece o efeito contábil no período do fato gerador. O regime de caixa observa a movimentação financeira. Inverter os regimes é erro clássico.',
+    explicacao: 'Regime de competência reconhece o efeito contábil no período do fato gerador. O regime de caixa observa a movimentação financeira. Não inverta os dois.',
     conceito: 'Competência = fato gerador; caixa = entrada/saída financeira.',
     armadilha: 'Confundir competência com caixa por causa da presença ou ausência de pagamento.',
     fonteUrl: FONTES.pfEdital,

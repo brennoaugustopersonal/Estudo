@@ -373,7 +373,7 @@ export const TEORIA_APROFUNDAMENTO_COMPLEMENTAR: Record<string, ConteudoAprofund
         '3º — Contrapositiva: inverte e nega o consequente completo ~(Q ∧ R) → ~P: "Se a ocorrência não diminuiu ou a multa não foi anulada, então o agente não patrulhou a avenida."',
       ],
       conclusaoBanca:
-        'Aplicar MANÉ no conectivo principal e De Morgan na proposição composta interna evita o erro clássico de trocar o "e" sem negar ou manter o "se... então" na negação.',
+        'Aplicar MANÉ no conectivo principal e De Morgan na proposição composta interna evita o erro de trocar o "e" sem negar ou manter o "se... então" na negação.',
     },
     jurisprudenciaVinculada: [
       'Para treinar: negação de quantificadores ("Todo servidor...") e transformação de "A ou B" em condicional.',

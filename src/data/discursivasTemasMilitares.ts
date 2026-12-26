@@ -124,7 +124,7 @@ export const TEMAS_MILITARES: ProvaDiscursivaCaso[] = [
       { criterio: 'Princípios', pesoMaximo: 3, descricao: 'Hierarquia, disciplina, legalidade, motivação e proporcionalidade.' },
       { criterio: 'Rito correto', pesoMaximo: 3, descricao: 'Ciência, prazo de defesa, provas, decisão motivada e recurso.' },
     ],
-    dicasRedacaoBanca: ['Cite o regulamento do seu estado só se tiver certeza do dispositivo.', 'Descreva o rito em ordem: a banca pontua cada passo.'],
+    dicasRedacaoBanca: ['Cite o regulamento do seu estado só se tiver certeza do dispositivo.', 'Descreva o rito em ordem, passo a passo.'],
   },
   {
     id: 'discursiva-tema-lideranca',

@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { QUESTOES_DATA } from '../data/questoes';
+import { CASOS_DISCURSIVOS } from '../data/discursivas';
 import { TEORIA_COMPLETA_DATA } from '../data/teoriaCompleta';
 import { enriquecerTopicoTeoria } from './teoriaEnrichment';
 import { semAcento } from './buscaTexto';
@@ -24,10 +25,11 @@ test('na regressão linear, a inclinação da reta tem o sinal da correlação',
 });
 
 test('aula e questão de treino não atribuem hábito à banca sem fonte', () => {
-  const habito = /\bbancas? (trocam?|invertem?|misturam?|confundem?|exploram?|tentam?|testam?|afirmam?|embaralham?|narram?|descrevem?|chamam?|dizem|diz|cobram?)\b|\bpadr[ãa]o (cebraspe|fgv|fcc|fsadu|uema)[^:]{0,25}: *(cobra|usa|troca)|\balternativas?\b[^.;]{0,60}\bcostumam? (ser|estar) (a |as )?(errad|cert|corret)|\bresposta\b[^.;]{0,40}\bcostuma estar (entre|depois)|\bcostumam? (tornar o item|indicar) err/i;
+  const habito = /\bbancas? (trocam?|invertem?|misturam?|confundem?|exploram?|tentam?|testam?|afirmam?|embaralham?|narram?|descrevem?|chamam?|dizem|diz|cobram?|descontam?|corrigem?|corrige|querem?|quer|pontuam?|procuram?|esperam?|valorizam?|costumam?)\b|\bpadr[ãa]o (cebraspe|fgv|fcc|fsadu|uema)[^:]{0,25}: *(cobra|usa|troca)|\balternativas?\b[^.;]{0,60}\bcostumam? (ser|estar) (a |as )?(errad|cert|corret)|\bresposta\b[^.;]{0,40}\bcostuma estar (entre|depois)|\bcostumam? (tornar o item|indicar) err/i;
   const textos = [
     ...AULAS.map((a) => [a.id, JSON.stringify(a)]),
     ...QUESTOES_DATA.filter((q) => q.tipo !== 'REAL').map((q) => [q.id, JSON.stringify(q)]),
+    ...CASOS_DISCURSIVOS.map((d) => [d.id, JSON.stringify(d)]),
   ];
   const achados = textos.flatMap(([id, t]) => { const m = t.match(habito); return m ? [`${id}: ${m[0]}`] : []; });
   assert.deepEqual(achados, []);

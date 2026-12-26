@@ -687,7 +687,7 @@ export const QUESTOES_EXPANSAO_CARREIRAS_2: Questao[] = [
       'CERTO. A assinatura digital (chave privada do remetente aplicada ao hash) garante Autenticidade, Integridade e Não Repúdio (Irretratabilidade). Como qualquer pessoa com a chave pública pode verificar e o documento em si segue em texto claro, ela NÃO garante confidencialidade (que exigiria cifrar o conteúdo com chave simétrica ou chave pública do destinatário).',
     justificativaAlternativas: {
       C: 'CORRETA. Definição rigorosa de assinatura digital na segurança da informação e ICP-Brasil.',
-      E: 'INCORRETA. É erro clássico achar que assinatura digital criptografa o sigilo do texto.',
+      E: 'INCORRETA. É errado achar que assinatura digital criptografa o sigilo do texto.',
     },
     conceitoChave: 'Assinatura Digital = Autenticidade + Integridade + Não Repúdio (NÃO garante confidencialidade!).',
     padraoCobranca: 'Segurança da Informação no Bloco II PF e na PCMA.',

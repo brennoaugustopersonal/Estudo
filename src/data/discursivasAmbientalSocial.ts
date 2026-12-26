@@ -215,7 +215,7 @@ export const DISCURSIVAS_AMBIENTAL_SOCIAL: ProvaDiscursivaCaso[] = [
       { criterio: 'Articulação da rede', pesoMaximo: 2, descricao: 'Secretaria, conselho, Ministério Público, escola e continuidade.' },
       TECNICA,
     ],
-    dicasRedacaoBanca: ['Mostre como faria, com passos. A banca desconta resposta só com princípios.', 'O histórico escolar não deve revelar a medida.'],
+    dicasRedacaoBanca: ['Mostre como faria, com passos. Resposta só com princípios fica incompleta.', 'O histórico escolar não deve revelar a medida.'],
   },
   {
     id: 'discursiva-fase-caso-oficina',

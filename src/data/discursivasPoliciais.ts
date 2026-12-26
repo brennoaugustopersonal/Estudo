@@ -48,7 +48,7 @@ export const CASOS_DISCURSIVOS_POLICIAIS: ProvaDiscursivaCaso[] = [
       ['o horário para cumprir mandado de busca domiciliar', 6, 'Citar o período diurno da Constituição e o crime de cumprir mandado após 21h ou antes das 5h (Lei nº 13.869/2019, art. 22).'],
     ],
     'A entrada seria ilícita. A Constituição admite o ingresso sem mandado em flagrante, a qualquer hora, mas o STF decidiu, no Tema 280, que isso exige fundadas razões, anteriores à entrada e justificadas depois. A denúncia anônima, sem nenhuma verificação, não basta, mesmo no crime permanente.\nEm consequência, as drogas apreendidas e as provas delas derivadas seriam ilícitas e deveriam ser retiradas do processo, segundo o art. 157 do CPP.\nO caminho correto é apurar a denúncia, reunir elementos e representar pelo mandado. A Constituição autoriza cumpri-lo durante o dia. A Lei nº 13.869/2019 pune como abuso de autoridade a busca domiciliar feita após as 21 horas ou antes das 5 horas. Respeitar o domicílio, portanto, também protege a investigação.',
-    ['Comece pela conclusão: “A entrada seria ilícita”. A banca corrige o conteúdo, e não o suspense.', DESCONTO]),
+    ['Comece pela conclusão: “A entrada seria ilícita”. O leitor precisa saber logo a sua resposta.', DESCONTO]),
   pcto('03', 'PC-TO: algemas, exposição do preso e processo disciplinar',
     'Em Gurupi, um oficial investigador algema um preso que não resistiu e o obriga, sob ameaça, a posar para fotos. Diante da repercussão, um superior propõe demitir o servidor de imediato.',
     [
@@ -170,5 +170,5 @@ export const CASOS_DISCURSIVOS_POLICIAIS: ProvaDiscursivaCaso[] = [
       APRESENTACAO,
     ],
     'Criar uma mentira convincente ficou fácil. Ferramentas de inteligência artificial imitam vozes, trocam rostos em vídeos e escrevem textos em segundos. As redes sociais completam o serviço, porque dão mais alcance ao que provoca medo ou raiva, e não ao que é verdadeiro.\nAs consequências atingem a todos. Famílias perdem dinheiro com ligações que imitam a voz de um parente, e pessoas têm a imagem destruída por montagens. No serviço público, o boato de uma rebelião ou de uma vacina perigosa mobiliza equipes, assusta a população e enfraquece a confiança nas fontes oficiais.\nO combate não exige censura. A escola pode ensinar a verificar a origem de uma informação antes de compartilhá-la. As plataformas devem identificar conteúdo sintético e explicar como distribuem as publicações. Já quem usa a mentira para lesar alguém deve responder na Justiça, com direito de defesa. Liberdade de expressão protege a opinião; não protege a fraude.',
-    ['Evite listar ferramentas e marcas. A banca avalia o argumento.', 'O terceiro aspecto tem uma restrição: a solução precisa respeitar a liberdade de expressão.', DESCONTO_SEAP]),
+    ['Evite listar ferramentas e marcas. O texto pede argumento.', 'O terceiro aspecto tem uma restrição: a solução precisa respeitar a liberdade de expressão.', DESCONTO_SEAP]),
 ];

@@ -438,7 +438,7 @@ export const TEORIA_APROFUNDAMENTO_PENAL: Record<string, ConteudoAprofundadoTopi
         explicacao: 'Após a consumação do furto sem violência, a restituição integral voluntária até o recebimento da denúncia gera arrependimento posterior (Art. 16 CP).',
       },
       {
-        pergunta: 'Caçador atira em arbusto à noite pensando ser um javali, mas acerta e mata seu colega acidentalmente. Esse erro clássico denomina-se:',
+        pergunta: 'Caçador atira em arbusto à noite pensando ser um javali, mas acerta e mata seu colega acidentalmente. Esse erro denomina-se:',
         opcoes: [
           'Erro de tipo essencial (exclui o dolo, permitindo culpa se vencível).',
           'Erro de proibição direto (exclui a culpabilidade).',

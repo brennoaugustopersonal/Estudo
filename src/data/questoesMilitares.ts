@@ -62,7 +62,7 @@ export const QUESTOES_MILITARES: Questao[] = [
     corretaTexto: '400 atm',
     corretaJust: 'Em volume constante (transformação isocórica): P₁/T₁ = P₂/T₂ em Kelvin. T₁ = 27 + 273 = 300 K; T₂ = 327 + 273 = 600 K. Logo P₂ = 200 × (600/300) = 400 atm.',
     distratores: [
-      { texto: '2422 atm', just: 'Erro clássico de dividir 327/27 em Celsius sem converter para a escala absoluta Kelvin.' },
+      { texto: '2422 atm', just: 'Erro de dividir 327/27 em Celsius sem converter para a escala absoluta Kelvin.' },
       { texto: '100 atm', just: 'Inverteu a relação proporcional entre temperatura e pressão.' },
       { texto: '300 atm', just: 'Adicionou valor arbitrário em vez de aplicar a lei de Gay-Lussac em Kelvin.' },
       { texto: '600 atm', just: 'Multiplicou por 3 em vez de dobrar (600 K / 300 K = 2).' },

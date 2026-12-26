@@ -270,7 +270,7 @@ const CARGOS_NATO: CargoNacionalidade[] = [
   { cargo: 'Senador da República (membro comum, fora da Presidência)', privativoNato: false, idadeMin: 35, obs: 'Pode ser brasileiro naturalizado; idade mínima 35 anos (Art. 14, § 3º, VI, "a")' },
   { cargo: 'Deputado Federal (membro comum, fora da Presidência)', privativoNato: false, idadeMin: 21, obs: 'Pode ser brasileiro naturalizado; idade mínima 21 anos (Art. 14, § 3º, VI, "c")' },
   { cargo: 'Deputado Estadual ou Distrital', privativoNato: false, idadeMin: 21, obs: 'Pode ser brasileiro naturalizado; idade mínima 21 anos (Art. 14, § 3º, VI, "c")' },
-  { cargo: 'Prefeito e Vice-Prefeito Municipal', privativoNato: false, idadeMin: 21, obs: 'Pode ser brasileiro naturalizado; idade mínima 21 anos (Art. 14, § 3º, VI, "c")' },
+  { cargo: 'Prefeito Municipal', privativoNato: false, idadeMin: 21, obs: 'Pode ser brasileiro naturalizado; idade mínima 21 anos (Art. 14, § 3º, VI, "c")' },
   { cargo: 'Juiz de Paz', privativoNato: false, idadeMin: 21, obs: 'Pode ser brasileiro naturalizado; idade mínima 21 anos (Art. 14, § 3º, VI, "c")' },
   { cargo: 'Vereador Municipal', privativoNato: false, idadeMin: 18, obs: 'Pode ser brasileiro naturalizado; idade mínima 18 anos (Art. 14, § 3º, VI, "d") — aferida na data-limite do pedido de registro' },
   { cargo: 'Ministro do Superior Tribunal de Justiça', privativoNato: false, idadeMin: 36, idadeTexto: 'mais de 35 e menos de 70 anos', obs: 'Não está no rol do art. 12, § 3º, que é taxativo. O art. 104 da CF/88 exige brasileiro com mais de 35 e menos de 70 anos' },

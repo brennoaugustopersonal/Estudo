@@ -66,11 +66,11 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_TRANSITO: Record<string, ConteudoApro
       },
       {
         pergunta:
-          'Na frase "O agente foi ___ Brasília em missão e depois retornou ___ Imperatriz do Maranhão", as lacunas devem ser preenchidas respectivamente com:',
+          'Na frase "O agente foi ___ Brasília em missão e depois retornou ___ histórica Imperatriz", as lacunas devem ser preenchidas respectivamente com:',
         opcoes: ['a / à', 'à / a', 'à / à'],
         corretaIndex: 0,
         explicacao:
-          '"Quem volta DE Brasília" (não leva artigo → a Brasília). "Imperatriz do Maranhão" está especificada/determinada pelo adjunto → leva artigo → retornou À Imperatriz do Maranhão.',
+          '"Quem volta DE Brasília" (não leva artigo → a Brasília). "Imperatriz" sozinha também não leva artigo, mas aqui vem determinada pelo adjetivo "histórica": quem volta DA histórica Imperatriz retornou À histórica Imperatriz.',
       },
     ],
   },

@@ -278,7 +278,7 @@ export const TEORIA_APROFUNDAMENTO_ESTAT: Record<string, ConteudoAprofundadoTopi
     mnemonicos: [
       {
         sigla: 'INDEPENDENTES: Var(X - Y) = Var(X) + Var(Y) · NUNCA SUBTRAIA VARIÂNCIA!',
-        significado: 'Erro clássico de sinal na variância de diferença de variáveis aleatórias',
+        significado: 'Erro de sinal na variância de diferença de variáveis aleatórias',
         aplicacao: 'Todo erro de sinal aqui custa um item certo na prova da PF.',
       },
     ],

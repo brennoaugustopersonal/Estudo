@@ -291,7 +291,7 @@ export const AULA_REDACAO_FCC = aula({
     ],
     [
       'Ler a proposta',
-      'A proposta traz um ou mais textos curtos e uma frase de comando. Sublinhe o assunto, o recorte (que parte dele) e o conflito (o que está em disputa). Escreva sua resposta em uma frase: é a tese. O texto de apoio deve ser discutido, e não copiado nem só parafraseado. Citar muitos autores também prejudica: a banca quer argumento seu.',
+      'A proposta traz um ou mais textos curtos e uma frase de comando. Sublinhe o assunto, o recorte (que parte dele) e o conflito (o que está em disputa). Escreva sua resposta em uma frase: é a tese. O texto de apoio deve ser discutido, e não copiado nem só parafraseado. Citar muitos autores também prejudica: o texto precisa de argumento seu.',
       ['Copiar trecho da prova prejudica a nota em todos os critérios.', 'Tese é posição, e não anúncio do assunto.'],
     ],
     [

@@ -103,7 +103,7 @@ export const AULAS_PSICOLOGIA_SOCIOEDUCATIVA = [
     mnemonicos: [['ILUSÃO tem LÁ algo', 'Há objeto real', 'Alucinação não tem objeto.'], ['Antissocial só adulto', 'A partir dos 18 anos', 'Antes, avaliar conduta e contexto.']],
     dicas: ['Todo critério pede prejuízo ou sofrimento relevante.', 'Autolesão aparece em quadros distintos: não prova um diagnóstico isolado.'],
     pegadinhas: [['Medida socioeducativa não é tratamento.', 'Internar para “curar” conduta.'], ['Usar droga não significa dependência.', 'Igualar qualquer uso a transtorno.'], ['CID-11 não trata apenas de saúde mental.', 'Confundir com DSM.']],
-    armadilha: 'Traço adolescente, trauma e reação ao confinamento podem imitar transtorno. Diagnóstico feito em uma conversa curta erra com frequência.',
+    armadilha: 'Traço adolescente, trauma e reação ao confinamento podem imitar transtorno. Uma conversa curta não basta para fechar diagnóstico.',
     exemplo: { titulo: 'Voz à noite', cenario: 'Jovem relata ouvir a mãe falecida chamá-lo ao adormecer, há duas semanas, depois do luto. De dia está orientado.', passos: ['Fenômeno no início do sono pode ocorrer sem psicose.', 'O luto recente e a cultura importam.', 'Avaliar risco, sono, uso de drogas e prejuízo.', 'Acompanhar a evolução e acionar a rede se piorar.'], conclusao: 'Um sinal isolado não fecha esquizofrenia. Tempo, contexto e exame completo orientam.' },
     quiz: [['Percepção sem objeto real é:', ['ilusão', 'alucinação', 'delírio', 'fissura'], 1, 'Na ilusão há objeto percebido de forma alterada.'], ['A classificação que abrange todas as doenças é a:', ['DSM-5-TR', 'CID-11', 'SATEPSI', 'RAPS'], 1, 'É da Organização Mundial da Saúde.']],
   }),

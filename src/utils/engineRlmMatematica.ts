@@ -357,7 +357,7 @@ export function gerarQuestoesRlmMatematica(): Questao[] {
             gabarito: ehCerto ? 'C' : 'E',
             explicacao: `${ehCerto ? 'CERTO' : 'ERRADO'}. Variações percentuais sucessivas nunca se somam nem se subtraem diretamente — multiplicam-se os fatores decimais: R$ ${formatarReais(val)} × ${formatarNum(1 + p1 / 100, 2)} × ${formatarNum(1 - p2 / 100, 2)} = R$ ${formatarReais(finalVal)}. Somar ou subtrair as taxas é um erro a evitar.`,
             justC: ehCerto ? `CORRETA. R$ ${formatarReais(finalVal)}.` : `INCORRETA. O valor exato é R$ ${formatarReais(finalVal)}, pois percentuais sucessivos multiplicam-se.`,
-            justE: ehCerto ? 'INCORRETA. Cálculo exato.' : `CORRETA. A assertiva somou/subtraiu as taxas diretamente (erro clássico).`,
+            justE: ehCerto ? 'INCORRETA. Cálculo exato.' : `CORRETA. A assertiva somou/subtraiu as taxas diretamente, sem multiplicar os fatores.`,
             conceitoChave: 'Fator acumulado = (1 + i1)(1 − i2).',
             armadilha: 'Somar/subtrair taxas percentuais diretamente.',
             estrategia: 'Multiplique os fatores decimais.',

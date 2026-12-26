@@ -330,7 +330,7 @@ export function gerarQuestoesCasuisticaIntegradaMassivo(): Questao[] {
             corretaTexto: correta,
             corretaJust: 'A negação de (P → Q) é a conjunção (P ∧ ~Q): mantém a antecedente e nega a consequente (regra MANÉ).',
             distratores: [
-              { texto: `Se NÃO ocorre que ${pr.p}, então NÃO ocorre que ${pr.q}.`, just: 'Erro clássico: a negação de condicional NÃO é outro condicional.' },
+              { texto: `Se NÃO ocorre que ${pr.p}, então NÃO ocorre que ${pr.q}.`, just: 'A negação de condicional NÃO é outro condicional.' },
               { texto: `Se NÃO ocorre que ${pr.q}, então NÃO ocorre que ${pr.p}.`, just: 'Essa é a contrapositiva (equivalência), e não a negação!' },
               { texto: `NÃO ocorre que ${pr.p} OU ${pr.q}.`, just: 'Essa é a equivalência disjuntiva (~P ∨ Q), e não a negação.' },
             ],

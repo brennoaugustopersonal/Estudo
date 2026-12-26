@@ -205,7 +205,7 @@ export const TEORIA_APROFUNDAMENTO_CONTRAN: Record<string, ConteudoAprofundadoTo
       cenario:
         'Durante tempestade em rodovia de 100 km/h, carro entra em lâmina d’água perdendo contato dos pneus (aquaplanagem) e colide na traseira de motocicleta; um popular corre para tirar o capacete do motociclista desacordado e dar-lhe água.',
       analisePassoAPasso: [
-        '1º — Na aquaplanagem, o erro clássico fatal é frear bruscamente; a manobra defensiva correta é desacelerar suavemente mantendo o volante firme em linha reta.',
+        '1º — Na aquaplanagem, o erro grave é frear bruscamente; a manobra defensiva correta é desacelerar suavemente mantendo o volante firme em linha reta.',
         '2º — Em primeiros socorros, NUNCA se retira capacete de motociclista nem se oferece água a ferido (risco de lesão medular definitiva e broncoaspiração!); primeiro sinaliza-se a via (dobrada na chuva!), aciona-se 192/193/191 e estabiliza-se a cena.',
       ],
       conclusaoBanca: 'Desacelerar sem frear na aquaplanagem; proibido tirar capacete e dar líquidos.',

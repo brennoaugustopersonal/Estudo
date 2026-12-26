@@ -350,7 +350,7 @@ export const TEORIA_APROFUNDAMENTO_LEG_ESP: Record<string, ConteudoAprofundadoTo
   'leg-hediondos-8072-atualizada': {
     secoesDoutrina: [
       {
-        titulo: '1. Novas Hipóteses Hediondas (2020–2025): ECA, Armas Proibidas e Pacote Antifeminicídio',
+        titulo: '1. Novas Hipóteses Hediondas (2020–2026): ECA, Armas Proibidas e Pacote Antifeminicídio',
         conteudo:
           'A Lei nº 8.072/1990 passou por sucessivas expansões. Além do rol tradicional, hoje são HEDIONDOS (Art. 1º e Parágrafo Único): (1) Feminicídio autônomo (Art. 121-A CP — Lei 14.994/24); (2) Induzimento/instigação/auxílio a suicídio ou automutilação realizados por meio da rede de computadores/rede social/transmissão em tempo real (Lei 14.811/24); (3) Sequestro e cárcere privado contra menor de 18 anos (Art. 148 § 1º IV CP — Lei 14.811/24); (4) Tráfico de pessoas contra criança ou adolescente (Art. 149-A § 1º II CP — Lei 14.811/24); (5) Crimes do ECA ligados a cena de sexo explícito ou pornográfica com criança ou adolescente, nas formas que o parágrafo único, VII, indica (arts. 240, 241, 241-A, 241-B, 241-D e 244-A, redação da Lei 15.487/2026)!',
         pontosChave: [

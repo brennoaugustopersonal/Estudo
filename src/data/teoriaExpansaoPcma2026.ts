@@ -44,7 +44,7 @@ export const TEORIA_NOVOS_MODULOS_PCMA_2026: ModuloDisciplinaTeoria[] = [
           'Na responsabilidade civil bancária, a ausência de bloqueio ou alerta diante de operação atípica pode evidenciar falha interna de segurança e atrair a Súmula 479 do STJ. A tutela do nascituro não deve ser confundida com personalidade plena desde a concepção: o Código Civil protege expectativas de direito, mas a personalidade civil começa com o nascimento com vida. Em negócios jurídicos, distinga nulidade, anulabilidade, simulação e vícios de consentimento. O dolo de representante convencional tem consequência mais intensa que o dolo de representante legal porque este último limita a responsabilidade do representado ao proveito obtido.',
         questoesDisciplinaId: 'direito-digital-civil-agrario-ambiental',
         armadilhaBanca:
-          'O erro clássico é afirmar que o nascituro possui personalidade civil plena desde a fecundação ou que qualquer fraude digital exclui automaticamente a responsabilidade do banco.',
+          'O erro é afirmar que o nascituro possui personalidade civil plena desde a fecundação ou que qualquer fraude digital exclui automaticamente a responsabilidade do banco.',
         questoesRelacionadasIds: ['real-pcmadelegado2026-q02', 'real-pcmadelegado2026-q05', 'real-pcmadelegado2026-q06'],
       },
       {

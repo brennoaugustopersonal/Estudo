@@ -200,7 +200,7 @@ export const QUESTOES_EXPANSAO_TRANSVERSAL: Questao[] = [
     },
     conceitoChave: 'Equivalências de (A → B): Contrapositiva (~B → ~A) ou NEYMAR (~A ∨ B). Negação de (A → B): MANÉ (A ∧ ~B).',
     padraoCobranca: 'CEBRASPE: testar se o candidato confunde equivalência (~A ∨ B) com negação (A ∧ ~B).',
-    padraoErroExplorado: 'Marcar a letra B (negação) ou a letra A (erro clássico de negar sem inverter).',
+    padraoErroExplorado: 'Marcar a letra B (negação) ou a letra A (nega sem inverter).',
     armadilhaIdentificada: 'A letra B é a negação perfeita de P — leia com atenção se a questão pede EQUIVALÊNCIA ou NEGAÇÃO!',
     estrategiaResolucao: 'Equivalência com OU = NEYMAR (NEga a 1ª, OU, MAntém a 2ª).',
     nivelDificuldade: 'Médio',
@@ -234,7 +234,7 @@ export const QUESTOES_EXPANSAO_TRANSVERSAL: Questao[] = [
     explicacao:
       'A opção correta é a letra D (4 horas).\n\nNúmero de agentes e tempo são grandezas INVERSAMENTE PROPORCIONAIS (mais agentes → menos horas).\nLogo, o produto é constante:\n6 × 10 = 15 × x → 60 = 15x → x = 60 / 15 = 4 horas.',
     justificativaAlternativas: {
-      A: 'INCORRETA. Aplicou regra de três diretamente proporcional (15 × 10 / 6 = 25), erro clássico.',
+      A: 'INCORRETA. Aplicou regra de três diretamente proporcional (15 × 10 / 6 = 25), mas as grandezas são inversas.',
       B: 'INCORRETA. Subtraiu valores incorretamente.',
       C: 'INCORRETA. Erro de divisão (60 / 15 = 4, não 5).',
       D: 'CORRETA. Grandezas inversamente proporcionais: 6 × 10 / 15 = 4 horas.',

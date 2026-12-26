@@ -191,7 +191,7 @@ export const TEORIA_MESTRE_BASICAS: Record<string, ComplementoMestreTopico> = {
         ],
       },
       {
-        titulo: '5. Erros Clássicos de Pontuação com Oração Causal e "Pois"',
+        titulo: '5. Erros de Pontuação com Oração Causal e "Pois"',
         conteudo:
           'Analise a diferença de pontuação: (a) "Pois" ANTES do verbo = conjunção explicativa → antecedida por vírgula ("Não corra, pois a pista está molhada"). (b) "Pois" APÓS o verbo (ou intercalado) = conjunção conclusiva → obrigatoriamente ENTRE vírgulas ("A pista está molhada; dirija, pois, com cautela"). Em orações adjetivas, retirar uma única vírgula de uma dupla é sempre erro grave ("Os servidores, que compareceram trabalharam" = ERRO FATAL!). A vírgula antes de "etc." divide os gramáticos: como a abreviatura vem de "et cetera" ("e outras coisas"), muitos a dispensam, mas o uso com vírgula também é aceito.',
         pontosChave: [
