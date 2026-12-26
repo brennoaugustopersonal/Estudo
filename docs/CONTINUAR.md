@@ -14,22 +14,12 @@
   dispara o workflow de regras). **Não fazer merge antes de uma rodada sem erro.**
 - Rodadas 1 a 45: corrigidas. Último resultado dos testes (depois da rodada 45):
   425 passaram, 0 falharam, `tsc` sem erros.
-- Rodada 46: lida inteira, **com erros ainda não corrigidos** (abaixo).
+- Rodada 46: lida inteira e com os achados corrigidos (inclui a penalidade revogada nos arts. 173,
+  175 e 210 do CTB). Como ela teve erros, **ainda falta uma rodada limpa**.
 
 ## Próximos passos, em ordem
 
-1. Corrigir os achados da rodada 46:
-   - `eng-ctb-nat-22`: o comentário apresenta "apreensão do veículo" (art. 210 do CTB) como
-     penalidade vigente. O inciso IV do art. 256 foi revogado pela Lei 13.281/2016. Avisar no
-     comentário e procurar o mesmo problema em outros textos do app.
-   - `real-pcal2022delegado-cg-i34`: o comentário diz "crime próprio" para o art. 122 do CP.
-     O termo está errado (não exige qualidade especial do agente). Trocar por "crime autônomo".
-   - `real-pcma2018esp-q25`: a questão é sobre o texto antigo da Lei de Improbidade. A nota só
-     fala do fim da culpa; falta dizer que os arts. 14 e 16 mudaram. O comentário diz
-     "documentos que o comprovem": conferir o texto do art. 14, § 1º, em `src/data/leis/`.
-   - `real-fgvcbmerj2022-q67` (heredograma) e `real-pces2022delegado-q10` (ícone): conferir se
-     a imagem existe no campo da questão e aparece na tela.
-   - Aula `prf-carga-peso-amarracao-tacografo`: "os 2 t de excesso" → "as 2 t de excesso".
+1. (Feito) Achados da rodada 46.
 2. Se mudar título ou conteúdo de aula: `npm run gerar:indice-teoria`.
 3. `npm run lint` e `npm test`; commit e push.
 4. Rodada 47: `bash scripts/auditoria/rodada.sh 47 1010 2020 3030` e ler **todos** os trechos.
